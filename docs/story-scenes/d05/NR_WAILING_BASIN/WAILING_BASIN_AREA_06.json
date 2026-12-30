@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_06",
+  "scenes": [
+    {
+      "id": "D5_WAILING_BASIN_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1560,
+      "title": "消えない響き",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「慟哭まで喰う魔狼か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここで聞いた声は、忘れない。行こう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1561,
+      "title": "慟哭喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの魔狼は倒した。でも、岩から聞こえる声はまだ残ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

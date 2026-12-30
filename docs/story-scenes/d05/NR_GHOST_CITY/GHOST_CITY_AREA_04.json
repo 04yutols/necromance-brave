@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_04",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1240,
+      "title": "最後の客",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "劇場に残る亡霊を退けた。客のいない舞台には、古い幕が垂れている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう場所、たまには二人で入ってみたかったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いいな。終わったあと、感想を言い合ったりしてさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前、暇なときは寝てるんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……失礼だな。面白かったらちゃんと見るって。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "笑い声が途切れると、劇場はまた静まり返った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺たちが笑ったように、ここでも誰かが笑ってたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここにいたやつらも、そうやって暮らしてたんだよな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1241,
+      "title": "劇場の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊は、最後まで客が来るのを待ってたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

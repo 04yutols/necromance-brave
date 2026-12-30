@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_06",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1360,
+      "title": "腐敗を喰うもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「腐ったものを喰ってるやつがいるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここじゃ、朽ちた物まで残らないんだな。気をつけよう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1361,
+      "title": "腐海の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「腐海を進む時はあいつらだけじゃなく、足元にも気をつけるか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

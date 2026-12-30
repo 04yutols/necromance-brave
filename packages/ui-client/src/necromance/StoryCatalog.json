@@ -42,6 +42,13 @@
     "@area/EMBER_HAMLET_AREA_05": "ac0f0050329d79a625d6d4a9e684276e277e59e3a121fa78793b8acd02c6636c",
     "@area/EMBER_HAMLET_AREA_06": "0aa7a17855d7e5ce5bf5bdbba05571c49f179747008779714bb24fcf1082b26c",
     "@area/EMBER_HAMLET_AREA_07": "c6a5844fcbf360ef695a92b02def80dc6f637f83daf92da8308776a5bd5e8e30",
+    "@area/GHOST_CITY_AREA_01": "5232744b230adacab302df150922fc8e4513a7354b36afe683e3dbda9affae85",
+    "@area/GHOST_CITY_AREA_02": "cf51a48a7fe89f8d02f1369e5ea48687ac665257c3afb6ad09eb2d6392ce257a",
+    "@area/GHOST_CITY_AREA_03": "b8a2fa8a3cc08b38531576ec929d2ce58b5cc34b4fd77ebf11ffe994461af544",
+    "@area/GHOST_CITY_AREA_04": "44762be957b2369400359a794a00ac8db40246a101432d079e9e0b5d995ea1e4",
+    "@area/GHOST_CITY_AREA_05": "1b6890d4fab74cd67167b633c5db0d63bb360f8f94841244beabeac51afb3efd",
+    "@area/GHOST_CITY_AREA_06": "6977bcaa12982b84252ec80fae320e4cd0b1f1d57e9aa3f8235f9d288af3fcaa",
+    "@area/GHOST_CITY_AREA_07": "2cdd406c4e9243e5667a7e8e098e9515531b852f84547eed45fba5ca15120da8",
     "@area/INVERTED_CEMETERY_AREA_01": "516a58e8e60b66b35353e79c263334cc56a7ec7238a5112a05a7492018f75fc3",
     "@area/INVERTED_CEMETERY_AREA_02": "c48bceda7e34bd8c80e65a3dbaf2dc981b3d3b507e1ca79f809709748977936d",
     "@area/INVERTED_CEMETERY_AREA_03": "236a88f38b4fd745a64534cb50e3cadb76036ce61c9b95a293ea5bc24eb46313",
@@ -70,6 +77,13 @@
     "@area/NAME_MARKET_INN_AREA_05": "d3a3eb5fc70567a4049bb0e977e78920dd173711303901fb991a9e5666fe4d27",
     "@area/NAME_MARKET_INN_AREA_06": "ea6d7323e5475e46cf9f1c3f1014ac1ac4d81d1e0580b191a6b56e059366e18d",
     "@area/NAME_MARKET_INN_AREA_07": "998a9addf77f528a8c9db1026183dc692093ec3e4e0de7e722ad763cad8f5aae",
+    "@area/OBLIVION_RIDGE_AREA_01": "3ef8e92817a46d378758d400ae58bc40446b6afb3a28d4805d142097bd8465db",
+    "@area/OBLIVION_RIDGE_AREA_02": "c284a1fa636ba95e6867117e08f753a2c0c88b9fe9f6014219c8d1f460d95c28",
+    "@area/OBLIVION_RIDGE_AREA_03": "9c070a2dd08856018707ead903257aebf2444ab0d3c0507fd0a495ef08d77bb7",
+    "@area/OBLIVION_RIDGE_AREA_04": "cc6cba8be58058d02167b5b0a268eb0b2226902167717a70db6ae50865aa3f8a",
+    "@area/OBLIVION_RIDGE_AREA_05": "6a6b14bf255ee267a94c9f9b57af33998ec0e7103efc3401a00b404513b47634",
+    "@area/OBLIVION_RIDGE_AREA_06": "bab31025f197107c456dceb55e5ae087b8683100ff0a8b5668c90067b4345b93",
+    "@area/OBLIVION_RIDGE_AREA_07": "1e7ca35765d18954f8b51e0a9f167565495e438ba594b4d92a322d54dc220c44",
     "@area/REVERSE_STYX_AREA_01": "562e2472a5089b618447b0a882c0c31d7caa6e8304694cfddd70cd9d2d7bcc25",
     "@area/REVERSE_STYX_AREA_02": "c32a7d3291e5d118bebcfbdd75099f566cd2c550144eda5237a5c59754f8ecd0",
     "@area/REVERSE_STYX_AREA_03": "d9c010f533f073289c91588290013abd7736645e5cdebd3dba110429f94fccdc",
@@ -77,6 +91,13 @@
     "@area/REVERSE_STYX_AREA_05": "bf4e520ab0077a97ba0dfa8715894de656b48afb55924f7417a2b87b058ffd02",
     "@area/REVERSE_STYX_AREA_06": "0d7504ba50e3b627524733feb8137063fc6668b55a1874357ef23362b8944bee",
     "@area/REVERSE_STYX_AREA_07": "cba2a4cb1453a24a749691b6d3bbd96e035ca63e8101e87078e9df6b598e7a14",
+    "@area/ROT_FOREST_AREA_01": "bbb901abd454c27f4a26fee8fd2c9288f94eac7f9d7f8dc05b7a105948c20e9c",
+    "@area/ROT_FOREST_AREA_02": "6434c4388061a6b817615e11547cb0c34355497c566a91c9040350f66bd67db1",
+    "@area/ROT_FOREST_AREA_03": "b9ae4f50fa75d46ad4751ca28a97bef0d510c8e702f96690d9c96044e0f5e048",
+    "@area/ROT_FOREST_AREA_04": "b4ba031be125aca230c813e61f2b5840bd82ef2166bb113debe842365da072e5",
+    "@area/ROT_FOREST_AREA_05": "47d425392cda6ab8c63d2746b868132f6e2961fbc238b83ccaf56d6b1ffc9a09",
+    "@area/ROT_FOREST_AREA_06": "a91fc1b02fd253c9625adf50e785b95ad3a5477f90444c780a3b53c177a76743",
+    "@area/ROT_FOREST_AREA_07": "f20f10dc94894ac68e55a6afa9fe3f8d64338341274c1e5bd0eba1b8b00fd44a",
     "@area/TRIAL_CORRIDOR_AREA_01": "6f93fa4a785e2909895585fdf4cc8c9fad6d403d5b3bd338a4e774cdac2ad54b",
     "@area/TRIAL_CORRIDOR_AREA_02": "1217de721779c27133b7edf51e3f050f095bbf90ac60b5f6452a4eb7f69358cc",
     "@area/TRIAL_CORRIDOR_AREA_03": "083f0fa377edc49a78eefc46614e9a902d4d600dc13631563ca2b3af1dd656ba",
@@ -84,6 +105,13 @@
     "@area/TRIAL_CORRIDOR_AREA_05": "aa072f996de83ec778dbb7e3d7cccbd164c5d14deb3c922df6189793a9653cc1",
     "@area/TRIAL_CORRIDOR_AREA_06": "6815d3779322b4521405029f6d13705cabed49abfd340d09d8724695f92cbc93",
     "@area/TRIAL_CORRIDOR_AREA_07": "1d6ceca0cae9a32e4e7924d259f40dcc7b6ec3585dcee7191728c8264c41a814",
+    "@area/WAILING_BASIN_AREA_01": "2aaa05d6cc32ac0540723c75d6101a43402df70416ccfe31203ca8d7a9e0bdb5",
+    "@area/WAILING_BASIN_AREA_02": "4f6b37dc47c0972d677ec8808cb14ef1521ada61d9193ae1d305fcd916de4524",
+    "@area/WAILING_BASIN_AREA_03": "9e781887d1c0de783d04d1ce7226ae508c7a88e85f1cd1962fd8cde408dc8387",
+    "@area/WAILING_BASIN_AREA_04": "1ba7cbf6139cee8f650235e386758b004dee060d3a0f6aaa73cc4826c9f0e1e6",
+    "@area/WAILING_BASIN_AREA_05": "4f5ac897d78019ab999667198383e1d372ce33bf61fa2341b8b9a950084711ff",
+    "@area/WAILING_BASIN_AREA_06": "06703d6ad4637b3bdd010f9f8fa3d78f32669cd5c90c33206e65dd9ca153292e",
+    "@area/WAILING_BASIN_AREA_07": "a6365303607e694e940169d008a2b797b90293be3abe55949b44d3b3bf494da8",
     "story-v8/airship.webp": "4502fda2ea68f40bc5ae5bd3e9abc61e78ed2ed35d1c5afb880a2f0fddc9b7d5",
     "story-v8/aldo-dialog.webp": "20106e248a3afb85da814d2af33dbbf9843c4c19c12a03737ef26735895248f6",
     "story-v8/bg-0.webp": "f3ab841165ceb8a000ef3bd4eb1d99bbd469f798c1819bda7adb6dd6364b84b4",
@@ -121,7 +149,7 @@
       "魔王": null
     }
   },
-  "latest": "8d299a8702ca6a8462db38cb43d15e4c6121040a387831153e7c07f17a20052c",
+  "latest": "19aadbd68c7b45ce9a1513478ba9969d56b5f9a8ac3bc187a1610d2b4071dc85",
   "rules": "NB-SUPPLY-CONTACT-1.100.0",
   "scenes": [
     {
@@ -5966,6 +5994,1863 @@
       "skip": true,
       "template": "dialogue",
       "title": "新たな職の道"
+    },
+    {
+      "area": "GHOST_CITY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D5_ARRIVAL_GHOST_CITY",
+      "order": 1200,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度5。灰の匂いは遠ざかり、薄い霧の向こうに大きな都市の門が現れた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの丘の先に、こんな街があったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今まで通ってきた場所とは、規模が違うな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が待ってるか分からない。灯は大丈夫か？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。消えてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、行こうぜ。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度5：門の向こうへ"
+    },
+    {
+      "area": "GHOST_CITY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC01_GATE_SIGIL"
+      },
+      "id": "D5_GHOST_CITY_AREA_01_MAIN",
+      "order": 1210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "足音が途切れた。通りの向こうに人影が並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かいるのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……聞こえてないみたいだな。近づきすぎるなよ。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "通りの向こう"
+    },
+    {
+      "area": "GHOST_CITY_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC01_SIDEPATH_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_01_QUEST",
+      "order": 1211,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「街灯の芯か。ここを歩く誰かのために灯してたんだろうな。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "消えた街灯"
+    },
+    {
+      "area": "GHOST_CITY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC02_STOREROOM_SEAL"
+      },
+      "id": "D5_GHOST_CITY_AREA_02_MAIN",
+      "order": 1220,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「街灯がこんなにあるのに、一つも点いてない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここの住人は、夜になったら何をしてたんだろうな。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "灯らない街"
+    },
+    {
+      "area": "GHOST_CITY_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC02_ELITE_HUNT_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_02_QUEST",
+      "order": 1221,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「大通りは通れるようになったな。今じゃ行き交う人もいないけど。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "大通りの鎧"
+    },
+    {
+      "area": "GHOST_CITY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC03_FORMATION_MARKER"
+      },
+      "id": "D5_GHOST_CITY_AREA_03_MAIN",
+      "order": 1230,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「建物も通りも残ってる。水路だけは、すっかり澱んでるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水の音も聞こえない。……街って、こんなに静かだったっけ。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "水の止まる場所"
+    },
+    {
+      "area": "GHOST_CITY_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC03_SIDEPATH_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_03_QUEST",
+      "order": 1231,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「水路の格子に鍵が残っていた。使う人はどこへ行ったんだろう。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "澱んだ水路"
+    },
+    {
+      "area": "GHOST_CITY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_GHOST_CITY_AREA_04_MAIN",
+      "order": 1240,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "劇場に残る亡霊を退けた。客のいない舞台には、古い幕が垂れている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう場所、たまには二人で入ってみたかったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いいな。終わったあと、感想を言い合ったりしてさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前、暇なときは寝てるんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……失礼だな。面白かったらちゃんと見るって。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "笑い声が途切れると、劇場はまた静まり返った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺たちが笑ったように、ここでも誰かが笑ってたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここにいたやつらも、そうやって暮らしてたんだよな。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の客"
+    },
+    {
+      "area": "GHOST_CITY_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC04_ELITE_HUNT_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_04_QUEST",
+      "order": 1241,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊は、最後まで客が来るのを待ってたのかな。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "劇場の亡霊"
+    },
+    {
+      "area": "GHOST_CITY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC05_ORDER"
+      },
+      "id": "D5_GHOST_CITY_AREA_05_MAIN",
+      "order": 1250,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「市場の門まで閉じられている。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「店の中に物はあっても、買いに来るやつがいないんだな。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "閉じた市場"
+    },
+    {
+      "area": "GHOST_CITY_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC05_SIDEPATH_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_05_QUEST",
+      "order": 1251,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「市場の通行札が残ってた。人が出入りしていた頃のものか。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "閉ざされた市場"
+    },
+    {
+      "area": "GHOST_CITY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC06_ROLL"
+      },
+      "id": "D5_GHOST_CITY_AREA_06_MAIN",
+      "order": 1260,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「人影に声を掛けても返事がないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今は追わない方がよさそうだ。……あの広場に行こう。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "路地の人影"
+    },
+    {
+      "area": "GHOST_CITY_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC06_ELITE_HUNT_1"
+      },
+      "id": "D5_GHOST_CITY_AREA_06_QUEST",
+      "order": 1261,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「狭い路地だったな。背後から来られたら見落としそうだ。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "路地の魔狼"
+    },
+    {
+      "area": "GHOST_CITY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_GHOST_CITY_AREA_07_MAIN",
+      "order": 1270,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての静寂を預かる市長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の端の古い掲示板に、かすれた印が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この印、どこかで見てないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……底の裁判所で見た帳面の印に似てる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこからずいぶん下ってきたはずなのに。ここにもあるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「偶然かもしれない。でも、覚えておこうぜ。」"
+        }
+      ],
+      "region": "NR_GHOST_CITY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じ印"
+    },
+    {
+      "area": "ROT_FOREST_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF01_GATE_SIGIL"
+      },
+      "id": "D5_ROT_FOREST_AREA_01_MAIN",
+      "order": 1310,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "古い樹皮の裂け目から、濁った水が湧き出している。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「根から腐ってるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「根の先に何があるのかな。踏み込むのはやめとこう。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "濁った水"
+    },
+    {
+      "area": "ROT_FOREST_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF01_SIDEPATH_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_01_QUEST",
+      "order": 1311,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「朽ちてて、もう行き先が読めないな。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "朽ちた標識"
+    },
+    {
+      "area": "ROT_FOREST_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF02_STOREROOM_SEAL"
+      },
+      "id": "D5_ROT_FOREST_AREA_02_MAIN",
+      "order": 1320,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「太い木だな。これ、昔はもっと高かったんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「幹の下に道が続いてる。森が腐る前は、人もここを通ったんだな。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "朽ちた道"
+    },
+    {
+      "area": "ROT_FOREST_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF02_ELITE_HUNT_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_02_QUEST",
+      "order": 1321,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「大樹の道を通るなら、落ちてくる枝にも注意しないとな。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "大樹の鎧"
+    },
+    {
+      "area": "ROT_FOREST_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF03_FORMATION_MARKER"
+      },
+      "id": "D5_ROT_FOREST_AREA_03_MAIN",
+      "order": 1330,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「泥に何か埋まってる。引きずり出したら崩れてしまいそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「気をつけろ。足まで埋まったら、引き上げられなくなるぞ。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "泥の底"
+    },
+    {
+      "area": "ROT_FOREST_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF03_SIDEPATH_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_03_QUEST",
+      "order": 1331,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「小瓶が残ってたんだな。中身はもう分からないけど。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "腐った沼"
+    },
+    {
+      "area": "ROT_FOREST_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_ROT_FOREST_AREA_04_MAIN",
+      "order": 1340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "集落を離れない亡霊との戦いが終わった。崩れた家々が泥の中に沈んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「残ってる物がこんなに少ないと、誰が暮らしてたのかも分からないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊には、分かってたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……帰る場所だったんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「家が沈んでも、そこに住んでたことまでなくなったわけじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。残ってないからって、誰もいなかったとは言えない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳面も同じかもしれないな。数が合わないからって、消えた理由までは分からない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ちゃんと確かめよう。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帰る場所"
+    },
+    {
+      "area": "ROT_FOREST_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF04_ELITE_HUNT_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_04_QUEST",
+      "order": 1341,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに帰りたかったんだろうか。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "沈んだ集落"
+    },
+    {
+      "area": "ROT_FOREST_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF05_ORDER"
+      },
+      "id": "D5_ROT_FOREST_AREA_05_MAIN",
+      "order": 1350,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「根が道を塞いでる。隙間を抜けられるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「無理に通る必要はない。こっちの道から回ろう。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "根の向こう"
+    },
+    {
+      "area": "ROT_FOREST_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF05_SIDEPATH_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_05_QUEST",
+      "order": 1351,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷袋か。根に絡まって、ずっと動けなかったんだな。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "絡まる根"
+    },
+    {
+      "area": "ROT_FOREST_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF06_ROLL"
+      },
+      "id": "D5_ROT_FOREST_AREA_06_MAIN",
+      "order": 1360,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「腐ったものを喰ってるやつがいるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここじゃ、朽ちた物まで残らないんだな。気をつけよう。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "腐敗を喰うもの"
+    },
+    {
+      "area": "ROT_FOREST_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF06_ELITE_HUNT_1"
+      },
+      "id": "D5_ROT_FOREST_AREA_06_QUEST",
+      "order": 1361,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「腐海を進む時はあいつらだけじゃなく、足元にも気をつけるか。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "腐海の魔狼"
+    },
+    {
+      "area": "ROT_FOREST_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_ROT_FOREST_AREA_07_MAIN",
+      "order": 1370,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての腐敗を預かる森の主を退けた。大樹の根元に、朽ちかけた荷札が引っ掛かっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「読めるのは……『外周・関門行』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「下に印もあるな。あの街の掲示板と似てる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この森から、どこかの関門へ荷を運んでたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を運んでたかは分からないけど、道を辿れば関門が見つかるかもしれないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門を見つけよう。」"
+        }
+      ],
+      "region": "NR_ROT_FOREST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "関門行の札"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR01_GATE_SIGIL"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_01_MAIN",
+      "order": 1410,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "道標に刻まれた名が、読むそばから薄れていく。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……今の、見たか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。石に刻んだ文字なのに、消えていった。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "薄れる名前"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR01_SIDEPATH_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_01_QUEST",
+      "order": 1411,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「文字がほとんど残っていない。元の名前を知っているやつはいるのかな。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた標"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR02_STOREROOM_SEAL"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_02_MAIN",
+      "order": 1420,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何だ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……いや。呼んでみただけだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ちゃんと聞こえてるよ。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "声が届く"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR02_ELITE_HUNT_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_02_QUEST",
+      "order": 1421,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石段の鎧は倒した。段差には気をつけろよ。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石段の鎧"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR03_FORMATION_MARKER"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_03_MAIN",
+      "order": 1430,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「道が見えなくなってきたな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「灯はまだ見える。足元を確かめながら進もう。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "霧の向こうへ"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR03_SIDEPATH_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_03_QUEST",
+      "order": 1431,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「霧がひどくても、道しるべが一つあれば助かるな。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "晴れない霧"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_04_MAIN",
+      "order": 1440,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "小屋を離れない亡霊を退けた。壁には削れかけた名の跡がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにいたやつは、自分の名前も忘れちまったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……さあな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺も、いつかお前の名前を忘れるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もし忘れそうになったら、俺が教えるよ。何度でも。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前が忘れそうになったら、俺も何度でも名前を呼ぶよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「頼んだぞ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は小さく笑い、墓灯を持ち直した。"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "何度でも呼ぶ"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR04_ELITE_HUNT_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_04_QUEST",
+      "order": 1441,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの怨霊も自分が住んでいた小屋を覚えていたのかもしれない。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名を忘れた小屋"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR05_ORDER"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_05_MAIN",
+      "order": 1450,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「先の石段がなくなってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「下る場所を探そう。さっき通った道は覚えてるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。まだ大丈夫だ。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた先"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR05_SIDEPATH_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_05_QUEST",
+      "order": 1451,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「登山具が残っている。誰かがこの山を越えようとしていたんだな。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた稜線"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR06_ROLL"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_06_MAIN",
+      "order": 1460,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「記憶を喰う魔狼なんて、ここの山らしいな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そんなものに、お前を忘れさせられてたまるかよ。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "記憶喰い"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR06_ELITE_HUNT_1"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_06_QUEST",
+      "order": 1461,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの魔狼は倒した。俺たちの名前は、まだ忘れてないな。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "記憶喰いの魔狼"
+    },
+    {
+      "area": "OBLIVION_RIDGE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_OBLIVION_RIDGE_AREA_07_MAIN",
+      "order": 1470,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名を預かる忘却の番人を退けた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "頂の道標は名前が読めないほど薄れている。端には、あの印だけが残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……またあの印だ。名前は消えてるのに、こいつは残ってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰がここを通ったかは分からなくても、あの印だけは残ってるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「関門行の札と合わせれば、進んでる方向は間違ってなさそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行こう。ここで忘れるために来たわけじゃない。」"
+        }
+      ],
+      "region": "NR_OBLIVION_RIDGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残った印"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB01_GATE_SIGIL"
+      },
+      "id": "D5_WAILING_BASIN_AREA_01_MAIN",
+      "order": 1510,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩の縞に耳を寄せると、いくつもの泣き声が重なって聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かが泣いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「近くじゃない。岩の中から聞こえてくるみたいだ。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "岩の中の声"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB01_SIDEPATH_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_01_QUEST",
+      "order": 1511,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石の縞を見ると、さっきの声が思い出されるな。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた地層"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB02_STOREROOM_SEAL"
+      },
+      "id": "D5_WAILING_BASIN_AREA_02_MAIN",
+      "order": 1520,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つの声じゃないな。重なってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どれだけの時間がここに積もってるんだろう。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "泣き声の層"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB02_ELITE_HUNT_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_02_QUEST",
+      "order": 1521,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで息をつける場所が少し増えた。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "地層の鎧"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB03_FORMATION_MARKER"
+      },
+      "id": "D5_WAILING_BASIN_AREA_03_MAIN",
+      "order": 1530,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この水たまりまで、声が響いてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここにいるやつらも、誰かを失ったのかな。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "涙の澱み"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB03_SIDEPATH_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_03_QUEST",
+      "order": 1531,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「涙石っていうのか。こんな物にまで、誰かの記憶が残ってるのかな。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "涙の澱み"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_WAILING_BASIN_AREA_04_MAIN",
+      "order": 1540,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "村を離れない亡霊との戦いが終わった。地層に埋もれた家の前で、二人の言葉が途切れた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの日、俺は悔しかったよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王に負けた日のことか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。もうお前に会えないと思った。何も言えないまま終わるのが、悔しかったんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺、お前が死んでからは自分の悔しさばかり考えてたな。……お前だって、悔しかったよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。もう一度お前に会えたのは、うれしかったよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺も会いたかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな形で会いたかったわけじゃないけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……話してくれてありがとな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "しばらくの間、二人は岩に残る声に耳を傾けていた。"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "言えなかったこと"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB04_ELITE_HUNT_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_04_QUEST",
+      "order": 1541,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「埋もれた村でも、ここを離れられなかったやつがいるんだな。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "埋もれた村"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB05_ORDER"
+      },
+      "id": "D5_WAILING_BASIN_AREA_05_MAIN",
+      "order": 1550,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「岩が崩れかけてる。まだ声が聞こえるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにいたやつらも、本当は誰かに話したかったのかな。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残された層"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB05_SIDEPATH_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_05_QUEST",
+      "order": 1551,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「採掘具を持ってここまで来たのか。何を求めていたんだろう。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた岩壁"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB06_ROLL"
+      },
+      "id": "D5_WAILING_BASIN_AREA_06_MAIN",
+      "order": 1560,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「慟哭まで喰う魔狼か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここで聞いた声は、忘れない。行こう。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "消えない響き"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB06_ELITE_HUNT_1"
+      },
+      "id": "D5_WAILING_BASIN_AREA_06_QUEST",
+      "order": 1561,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの魔狼は倒した。でも、岩から聞こえる声はまだ残ってる。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "慟哭喰いの魔狼"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB07_BANNER"
+      },
+      "id": "D5_GATE_APPROACH",
+      "order": 1569,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "盆地の奥から、泣き声に混じって重い金属音が聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今の音、何だ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「岩の音じゃない。何かが動いているみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あちこちで行方が途切れてた死者たち。関門の向こうに、その続きを知ってるやつがいるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見て確かめよう。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "声の向こう"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D5_WAILING_BASIN_AREA_07_MAIN",
+      "order": 1570,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての慟哭を預かる堆積の長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "深い岩壁の向こうに、重い門がそびえている。門の前には、直轄深域の関門守が待ち構えていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの札にあった関門、ここか。……今までの門とは違うな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「やっと辿り着いたんだ。あいつの向こうに、帳面の答えがあるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度の相手は手強そうだ。無茶はするなよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってる。お前と決めたことだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「行けるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。一緒に、あの門を越えよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。」"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "関門の前で"
+    },
+    {
+      "area": "WAILING_BASIN_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 5,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_WB_DEPTH_5_GATEKEEPER"
+      },
+      "id": "D5_DEPTH_BOSS_GATEKEEPER_END",
+      "order": 1590,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の関門守との戦いが終わった。重い門の前に、静けさが戻る。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の脇の石碑に、外周の記録の扱いが刻まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……読めるぞ。『移送した記録は外周の帳簿から除く。再照合は直轄深域で行う』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「直轄深域……。その横、あの印と同じだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの四つの帳面も、こっちへ繋がってたのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もしあの帳面も同じなら、ただ書き漏らしたわけじゃなかったんだ。記録の続きが、この先にあるのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ただ、何を運んでたのかはまだ分からないな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は門を見上げた。しばらくその場から動かなかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王を倒したいって気持ちは、今も変わらないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、ここまで見てきたものを、何も分からないまま置いて帰るわけにはいかない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺も、同じことを考えてた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前がここにいる理由も。それから、あの死者たちの行方も。俺たちで確かめよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。……一緒に行こう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の先から、感情のない声が響いた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「次の者。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "墓灯の火が揺れた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "第一章　死者の行方　完"
+        }
+      ],
+      "region": "NR_WAILING_BASIN",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "門の向こうへ"
     }
   ],
   "schema": 1,
@@ -6016,6 +7901,13 @@
     "EMBER_HAMLET_AREA_06": "d49fe742d198bd2255012da264cb631eca5a6c2601625064b326cd8b799337e4",
     "EMBER_HAMLET_AREA_07": "ec8eaa03543e0d498d05a5dad64429db80354ab841151e0f9c979ba607055d3e",
     "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
+    "GHOST_CITY_AREA_01": "6de4660cf7d107bcdf60525e35d715d26135cd6e77f0d2c85206de868d99c288",
+    "GHOST_CITY_AREA_02": "b75a25ef2d56968d65ba3c175a5d9a3101e3051f30e22977ebbaee25725bbdb7",
+    "GHOST_CITY_AREA_03": "b12871ec59d6d8435c541b06dc6ddc2526137b1da2e0bda9af30464231bb9763",
+    "GHOST_CITY_AREA_04": "ba3040bb707061a2b63095d42af3d1edb854c4348320449d37a90d689bbc6e87",
+    "GHOST_CITY_AREA_05": "73fe7e6464d88a440bcc8493b5390d1319e3d2cc8f4d25d426cc4040a5e93b72",
+    "GHOST_CITY_AREA_06": "100176d28f270ff6588ac93995619f5d035b3ffd2f39d8b9b79e160bcd02a14b",
+    "GHOST_CITY_AREA_07": "35242a7180527d219b833bd5d08698272a960449ae1825fd4a919b52fc01b1c6",
     "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
     "INVERTED_CEMETERY_AREA_01": "1649e7df8524cc06198971064acb37219da6c566d80a0e9d497243d7264fe53b",
     "INVERTED_CEMETERY_AREA_02": "11cd22291e5851eac91fe83ea5bcbaae6d1ef938652266d706624d136da4eba5",
@@ -6045,6 +7937,13 @@
     "NAME_MARKET_INN_AREA_05": "5f967ed68c0b0f01d980cab05b3dc0b884785e76ac4a6e924eb833b127778ade",
     "NAME_MARKET_INN_AREA_06": "ea942e71d8474c911be67dfd991f3a9c4f27d12a73c9facb6d08e0d1a0fe0ce4",
     "NAME_MARKET_INN_AREA_07": "61918418a35736bfbfc4655f179dba77c7a5a07a41c6cffefaecc25ab1b6fac4",
+    "OBLIVION_RIDGE_AREA_01": "a52caa939d0dd243b7505c8c2851d1683c6726fff82da455bdb27437bc7a5087",
+    "OBLIVION_RIDGE_AREA_02": "be1e3643cd4b30bc31ea203b2383b2925c24ef6ce579321ef115c40e8a3f7667",
+    "OBLIVION_RIDGE_AREA_03": "aa615ea3b96d4b6175dc06d99bf0084cd21ef8ce6606e205bf2f5c2abb929967",
+    "OBLIVION_RIDGE_AREA_04": "45ec9de4d1e6533150a10bab48cde10ac04bfdc4642d93850fa0346e749a5ffd",
+    "OBLIVION_RIDGE_AREA_05": "aa6a3b2c2834cfe6537e9b387dbd4d41ba2b212efd05b9606b42f945f52b7816",
+    "OBLIVION_RIDGE_AREA_06": "3a6fea9f9bec61b23d95436ed1c9059275c04b883b14cd5acd2d9667022b851a",
+    "OBLIVION_RIDGE_AREA_07": "67e46ae8186f849a996fe4a97ba3ee379155ee38175c3f4865036645493cd575",
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
     "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc",
     "REVERSE_STYX_AREA_01": "27db81bc1558c576b0ff61392f8be482591ca5aa26b45983e5d7c45b3e49f1f0",
@@ -6054,13 +7953,27 @@
     "REVERSE_STYX_AREA_05": "3ca383baf86b45a64b6e0d8e1024a7a66800cdfb2bb1555f718f171f5f2c3077",
     "REVERSE_STYX_AREA_06": "3dbf146edc9e408ef543f9149031d9bda750971ac8c498fd92480482326d3776",
     "REVERSE_STYX_AREA_07": "c1068157c2f753b1945fee803d5831352fefbdecff96ba5cf1be3634554fa6da",
+    "ROT_FOREST_AREA_01": "358bc6efeb3b3b32bc5bbeadbf77420f6e1281bbedb94785c99fd655fe9fd742",
+    "ROT_FOREST_AREA_02": "983f7dbb1424e2a68baa64dd506fbfbed322481a8d6c206abf2f43ec549e1e23",
+    "ROT_FOREST_AREA_03": "deea76b3f88e6faed4a9cb39169e43dbd928939ca6b9047de6c7ba1e6267d61c",
+    "ROT_FOREST_AREA_04": "cdb370fe7d4d2912f7405327821d42bcae283b3899a7a407195cf512b961612c",
+    "ROT_FOREST_AREA_05": "89557452875173f8af28fc53e48942b1298dd7ad3fe490f84aa94514b9e3d2b4",
+    "ROT_FOREST_AREA_06": "3c1a9b04390ec827671d89da9746f44497eb22de4ec9c6bd2e8a88bfdc998313",
+    "ROT_FOREST_AREA_07": "5c76a711523c868063093dfa5ca73ca5ad11feae55fbf89adce4a3311709b18c",
     "TRIAL_CORRIDOR_AREA_01": "d1383ebbfd6261c94d854152333fb7f1b263e6b9255bf6af17a50368f01f4c16",
     "TRIAL_CORRIDOR_AREA_02": "47a09bdc3bbe4dfeab42aea031dba024d4ad9e24b1b31f661e55e7e23964b595",
     "TRIAL_CORRIDOR_AREA_03": "b1ddc5e2cc7b9285a0fbe99082a0be02a43a6a89486c35abc116e14e85e8eef6",
     "TRIAL_CORRIDOR_AREA_04": "03377ec1a72f8072c4c8741b5ade72e4d12bfd3152238002f322551dc6de8231",
     "TRIAL_CORRIDOR_AREA_05": "2abe8b0941cdbed681e1a6b72a9f9088c8bd6710bb1d05e4a80248c0b7a4e331",
     "TRIAL_CORRIDOR_AREA_06": "9fc8864111d562903640ab072b92a4bbb3f0d61c162ff16f0a77c8adbe0a65c2",
-    "TRIAL_CORRIDOR_AREA_07": "749f7e1ed853578ac066b1e1ac5716345b8573131a0b6be141131e90d0362969"
+    "TRIAL_CORRIDOR_AREA_07": "749f7e1ed853578ac066b1e1ac5716345b8573131a0b6be141131e90d0362969",
+    "WAILING_BASIN_AREA_01": "11dd24f11bdb20e59d3909b32144d4c861cf17956c5d64e3c73c057ea6982c51",
+    "WAILING_BASIN_AREA_02": "cf3f131f7387365ba482772eb91b0cff68492261b18d13c7c0f8bf9666771454",
+    "WAILING_BASIN_AREA_03": "fa6a1b7f7cbc3bb3d7aadf23c30d27a78815388beb62bcb766e53a3ee1aa4d68",
+    "WAILING_BASIN_AREA_04": "1bda6889cf3f1957c0207cb651782ca22276b67b09167bfaa31ec81106af2543",
+    "WAILING_BASIN_AREA_05": "2553677d037d41c138cecaea3288f58b705ba06b196d8942f4d9f054efae396a",
+    "WAILING_BASIN_AREA_06": "a8b82a2ed0079f696dd5a7438245e3fb5293725daf1003edf4c4bed361716412",
+    "WAILING_BASIN_AREA_07": "3a2c7ca7fe9f0a239632d99444f19430382ae0acfb4f5a9deda99d3287000043"
   },
   "storyDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6"
 }

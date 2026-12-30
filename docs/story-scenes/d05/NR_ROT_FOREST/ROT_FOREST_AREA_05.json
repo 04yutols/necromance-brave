@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_ROT_FOREST",
+  "area": "ROT_FOREST_AREA_05",
+  "scenes": [
+    {
+      "id": "D5_ROT_FOREST_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1350,
+      "title": "根の向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RF05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「根が道を塞いでる。隙間を抜けられるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「無理に通る必要はない。こっちの道から回ろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_ROT_FOREST_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1351,
+      "title": "絡まる根",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RF05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷袋か。根に絡まって、ずっと動けなかったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

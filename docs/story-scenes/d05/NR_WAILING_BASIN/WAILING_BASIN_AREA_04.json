@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_04",
+  "scenes": [
+    {
+      "id": "D5_WAILING_BASIN_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1540,
+      "title": "言えなかったこと",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "村を離れない亡霊との戦いが終わった。地層に埋もれた家の前で、二人の言葉が途切れた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの日、俺は悔しかったよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王に負けた日のことか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。もうお前に会えないと思った。何も言えないまま終わるのが、悔しかったんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺、お前が死んでからは自分の悔しさばかり考えてたな。……お前だって、悔しかったよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。もう一度お前に会えたのは、うれしかったよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺も会いたかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな形で会いたかったわけじゃないけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……話してくれてありがとな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "しばらくの間、二人は岩に残る声に耳を傾けていた。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1541,
+      "title": "埋もれた村",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「埋もれた村でも、ここを離れられなかったやつがいるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_02",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1220,
+      "title": "灯らない街",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「街灯がこんなにあるのに、一つも点いてない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここの住人は、夜になったら何をしてたんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1221,
+      "title": "大通りの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「大通りは通れるようになったな。今じゃ行き交う人もいないけど。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

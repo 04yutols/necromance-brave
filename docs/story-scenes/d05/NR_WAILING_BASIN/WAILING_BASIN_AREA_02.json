@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_02",
+  "scenes": [
+    {
+      "id": "D5_WAILING_BASIN_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1520,
+      "title": "泣き声の層",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つの声じゃないな。重なってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どれだけの時間がここに積もってるんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1521,
+      "title": "地層の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで息をつける場所が少し増えた。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

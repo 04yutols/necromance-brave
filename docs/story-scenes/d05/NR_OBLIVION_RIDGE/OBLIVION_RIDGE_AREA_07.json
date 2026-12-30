@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_OBLIVION_RIDGE",
+  "area": "OBLIVION_RIDGE_AREA_07",
+  "scenes": [
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1470,
+      "title": "残った印",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名を預かる忘却の番人を退けた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "頂の道標は名前が読めないほど薄れている。端には、あの印だけが残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……またあの印だ。名前は消えてるのに、こいつは残ってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰がここを通ったかは分からなくても、あの印だけは残ってるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「関門行の札と合わせれば、進んでる方向は間違ってなさそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行こう。ここで忘れるために来たわけじゃない。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

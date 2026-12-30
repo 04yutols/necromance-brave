@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_GHOST_CITY",
+  "area": "GHOST_CITY_AREA_05",
+  "scenes": [
+    {
+      "id": "D5_GHOST_CITY_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1250,
+      "title": "閉じた市場",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "GC05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「市場の門まで閉じられている。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「店の中に物はあっても、買いに来るやつがいないんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_GHOST_CITY_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1251,
+      "title": "閉ざされた市場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_GC05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「市場の通行札が残ってた。人が出入りしていた頃のものか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

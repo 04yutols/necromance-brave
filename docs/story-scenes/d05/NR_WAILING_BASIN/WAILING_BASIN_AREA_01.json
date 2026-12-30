@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_01",
+  "scenes": [
+    {
+      "id": "D5_WAILING_BASIN_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1510,
+      "title": "岩の中の声",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩の縞に耳を寄せると、いくつもの泣き声が重なって聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かが泣いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「近くじゃない。岩の中から聞こえてくるみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1511,
+      "title": "欠けた地層",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WB01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石の縞を見ると、さっきの声が思い出されるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

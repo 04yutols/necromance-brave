@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_WAILING_BASIN",
+  "area": "WAILING_BASIN_AREA_07",
+  "scenes": [
+    {
+      "id": "D5_GATE_APPROACH",
+      "revision": 1,
+      "order": 1569,
+      "title": "声の向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WB07_BANNER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "盆地の奥から、泣き声に混じって重い金属音が聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今の音、何だ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「岩の音じゃない。何かが動いているみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あちこちで行方が途切れてた死者たち。関門の向こうに、その続きを知ってるやつがいるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見て確かめよう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_WAILING_BASIN_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1570,
+      "title": "関門の前で",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての慟哭を預かる堆積の長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "深い岩壁の向こうに、重い門がそびえている。門の前には、直轄深域の関門守が待ち構えていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの札にあった関門、ここか。……今までの門とは違うな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「やっと辿り着いたんだ。あいつの向こうに、帳面の答えがあるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度の相手は手強そうだ。無茶はするなよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってる。お前と決めたことだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「行けるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。一緒に、あの門を越えよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_DEPTH_BOSS_GATEKEEPER_END",
+      "revision": 1,
+      "order": 1590,
+      "title": "門の向こうへ",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_WB_DEPTH_5_GATEKEEPER"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の関門守との戦いが終わった。重い門の前に、静けさが戻る。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の脇の石碑に、外周の記録の扱いが刻まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……読めるぞ。『移送した記録は外周の帳簿から除く。再照合は直轄深域で行う』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「直轄深域……。その横、あの印と同じだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの四つの帳面も、こっちへ繋がってたのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もしあの帳面も同じなら、ただ書き漏らしたわけじゃなかったんだ。記録の続きが、この先にあるのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ただ、何を運んでたのかはまだ分からないな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は門を見上げた。しばらくその場から動かなかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王を倒したいって気持ちは、今も変わらないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、ここまで見てきたものを、何も分からないまま置いて帰るわけにはいかない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺も、同じことを考えてた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前がここにいる理由も。それから、あの死者たちの行方も。俺たちで確かめよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。……一緒に行こう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の先から、感情のない声が響いた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「次の者。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "墓灯の火が揺れた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "第一章　死者の行方　完"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

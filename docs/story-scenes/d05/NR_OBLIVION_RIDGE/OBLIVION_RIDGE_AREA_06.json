@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 5,
+  "region": "NR_OBLIVION_RIDGE",
+  "area": "OBLIVION_RIDGE_AREA_06",
+  "scenes": [
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1460,
+      "title": "記憶喰い",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "OR06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「記憶を喰う魔狼なんて、ここの山らしいな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そんなものに、お前を忘れさせられてたまるかよ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D5_OBLIVION_RIDGE_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1461,
+      "title": "記憶喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_OR06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの魔狼は倒した。俺たちの名前は、まだ忘れてないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
