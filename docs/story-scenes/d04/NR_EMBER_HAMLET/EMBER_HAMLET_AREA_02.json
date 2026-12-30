@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_EMBER_HAMLET",
+  "area": "EMBER_HAMLET_AREA_02",
+  "scenes": [
+    {
+      "id": "D4_EMBER_HAMLET_AREA_02_MAIN",
+      "revision": 1,
+      "order": 920,
+      "title": "人が囲んだ炉",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「広場の真ん中に炉があるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「家ごとに火を起こすより、ここで分ければ少ない薪で済んだんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_EMBER_HAMLET_AREA_02_QUEST",
+      "revision": 1,
+      "order": 921,
+      "title": "広場の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで広場の炉に近づく邪魔は減ったな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

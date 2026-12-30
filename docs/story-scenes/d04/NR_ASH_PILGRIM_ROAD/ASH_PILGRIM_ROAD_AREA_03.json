@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_03",
+  "scenes": [
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_03_MAIN",
+      "revision": 1,
+      "order": 830,
+      "title": "歩みの跡",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「灰に足跡が残ってる。向こうへ歩いていったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんな同じ方へ向かってたみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_03_QUEST",
+      "revision": 1,
+      "order": 831,
+      "title": "冷めた灰",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「手に取っても温かくない。火があったのはずっと前なのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

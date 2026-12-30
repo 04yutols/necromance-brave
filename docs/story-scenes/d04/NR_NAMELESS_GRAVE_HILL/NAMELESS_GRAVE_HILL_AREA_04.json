@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_04",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1140,
+      "title": "まだ継がれぬ職",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "名を残さなかった亡霊を退けた。古い碑には、この先に継がれぬ上位の職があると刻まれている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ先の職があるってさ。誰が残した言葉なんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者って呼ばれるようになっても、新しい技を覚え続けてたのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。狭い所で大きな剣を振り回したり、昔は失敗もしたけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「技を覚えた数だけ、選べる手も増えるってことか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうそう。どれを使うかは、お前次第だよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前にそう言われると、少しうれしいな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1141,
+      "title": "先達の墓",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「古い墓の前にいたやつはもういない。……静かになったな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

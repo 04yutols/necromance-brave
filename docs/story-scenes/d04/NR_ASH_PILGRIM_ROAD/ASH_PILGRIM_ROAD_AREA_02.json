@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_02",
+  "scenes": [
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_02_MAIN",
+      "revision": 1,
+      "order": 820,
+      "title": "足元の熱",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そこ、踏むなよ。石の隙間が赤い。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……っと。悪い、先ばかり見てた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「下も見ろよな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_02_QUEST",
+      "revision": 1,
+      "order": 821,
+      "title": "石畳の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石畳の鎧に足を取られずに済むな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

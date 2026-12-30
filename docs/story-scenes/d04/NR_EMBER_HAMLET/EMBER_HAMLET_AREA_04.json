@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_EMBER_HAMLET",
+  "area": "EMBER_HAMLET_AREA_04",
+  "scenes": [
+    {
+      "id": "D4_EMBER_HAMLET_AREA_04_MAIN",
+      "revision": 1,
+      "order": 940,
+      "title": "消えかけた炉",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "燃え残る亡霊を退けた。煤けた家には、かすかな火の跡が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この家の火、隣にも分けてたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだとしたら、自分の分まで渡しちまったのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……お前、一人で何もかもやろうとするのはやめろよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何だよ。お前こそ何かあったら言えよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分かってる。無理そうなときは、無理だって言う。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺もそうする。黙って抱え込むのはなしだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_EMBER_HAMLET_AREA_04_QUEST",
+      "revision": 1,
+      "order": 941,
+      "title": "燃え残る家",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かを迎えるつもりで残っていたのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

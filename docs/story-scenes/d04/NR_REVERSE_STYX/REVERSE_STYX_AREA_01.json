@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_01",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1010,
+      "title": "流れに逆らうな",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「川が逆に流れてる……。気味が悪いな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『流れに逆らうな』って聞こえたぞ。ここじゃ、どっちが上流なんだ？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1011,
+      "title": "流された渡し札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「この札を持ったやつは、渡し場まで辿り着けたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

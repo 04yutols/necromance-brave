@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_01",
+  "scenes": [
+    {
+      "id": "D4_ARRIVAL_ASH",
+      "revision": 1,
+      "order": 800,
+      "title": "深度4：消えない灯",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度4。燻る石畳の先に、灰をかぶった巡礼路が続いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うわ、灰だらけだな。灯を持っててよかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ先は長そうだな。……行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。任せろ。ただし、足元には気をつけろよ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_01_MAIN",
+      "revision": 1,
+      "order": 810,
+      "title": "灰の中の灯",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『残り火を消すな』だってさ。こんな所で、まだ火を守ってるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちの灯も消さないようにしないとな。灰がひどい。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_01_QUEST",
+      "revision": 1,
+      "order": 811,
+      "title": "落とした巡礼札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「札を落とした巡礼者は、どこまで行くつもりだったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_EMBER_HAMLET",
+  "area": "EMBER_HAMLET_AREA_03",
+  "scenes": [
+    {
+      "id": "D4_EMBER_HAMLET_AREA_03_MAIN",
+      "revision": 1,
+      "order": 930,
+      "title": "煤の向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「煤で何も見えないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここには火があったんだ。何を温めていたかは、もう分からないけど。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_EMBER_HAMLET_AREA_03_QUEST",
+      "revision": 1,
+      "order": 931,
+      "title": "湿った薪",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「湿ってる。これじゃ火を起こすにも手間がかかるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

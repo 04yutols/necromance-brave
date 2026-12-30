@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_01",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1110,
+      "title": "名を継ぐ者だけ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『名を継ぐ者だけが先へ進め』だってさ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこに並んでるの、名前も刻まれてない墓じゃないか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1111,
+      "title": "欠けた墓標",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてるけど、墓を作った誰かはいたんだよな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

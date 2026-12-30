@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_03",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1130,
+      "title": "土と石",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石が土に埋もれかけてる。いつからあるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いつからかも、誰のものかも分からないか。……ここじゃ、残った物だけが手掛かりだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1131,
+      "title": "還らない土",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が土に還れなかったのか……今じゃ分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

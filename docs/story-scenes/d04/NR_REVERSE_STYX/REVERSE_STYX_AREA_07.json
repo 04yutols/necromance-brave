@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_07",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1070,
+      "title": "源のその先",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての流れを預かる川守りを退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「川を追ってきたけど、どうして逆に流れてるのかは分からなかったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。でも少なくとも、次に行ける道は見つけた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悪いな。昔のことばかり考えてた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺も考えるよ。それでも今は、先に行こう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

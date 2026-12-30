@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_07",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1170,
+      "title": "頂の碑",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名なしを預かる墓守長との戦いが終わった。頂の碑には、灰の巡礼者の先に新たな職の道が拓けるとある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灰の巡礼者……。最初の道で聞いた声と関係がありそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここまで道を導いてきたのが、そいつなのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「会って確かめるか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。その先にも道があるなら、切り拓こう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_DEPTH_BOSS_ASH_PILGRIM_END",
+      "revision": 1,
+      "order": 1190,
+      "title": "消えない灯",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_NG_DEPTH_4_ASH_PILGRIM"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "灰の巡礼者を退けた。碑の向こうへ道が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここまで来たんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。まだまだ先はありそうだけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺は、お前を殺した理由を魔王に聞きたい。どうして俺たちを結び付けたのかも。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの帳面の数が合わなかった理由もな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。答えを聞いて、それから魔王を倒す。必ずな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一人じゃないからな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってる。次も一緒に行こう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "先へ向かう道が開いた。墓灯の火は、灰の風の中でも消えなかった。"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_RETURN_JOB",
+      "revision": 1,
+      "order": 1191,
+      "title": "新たな職の道",
+      "gate": {
+        "kind": "JOB_TIER",
+        "ref": 3
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "拠点へ帰還した。新たな職の道が開かれた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「丘の碑文は本当だったみたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「次に行く前に、今の力で何ができるか確かめておこう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

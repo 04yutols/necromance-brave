@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_03",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1030,
+      "title": "澱みを見て",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「流されたものが、ここで引っ掛かってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……死者の川なら、逆向きに流れたらどこへ行くんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さあな。こっちから見ただけじゃ分からない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1031,
+      "title": "澱んだ水",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「水がこんなに濁ってる。流れの底に何があったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

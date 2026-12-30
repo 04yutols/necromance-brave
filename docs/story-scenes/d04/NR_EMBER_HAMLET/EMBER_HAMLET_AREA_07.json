@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_EMBER_HAMLET",
+  "area": "EMBER_HAMLET_AREA_07",
+  "scenes": [
+    {
+      "id": "D4_EMBER_HAMLET_AREA_07_MAIN",
+      "revision": 1,
+      "order": 970,
+      "title": "残り火を守る者",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての火を預かる炉守りとの戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにいたやつら、火を分けてもらって、また誰かに分けてたんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一人だけが火の番をしなくて済むもんな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちもそうだといいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうしようって決めたんじゃなかったのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだったな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
