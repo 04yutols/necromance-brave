@@ -756,7 +756,7 @@
     "packages/cardinal-engine/src/world/NecromanceWorldRules.ts": "4ee06ea84c23e038be394deb48bd89cfd953506662c4315e637abe75464c9aad",
     "packages/cardinal-engine/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
     "packages/cardinal-mcp/package.json": "6a081ee10a4cd052b2d9b43f392e285e893234ccbd8ae2c61c82a8d9821fb78b",
-    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "a76d077212b56df3eb7ca9b4eebd7aee10b0b2cc4e3367bba63794588eea0b19",
+    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "f21c04a731177d27a5d9abe49c54af368d5bb01d99fa235ac62b5c017a7739e8",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-optimizer.test.ts": "d59f7b92d54184d63c921d7fa1a015343a0d4c7c870545a1668dadf381936e7e",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-step3.test.ts": "749a721ff5d6a44045c8bcba8a964f71856849e926c77a83b95f839c88575b9f",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance.test.ts": "2da9cdb1e50fa74eaf4a1e4f92acfbc7c3c40337155841fc2ebd774591a1c999",
@@ -1162,6 +1162,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "88144b26e9ae4388b6f53b70902212e4b790046b9b5f09fc5ac5a2b2623fa7dc",
-  "buildInputDigest": "7076bd0284784a74ca92c8603fad2e382c7e1e9a228a049570e580c954265155",
-  "digest": "ad31dd24abd9171a4123db45ddc3478e4983398d7dabc055560ff807bf4a7f38"
+  "buildInputDigest": "dbf0496e1631f7d24bf12332e7dd551f72bfc98b212150eed20ac654fa179149",
+  "digest": "ff9dd4bb35e8fb547dfe3050d743c389096c113d0c61ce0969ef4c56ea0fa127"
 }
