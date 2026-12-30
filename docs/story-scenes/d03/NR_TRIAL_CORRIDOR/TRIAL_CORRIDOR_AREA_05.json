@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_05",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_05_MAIN",
+      "revision": 1,
+      "order": 550,
+      "title": "審査を越えて",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「また『格を示せ』って聞こえたな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「言われなくても強くなるさ。力が足りなくて悔しい思いをしたのは一度や二度じゃない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_05_QUEST",
+      "revision": 1,
+      "order": 551,
+      "title": "止まった審査",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「途中で審査が止まったんだな。残ってる記録から何か分かるかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_03",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_03_MAIN",
+      "revision": 1,
+      "order": 430,
+      "title": "戦うための兵糧",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな所でも契約を守れって聞こえるな。食べる物まで契約次第だったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「飯を出すって契約もあったのかもな。でも、死んでまで守る義理なんてあるのか？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_03_QUEST",
+      "revision": 1,
+      "order": 431,
+      "title": "腐った兵糧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんなに腐っちまって。誰かが食べるために用意した物なのにな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

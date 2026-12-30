@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_03",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_03_MAIN",
+      "revision": 1,
+      "order": 530,
+      "title": "失敗の跡",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「失敗した物をわざわざ集めてたのか。俺だって何度も失敗したけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の失敗か。ちょっと見てみたいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そういう顔するなよ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_03_QUEST",
+      "revision": 1,
+      "order": 531,
+      "title": "溶けた失敗作",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「失敗作って呼ばれた物も、作り直せたらよかったのにな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

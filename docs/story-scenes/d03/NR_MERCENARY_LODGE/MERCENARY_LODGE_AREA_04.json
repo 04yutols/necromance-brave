@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_04",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_04_MAIN",
+      "revision": 1,
+      "order": 440,
+      "title": "解雇された者",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "亡霊を退け、解雇された者の路地に静けさが戻った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「仕事を失って、帰る場所もなくなったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう契約は切れてる。従う理由だってないのに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺たちも、魔王に勝手に結び付けられたんだよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺はお前に命令するつもりなんてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分かってる。でも、俺も自分で決めていいんだろ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……当たり前だろ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_04_QUEST",
+      "revision": 1,
+      "order": 441,
+      "title": "路地の解雇者",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「契約を失ってからも、ずっと路地にいたのか……。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

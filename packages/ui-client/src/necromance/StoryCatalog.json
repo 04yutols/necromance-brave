@@ -1,5 +1,12 @@
 {
   "assets": {
+    "@area/ARTISAN_GRAVEYARD_AREA_01": "c69ecf65ca0b6aa29b9dd5d116059b8f671558dc8acd38f4e64cdf2d00256384",
+    "@area/ARTISAN_GRAVEYARD_AREA_02": "8ba9633949c85555847df26e880b889facb5f044022c91f8b5dea8c1a7f2de13",
+    "@area/ARTISAN_GRAVEYARD_AREA_03": "964a4e312a11d58d453ee10384e29aa564834a9c37c58f78a6316850a6e38090",
+    "@area/ARTISAN_GRAVEYARD_AREA_04": "88a1f28e5f214adbde650434de21628084b2d5e45430ca4c80dc17bdcbbc97ae",
+    "@area/ARTISAN_GRAVEYARD_AREA_05": "e864f3199365cfb11241f4c3232a7b3c5b88b4e147d8e21e6b64c0e15daa77a6",
+    "@area/ARTISAN_GRAVEYARD_AREA_06": "b03dd5985f1b395d298431f8679470e6ba2af49b985c4767322b738e807535d8",
+    "@area/ARTISAN_GRAVEYARD_AREA_07": "f6cee6e3a5d376cf0ac5dbd40ed5a393a86c73e020530707a529ed06f401d05f",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_01": "a6eb615ed6560f4da12df6571a16ad92ee795444bc7017ba5e80ee58a604dc83",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_02": "7a39e7268e7fe6ed3a25b0161c2967c045d4df8bf18b827d794f84c1e31cd691",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_03": "8eb9e1858f868e289ce520edf29ac82284034eedb2789adc4f1bd9261e1e7eb6",
@@ -14,6 +21,13 @@
     "@area/BOTTOM_COURT_AREA_05": "7c24d16955875bcc3806c4fad270860bb6dfe63094a989ab2cf1ac38fb1ed493",
     "@area/BOTTOM_COURT_AREA_06": "e0b4c2cd0eb3f4d22ecbe097551b2f7aea9e876b3fe878fa22c2270dbe0e7994",
     "@area/BOTTOM_COURT_AREA_07": "53898dfd616d918e4ebeeb7329174ae3e27b9b612c96952f8f81b1e8101169d7",
+    "@area/DEMON_ALTAR_AREA_01": "db08da5ddb5e4c490ec1c6eba0e0947d84f005bff619eee8da68d3f8e7985e00",
+    "@area/DEMON_ALTAR_AREA_02": "f9a2841f376f86c2d3b14694dbbacdd4d4a04c19998aa6f5f1d977df1bc85ad7",
+    "@area/DEMON_ALTAR_AREA_03": "df6f37bd432ccf32f76198b6103faea9f513908da1ed4e9e11b2604a5e252705",
+    "@area/DEMON_ALTAR_AREA_04": "fd5c5d47ea3aab8761dc99a3993adc299bf59cb591f7a8e280667fe81cacea10",
+    "@area/DEMON_ALTAR_AREA_05": "f3fc28217636602320016b57a6981bcd86ae414123f023971ed11a44de308168",
+    "@area/DEMON_ALTAR_AREA_06": "b03ae222f4f29c0794fba40d302a3101018afeaea680d6eb27269dedd520eec3",
+    "@area/DEMON_ALTAR_AREA_07": "5974307e582897952547f27d1dab44d2acf19269d79b5e94e7a3d1695fe59dae",
     "@area/INVERTED_CEMETERY_AREA_01": "516a58e8e60b66b35353e79c263334cc56a7ec7238a5112a05a7492018f75fc3",
     "@area/INVERTED_CEMETERY_AREA_02": "c48bceda7e34bd8c80e65a3dbaf2dc981b3d3b507e1ca79f809709748977936d",
     "@area/INVERTED_CEMETERY_AREA_03": "236a88f38b4fd745a64534cb50e3cadb76036ce61c9b95a293ea5bc24eb46313",
@@ -21,6 +35,13 @@
     "@area/INVERTED_CEMETERY_AREA_05": "53701f23303cad76df53b664d1afebe2e6563aa9abce5ecb2f08b2ed09fed5ac",
     "@area/INVERTED_CEMETERY_AREA_06": "e331c67c60d3d7851076c0d0178951fa96415dea254cab1da7ec1ad4ae15a527",
     "@area/INVERTED_CEMETERY_AREA_07": "cf4570fa6969ab3397658408bd126c786967937683238f8514861116ddc4012b",
+    "@area/MERCENARY_LODGE_AREA_01": "2dae1690395cca1eb845ce9f1b33fd4ef0928b632ad5da3ebd9ceb6b9ce75e5e",
+    "@area/MERCENARY_LODGE_AREA_02": "0d55a070bd14551a34f241104a415431140c6aafb5bba00e42934cdbeebacd83",
+    "@area/MERCENARY_LODGE_AREA_03": "275457e7b532b1a51934540868a2b72525642ef326d9883e09f1c14129043a95",
+    "@area/MERCENARY_LODGE_AREA_04": "561493cb40cd6ad79f0c540c7c4d0e359bfc2d3e9df2d9432072f439c740b2d5",
+    "@area/MERCENARY_LODGE_AREA_05": "f4a5fd65af80520c2a078c6e49096918048638c75b00c1c41f98836d06b54c09",
+    "@area/MERCENARY_LODGE_AREA_06": "5c08471ce44663d3291690ad96c433b58b2f5b79c5ecd756aa1f15f74721f243",
+    "@area/MERCENARY_LODGE_AREA_07": "e45b6a3f51848d7d4d7eb9a745589fcfecd491331d94e7765714332e55e227ef",
     "@area/NAME_MARKET_INN_AREA_01": "d1a3cf282c11672155aba051bcbc400a992c520845aa34b9a1e224416649c730",
     "@area/NAME_MARKET_INN_AREA_02": "7ddb0d1a9499ce008873af123fb094470fb71c62b76e3f4e7eb6adfb3c8d18a0",
     "@area/NAME_MARKET_INN_AREA_03": "c9cc1184fdd9691009e449bb1d890702f2342ba447d956a7b47109cada07c739",
@@ -28,6 +49,13 @@
     "@area/NAME_MARKET_INN_AREA_05": "d3a3eb5fc70567a4049bb0e977e78920dd173711303901fb991a9e5666fe4d27",
     "@area/NAME_MARKET_INN_AREA_06": "ea6d7323e5475e46cf9f1c3f1014ac1ac4d81d1e0580b191a6b56e059366e18d",
     "@area/NAME_MARKET_INN_AREA_07": "998a9addf77f528a8c9db1026183dc692093ec3e4e0de7e722ad763cad8f5aae",
+    "@area/TRIAL_CORRIDOR_AREA_01": "6f93fa4a785e2909895585fdf4cc8c9fad6d403d5b3bd338a4e774cdac2ad54b",
+    "@area/TRIAL_CORRIDOR_AREA_02": "1217de721779c27133b7edf51e3f050f095bbf90ac60b5f6452a4eb7f69358cc",
+    "@area/TRIAL_CORRIDOR_AREA_03": "083f0fa377edc49a78eefc46614e9a902d4d600dc13631563ca2b3af1dd656ba",
+    "@area/TRIAL_CORRIDOR_AREA_04": "71c0c08f2a240fb6e6de115de3c4d2e4bc221cddded35c59bfd60e3860ee4c7b",
+    "@area/TRIAL_CORRIDOR_AREA_05": "aa072f996de83ec778dbb7e3d7cccbd164c5d14deb3c922df6189793a9653cc1",
+    "@area/TRIAL_CORRIDOR_AREA_06": "6815d3779322b4521405029f6d13705cabed49abfd340d09d8724695f92cbc93",
+    "@area/TRIAL_CORRIDOR_AREA_07": "1d6ceca0cae9a32e4e7924d259f40dcc7b6ec3585dcee7191728c8264c41a814",
     "story-v8/airship.webp": "4502fda2ea68f40bc5ae5bd3e9abc61e78ed2ed35d1c5afb880a2f0fddc9b7d5",
     "story-v8/aldo-dialog.webp": "20106e248a3afb85da814d2af33dbbf9843c4c19c12a03737ef26735895248f6",
     "story-v8/bg-0.webp": "f3ab841165ceb8a000ef3bd4eb1d99bbd469f798c1819bda7adb6dd6364b84b4",
@@ -65,7 +93,7 @@
       "魔王": null
     }
   },
-  "latest": "5322a72e1ecfd9881803ddd9c898d872d59282a944a979237adcbb5319ec87f0",
+  "latest": "5b2605130a6c20b2617b5445f5645eda0dc6aab44779bea0a20ea92588823489",
   "rules": "NB-SUPPLY-CONTACT-1.100.0",
   "scenes": [
     {
@@ -2462,10 +2490,1720 @@
       "skip": true,
       "template": "dialogue",
       "title": "二人の力"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D3_ARRIVAL_ARTISAN",
+      "order": 300,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度3。遠くから、金属を打つ音が聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの裁判所を抜けたら、今度は鎚の音か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ働いてるやつがいるのかな。どんな武器を作ってるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちも、ここで力の使い方を考えてみるか。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度3：受け継ぐ力"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_01_MAIN",
+      "order": 310,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今の声、誰かに仕事の続きを頼んでるみたいだったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰に言ってるんだろうな。ここにはもう職人の姿もないのに。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "工房の門前"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG01_SIDEPATH_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_01_QUEST",
+      "order": 311,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「型が残ってたんだな。元の形を知る手掛かりになりそうだ。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした型"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_02_MAIN",
+      "order": 320,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「……まただ。鋳型と帳面の数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町でも見たな。型がひとつなくなったのか、数え違いなのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにも何か手掛かりが残ってるといいんだが。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "打ちかけの型"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG02_ELITE_HUNT_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_02_QUEST",
+      "order": 321,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音がひとつ止んだな。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鎚打ちの鎧"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_03_MAIN",
+      "order": 330,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの窯、まだ使えそうなのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「道具だけ残ってる。火を入れるやつは、もういないのかもな。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "窯の前の記憶"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG03_SIDEPATH_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_03_QUEST",
+      "order": 331,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「割れた釉薬か。何を焼くつもりだったんだろう。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "割れた釉薬"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_04_MAIN",
+      "order": 340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "未完成の倉での戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「作りかけの道具がこんなにある。誰かが仕上げてくれたらいいのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺が代わりに仕上げても、職人が作ろうとしてた物にはならないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうかもな。でも、それはそれで使える物になるかもしれないだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺がお前みたいに戦おうとしても、同じにはできないもんな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。お前のやり方でやればいいんだ。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残された仕事"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG04_ELITE_HUNT_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_04_QUEST",
+      "order": 341,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつも、完成を待っていたんだろうか。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "倉の職人長"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG05_ORDER"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_05_MAIN",
+      "order": 350,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「同じ型を使ったって、きっと仕上がりは職人ごとに違ったんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「道具だけ見ても、その人の腕までは分からないってことか。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "使い継ぐ型"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG05_SIDEPATH_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_05_QUEST",
+      "order": 351,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてるけど、まだ直せそうな所もあるな。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた型"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_06_MAIN",
+      "order": 360,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「屑鉄を喰う魔狼か。あんな物まで食べられるのかよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「先に行こう。こっちの武器まで喰われたくない。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "屑鉄の裏庭"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG06_ELITE_HUNT_1"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_06_QUEST",
+      "order": 361,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これ以上、工房の道具が喰われずに済むといいな。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "裏庭の屑喰い"
+    },
+    {
+      "area": "ARTISAN_GRAVEYARD_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_07_MAIN",
+      "order": 370,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "作りかけすべてを預かる親方を退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作りかけでも、いつか別の使い道が見つかるかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。ここに残ってた職人の道具も、俺たちの力もな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺に合った使い方を探すか。」"
+        }
+      ],
+      "region": "NR_ARTISAN_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "手に残るもの"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML01_GATE_SIGIL"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_01_MAIN",
+      "order": 410,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「契約を守れ、か。何を頼まれてたんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「契約書を見れば、誰に雇われてたのか分かるかもしれない。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "契約の門前"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML01_SIDEPATH_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_01_QUEST",
+      "order": 411,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰がどんな仕事を頼まれたのか、まだ読めるといいな。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした契約書"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML02_STOREROOM_SEAL"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_02_MAIN",
+      "order": 420,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここの契約書も、帳面と数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこかで失くしたのか、誰かが抜いたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「書いたやつがいれば話を聞けるんだけどな。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "酒場から消えた者"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML02_ELITE_HUNT_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_02_QUEST",
+      "order": 421,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう酒代の取り立てに来る鎧はいない。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "酒場の鎧"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML03_FORMATION_MARKER"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_03_MAIN",
+      "order": 430,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな所でも契約を守れって聞こえるな。食べる物まで契約次第だったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「飯を出すって契約もあったのかもな。でも、死んでまで守る義理なんてあるのか？」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "戦うための兵糧"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML03_SIDEPATH_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_03_QUEST",
+      "order": 431,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんなに腐っちまって。誰かが食べるために用意した物なのにな。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "腐った兵糧"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_04_MAIN",
+      "order": 440,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "亡霊を退け、解雇された者の路地に静けさが戻った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「仕事を失って、帰る場所もなくなったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう契約は切れてる。従う理由だってないのに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺たちも、魔王に勝手に結び付けられたんだよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺はお前に命令するつもりなんてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分かってる。でも、俺も自分で決めていいんだろ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……当たり前だろ。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "解雇された者"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML04_ELITE_HUNT_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_04_QUEST",
+      "order": 441,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「契約を失ってからも、ずっと路地にいたのか……。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "路地の解雇者"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML05_ORDER"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_05_MAIN",
+      "order": 450,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「傭兵たちは雇い主のために武器を振るったんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。少なくとも、俺は魔王に命じられて戦ってるわけじゃない。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "武器庫の跡"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML05_SIDEPATH_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_05_QUEST",
+      "order": 451,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ずいぶん錆びてる。手入れするやつはもういなかったのかな。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "錆びた武器"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML06_ROLL"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_06_MAIN",
+      "order": 460,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「馬小屋まである。傭兵たちはここから仕事に出ていったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帰ってくるつもりだったんだろうな。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "まだ帰らない馬"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML06_ELITE_HUNT_1"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_06_QUEST",
+      "order": 461,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「馬の名まで喰うなんてな。……もう行こう。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "馬小屋の名喰い"
+    },
+    {
+      "area": "MERCENARY_LODGE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_MERCENARY_LODGE_AREA_07_MAIN",
+      "order": 470,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての契約を預かる雇い主との戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちの間に、契約書なんか要らないよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ残念。報酬を請求しようかと思ってたのに。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……後から言い出すなよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「はは。しないって。」"
+        }
+      ],
+      "region": "NR_MERCENARY_LODGE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "契約書にはない約束"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC01_GATE_SIGIL"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_01_MAIN",
+      "order": 510,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「格を示せ、だってさ。審査の鐘まで鳴るなんて、試されてるみたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どう格付けされようと知ったことじゃない。魔王の所へ行く道を開けるだけだ。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "試練を受ける理由"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC01_SIDEPATH_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_01_QUEST",
+      "order": 511,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてる所も、誰かが挑んだ試練の記録だったんだろうな。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた記録"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC02_STOREROOM_SEAL"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_02_MAIN",
+      "order": 520,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録と帳面の印。ここでも一つだけ合わないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「試練を受けたやつの記録かな。誰かの分が抜けてるんだろうか。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残った記録"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC02_ELITE_HUNT_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_02_QUEST",
+      "order": 521,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録を読む邪魔はもう入らない。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "回廊の鎧"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC03_FORMATION_MARKER"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_03_MAIN",
+      "order": 530,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「失敗した物をわざわざ集めてたのか。俺だって何度も失敗したけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の失敗か。ちょっと見てみたいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……そういう顔するなよ。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "失敗の跡"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC03_SIDEPATH_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_03_QUEST",
+      "order": 531,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「失敗作って呼ばれた物も、作り直せたらよかったのにな。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "溶けた失敗作"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_04_MAIN",
+      "order": 540,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "亡霊を退けた控え室には、格付けを待つ者の気配が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前が勇者と呼ばれるまで、どれくらい訓練したんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何年かなんて数えてないな。失敗もしたし、助けてもらったこともある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔族の俺が勇者の力を使うのを、お前はどう思う？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「変だって言うやつはいるだろうな。でも、俺はお前がその力で何をするかの方が気になる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前らしい答えだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前もそう思うだろ？」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "勇者の称号"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC04_ELITE_HUNT_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_04_QUEST",
+      "order": 541,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「一度落第したら、もう挑ませてもらえなかったのか？」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "控え室の落第者"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC05_ORDER"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_05_MAIN",
+      "order": 550,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「また『格を示せ』って聞こえたな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「言われなくても強くなるさ。力が足りなくて悔しい思いをしたのは一度や二度じゃない。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "審査を越えて"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC05_SIDEPATH_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_05_QUEST",
+      "order": 551,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「途中で審査が止まったんだな。残ってる記録から何か分かるかな。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "止まった審査"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC06_ROLL"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_06_MAIN",
+      "order": 560,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「記録を喰う魔狼か。せっかくの試練も、覚えてるやつがいなくなったら忘れられるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙がなくなっても、覚えた技まで消えるわけじゃないだろ。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "読めない記録"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC06_ELITE_HUNT_1"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_06_QUEST",
+      "order": 561,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ残ってる記録は、喰われずに済んだな。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "記録庫の喰い手"
+    },
+    {
+      "area": "TRIAL_CORRIDOR_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_TRIAL_CORRIDOR_AREA_07_MAIN",
+      "order": 570,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての職を格付ける審査長を倒した。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつなら、俺たちをどう格付けしたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔族か勇者か、どっちかにしろって言うんじゃないか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どっちにするんだ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どっちも俺だろ。選びようがないさ。」"
+        }
+      ],
+      "region": "NR_TRIAL_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名乗る資格"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA01_GATE_SIGIL"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_01_MAIN",
+      "order": 610,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「貸しを返せ、だってさ。ここでは何を借りるんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……死んでからも取り立てが来るなんて、何を返したら終わるんだろうな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "貸しを返せ"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA01_SIDEPATH_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_01_QUEST",
+      "order": 611,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を願って供えた物だったんだろうな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした供物"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA02_STOREROOM_SEAL"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_02_MAIN",
+      "order": 620,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「今度は供物か。やっぱり帳面と数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町からずっとだよな。どこも一つだけ合わない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王の所まで行けば、理由が分かるかもしれない。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "供物の勘定"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA02_ELITE_HUNT_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_02_QUEST",
+      "order": 621,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧も、もう取り立てには来ないだろ。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "廊下の鎧"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA03_FORMATION_MARKER"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_03_MAIN",
+      "order": 630,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この蔵でも『返せ』って聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺はお前の力まで使ってるのに、何も返せてないんだよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何だよ、急に。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "返せない代償"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA03_SIDEPATH_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_03_QUEST",
+      "order": 631,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「すっかり形が崩れてる。何を納めたのかも分からないな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "溶けた代償"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_04_MAIN",
+      "order": 640,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "貸しを背負う亡霊が倒れた。少しの間、二人は黙っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王を倒したら、少しはお前に報いられると思ってた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「報いるって、どういうことだ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺だけ生きてるのに、その上、お前の力まで使ってるんだぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺は一緒に戦いたいから力を合わせてるんだよ。何か返せって言いたいわけじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王に縛られたからじゃないのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「縛られたのは俺の魂だ。どうするかまで魔王に決めさせてたまるか。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "返さなくていい"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA04_ELITE_HUNT_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_04_QUEST",
+      "order": 641,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつには、返す物がもうなかったのかもしれないな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "返しきれなかった者"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA05_ORDER"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_05_MAIN",
+      "order": 650,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちの貸し借りも、あの天秤で量れっていうのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「だったら、俺もお前にいろいろ借りてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……どんな勘定だよ。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "天秤で量れない"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA05_SIDEPATH_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_05_QUEST",
+      "order": 651,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんなに傾いたままじゃ、何を載せてもまともに量れないだろうな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "傾いた天秤"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA06_ROLL"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_06_MAIN",
+      "order": 660,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「祭具まで喰う魔狼か。きっと大事にしまってあった物なのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここを抜けたら奥だ。……さっきの話は後でな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "祭具の書庫"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA06_ELITE_HUNT_1"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_06_QUEST",
+      "order": 661,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「祭具を喰うやつは片づけた。残った物は無事だといいな。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "書庫の祭具喰い"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D3_DEMON_ALTAR_AREA_07_MAIN",
+      "order": 670,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての貸しを預かる祭壇の主を退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこに行っても『返せ』って声ばかりだったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう聞き飽きたよ。俺からはそんなこと言わないからな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうか。行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の取り立て"
+    },
+    {
+      "area": "DEMON_ALTAR_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 3,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_DA_DEPTH_3_SUCCESSOR"
+      },
+      "id": "D3_DEPTH_BOSS_SUCCESSOR_END",
+      "order": 799,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "継承者を退けた。墓灯の火が静かに揺れる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。前に、何も返せてないって言ったよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺はまだ、お前の力を借りてばっかりだと思ってた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「貸した覚えはないけど？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「じゃあ、何なんだよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一緒に戦ってるだけだろ。俺がそうしたいんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺もだ。次も頼む。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「任せろ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "降下路へ向かう。奥から、かすかに灰の匂いが漂ってきた。"
+        }
+      ],
+      "region": "NR_DEMON_ALTAR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "受け継ぐ力"
     }
   ],
   "schema": 1,
   "sources": {
+    "ARTISAN_GRAVEYARD_AREA_01": "0bee1fcb878210d05f5d83690978cbb666cdea1e125fa13f989f21861ed6b44a",
+    "ARTISAN_GRAVEYARD_AREA_02": "4ef8a84af880e2180e2052d28bc1d8f67f64916a202222bb6d3827b6a19d8afa",
+    "ARTISAN_GRAVEYARD_AREA_03": "ccef6469c9d9175e0795904cf4eff54c70f81e58d8e12bb8443b51b913c5a5b3",
+    "ARTISAN_GRAVEYARD_AREA_04": "c771a883d57c34cef8a099f46c9f4e45b9d96ba1be916641277398e24663200a",
+    "ARTISAN_GRAVEYARD_AREA_05": "bdba52a40d18f4272882fe46c4c6635f1627b294a783e44f7d489c6c44db2bd5",
+    "ARTISAN_GRAVEYARD_AREA_06": "def3193fc9caff3e60283a127270d94dc6cb3199393e75078343c8d1525d08ce",
+    "ARTISAN_GRAVEYARD_AREA_07": "4a726e63f62455c11aeaadcce84d520f4f037e2bf49c641e5e8c2adff45883f1",
     "BELL_TOWER_RUINS": "a61c0dc4b0ab114876dd32ee79e94c70bb9ed1183cff91172c19afa26a348b08",
     "BOTTOMLESS_WELL_TOWN_AREA_01": "f69f8002e1ca0dda8adf975ca11249cab537022c9a12fa09e1689d051a11a3d5",
     "BOTTOMLESS_WELL_TOWN_AREA_02": "2cf7aa77e47a71f1047eecfbe66717f9148c6ec3bd73d3008fac3be516098d52",
@@ -2483,6 +4221,13 @@
     "BOTTOM_COURT_AREA_07": "0664893ecd332f96dbd9b9c3244a64b1ac6fdf79e6d3bd4addf4cd3690eb46a1",
     "COLLAPSED_BARRACKS": "1e236232b95281f6053ffad1e672d1785a9759207125a8ba7e37897f6c60e8fb",
     "COLLAPSED_ROAD": "9f8cfb0f9671813ae2723678b7af230cc1d40c9dcced54cb64e999d8b59fd020",
+    "DEMON_ALTAR_AREA_01": "13538acdb1e2c9b1a50509e8e45e854487463019637beb8da6637555eb283d20",
+    "DEMON_ALTAR_AREA_02": "51207037ff007c47f531ddc7791e98aa4d83955383ace768f08e740e6f5a93e5",
+    "DEMON_ALTAR_AREA_03": "9936e0a8847f7e8b7d62ad3d8c76042b02ff304e2bdfde6a84de4cb9f61cfd04",
+    "DEMON_ALTAR_AREA_04": "e3af055a363dd92f2314d48ba31ec5c6e13a30a5531fb2af136c9cd9930b4c30",
+    "DEMON_ALTAR_AREA_05": "b22ee34d92a7c7ee170028222aa9b5add5bac64fbc3cc91145a05a2b5572eb05",
+    "DEMON_ALTAR_AREA_06": "7e46330ce7f29420955ab395fcde2594fb216e1dcc3f6e27e348855cfd0f06c6",
+    "DEMON_ALTAR_AREA_07": "eebe9f75bb76973d291409d6ec47ceef898da27f025d58e08b996d8680523eb3",
     "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
     "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
     "INVERTED_CEMETERY_AREA_01": "1649e7df8524cc06198971064acb37219da6c566d80a0e9d497243d7264fe53b",
@@ -2492,6 +4237,13 @@
     "INVERTED_CEMETERY_AREA_05": "37c7032e50bc9bce2dfb6ebd248ae5272b28aad77f9fc64bf9efd06a1ac79ba4",
     "INVERTED_CEMETERY_AREA_06": "d1c8e0e8edf063d6ca4abf03b70449e2d480fde5a8f005c0ded69a7b9dcc3656",
     "INVERTED_CEMETERY_AREA_07": "46091dad6f35c781b93051d8808e244aa777da906ccc71f34d87974571b996a3",
+    "MERCENARY_LODGE_AREA_01": "a1b0209f1d403c125b300ca9981a0f53c970f6af776089dee7e5ad78278740fe",
+    "MERCENARY_LODGE_AREA_02": "0f46d6e8b35a9a472abb17c9436144739eacf820025793d521c4d54e8d36ad86",
+    "MERCENARY_LODGE_AREA_03": "c2afbccfeadb06a051a3f33d54b607ecb237086a5b07d03a3a62a993f6e54287",
+    "MERCENARY_LODGE_AREA_04": "bfe43d070392955b488487f5c361ab584f01d1d22948fab3b7268dd9cd4a72b5",
+    "MERCENARY_LODGE_AREA_05": "c62d07cc2f7d536e0287bdc42d46c623ad98faa08aab0e060bdf4ca223261dbf",
+    "MERCENARY_LODGE_AREA_06": "ed000e0d968f7d7762103c54daf56aed51527c63e8df568d94c3fbd5fe1487b3",
+    "MERCENARY_LODGE_AREA_07": "a72f7c95d24225d7c9a815f345fa4bba7dfb9a0046be617992c48f9ebb78788d",
     "NAME_MARKET_INN_AREA_01": "13e1fb5d57b1baae9d23d9fbdeb83331e6c738a08deb7610fbc49cbc98647616",
     "NAME_MARKET_INN_AREA_02": "edea8ee9514881b8e2226384b66447e40be91544a9c4fbbe6f16854b07dd7698",
     "NAME_MARKET_INN_AREA_03": "029082a8ff223b51ed1a10251c227d95d6d28899a66e0d27f3c22f7c9b6c02c3",
@@ -2500,7 +4252,14 @@
     "NAME_MARKET_INN_AREA_06": "ea942e71d8474c911be67dfd991f3a9c4f27d12a73c9facb6d08e0d1a0fe0ce4",
     "NAME_MARKET_INN_AREA_07": "61918418a35736bfbfc4655f179dba77c7a5a07a41c6cffefaecc25ab1b6fac4",
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
-    "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc"
+    "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc",
+    "TRIAL_CORRIDOR_AREA_01": "d1383ebbfd6261c94d854152333fb7f1b263e6b9255bf6af17a50368f01f4c16",
+    "TRIAL_CORRIDOR_AREA_02": "47a09bdc3bbe4dfeab42aea031dba024d4ad9e24b1b31f661e55e7e23964b595",
+    "TRIAL_CORRIDOR_AREA_03": "b1ddc5e2cc7b9285a0fbe99082a0be02a43a6a89486c35abc116e14e85e8eef6",
+    "TRIAL_CORRIDOR_AREA_04": "03377ec1a72f8072c4c8741b5ade72e4d12bfd3152238002f322551dc6de8231",
+    "TRIAL_CORRIDOR_AREA_05": "2abe8b0941cdbed681e1a6b72a9f9088c8bd6710bb1d05e4a80248c0b7a4e331",
+    "TRIAL_CORRIDOR_AREA_06": "9fc8864111d562903640ab072b92a4bbb3f0d61c162ff16f0a77c8adbe0a65c2",
+    "TRIAL_CORRIDOR_AREA_07": "749f7e1ed853578ac066b1e1ac5716345b8573131a0b6be141131e90d0362969"
   },
   "storyDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6"
 }

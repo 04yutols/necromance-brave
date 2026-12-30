@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_03",
+  "scenes": [
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_03_MAIN",
+      "revision": 1,
+      "order": 330,
+      "title": "窯の前の記憶",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの窯、まだ使えそうなのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「道具だけ残ってる。火を入れるやつは、もういないのかもな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_03_QUEST",
+      "revision": 1,
+      "order": 331,
+      "title": "割れた釉薬",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「割れた釉薬か。何を焼くつもりだったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

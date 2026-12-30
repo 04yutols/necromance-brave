@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_01",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_01_MAIN",
+      "revision": 1,
+      "order": 410,
+      "title": "契約の門前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「契約を守れ、か。何を頼まれてたんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「契約書を見れば、誰に雇われてたのか分かるかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_01_QUEST",
+      "revision": 1,
+      "order": 411,
+      "title": "落とした契約書",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰がどんな仕事を頼まれたのか、まだ読めるといいな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_07",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_07_MAIN",
+      "revision": 1,
+      "order": 670,
+      "title": "最後の取り立て",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての貸しを預かる祭壇の主を退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこに行っても『返せ』って声ばかりだったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう聞き飽きたよ。俺からはそんなこと言わないからな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうか。行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEPTH_BOSS_SUCCESSOR_END",
+      "revision": 1,
+      "order": 799,
+      "title": "受け継ぐ力",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_DA_DEPTH_3_SUCCESSOR"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "継承者を退けた。墓灯の火が静かに揺れる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。前に、何も返せてないって言ったよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺はまだ、お前の力を借りてばっかりだと思ってた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「貸した覚えはないけど？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「じゃあ、何なんだよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一緒に戦ってるだけだろ。俺がそうしたいんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺もだ。次も頼む。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「任せろ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "降下路へ向かう。奥から、かすかに灰の匂いが漂ってきた。"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

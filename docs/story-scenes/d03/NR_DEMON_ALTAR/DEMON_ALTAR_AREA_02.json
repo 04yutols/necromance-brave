@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_02",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_02_MAIN",
+      "revision": 1,
+      "order": 620,
+      "title": "供物の勘定",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「今度は供物か。やっぱり帳面と数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町からずっとだよな。どこも一つだけ合わない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王の所まで行けば、理由が分かるかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEMON_ALTAR_AREA_02_QUEST",
+      "revision": 1,
+      "order": 621,
+      "title": "廊下の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧も、もう取り立てには来ないだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

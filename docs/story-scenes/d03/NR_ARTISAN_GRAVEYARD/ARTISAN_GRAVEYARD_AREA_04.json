@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_04",
+  "scenes": [
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_04_MAIN",
+      "revision": 1,
+      "order": 340,
+      "title": "残された仕事",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "未完成の倉での戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「作りかけの道具がこんなにある。誰かが仕上げてくれたらいいのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺が代わりに仕上げても、職人が作ろうとしてた物にはならないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうかもな。でも、それはそれで使える物になるかもしれないだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺がお前みたいに戦おうとしても、同じにはできないもんな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。お前のやり方でやればいいんだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_04_QUEST",
+      "revision": 1,
+      "order": 341,
+      "title": "倉の職人長",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつも、完成を待っていたんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

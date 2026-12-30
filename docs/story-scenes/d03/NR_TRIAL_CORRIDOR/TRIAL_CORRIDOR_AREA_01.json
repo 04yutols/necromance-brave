@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_01",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_01_MAIN",
+      "revision": 1,
+      "order": 510,
+      "title": "試練を受ける理由",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「格を示せ、だってさ。審査の鐘まで鳴るなんて、試されてるみたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どう格付けされようと知ったことじゃない。魔王の所へ行く道を開けるだけだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_01_QUEST",
+      "revision": 1,
+      "order": 511,
+      "title": "欠けた記録",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてる所も、誰かが挑んだ試練の記録だったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

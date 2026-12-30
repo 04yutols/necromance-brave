@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_02",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_02_MAIN",
+      "revision": 1,
+      "order": 520,
+      "title": "残った記録",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録と帳面の印。ここでも一つだけ合わないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「試練を受けたやつの記録かな。誰かの分が抜けてるんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_02_QUEST",
+      "revision": 1,
+      "order": 521,
+      "title": "回廊の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録を読む邪魔はもう入らない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

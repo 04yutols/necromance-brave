@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_01",
+  "scenes": [
+    {
+      "id": "D3_ARRIVAL_ARTISAN",
+      "revision": 1,
+      "order": 300,
+      "title": "深度3：受け継ぐ力",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度3。遠くから、金属を打つ音が聞こえる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの裁判所を抜けたら、今度は鎚の音か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ働いてるやつがいるのかな。どんな武器を作ってるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちも、ここで力の使い方を考えてみるか。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_01_MAIN",
+      "revision": 1,
+      "order": 310,
+      "title": "工房の門前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今の声、誰かに仕事の続きを頼んでるみたいだったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰に言ってるんだろうな。ここにはもう職人の姿もないのに。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_01_QUEST",
+      "revision": 1,
+      "order": 311,
+      "title": "落とした型",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「型が残ってたんだな。元の形を知る手掛かりになりそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

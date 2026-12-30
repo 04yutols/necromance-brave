@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_01",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_01_MAIN",
+      "revision": 1,
+      "order": 610,
+      "title": "貸しを返せ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「貸しを返せ、だってさ。ここでは何を借りるんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……死んでからも取り立てが来るなんて、何を返したら終わるんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEMON_ALTAR_AREA_01_QUEST",
+      "revision": 1,
+      "order": 611,
+      "title": "落とした供物",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を願って供えた物だったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

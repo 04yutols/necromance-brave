@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_07",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_07_MAIN",
+      "revision": 1,
+      "order": 470,
+      "title": "契約書にはない約束",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての契約を預かる雇い主との戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちの間に、契約書なんか要らないよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ残念。報酬を請求しようかと思ってたのに。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……後から言い出すなよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「はは。しないって。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

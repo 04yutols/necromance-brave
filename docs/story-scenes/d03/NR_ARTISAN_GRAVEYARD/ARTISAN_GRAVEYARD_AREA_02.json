@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_02",
+  "scenes": [
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_02_MAIN",
+      "revision": 1,
+      "order": 320,
+      "title": "打ちかけの型",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「……まただ。鋳型と帳面の数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町でも見たな。型がひとつなくなったのか、数え違いなのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにも何か手掛かりが残ってるといいんだが。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_02_QUEST",
+      "revision": 1,
+      "order": 321,
+      "title": "鎚打ちの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音がひとつ止んだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
