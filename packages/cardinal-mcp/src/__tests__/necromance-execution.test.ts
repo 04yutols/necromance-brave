@@ -82,7 +82,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
       `NB-CAMPAIGN-ENTRY-1.${startMinor + 4 + i}.0`,
       `NB-EQUIPMENT-1.${startMinor - 7 + i}.0`,
     ]).flat();
-  assert.equal(capabilities.published.length, 347);
+  assert.equal(capabilities.published.length, 359);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
     versionsFromSupply(68, 111));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
@@ -388,7 +388,7 @@ async function exercise(client: Client) {
   const progressArgs = { apiVersion: '1.0.0', checkpoint: opening };
   const progress = await client.callTool({ name: 'cardinal_get_necromance_opening_progress', arguments: progressArgs });
   assert.equal(progress.isError, undefined); assert.deepEqual(progress.structuredContent, callExecutionTool('cardinal_get_necromance_opening_progress', progressArgs));
-  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.111.0');
+  assert.equal(capabilities.structuredContent?.latestRulesetVersion, 'NB-SUPPLY-CONTACT-1.115.0');
   const executionHallBoard = await client.callTool({ name: 'cardinal_validate_necromance_area_board', arguments: { apiVersion: '1.0.0', profile: 'REGION_BOSS_AREA', board: necromanceExecutionHallBoardDefinition } });
   assert.equal(executionHallBoard.isError, undefined);
   assert.equal((executionHallBoard.structuredContent as Record<string, unknown>).valid, true);
