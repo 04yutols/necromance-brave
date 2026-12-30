@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_01",
+  "scenes": [
+    {
+      "id": "D2_IC01",
+      "revision": 1,
+      "order": 2280,
+      "title": "頭上の墓標",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC01_GATE_SIGIL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墓標が……逆さにぶら下がってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「根に絡まってるな。あれじゃ直すのも難しそうだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「花の一つも手向けられないな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC01_SIDEPATH_1",
+      "revision": 1,
+      "order": 2290,
+      "title": "倒れた墓標",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC01_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「せめて墓標だけは残しておきたいな。」"
+        }
+      ]
+    }
+  ]
+}

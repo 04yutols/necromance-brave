@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_05",
+  "scenes": [
+    {
+      "id": "D2_IC05",
+      "revision": 1,
+      "order": 2360,
+      "title": "眠るはずの場所",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC05_ORDER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石棺だ。ここで眠れたはずの人たちは、どこへ行ったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……先を見てみよう。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC05_SIDEPATH_1",
+      "revision": 1,
+      "order": 2370,
+      "title": "空の石棺",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC05_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「中にいたはずのやつは、どこへ行ったんだ。」"
+        }
+      ]
+    }
+  ]
+}

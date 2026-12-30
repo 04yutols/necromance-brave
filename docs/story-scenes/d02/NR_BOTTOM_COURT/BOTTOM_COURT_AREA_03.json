@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_03",
+  "scenes": [
+    {
+      "id": "D2_BC03",
+      "revision": 1,
+      "order": 2450,
+      "title": "残るはずの証拠",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC03_FORMATION_MARKER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「証拠が失われたら、何を頼りに裁くんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『証言を返せ』って声がする。裁判はまだ終わってないのかもな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC03_SIDEPATH_1",
+      "revision": 1,
+      "order": 2460,
+      "title": "溶けた証拠",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC03_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ残ってるものがあってよかった。」"
+        }
+      ]
+    }
+  ]
+}

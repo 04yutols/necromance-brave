@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_07",
+  "scenes": [
+    {
+      "id": "D2_BC07",
+      "revision": 1,
+      "order": 2530,
+      "title": "四つの帳面",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC07_BANNER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "主人公は帳面に並んだ印を、もう一度数えた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸町の供物、宿場の名札、墓地の墓標。それに、ここの証言だ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どれも、帳面の印と数が一つ合わなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「数えてるものは別々なのに、どうしていつも一つなんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ただの偶然じゃない気がしてきた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。確かめるには、まだ先へ行くしかないな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_BOSS_PRE",
+      "revision": 1,
+      "order": 2540,
+      "title": "底の判決者への道",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "裁判官を倒し、底の判決者のもとへ通じる道が開いた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度は誰を裁くつもりなんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。でも、俺たちのことは俺たちで決める。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。準備ができたら行こう。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_BOSS_CLEAR",
+      "revision": 1,
+      "order": 2550,
+      "title": "答えのない判決",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_BC_DEPTH_2_JUDGE"
+      },
+      "background": "@area",
+      "template": "cut",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "底の判決者との戦いが終わった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの四つの帳面……結局、どうして数が合わないのか分からなかったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王なら、何か知ってると思うか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からない。でも、聞きたい。俺たちがこうなった理由も。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。俺もだ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は墓灯を掲げ、先へ続く道を見つめた。"
+        }
+      ]
+    },
+    {
+      "id": "D2_RETURN_JOB",
+      "revision": 1,
+      "order": 2560,
+      "title": "二人の力",
+      "gate": {
+        "kind": "JOB_TIER",
+        "ref": 2
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "拠点に戻った主人公は、新しく選べる戦い方を確かめた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺には闇の術も、勇者の力も使える。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、どう使うかは一緒に考えよう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。まずは、俺に合う戦い方を探してみるか。」"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_02",
+  "scenes": [
+    {
+      "id": "D2_BW02",
+      "revision": 1,
+      "order": 2040,
+      "title": "合わない数",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW02_STOREROOM_SEAL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「供物の数と、帳面に付けた印の数が違う。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つだけ合わないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「数え間違いならいいんだけど。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW02_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2050,
+      "title": "逆巻きの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW02_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで坂も少しは通りやすくなったな。」"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_01",
+  "scenes": [
+    {
+      "id": "D2_BC01",
+      "revision": 1,
+      "order": 2410,
+      "title": "証言を返せ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC01_GATE_SIGIL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『証言を返せ』……。裁判所から聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どんな裁判だったんだ。少し調べてみるか。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC01_SIDEPATH_1",
+      "revision": 1,
+      "order": 2420,
+      "title": "欠けた記録",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC01_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてる部分にも、誰かの話が書かれてたのかな。」"
+        }
+      ]
+    }
+  ]
+}

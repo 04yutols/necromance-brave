@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_02",
+  "scenes": [
+    {
+      "id": "D2_NI02",
+      "revision": 1,
+      "order": 2170,
+      "title": "帳面に残る客",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "NI02_STOREROOM_SEAL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名札の数と帳面の印。ここでも一つ合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「井戸町でも、そうだったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……妙だな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_NI02_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2180,
+      "title": "帳面破りの鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NI02_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧、どうして帳面を破こうとしてたんだろうな。」"
+        }
+      ]
+    }
+  ]
+}

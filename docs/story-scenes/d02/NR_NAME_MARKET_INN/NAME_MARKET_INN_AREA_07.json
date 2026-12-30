@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_NAME_MARKET_INN",
+  "area": "NAME_MARKET_INN_AREA_07",
+  "scenes": [
+    {
+      "id": "D2_NI07",
+      "revision": 1,
+      "order": 2270,
+      "title": "預かった名前",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名の宿での戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸町の供物も、宿場の名札も、一つだけ印の数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「全然違うものを数えてるのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「他にもこういう場所があるかもしれない。先で確かめよう。」"
+        }
+      ]
+    }
+  ]
+}

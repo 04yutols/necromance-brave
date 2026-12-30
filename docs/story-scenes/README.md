@@ -12,30 +12,20 @@
 ## 編集と確認
 
 1. 通常の依存導入と cardinal-engine、core-runtime のビルドを済ませる。実行版変更後は再ビルドする。
-2. 下の例は未承認のテスト用。実際は承認済み原稿を docs/story-scenes/d02/NR_BOTTOMLESS_WELL_TOWN/BOTTOMLESS_WELL_TOWN_AREA_01.json のように配置する。エリアごとに1ファイル。既存エリアなら scenes に追加する。深度1は d01 を参照。cast.json に話者と立ち絵を登録し、素材は packages/ui-client/public 内の相対パスを指定する。立ち絵なしは null。
+2. 承認済み原稿を docs/story-scenes/d02/NR_BOTTOMLESS_WELL_TOWN/BOTTOMLESS_WELL_TOWN_AREA_01.json のように配置する。エリアごとに1ファイル。既存エリアなら scenes に追加する。深度1は d01 を参照。cast.json に話者と立ち絵を登録し、素材は packages/ui-client/public 内の相対パスを指定する。立ち絵なしは null。
 3. リポジトリ直下で npm run story:scenes -- --write を実行する。入力全体を照合し、登録一覧、latest、provenance を再生成する。変更した原稿と素材、StoryCatalog.json と governance/provenance.json を同時に管理する。検証エラーは出力前に停止し、同期エラー時は退避内容を戻す。単一プロセスで実行する。強制終了や同時書込に対する複数ファイルの原子性は保証しない。
 4. npm run story:scenes -- --check と node --test scripts/__tests__/story-scenes.test.mjs を実行する。UIの通常ビルドでも照合する。既存版からの変更を確認するため生成物を削除せずに実行する。
 
-## テスト専用の差分
+## 差分の検証
 
-```json
-{
-  "schema":1, "chapter":2, "depth":2,
-  "region":"NR_BOTTOMLESS_WELL_TOWN", "area":"BOTTOMLESS_WELL_TOWN_AREA_01",
-  "scenes":[{
-    "id":"D2_TEST_WELL", "revision":1, "order":200, "title":"井戸端の市",
-    "gate":{"kind":"ARRIVAL"}, "background":"@area", "template":"dialogue",
-    "pages":[{"speaker":"ロリイン","text":"ロリイン「井戸の音が聞こえる。」"}]
-  }]
-}
-```
+井戸町01は本登録済み。追加試験はそのエリアを除く入力に対して本番原稿を一度だけ加え、元のカタログと一致することを検査する。未登録のエリアを試すときはソース外のJSONを指定する。
 
 ```sh
-npm run story:scenes -- --validate packages/ui-client/tests/fixtures/story-depth2.json
-npm run story:scenes -- --preview packages/ui-client/tests/fixtures/story-depth2.json
+npm run story:scenes -- --validate /path/to/sample.json
+npm run story:scenes -- --preview /path/to/sample.json
 ```
 
-http://127.0.0.1:5187/necromance-opening.html で本編を開く。追加分はメモリ内のみ。プレビュー用のポートには別のブラウザ保存領域がある。未登録エリア用の追加ファイルを1件渡せる。将来このエリアを本番登録するときはテスト例を別の未登録エリアへ移す。
+プレビューは http://127.0.0.1:5187/necromance-opening.html で開く。追加分はメモリ内のみ。
 
 ## 条件と表示
 

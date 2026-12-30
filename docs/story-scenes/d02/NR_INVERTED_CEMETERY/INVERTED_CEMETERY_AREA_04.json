@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_INVERTED_CEMETERY",
+  "area": "INVERTED_CEMETERY_AREA_04",
+  "scenes": [
+    {
+      "id": "D2_IC04",
+      "revision": 1,
+      "order": 2340,
+      "title": "友の墓",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "IC04_SAPPER_TAG"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "墓標のそばで、主人公は足を止めた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺の墓って、どこかにあるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悪い。俺は、お前が死んだ場所も知らない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「謝るなよ。お前のせいじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、今もお前の声はちゃんと聞こえてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……うん。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_IC04_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2350,
+      "title": "丘の弔い待ち",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_IC04_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かに見送ってもらいたかったのかな。」"
+        }
+      ]
+    }
+  ]
+}

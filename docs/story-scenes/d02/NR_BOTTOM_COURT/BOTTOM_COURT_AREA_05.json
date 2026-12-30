@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOM_COURT",
+  "area": "BOTTOM_COURT_AREA_05",
+  "scenes": [
+    {
+      "id": "D2_BC05",
+      "revision": 1,
+      "order": 2490,
+      "title": "傾く天秤",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BC05_ROSTER"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの天秤で、誰かの話まで量るつもりなのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帳面の印を数えたところで、何があったかは分からないだろうに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ちゃんと話を聞いてほしかった人もいるだろうにな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BC05_SIDEPATH_1",
+      "revision": 1,
+      "order": 2500,
+      "title": "傾いた天秤",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BC05_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな天秤だけで罪を決められたくはないな。」"
+        }
+      ]
+    }
+  ]
+}

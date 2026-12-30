@@ -97,6 +97,15 @@ try {
 } catch { /* Keep the default when the browser blocks presentation preferences. */ }
 let pendingGrowthBattle: string | undefined;
 let resultPresentationPending = false;
+// A definition-board battle may still require a body choice or reward acknowledgement.
+// Keep only this live presentation pending. Reload recovers access from the record.
+let settlementFilms: string[] = [];
+function flushSettlementFilms() {
+  if (!save || !settlementFilms.length || resultPresentationPending || busy || finishingHit ||
+      battleActive() || isSettlementBlocking(save) || document.querySelector('dialog[open]') ||
+      root.querySelector('[data-growth-toast],[data-binding-feedback-toast]')) return;
+  showFilms(filmScope(save),settlementFilms.splice(0),isReducedMotion(),true);
+}
 interface PendingSettlementState {
   readonly worldId: string;
   readonly battleId: string;
@@ -231,6 +240,7 @@ function showGrowthToast(lines: readonly string[]) {
   growthToastTimer = window.setTimeout(() => {
     growthToastTimer = undefined;
     el.remove();
+    flushSettlementFilms();
   }, 1100);
 }
 
@@ -249,6 +259,7 @@ function showBindingFeedbackToast(feedback: { readonly tone: 'success' | 'failur
   bindingToastTimer = window.setTimeout(() => {
     bindingToastTimer = undefined;
     el.remove();
+    flushSettlementFilms();
   }, 1100);
 }
 
@@ -987,6 +998,7 @@ async function load(restoreFocus = false, backupIndex?: number) {
     for (const key of Object.keys(values)) {
       if (key.startsWith('mapLastRegion') || ['mapDepth', 'mapArrival', 'mapNotice', 'pendingDepth'].includes(key)) delete values[key];
     }
+    settlementFilms = [];
     save = loaded;
     if (loaded && !supportsOpening(loaded)) {
       persistPendingSettlement(undefined);
@@ -1516,8 +1528,15 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
     samples.push(sample);
     const restored = () => {
       resultPresentationPending = false;
-      if (save && newFilms.length && !battleActive() && !document.querySelector('dialog[open]')) {
-        showFilms(filmScope(save),newFilms,isReducedMotion(),true);
+      if (save && newFilms.length && !battleActive()) {
+        const board = save.openingProgress?.board;
+        const regional = board?.definitionAreas && typeof board.activeArea === 'string' &&
+          Object.hasOwn(board.definitionAreas,board.activeArea);
+        if (settlementFilms.length || (regional && (isSettlementBlocking(save) || pendingGrowthToast || pendingBindingToast))) {
+          settlementFilms.push(...newFilms);
+        } else if (!document.querySelector('dialog[open]')) {
+          showFilms(filmScope(save),newFilms,isReducedMotion(),true);
+        }
       }
       sample.controlRestoredMs = Number((performance.now() - t0).toFixed(3));
       if (operation?.kind === 'FORM_ACTIVATE' && battleActive() && save?.combat?.control?.form?.state.kind === 'ACTIVE') {
@@ -1537,6 +1556,7 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
         pendingBindingToast = undefined;
         showBindingFeedbackToast(feedback);
       }
+      flushSettlementFilms();
       scheduleAutomaticTurn();
       if (operation?.kind !== 'ACQUIRE' && armedAutoMaterial) {
         queueMicrotask(() => { void maybeExecuteAutoMaterialization(); });
@@ -1707,6 +1727,7 @@ async function maybeExecuteAutoMaterialization() {
     }
   } finally {
     autoMaterialInFlight = null;
+    flushSettlementFilms();
   }
 }
 
@@ -2308,6 +2329,7 @@ root.addEventListener('click', event => {
     notice = '';
     render(true);
     flushFieldGrowthAnimation();
+    flushSettlementFilms();
     return;
   }
   if (tab === 'explore' && isSettlementBlocking(save) && !target.closest('[data-battle-settlement]')) {

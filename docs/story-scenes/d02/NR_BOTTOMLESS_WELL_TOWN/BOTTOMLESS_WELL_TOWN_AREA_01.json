@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_01",
+  "scenes": [
+    {
+      "id": "D2_ARRIVAL",
+      "revision": 1,
+      "order": 2010,
+      "title": "井戸町へ",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "降下路を降りると、井戸を囲む町の灯りが見えた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「明かりだ。あの葬列も、こっちへ下りてきたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さあな。まずは町を見て回ろう。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_BW01",
+      "revision": 1,
+      "order": 2020,
+      "title": "井戸を囲む灯り",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW01_GATE_SIGIL"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今の、聞いたか？　『供物を返せ』って。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。奥の方からだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「返してもらえるのを、待ってる人がいるのかな。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW01_SIDEPATH_1",
+      "revision": 1,
+      "order": 2030,
+      "title": "流れ着いた供物",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW01_SIDEPATH_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かの大事な物かもしれない。壊さないようにしよう。」"
+        }
+      ]
+    }
+  ]
+}

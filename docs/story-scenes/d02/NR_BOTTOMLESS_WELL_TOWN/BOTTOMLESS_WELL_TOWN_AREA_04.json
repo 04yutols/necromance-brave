@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 2,
+  "region": "NR_BOTTOMLESS_WELL_TOWN",
+  "area": "BOTTOMLESS_WELL_TOWN_AREA_04",
+  "scenes": [
+    {
+      "id": "D2_BW04",
+      "revision": 1,
+      "order": 2080,
+      "title": "返ってくる声",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BW04_SAPPER_TAG"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 4,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "供物のそばに、人が腰を下ろしていた跡がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かいるのか？」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "井戸から返ってきたのは、主人公自身の声だった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かを待ってたのかな。ずっとここで。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……声を頼りに探してみるか。」"
+        }
+      ]
+    },
+    {
+      "id": "D2_Q_NBQ_BW04_ELITE_HUNT_1",
+      "revision": 1,
+      "order": 2090,
+      "title": "声を盗む亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BW04_ELITE_HUNT_1"
+      },
+      "background": "@area",
+      "template": "dialogue",
+      "seconds": 3,
+      "auto": true,
+      "replay": true,
+      "skip": true,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの声、あいつだったのか？　……よく分からないな。」"
+        }
+      ]
+    }
+  ]
+}
