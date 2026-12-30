@@ -21,6 +21,10 @@ import NR_DIRECT_DOMAIN_GATE from './NR_DIRECT_DOMAIN_GATE.json' with { type: 'j
 import NR_LEDGER_CORRIDOR from './NR_LEDGER_CORRIDOR.json' with { type: 'json' };
 import NR_RATION_STOREHOUSE from './NR_RATION_STOREHOUSE.json' with { type: 'json' };
 import NR_ROSTER_GRAVEYARD from './NR_ROSTER_GRAVEYARD.json' with { type: 'json' };
+import NR_BONE_SEEDBED from './NR_BONE_SEEDBED.json' with { type: 'json' };
+import NR_PACK_PLAIN from './NR_PACK_PLAIN.json' with { type: 'json' };
+import NR_DEVOURING_SWAMP from './NR_DEVOURING_SWAMP.json' with { type: 'json' };
+import NR_COCOON_NEST from './NR_COCOON_NEST.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -45,4 +49,8 @@ export default {
   NR_LEDGER_CORRIDOR,
   NR_RATION_STOREHOUSE,
   NR_ROSTER_GRAVEYARD,
+  NR_BONE_SEEDBED,
+  NR_PACK_PLAIN,
+  NR_DEVOURING_SWAMP,
+  NR_COCOON_NEST,
 };

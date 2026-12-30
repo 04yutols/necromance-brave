@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_PP01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "名のない足跡",
+  "areaId": "PACK_PLAIN_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-PACK_PLAIN_AREA_01-1.0.0",
+  "recommendedLevel": 148,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "pack_plain_area_01_stop_03",
+  "tileId": "pack_plain_area_01_request",
+  "tile": {
+    "label": "原の入り口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "pack_plain_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "pack_plain_area_01_request_cache",
+  "treasureTile": {
+    "label": "名のない足跡",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "pack_plain_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "原の入り口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "名のない足跡を回収した。"
+  },
+  "rewardXp": 888,
+  "brief": "名のない足跡を回収する。",
+  "objectiveText": "原の入り口の裏手で名のない足跡を回収する。",
+  "completionText": "名のない足跡を回収した。"
+}

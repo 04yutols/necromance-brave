@@ -1,0 +1,444 @@
+{
+  "areaId": "PACK_PLAIN_AREA_05",
+  "label": "群れの通り道",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-PACK_PLAIN_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "pack_plain_area_05_entry",
+  "exitTileId": "pack_plain_area_05_exit",
+  "bossTileId": "pack_plain_area_05_boss",
+  "tiles": [
+    {
+      "id": "pack_plain_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "pack_plain_area_05_stop_04",
+        "pack_plain_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "pack_plain_area_05_stop_01",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "pack_plain_area_05_stop_02",
+        "pack_plain_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_02",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "pack_plain_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_03",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_04",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "pack_plain_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_05",
+      "label": "原を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "pack_plain_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP05_WISP",
+        "label": "名のない足跡が、原を横切って続いている。"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "pack_plain_area_05_stop_06",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "pack_plain_area_05_stop_07",
+        "pack_plain_area_05_stop_08",
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_07",
+      "label": "原を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "pack_plain_area_05_stop_11",
+        "pack_plain_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP05_WOLF",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_08",
+      "label": "原を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "pack_plain_area_05_stop_11",
+        "pack_plain_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP05_SKELETON",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_09",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_10",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_stop_11",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "pack_plain_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      },
+      "grantsClue": "LC05_ORDER"
+    },
+    {
+      "id": "pack_plain_area_05_stop_12",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "pack_plain_area_05_boss",
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      },
+      "grantsClue": "LC05_ROSTER"
+    },
+    {
+      "id": "pack_plain_area_05_stop_13",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_05_boss",
+      "label": "通り道を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "pack_plain_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PACK_PLAIN_AREA_05_BOSS",
+        "label": "名のない足跡が、原を横切って続いている。"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "pack_plain_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_PP05_WISP",
+      "label": "原を守る怨霊",
+      "level": 151,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PP05_WOLF",
+      "label": "原を守る怨霊",
+      "level": 151,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PP05_SKELETON",
+      "label": "原を守る骸骨",
+      "level": 151,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PACK_PLAIN_AREA_05_BOSS",
+      "label": "通り道を塞ぐ甲殻",
+      "level": 152,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "群れの一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_PACK_PLAIN_AREA_05_BOSS",
+    "name": "通り道を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "群れの一撃"
+    }
+  },
+  "texts": {
+    "description": "群れの通り道に、原の気配が満ちている。",
+    "bossCleared": "通り道を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "pack_plain_area_05_stop_01": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_02": "包みから物資を回収した。",
+      "pack_plain_area_05_stop_03": "物陰で傷を手当てした。",
+      "pack_plain_area_05_stop_04": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_06": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_09": "包みから物資を回収した。",
+      "pack_plain_area_05_stop_10": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_11": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_12": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_05_stop_13": "名のない足跡が、原を横切って続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_PACK_PLAIN_AREA_05",
+    "rewards": {
+      "ENC_PP05_WISP": {
+        "kind": "ROUTE",
+        "first": 1372,
+        "repeat": 1372
+      },
+      "ENC_PP05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1372,
+        "repeat": 1372
+      },
+      "ENC_PP05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1372,
+        "repeat": 1372
+      },
+      "ENC_PACK_PLAIN_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 2752,
+        "repeat": 1372
+      }
+    },
+    "runs": [
+      [
+        "ENC_PP05_WISP"
+      ],
+      [
+        "ENC_PP05_WISP",
+        "ENC_PP05_WOLF"
+      ],
+      [
+        "ENC_PP05_WISP",
+        "ENC_PP05_SKELETON"
+      ],
+      [
+        "ENC_PP05_WISP",
+        "ENC_PP05_WOLF"
+      ],
+      [
+        "ENC_PP05_WISP",
+        "ENC_PP05_SKELETON",
+        "ENC_PACK_PLAIN_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "PP05_ORDER": "原の跡",
+    "PP05_ROSTER": "原の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "pack_plain_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "pack_plain_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

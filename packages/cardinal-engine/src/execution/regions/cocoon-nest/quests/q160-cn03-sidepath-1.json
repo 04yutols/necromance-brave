@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_CN03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "孵化の溜まり",
+  "areaId": "COCOON_NEST_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-COCOON_NEST_AREA_03-1.0.0",
+  "recommendedLevel": 160,
+  "requires": {
+    "afterAreaClear": "COCOON_NEST_AREA_02"
+  },
+  "entryFrom": "cocoon_nest_area_03_stop_03",
+  "tileId": "cocoon_nest_area_03_request",
+  "tile": {
+    "label": "孵化の溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "cocoon_nest_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "cocoon_nest_area_03_request_cache",
+  "treasureTile": {
+    "label": "孵化の溜まり",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "cocoon_nest_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "孵化の溜まりの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "孵化の溜まりを回収した。"
+  },
+  "rewardXp": 960,
+  "brief": "孵化の溜まりを回収する。",
+  "objectiveText": "孵化の溜まりの裏手で孵化の溜まりを回収する。",
+  "completionText": "孵化の溜まりを回収した。"
+}

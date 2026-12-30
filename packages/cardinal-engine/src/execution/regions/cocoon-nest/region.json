@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_COCOON_NEST",
+  "label": "繭の巣窟",
+  "depth": 7,
+  "definitionVersion": "NB-REGION-COCOON_NEST-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DEVOURING_SWAMP"
+  },
+  "clearAreaId": "COCOON_NEST_AREA_07",
+  "levelBand": {
+    "entryLevel": 157,
+    "levelCap": 162
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "COCOON_NEST_AREA_01",
+      "label": "巣窟の入り口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 157,
+      "targetLevel": 158,
+      "xpBudget": 15700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_02",
+      "label": "繭の並ぶ回廊",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "COCOON_NEST_AREA_01",
+      "entryLevel": 158,
+      "targetLevel": 159,
+      "xpBudget": 15800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_03",
+      "label": "孵化の溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "COCOON_NEST_AREA_02",
+      "entryLevel": 159,
+      "targetLevel": 160,
+      "xpBudget": 15900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_04",
+      "label": "繭の開く間",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "COCOON_NEST_AREA_03",
+      "entryLevel": 160,
+      "targetLevel": 161,
+      "xpBudget": 16000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_05",
+      "label": "殻で塞がれた通路",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "COCOON_NEST_AREA_04",
+      "entryLevel": 161,
+      "targetLevel": 162,
+      "xpBudget": 16100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_06",
+      "label": "巣窟裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "COCOON_NEST_AREA_05",
+      "entryLevel": 162,
+      "targetLevel": 162,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "COCOON_NEST_AREA_07",
+      "label": "巣窟の最奥",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "COCOON_NEST_AREA_06",
+      "entryLevel": 162,
+      "targetLevel": 162,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "COCOON_NEST_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "COCOON_NEST_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "COCOON_NEST_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "COCOON_NEST_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "COCOON_NEST_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "COCOON_NEST_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "COCOON_NEST_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "COCOON_NEST_AREA_01",
+        "to": "COCOON_NEST_AREA_02"
+      },
+      {
+        "from": "COCOON_NEST_AREA_02",
+        "to": "COCOON_NEST_AREA_03"
+      },
+      {
+        "from": "COCOON_NEST_AREA_03",
+        "to": "COCOON_NEST_AREA_04"
+      },
+      {
+        "from": "COCOON_NEST_AREA_04",
+        "to": "COCOON_NEST_AREA_05"
+      },
+      {
+        "from": "COCOON_NEST_AREA_05",
+        "to": "COCOON_NEST_AREA_06"
+      },
+      {
+        "from": "COCOON_NEST_AREA_06",
+        "to": "COCOON_NEST_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "巣窟の奥で、名簿の外の母が待っている。"
+}

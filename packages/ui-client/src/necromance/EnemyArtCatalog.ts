@@ -168,9 +168,17 @@ const depthSixBossEncounters: Record<string, string> = {
   NRS_REGISTRAR: 'ENC_RG_DEPTH_6_REGISTRAR',
 };
 
+const depthSevenBossEncounters: Record<string, string> = {
+  NRS_BONE_SEEDBED_LORD: 'ENC_BONE_SEEDBED_AREA_07_BOSS',
+  NRS_PACK_PLAIN_LORD: 'ENC_PACK_PLAIN_AREA_07_BOSS',
+  NRS_DEVOURING_SWAMP_LORD: 'ENC_DEVOURING_SWAMP_AREA_07_BOSS',
+  NRS_COCOON_NEST_LORD: 'ENC_COCOON_NEST_AREA_07_BOSS',
+  NRS_OUTSIDE_MOTHER: 'ENC_CN_DEPTH_7_MOTHER',
+};
+
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
-  const boss = depthSixBossEncounters[speciesId] ?? depthFiveBossEncounters[speciesId];
+  const boss = depthSevenBossEncounters[speciesId] ?? depthSixBossEncounters[speciesId] ?? depthFiveBossEncounters[speciesId];
   if (boss) return registeredBossArt(boss);
   const resolvedSpeciesId = DEPTH4_BOSS_SPECIES_FALLBACKS[speciesId]?.fallbackSpeciesId ?? speciesId;
   const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[resolvedSpeciesId];

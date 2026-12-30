@@ -1,0 +1,444 @@
+{
+  "areaId": "BONE_SEEDBED_AREA_05",
+  "label": "骨で塞がれた裂け目",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-BONE_SEEDBED_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "bone_seedbed_area_05_entry",
+  "exitTileId": "bone_seedbed_area_05_exit",
+  "bossTileId": "bone_seedbed_area_05_boss",
+  "tiles": [
+    {
+      "id": "bone_seedbed_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "bone_seedbed_area_05_stop_04",
+        "bone_seedbed_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_01",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "bone_seedbed_area_05_stop_02",
+        "bone_seedbed_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_02",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "bone_seedbed_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_03",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_04",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "bone_seedbed_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_05",
+      "label": "苗床を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "bone_seedbed_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BS05_WISP",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_06",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "bone_seedbed_area_05_stop_07",
+        "bone_seedbed_area_05_stop_08",
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_07",
+      "label": "苗床を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "bone_seedbed_area_05_stop_11",
+        "bone_seedbed_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BS05_WOLF",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_08",
+      "label": "苗床を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "bone_seedbed_area_05_stop_11",
+        "bone_seedbed_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BS05_SKELETON",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_09",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_10",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_11",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "bone_seedbed_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      },
+      "grantsClue": "DG05_ORDER"
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_12",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "bone_seedbed_area_05_boss",
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      },
+      "grantsClue": "DG05_ROSTER"
+    },
+    {
+      "id": "bone_seedbed_area_05_stop_13",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_boss",
+      "label": "裂け目を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "bone_seedbed_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BONE_SEEDBED_AREA_05_BOSS",
+        "label": "骨の隙間から、名のない芽が伸びている。"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "bone_seedbed_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_BS05_WISP",
+      "label": "苗床を守る怨霊",
+      "level": 145,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BS05_WOLF",
+      "label": "苗床を守る怨霊",
+      "level": 145,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BS05_SKELETON",
+      "label": "苗床を守る骸骨",
+      "level": 145,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BONE_SEEDBED_AREA_05_BOSS",
+      "label": "裂け目を塞ぐ甲殻",
+      "level": 146,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "芽吹きの一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_BONE_SEEDBED_AREA_05_BOSS",
+    "name": "裂け目を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "芽吹きの一撃"
+    }
+  },
+  "texts": {
+    "description": "骨で塞がれた裂け目に、苗床の気配が満ちている。",
+    "bossCleared": "裂け目を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "bone_seedbed_area_05_stop_01": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_02": "包みから物資を回収した。",
+      "bone_seedbed_area_05_stop_03": "物陰で傷を手当てした。",
+      "bone_seedbed_area_05_stop_04": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_06": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_09": "包みから物資を回収した。",
+      "bone_seedbed_area_05_stop_10": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_11": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_12": "骨の隙間から、名のない芽が伸びている。",
+      "bone_seedbed_area_05_stop_13": "骨の隙間から、名のない芽が伸びている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_BONE_SEEDBED_AREA_05",
+    "rewards": {
+      "ENC_BS05_WISP": {
+        "kind": "ROUTE",
+        "first": 1318,
+        "repeat": 1318
+      },
+      "ENC_BS05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1318,
+        "repeat": 1318
+      },
+      "ENC_BS05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1318,
+        "repeat": 1318
+      },
+      "ENC_BONE_SEEDBED_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 2638,
+        "repeat": 1318
+      }
+    },
+    "runs": [
+      [
+        "ENC_BS05_WISP"
+      ],
+      [
+        "ENC_BS05_WISP",
+        "ENC_BS05_WOLF"
+      ],
+      [
+        "ENC_BS05_WISP",
+        "ENC_BS05_SKELETON"
+      ],
+      [
+        "ENC_BS05_WISP",
+        "ENC_BS05_WOLF"
+      ],
+      [
+        "ENC_BS05_WISP",
+        "ENC_BS05_SKELETON",
+        "ENC_BONE_SEEDBED_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "BS05_ORDER": "苗床の跡",
+    "BS05_ROSTER": "苗床の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "bone_seedbed_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "bone_seedbed_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

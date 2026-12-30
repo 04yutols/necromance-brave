@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DS05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "骨の堤",
+  "areaId": "DEVOURING_SWAMP_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_05-1.0.0",
+  "recommendedLevel": 157,
+  "requires": {
+    "afterAreaClear": "DEVOURING_SWAMP_AREA_04"
+  },
+  "entryFrom": "devouring_swamp_area_05_stop_03",
+  "tileId": "devouring_swamp_area_05_request",
+  "tile": {
+    "label": "骨の堤の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "devouring_swamp_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "devouring_swamp_area_05_request_cache",
+  "treasureTile": {
+    "label": "骨の堤",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "devouring_swamp_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "骨の堤の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "骨の堤を回収した。"
+  },
+  "rewardXp": 942,
+  "brief": "骨の堤を回収する。",
+  "objectiveText": "骨の堤の裏手で骨の堤を回収する。",
+  "completionText": "骨の堤を回収した。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BS01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "芽吹いた骸",
+  "areaId": "BONE_SEEDBED_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-BONE_SEEDBED_AREA_01-1.0.0",
+  "recommendedLevel": 142,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "bone_seedbed_area_01_stop_03",
+  "tileId": "bone_seedbed_area_01_request",
+  "tile": {
+    "label": "苗床の縁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "bone_seedbed_area_01_request_cache",
+  "treasureTile": {
+    "label": "芽吹いた骸",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "苗床の縁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "芽吹いた骸を回収した。"
+  },
+  "rewardXp": 852,
+  "brief": "芽吹いた骸を回収する。",
+  "objectiveText": "苗床の縁の裏手で芽吹いた骸を回収する。",
+  "completionText": "芽吹いた骸を回収した。"
+}

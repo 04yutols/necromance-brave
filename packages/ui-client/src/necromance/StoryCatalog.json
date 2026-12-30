@@ -149,8 +149,8 @@
       "魔王": null
     }
   },
-  "latest": "1838c3a5fd00471242aaa8ce7be610cece6084bfb849912d5cbec7d2b09d6cce",
-  "rules": "NB-SUPPLY-CONTACT-1.102.0",
+  "latest": "41ea0bf875ec79a235090f4ec986eddea3fafb9da6a72b062ffbb353e47759ff",
+  "rules": "NB-SUPPLY-CONTACT-1.115.0",
   "scenes": [
     {
       "area": "COLLAPSED_ROAD",
