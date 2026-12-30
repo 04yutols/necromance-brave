@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
       },
-      "grantsClue": "DG04_BALLISTA_MARK"
+      "grantsClue": "BS04_BALLISTA_MARK"
     },
     {
       "id": "bone_seedbed_area_04_stop_06",
@@ -165,7 +165,7 @@
       "next": [
         "bone_seedbed_area_04_stop_14"
       ],
-      "grantsClue": "DG04_CATAPULT_PLATE",
+      "grantsClue": "BS04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
@@ -250,7 +250,7 @@
         "bone_seedbed_area_04_boss",
         "bone_seedbed_area_04_exit"
       ],
-      "grantsClue": "DG04_SAPPER_TAG",
+      "grantsClue": "BS04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"

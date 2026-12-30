@@ -239,7 +239,7 @@
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
       },
-      "grantsClue": "RG06_ROLL"
+      "grantsClue": "CN06_ROLL"
     },
     {
       "id": "cocoon_nest_area_06_stop_14",
@@ -256,7 +256,7 @@
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
       },
-      "grantsClue": "RG06_HINGE"
+      "grantsClue": "CN06_HINGE"
     },
     {
       "id": "cocoon_nest_area_06_boss",

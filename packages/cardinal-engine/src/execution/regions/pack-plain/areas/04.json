@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
       },
-      "grantsClue": "LC04_BALLISTA_MARK"
+      "grantsClue": "PP04_BALLISTA_MARK"
     },
     {
       "id": "pack_plain_area_04_stop_06",
@@ -165,7 +165,7 @@
       "next": [
         "pack_plain_area_04_stop_14"
       ],
-      "grantsClue": "LC04_CATAPULT_PLATE",
+      "grantsClue": "PP04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"
@@ -250,7 +250,7 @@
         "pack_plain_area_04_boss",
         "pack_plain_area_04_exit"
       ],
-      "grantsClue": "LC04_SAPPER_TAG",
+      "grantsClue": "PP04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "名のない足跡が、原を横切って続いている。"

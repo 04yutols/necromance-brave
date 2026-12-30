@@ -103,7 +103,7 @@
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
       },
-      "grantsClue": "RG07_INSCRIPTION"
+      "grantsClue": "CN07_INSCRIPTION"
     },
     {
       "id": "cocoon_nest_area_07_stop_06",
@@ -154,7 +154,7 @@
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
       },
-      "grantsClue": "RG07_BANNER"
+      "grantsClue": "CN07_BANNER"
     },
     {
       "id": "cocoon_nest_area_07_stop_09",

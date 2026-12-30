@@ -239,7 +239,7 @@
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
       },
-      "grantsClue": "RA06_ROLL"
+      "grantsClue": "DS06_ROLL"
     },
     {
       "id": "devouring_swamp_area_06_stop_14",
@@ -256,7 +256,7 @@
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
       },
-      "grantsClue": "RA06_HINGE"
+      "grantsClue": "DS06_HINGE"
     },
     {
       "id": "devouring_swamp_area_06_boss",

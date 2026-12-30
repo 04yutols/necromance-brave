@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { NECROMANCE_LATEST_EXECUTION_VERSION as latest, nextRegionUpgradeVersion, SeededPRNG } from '@necromance/cardinal-engine';
 import { applyNecromanceCommand, createNecromanceGame, decodeNecromanceSave, MemoryNecromanceAdapter,
   NecromanceSaveStore, projectNecromanceResults, type NecromanceSave, type Operation } from '../index.js';
-import { rebuildOpeningProgress, advanceOpeningProgress } from '../narrative/NecromanceOpeningRuntime.js';
+import {
+  rebuildOpeningProgress,
+  advanceOpeningProgress,
+  getNecromanceOpeningBoard,
+  getDefinitionRegionAreaStatus,
+} from '../narrative/NecromanceOpeningRuntime.js';
 
 const initial = { worldId: 'CHECKPOINT_TEST', seed: 42, rulesetVersion: latest };
 const depart = { kind: 'OPENING_MOVE', destinationId: 'D1_ENTRY' } as const;
@@ -181,4 +186,142 @@ test('late upgrade, projection and storage failures leave every byte intact acro
     assert.deepEqual(await reader.load(), before);
     assert.deepEqual(reader.worldSessionStops().filter(stop => stop !== 'HIDDEN'), []);
   }
+});
+
+test('legacy depth-7 clue IDs in events and folded openingProgress normalize for labels, unlock, and stay area-scoped', () => {
+  // 1. Event-log path (unfolded save with legacy DG02_* clue IDs in BONE_SEEDBED_AREA_02)
+  const fromEvents = createNecromanceGame(initial);
+  delete fromEvents.openingProgress;
+  fromEvents.events.outbox.push(
+    {
+      seq: 1,
+      eventId: 'EV_1',
+      causeCommandId: 'C_1',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: { areaId: 'BONE_SEEDBED_AREA_02', tileId: 'bone_seedbed_area_02_entry' },
+    },
+    {
+      seq: 2,
+      eventId: 'EV_2',
+      causeCommandId: 'C_2',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: {
+        areaId: 'BONE_SEEDBED_AREA_02',
+        tileId: 'bone_seedbed_area_02_stop_05',
+        clueId: 'DG02_RATION_LEDGER',
+        discoveredClue: true,
+      },
+    },
+    {
+      seq: 3,
+      eventId: 'EV_3',
+      causeCommandId: 'C_3',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: { areaId: 'BONE_SEEDBED_AREA_02', tileId: 'bone_seedbed_area_02_stop_12' },
+    },
+    {
+      seq: 4,
+      eventId: 'EV_4',
+      causeCommandId: 'C_4',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_CLUE_FOUND',
+      payload: {
+        areaId: 'BONE_SEEDBED_AREA_02',
+        tileId: 'bone_seedbed_area_02_stop_12',
+        clueId: 'DG02_STOREROOM_SEAL',
+      },
+    },
+  );
+
+  const eventBoard = getNecromanceOpeningBoard(fromEvents);
+  assert.ok(eventBoard);
+  assert.deepEqual(eventBoard.clues, ['苗床の跡', '苗床の奥']);
+  assert.equal(eventBoard.clue, '苗床の奥');
+  assert.equal(eventBoard.unlocked, true);
+  assert.equal(eventBoard.allClues, true);
+  assert.equal(eventBoard.tiles.find(t => t.id === 'bone_seedbed_area_02_stop_05')?.clueKnown, true);
+  assert.equal(eventBoard.tiles.find(t => t.id === 'bone_seedbed_area_02_stop_12')?.clueKnown, true);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_BONE_SEEDBED', 'BONE_SEEDBED_AREA_02').cluesCount, 2);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_DIRECT_DOMAIN_GATE', 'DIRECT_DOMAIN_GATE_AREA_02').cluesCount, 0);
+
+  // 2. Folded checkpoint path (openingProgress.board with legacy DG01_* clue ID in BONE_SEEDBED_AREA_01)
+  const folded = createNecromanceGame(initial);
+  const arrivalEvent = {
+    seq: 10,
+    eventId: 'EV_10',
+    causeCommandId: 'C_10',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'BONE_SEEDBED_AREA_01',
+      tileId: 'bone_seedbed_area_01_stop_05',
+      clueId: 'DG01_BANNER_ORDER',
+      discoveredClue: true,
+    },
+  };
+  folded.openingProgress!.board.activeArea = 'BONE_SEEDBED_AREA_01';
+  (folded.openingProgress!.board.definitionAreas as Record<string, unknown>).BONE_SEEDBED_AREA_01 = {
+    sortie: 1,
+    boardVersion: 'NB-AREA-BOARD-BS01-1.0.0',
+    path: ['bone_seedbed_area_01_entry', 'bone_seedbed_area_01_stop_05'],
+    visited: { setValues: ['bone_seedbed_area_01_entry', 'bone_seedbed_area_01_stop_05'] },
+    arrival: arrivalEvent,
+    cleared: false,
+    returnedAfterClear: false,
+    clearedResultId: undefined,
+    clues: { setValues: ['DG01_BANNER_ORDER'] },
+    keys: { setValues: [] },
+    lastClueEvent: arrivalEvent,
+    lastKeyEvent: undefined,
+  };
+
+  const foldedBoardBefore = getNecromanceOpeningBoard(folded);
+  assert.ok(foldedBoardBefore);
+  assert.deepEqual(foldedBoardBefore.clues, ['苗床の跡']);
+  assert.equal(foldedBoardBefore.clue, '苗床の跡');
+  assert.equal(foldedBoardBefore.unlocked, false);
+  assert.equal(foldedBoardBefore.tiles.find(t => t.id === 'bone_seedbed_area_01_stop_05')?.clueKnown, true);
+  assert.equal(foldedBoardBefore.tiles.find(t => t.id === 'bone_seedbed_area_01_stop_11')?.clueKnown, false);
+  assert.equal(getDefinitionRegionAreaStatus(folded, 'NR_DIRECT_DOMAIN_GATE', 'DIRECT_DOMAIN_GATE_AREA_01').cluesCount, 0);
+
+  // Re-observing the same clue under the new ID does not double-count or falsely unlock.
+  advanceOpeningProgress(folded, {
+    seq: 11,
+    eventId: 'EV_11',
+    causeCommandId: 'C_11',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_CLUE_FOUND',
+    payload: {
+      areaId: 'BONE_SEEDBED_AREA_01',
+      tileId: 'bone_seedbed_area_01_stop_05',
+      clueId: 'BS01_BANNER_ORDER',
+    },
+  });
+  assert.equal(getDefinitionRegionAreaStatus(folded, 'NR_BONE_SEEDBED', 'BONE_SEEDBED_AREA_01').cluesCount, 1);
+  assert.equal(getNecromanceOpeningBoard(folded)?.unlocked, false);
+
+  // Finding the second clue unlocks the area with both normalized labels.
+  advanceOpeningProgress(folded, {
+    seq: 12,
+    eventId: 'EV_12',
+    causeCommandId: 'C_12',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'BONE_SEEDBED_AREA_01',
+      tileId: 'bone_seedbed_area_01_stop_11',
+      clueId: 'BS01_GATE_SIGIL',
+      discoveredClue: true,
+    },
+  });
+  const foldedBoardAfter = getNecromanceOpeningBoard(folded);
+  assert.ok(foldedBoardAfter);
+  assert.deepEqual(foldedBoardAfter.clues, ['苗床の跡', '苗床の奥']);
+  assert.equal(foldedBoardAfter.clue, '苗床の奥');
+  assert.equal(foldedBoardAfter.unlocked, true);
+  assert.equal(getDefinitionRegionAreaStatus(folded, 'NR_BONE_SEEDBED', 'BONE_SEEDBED_AREA_01').cluesCount, 2);
+  assert.equal(getDefinitionRegionAreaStatus(folded, 'NR_DIRECT_DOMAIN_GATE', 'DIRECT_DOMAIN_GATE_AREA_01').cluesCount, 0);
 });

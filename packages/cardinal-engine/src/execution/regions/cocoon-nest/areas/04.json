@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
       },
-      "grantsClue": "RG04_BALLISTA_MARK"
+      "grantsClue": "CN04_BALLISTA_MARK"
     },
     {
       "id": "cocoon_nest_area_04_stop_06",
@@ -165,7 +165,7 @@
       "next": [
         "cocoon_nest_area_04_stop_14"
       ],
-      "grantsClue": "RG04_CATAPULT_PLATE",
+      "grantsClue": "CN04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
@@ -250,7 +250,7 @@
         "cocoon_nest_area_04_boss",
         "cocoon_nest_area_04_exit"
       ],
-      "grantsClue": "RG04_SAPPER_TAG",
+      "grantsClue": "CN04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"

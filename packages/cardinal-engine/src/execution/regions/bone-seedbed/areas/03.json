@@ -97,7 +97,7 @@
         "bone_seedbed_area_03_stop_06",
         "bone_seedbed_area_03_stop_09"
       ],
-      "grantsClue": "DG03_DRILL_BOARD",
+      "grantsClue": "BS03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"
@@ -199,7 +199,7 @@
         "bone_seedbed_area_03_boss",
         "bone_seedbed_area_03_exit"
       ],
-      "grantsClue": "DG03_FORMATION_MARKER",
+      "grantsClue": "BS03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "骨の隙間から、名のない芽が伸びている。"

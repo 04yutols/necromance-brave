@@ -97,7 +97,7 @@
         "cocoon_nest_area_02_stop_06",
         "cocoon_nest_area_02_stop_10"
       ],
-      "grantsClue": "RG02_RATION_LEDGER",
+      "grantsClue": "CN02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
@@ -221,7 +221,7 @@
         "cocoon_nest_area_02_boss",
         "cocoon_nest_area_02_exit"
       ],
-      "grantsClue": "RG02_STOREROOM_SEAL",
+      "grantsClue": "CN02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"

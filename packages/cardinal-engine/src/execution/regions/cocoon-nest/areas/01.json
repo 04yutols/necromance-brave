@@ -97,7 +97,7 @@
         "cocoon_nest_area_01_stop_06",
         "cocoon_nest_area_01_stop_09"
       ],
-      "grantsClue": "RG01_BANNER_ORDER",
+      "grantsClue": "CN01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"
@@ -196,7 +196,7 @@
         "cocoon_nest_area_01_boss",
         "cocoon_nest_area_01_exit"
       ],
-      "grantsClue": "RG01_GATE_SIGIL",
+      "grantsClue": "CN01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "繭の中で、何かが生まれようとしている。"

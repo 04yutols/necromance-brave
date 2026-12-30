@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
       },
-      "grantsClue": "RA04_BALLISTA_MARK"
+      "grantsClue": "DS04_BALLISTA_MARK"
     },
     {
       "id": "devouring_swamp_area_04_stop_06",
@@ -165,7 +165,7 @@
       "next": [
         "devouring_swamp_area_04_stop_14"
       ],
-      "grantsClue": "RA04_CATAPULT_PLATE",
+      "grantsClue": "DS04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
@@ -250,7 +250,7 @@
         "devouring_swamp_area_04_boss",
         "devouring_swamp_area_04_exit"
       ],
-      "grantsClue": "RA04_SAPPER_TAG",
+      "grantsClue": "DS04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "沼の水面で、顎と顎が噛み合っている。"
