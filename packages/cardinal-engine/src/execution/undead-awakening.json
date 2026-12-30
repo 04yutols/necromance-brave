@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "awakeningRule": {
+    "points": 8,
+    "normal": 1,
+    "firstBoss": 3,
+    "previousBands": 1,
+    "lowHpBps": 5000
+  },
+  "effectTemplates": {
+    "fixedDamageBps": 1500,
+    "guardAmountBps": 2000,
+    "selfHealMaxHpBps": 800,
+    "selfSpGain": 4
+  },
+  "speciesProfiles": [
+    {
+      "speciesId": "NRS_WOLF",
+      "abilityId": "NRA_PURSUIT",
+      "name": "狩りの本能",
+      "effect": "fixedDamageBps",
+      "value": 800,
+      "condition": "NO_OMEN",
+      "limit": 0
+    },
+    {
+      "speciesId": "NRS_SKELETON",
+      "abilityId": "NRA_BONE_STRIKE",
+      "name": "折れない刃",
+      "effect": "fixedDamageBps",
+      "value": 1200,
+      "condition": "GUARDED",
+      "limit": 0
+    },
+    {
+      "speciesId": "NRS_ARMOR",
+      "abilityId": "NRA_AEGIS",
+      "name": "不屈の鎧",
+      "effect": "guardAmountBps",
+      "value": 1000,
+      "condition": "DIRECT",
+      "limit": 0
+    },
+    {
+      "speciesId": "NRS_SHELL",
+      "abilityId": "NRA_CARAPACE",
+      "name": "瀕死の庇護",
+      "effect": "guardAmountBps",
+      "value": 1500,
+      "condition": "LOW",
+      "limit": 1
+    },
+    {
+      "speciesId": "NRS_SLIME",
+      "abilityId": "NRA_ADHERE",
+      "name": "再凝集",
+      "effect": "selfHealMaxHpBps",
+      "value": 800,
+      "condition": "SELF_LOW",
+      "limit": 1
+    },
+    {
+      "speciesId": "NRS_WISP",
+      "abilityId": "NRA_DISRUPT",
+      "name": "残響の魔力",
+      "effect": "selfSpGain",
+      "value": 4,
+      "condition": "SUCCESS",
+      "limit": 2
+    }
+  ],
+  "bossProfiles": [
+    {
+      "speciesId": "NRS_BOTTOM_JUDGE",
+      "abilityId": "NRA_CARAPACE",
+      "name": "裁きの守り",
+      "effect": "guardAmountBps",
+      "value": 1500,
+      "condition": "LOW",
+      "limit": 1,
+      "encounter": "ENC_BC_DEPTH_2_JUDGE"
+    },
+    {
+      "speciesId": "NRS_SUCCESSOR",
+      "abilityId": "NRA_CARAPACE",
+      "name": "継承の守り",
+      "effect": "guardAmountBps",
+      "value": 1500,
+      "condition": "LOW",
+      "limit": 1,
+      "encounter": "ENC_DA_DEPTH_3_SUCCESSOR"
+    },
+    {
+      "speciesId": "NRS_ASH_PILGRIM",
+      "abilityId": "NRA_CARAPACE",
+      "name": "残り火の守り",
+      "effect": "guardAmountBps",
+      "value": 2000,
+      "condition": "HERO_LOW",
+      "limit": 1,
+      "encounter": "ENC_NG_DEPTH_4_ASH_PILGRIM"
+    },
+    {
+      "speciesId": "NRS_GATEKEEPER",
+      "abilityId": "NRA_CARAPACE",
+      "name": "門を閉じる者",
+      "effect": "guardAmountBps",
+      "value": 2000,
+      "condition": "DIRECT",
+      "limit": 1,
+      "encounter": "ENC_WB_DEPTH_5_GATEKEEPER"
+    },
+    {
+      "speciesId": "NRS_REGISTRAR",
+      "abilityId": "NRA_CARAPACE",
+      "name": "名簿の外の護り",
+      "effect": "guardAmountBps",
+      "value": 2000,
+      "condition": "LOW",
+      "limit": 1,
+      "encounter": "ENC_RG_DEPTH_6_REGISTRAR"
+    }
+  ]
+}

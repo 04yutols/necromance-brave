@@ -1457,6 +1457,15 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
         notice = gate === 3 ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
           : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
       }
+      if (operation.kind === 'AWAKEN') {
+        const effect = newEvents.find(e=>e.kind==='UNDEAD_AWAKENED');
+        notice = save.actors.undeadById[operation.individualId].name + '　' + String(effect?.payload.name ?? '') + 'を覚醒しました。';
+        reconstructedRoster = true;
+      }
+      if (operation.kind === 'CATCH_UP') {
+        notice = 'Lv.' + save.actors.undeadById[operation.individualId].growth.level + ' に育ちました。';
+        reconstructedRoster = true;
+      }
       if (operation.kind === 'JOB_CHANGE') notice = necromanceJobs[operation.jobId].label + 'に転職しました。';
       resumed = false;
       committed = true;
@@ -1506,6 +1515,18 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
     render(true);
     if (showReturnResults) root.querySelector<HTMLElement>('.nb-stage-title')?.focus();
     if (reconstructedRoster) focusRosterDetail();
+    if (committed && operation?.kind === 'AWAKEN') root.querySelector('.nu-awake')?.classList.add('nu-flash');
+    if (committed && battleActive() && save) {
+      const event = save.events.outbox.slice(-30).reverse().find(e => e.kind === 'UNDEAD_EFFECT' && e.causeCommandId === save!.receipts.commands.at(-1)?.commandId);
+      const host = root.querySelector('.nc-battle-art');
+      if (host && event) {
+        const badge = document.createElement('small');
+        badge.className = 'nu-battle';
+        badge.textContent = String(event.payload.name) + ' +' + event.payload.amount;
+        host.append(badge);
+        setTimeout(()=>badge.remove(),1250);
+      }
+    }
     if (closedStory) {
       const selector = tab === 'quests' ? '[data-run="open-story"]' : '[data-run="local-story"]';
       if (storyReturn?.tab === tab) restoreStage(storyReturn.position, selector);
@@ -2738,6 +2759,13 @@ root.addEventListener('click', event => {
     values.skillView = target.dataset.skillView;
     notice = '';
     render(true);
+    return;
+  }
+  if (tab === 'roster' && target.dataset.undeadFilter) {
+    values.undeadFilter = target.dataset.undeadFilter;
+    delete values.rosterId;
+    render(true);
+    root.querySelector<HTMLElement>('[data-undead-filter][aria-pressed="true"]')?.focus({ preventScroll: true });
     return;
   }
   const rosterId = target.dataset.rosterInspect ?? target.dataset.rosterSlot;

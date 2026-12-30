@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.100.0",
+  "latest": "NB-SUPPLY-CONTACT-1.102.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4921,6 +4921,42 @@
           }
         }
       }
+    },
+    {
+      "regionId": "NR_ROSTER_GRAVEYARD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.68.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.101.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.105.0",
+        "equipment": "NB-EQUIPMENT-1.94.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.100.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.104.0",
+        "equipment": "NB-EQUIPMENT-1.93.0"
+      },
+      "undeadGrowth": {
+        "capacity": 30,
+        "gap": 10,
+        "unlock": "ENC_RG_DEPTH_6_REGISTRAR"
+      }
+    },
+    {
+      "regionId": "NR_ROSTER_GRAVEYARD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.69.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.102.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.106.0",
+        "equipment": "NB-EQUIPMENT-1.95.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.101.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.105.0",
+        "equipment": "NB-EQUIPMENT-1.94.0"
+      },
+      "undeadAwakening": true
     }
   ]
 }

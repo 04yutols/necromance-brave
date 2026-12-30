@@ -1,3 +1,4 @@
+import undeadAwakeningRules from './undead-awakening.json' with { type: 'json' };
 import { depthGrowthForVersion } from './regions/editions.js';
 import { demonFormJobSkillsForVersion, hasNecromanceDemonFormInterrupt, hasNecromanceOpeningPreparation, latestRegionEditionVersion, regionEditionBaseVersion, regionEditionForVersion, regionEditions } from './regions/editions.js';
 import { necromanceSkillLearnSchedule, necromanceSkillRefreshRules, necromanceUndeadTacticsRules } from './NecromanceCombatRules.js';
@@ -142,6 +143,7 @@ for (const edition of regionEditions) {
     const inherited = editionCapabilities[parent] ?? publishedRegionExecutionRegistry[base];
     editionCapabilities[version] = [
       ...inherited,
+      ...(edition.undeadAwakening ? ['UNDEAD_AWAKENING'] : []),
       ...(edition.funeralProcession ? ['FUNERAL_PROCESSION'] : []),
       ...(edition.heroSkillsLv17To20 ? ['HERO_SKILLS_LV17_20'] : []),
       ...(edition.openingPreparation ? ['OPENING_PREPARATION'] : []),
@@ -335,6 +337,8 @@ export class NecromanceExecutionRules {
         rulesDigest: sha256(canonicalJson({
           version,
           parentRulesDigest: parent.rulesDigest,
+          ...(edition.edition.undeadAwakening ? { undeadAwakeningRules } : {}),
+          ...(edition.edition.undeadGrowth ? { undeadGrowth: edition.edition.undeadGrowth } : {}),
           ...(edition.edition.depthGrowth ? { depthGrowth: edition.edition.depthGrowth, ...(edition.edition.depthGrowth.depth === 2 ? { depthTwo: Foundation.depthTwo(), depthTwoPressure } : {}), ...(edition.edition.depthGrowth.depth === 3 ? { depthThree: Foundation.depthThree(), depthThreePressure } : {}), ...(edition.edition.depthGrowth.depth === 4 ? { depthFour: Foundation.depthFour(), depthFourPressure } : {}), ...(edition.edition.depthGrowth.depth === 5 ? { depthFive: Foundation.depthFive(), depthFivePressure } : {}), ...(edition.edition.depthGrowth.depth === 6 ? { depthSix: Foundation.depthSix(), depthSixPressure } : {}) } : {}),
           ...(edition.edition.firstEncounter ? { firstEncounter: edition.edition.firstEncounter } : {}),
           ...(edition.edition.openingIntroPrologue ? { openingIntroPrologue: edition.edition.openingIntroPrologue } : {}),
@@ -508,3 +512,12 @@ export class NecromanceExecutionRules {
   static damage(power: number, defense: number, roll: number) { return Math.max(1, Math.floor(power * roll / 10000) - Math.floor(defense / executionTuning.defenseDivisor)); }
   static catchUpLevel(depth: number) { return Math.min(Foundation.levelCap(depth), Math.max(1, depth * executionTuning.catchUpLevelsPerDepth)); }
 }
+
+export function undeadGrowthRules(version: string) {
+  for (let entry = regionEditionForVersion(version); entry; entry = regionEditionForVersion(entry.parent)) {
+    if (entry.edition.undeadGrowth) return entry.edition.undeadGrowth;
+  }
+}
+export const undeadCapacity = (version: string) => undeadGrowthRules(version)?.capacity ?? 12;
+export { undeadAwakeningRules };
+export const hasUndeadAwakening = (version: string) => executionHasCapability(version, 'UNDEAD_AWAKENING');

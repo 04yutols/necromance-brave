@@ -1,3 +1,7 @@
+import { hasUndeadAwakening } from '@necromance/cardinal-engine';
+import { awakeningCost, awakeningOffer, undeadProfile } from '@necromance/core-runtime';
+import { undeadCapacity, undeadGrowthRules } from '@necromance/cardinal-engine';
+import { undeadCatchUpLevel } from '@necromance/core-runtime';
 import {
   necromanceDeploymentLimit,
   necromanceEffectiveLevelCap,
@@ -1296,6 +1300,67 @@ function statDeltaSpan(before: number, after: number): string {
   return `<span class="${cls}">${after}</span>`;
 }
 
+function awakeningPanel(save: NecromanceSave, id: string, button: Button) {
+  const p = undeadProfile(save,id);
+  if (!p) return '';
+  const a = save.progression.awakening;
+  const u = a?.units[id];
+  const offer = awakeningOffer(save,id);
+  const condition: Record<string,string> = {
+    NO_OMEN:'予兆・弱点中を除く', GUARDED:'護りのある敵に対して、弱点中を除く',
+    DIRECT:'予兆なしの直撃を受け止めた時', LOW:'HPが半分以下の味方を護った時',
+    HERO_LOW:'HPが半分以下の主人公を護った時', SELF_LOW:'成功後、自分のHPが半分以下の時', SUCCESS:'妨害に成功した時',
+  };
+  const effects: Record<string,string> = {
+    fixedDamageBps:'ダメージ +' + p.value/100 + '%', guardAmountBps:'護りの吸収量 +' + p.value/100 + '%',
+    selfHealMaxHpBps:'自分の最大HPの' + p.value/100 + '%を回復', selfSpGain:'自分のSP +' + p.value,
+  };
+  const state = !a ? '深度6の登録官を倒し、拠点に帰還すると解放' : u?.awakened ? '覚醒済' :
+    save.actors.undeadById[id].dispersedExpeditionId !== null ? '再構成後に覚醒できます' :
+    !atDepartureHub(save) ? '帰還後に覚醒できます' : offer ? '覚醒可能' : '戦闘で貢献して帰還すると覚醒ptを獲得';
+  const price = offer === 'FREE' ? '初回無料権を使う' : awakeningCost + 'ptを使う';
+  return `<section class="nu-awake" data-awake-state="${u?.awakened ? 'done' : offer ?? 'waiting'}">
+    <div><strong>${esc(p.name)}</strong><small>${a && !u?.awakened ? (u?.points ?? 0) + ' / ' + awakeningCost + ' pt' : '覚醒'}</small></div>
+    <p>${esc(abilityName(p.abilityId))} · ${esc(effects[p.effect])}</p>
+    <small>${esc(condition[p.condition])}${p.limit ? '　1戦' + p.limit + '回' : ''}</small>
+    <p role="status">${state}</p>
+    ${offer ? `<details class="nu-step"><summary>覚醒を確認　${price}</summary>
+      <p>${esc(save.actors.undeadById[id].name)}の「${esc(p.name)}」を解放します。取り消しはできません。</p>
+      ${button('awaken',price + '・覚醒する',{kind:'AWAKEN',individualId:id,payment:offer})}</details>` : ''}
+  </section>`;
+}
+
+function growthControls(save: NecromanceSave, id: string, button: Button) {
+  const u = save.actors.undeadById[id];
+  const ids = save.ownership.deployedIds;
+  const level = undeadCatchUpLevel(save);
+  const stats = actorStats(save, id);
+  const ready = atDepartureHub(save) && save.expedition.location === 'SAFE';
+  const healthy = u.dispersedExpeditionId === null;
+  const slots = Array.from({ length: necromanceDeploymentLimit(save) }, (_, slot) => {
+    const source = ids.indexOf(id);
+    const old = ids[slot];
+    if (source === slot || slot > ids.length || (source !== -1 && !old)) return '';
+    const next = [...ids];
+    if (source !== -1) next[source] = old;
+    next[slot] = id;
+    const label = old ? formatUndeadDisplayName(save, old) + (source === -1 ? 'を控えへ' : 'と入れ替え') : '空き枠へ';
+    return button('place-' + slot, '枠' + (slot + 1) + '　' + label, { kind: 'PREPARE', core: save.progression.core, deployedIds: next });
+  }).join('');
+  const catchUp = healthy && u.growth.level < level ? (() => {
+    const preview = { ...save, actors: { ...save.actors, undeadById: { ...save.actors.undeadById, [id]: { ...u, growth: { level, xp: 0 } } } } };
+    const after = actorStats(preview, id);
+    return `<details class="nu-step"><summary>追いつき育成　Lv.${u.growth.level} → ${level}</summary>
+      <p>最大HP ${stats.maxHp} → ${after.maxHp}　攻撃 ${stats.atk} → ${after.atk}　防御 ${stats.def} → ${after.def}</p>
+      <p>無料・覚醒ptは変化しません。</p>${button('catch-up', 'Lv.' + level + ' に育てる', { kind: 'CATCH_UP', individualId: id })}</details>`;
+  })() : '';
+  return `<div class="nu-controls"><p>攻撃 ${stats.atk}　防御 ${stats.def}　素早さ ${stats.agi}　技量 ${stats.dex}</p>
+    ${ready ? `${button('favorite', u.favorite ? 'お気に入りを解除' : 'お気に入りに登録', { kind: 'FAVORITE', individualId: id, value: !u.favorite })}
+      ${healthy && slots ? '<details class="nu-step"><summary>編成する</summary><p>交換先を選ぶと確定します。</p>' + slots + '</details>' : ''}
+      ${catchUp}` : '<p>育成と入れ替えは拠点で行えます。</p>'}
+    </div>`;
+}
+
 function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: Button, id: string): string {
   const { ownedIds, deployedIds } = save.ownership;
   const unitById = save.actors.undeadById;
@@ -1327,6 +1392,8 @@ function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: B
       <p>安全点で同じ核から体を戻します。費用はかかりません。レベル・経験値・${hasTactics ? '作戦' : '方針'}を引き継ぎます。${deployedIds.includes(id) ? '出撃枠に入っています。' : '再構成すると出撃枠へ加えられます。'}</p>
       ${button('reconstruct', '同じ核から再構成する', { kind: 'RECONSTRUCT', individualId: id })}</section>` : ''}
     <p data-roster-role="${esc(undeadRoleLabel(unit.origin.speciesId))}">役割　${esc(undeadRoleLabel(unit.origin.speciesId))}${undeadRoleDetail(unit.origin.speciesId) ? '：' + esc(undeadRoleDetail(unit.origin.speciesId)) : ''}<br>固有技　${esc(abilityName(NecromanceRules.species(unit.origin.speciesId).abilityId))}</p>
+    ${awakeningPanel(save,id,button)}
+    ${undeadGrowthRules(save.rules.rulesetVersion) ? growthControls(save, id, button) : ''}
     ${hasTactics ? '' : `<label class="nc-roster-field">個体の方針
       ${selectField(field, '個体の方針', Object.entries(policyNames), policy)}</label>
     <small class="nc-roster-policy">現在の方針　${esc(policyNames[unit.policy])}。方針に合う有効な行動がない場合は通常攻撃などを使います。</small>
@@ -1337,7 +1404,7 @@ function renderRosterDetailPanel(save: NecromanceSave, values: Values, button: B
       <p>種と個体育成の基礎　HP ${base.base.maxHp} / 攻撃 ${base.base.atk} / 防御 ${base.base.def}。</p>
       <p>連結後の実効　HP ${base.effective.maxHp} / 攻撃 ${base.effective.atk} / 防御 ${base.effective.def}。連結は基礎へ一度だけ作用します。</p>
       ${equipmentActive(save) ? `<button type="button" data-tab="prep" data-prep-category="link" data-link-member="${esc(id)}">この個体で配分を比べる</button>` : ''}
-      ${button('catch-up', '追いつき育成を確認・確定する', { kind: 'CATCH_UP', individualId: id },
+      ${undeadGrowthRules(save.rules.rulesetVersion) ? '' : button('catch-up', '追いつき育成を確認・確定する', { kind: 'CATCH_UP', individualId: id },
         unit.growth.level >= NecromanceExecutionRules.catchUpLevel(save.progression.highestSafeDepth) ? '追いつき水準に到達済みです。' : undefined)}
     </details>
     <label class="nc-roster-field">比較対象${selectField('compare-' + id, '比較対象', compareOptions, other)}</label>
@@ -1669,15 +1736,34 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
   const inspectedId = values.rosterId && ownedIds.includes(values.rosterId) ? values.rosterId : '';
   const detailHtml = inspectedId ? renderRosterDetailPanel(save, values, button, inspectedId) : '';
 
+  const growth = undeadGrowthRules(save.rules.rulesetVersion);
+  const filter = growth ? values.undeadFilter ?? 'すべて' : 'すべて';
+  const enabled = hasUndeadAwakening(save.rules.rulesetVersion);
+  const awakening = save.progression.awakening;
+  const labels = ['すべて', '出撃中', '攻撃', '護り', '妨害', ...(enabled ? ['覚醒候補','固有種'] : []), 'お気に入り'];
+  const filtered = ownedIds.filter(id => {
+    const unit = unitById[id];
+    const skill = NecromanceRules.species(unit.origin.speciesId).abilityId;
+    const role = ['NRA_AEGIS','NRA_CARAPACE'].includes(skill) ? '護り' : ['NRA_ADHERE','NRA_DISRUPT'].includes(skill) ? '妨害' : '攻撃';
+    if (filter === '覚醒候補') return Boolean(awakeningOffer(save,id));
+    if (filter === '固有種') return 'encounter' in (undeadProfile(save,id) ?? {});
+    return filter === 'すべて' || filter === role || (filter === 'お気に入り' && unit.favorite) || (filter === '出撃中' && deployedIds.includes(id));
+  });
+  const filters = growth && ownedIds.length ? `<div class="nu-filter" aria-label="死霊の絞り込み">${labels.map(label =>
+    `<button type="button" data-undead-filter="${label}" aria-pressed="${filter === label}">${label}</button>`).join('')}</div>` : '';
   const reserveChipsHtml = ownedIds.length
-    ? `<div class="nc-s2-reserve-chips" aria-label="所持死霊の詳細確認">${ownedIds.map(id => {
+    ? `<div class="nc-s2-reserve-chips" aria-label="所持死霊の詳細確認">${filtered.map(id => {
       const unit = unitById[id];
       const dispersed = unit.dispersedExpeditionId !== null;
       const deployed = deployedIds.includes(id);
+      const profile = undeadProfile(save,id);
+      const unitState = awakening?.units[id];
+      const progress = !profile || !awakening ? '' : unitState?.awakened ? '覚醒済' : (unitState?.points ?? 0) + '/' + awakeningCost + ' pt';
       const stateText = dispersed ? '離散中' : deployed ? '出撃中' : '控え';
       return `<button type="button" class="nc-s2-reserve-chip" data-roster-inspect="${esc(id)}" aria-pressed="${inspectedId === id}">
         ${s2UndeadArt(unit.origin.speciesId, dispersed ? 'dispersed' : deployed ? 'deployed' : 'reserve')}
-        <span>${esc(formatUndeadDisplayName(save, id))} <small>Lv.${unit.growth.level} · ${esc(undeadRoleLabel(unit.origin.speciesId))} · ${stateText}</small></span>
+        <span>${unit.favorite ? 'お気に入り · ' : ''}${esc(formatUndeadDisplayName(save, id))} <small>Lv.${unit.growth.level} · ${esc(undeadRoleLabel(unit.origin.speciesId))} · ${stateText}</small></span>
+        ${progress ? `<span class="nu-points" data-ready="${!!awakeningOffer(save,id)}">${progress}<small>${unitState?.awakened ? esc(profile!.name) : awakeningOffer(save,id) ? '覚醒可能' : ''}</small></span>` : ''}
       </button>`;
     }).join('')}</div>`
     : '';
@@ -1701,7 +1787,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
     </div>
     <section class="nc-s2-card nc-s2-reserve-card" data-roster-reserve-summary aria-label="控えの死霊">
       <div class="nc-s2-reserve-head">
-        <strong>控えの死霊</strong>
+        <strong>${growth ? '所持死霊 ' + ownedIds.length + ' / ' + undeadCapacity(save.rules.rulesetVersion) : '控えの死霊'}</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <span class="nc-s2-pill-badge" data-reserve-count="${reserveIds.length}">控え ${reserveIds.length}体</span>
           ${dispersedIds.length ? `<span class="nc-s2-pill-badge is-warn" data-dispersed-count="${dispersedIds.length}">離散中 ${dispersedIds.length}体</span>` : ''}
@@ -1711,6 +1797,9 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
         ? '<p class="nc-s2-empty-note" data-reserve-empty>控えの死霊はいません。探索で魔物を倒すと死霊として迎えられます。</p>'
         : '<p class="nc-s2-empty-note">死霊の枠をタップすると入れ替え画面を開きます。下の個体名から詳細・再構成を確認できます。</p>'}
       ${dispersedIds.length ? '<p class="nc-s2-empty-note" style="color:var(--s2-danger)">離散中の死霊がいます。下の個体を選んで安全点で再構成してください。</p>' : ''}
+      ${enabled && ownedIds.length ? `<p class="nu-note">${!awakening ? '覚醒は深度6突破・帰還で解放' : awakening.free ? '初回無料 1体　' + awakeningCost + 'ptの個体はポイント優先' : '覚醒ptは戦闘で貢献して帰還すると獲得'}</p>` : ''}
+      ${filters}
+      ${ownedIds.length && !filtered.length ? '<p>条件に合う死霊はいません。</p>' : ''}
       ${reserveChipsHtml}
     </section>
     ${detailHtml}

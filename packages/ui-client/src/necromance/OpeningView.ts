@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import { fieldGrowth } from './ResultGrowthPresentation.js';
 import { s2GrowthGauge } from './Stage2UiKit.js';
 import { jobProgressionView } from './JobProgressionView.js';
@@ -1954,7 +1955,7 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   const observation = progress.location.id === 'D1_STREET' ? (save.story?.results.NBO_SURVEY ?
     '瓦礫の先に石畳が続く。脇には殻を引きずった跡と、淡い灯が見える。' :
     '瓦礫が街道を塞いでいる。隙間から向こう側が見える。') : '';
-  const contextHtml=(progress.pendingAcquisitions.length?'<p class="nc-advice">所持 '+save.ownership.ownedIds.length+' / 12体。身体の扱いは一つだけ選べます。選択後に前進・帰還ができます。</p>':'')+
+  const contextHtml=(progress.pendingAcquisitions.length?'<p class="nc-advice">所持 '+save.ownership.ownedIds.length+' / '+undeadCapacity(save.rules.rulesetVersion)+'体。身体の扱いは一つだけ選べます。選択後に前進・帰還ができます。</p>':'')+
     (progress.location.safe?'<p class="nc-advice">ここは安全点です。準備で回復・編成できます。移動や再読込だけでは回復しません。</p>':'');
   return AbyssDescentComponent.render({siteId:progress.location.id,location:progress.location.label,depth:progress.location.depth,safe:progress.location.safe,
     scenery:sceneryBanner(save),observation,
