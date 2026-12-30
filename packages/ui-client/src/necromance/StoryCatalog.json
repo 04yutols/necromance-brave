@@ -98,6 +98,20 @@
     "@area/ROT_FOREST_AREA_05": "47d425392cda6ab8c63d2746b868132f6e2961fbc238b83ccaf56d6b1ffc9a09",
     "@area/ROT_FOREST_AREA_06": "a91fc1b02fd253c9625adf50e785b95ad3a5477f90444c780a3b53c177a76743",
     "@area/ROT_FOREST_AREA_07": "f20f10dc94894ac68e55a6afa9fe3f8d64338341274c1e5bd0eba1b8b00fd44a",
+    "@area/RTR_BANNER_AVENUE": "cf5d3be2a1daa53e03ab4ad285e8c70ff613a9e97d473d25b04e449a9a92d90f",
+    "@area/RTR_MILITARY_ROAD_ENTRANCE": "0fcf86622fcb5b6dffafd484c888050b0a7751c51dcfbd49b770ff430206837a",
+    "@area/RTR_RUSTED_TRAINING_GROUND": "9ae04d55a48ee5b316762c58cc5f1ceb958fc522ed46a21b9832893e7c6e48a1",
+    "@area/RTR_SIEGE_ENGINE_HILL": "28be7c1759ad82bf57ef9f34916c7e6c49eb38ee44d8819fe34bf6550666f11c",
+    "@area/RTR_SUPPLY_DEPOT_RUINS": "5c3c147149e1a69065c4b72e2b36bba7a6eb04abda400a34af2db8b94f6866f9",
+    "@area/RTR_TRIUMPHAL_GATE": "5a9e8b1e32aa3c58b97315d1618829edeeb1dbddc5752a097bda53cfce2a542a",
+    "@area/RTR_TRIUMPHAL_GATE_FORECOURT": "85566a3b32178570f4ab1cd2c11c2e31b989ad10df020871b5c6e400c1e5b012",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_01": "ebb45b4c7202091d8b21bb6cd69790bc9ba8c072f7090150656b2c40765e3635",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_02": "51ce6c62f163ba11907d6cf25b0ddb7c29dd4ca5f8f86809aeef65a4df97317b",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_03": "4149b7ef4c65e54eab2525b34b89cc94821e6f189b621f0dfd9919e5fe895ed9",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_04": "4dbd5ce5304cfe1d277ba4e2a6fb8fdde011092890f7f4781bc12df31a671e75",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_05": "a68f329d5fb3ab9c988782368d3653e932d0da831f0547e4fc292375d0dad474",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_06": "471336ca95f5f5e3e4433559af4400ff5cd100e57851e8ccc214c7bf47cf1b97",
+    "@area/STOPPED_FUNERAL_PROCESSION_AREA_07": "ca29ee97dd25895fbc522c3b7bebc75c7c9afed04340984015172f46bf85522c",
     "@area/TRIAL_CORRIDOR_AREA_01": "6f93fa4a785e2909895585fdf4cc8c9fad6d403d5b3bd338a4e774cdac2ad54b",
     "@area/TRIAL_CORRIDOR_AREA_02": "1217de721779c27133b7edf51e3f050f095bbf90ac60b5f6452a4eb7f69358cc",
     "@area/TRIAL_CORRIDOR_AREA_03": "083f0fa377edc49a78eefc46614e9a902d4d600dc13631563ca2b3af1dd656ba",
@@ -105,6 +119,13 @@
     "@area/TRIAL_CORRIDOR_AREA_05": "aa072f996de83ec778dbb7e3d7cccbd164c5d14deb3c922df6189793a9653cc1",
     "@area/TRIAL_CORRIDOR_AREA_06": "6815d3779322b4521405029f6d13705cabed49abfd340d09d8724695f92cbc93",
     "@area/TRIAL_CORRIDOR_AREA_07": "1d6ceca0cae9a32e4e7924d259f40dcc7b6ec3585dcee7191728c8264c41a814",
+    "@area/UNCOOLING_FOUNDRY_AREA_01": "908320133e0eba747d9f7af4431a789cca096287ade3836d573e850cf7980c30",
+    "@area/UNCOOLING_FOUNDRY_AREA_02": "bf31ed20de7b87005977087b3a800c77701e8db221ff929308c6cf1a4a2dad5c",
+    "@area/UNCOOLING_FOUNDRY_AREA_03": "bf10f28b806adc44d0d60f1b3d45416f91bc3374e85fbb91295367d709eaf2ff",
+    "@area/UNCOOLING_FOUNDRY_AREA_04": "1e01eb21917070e99311970d99b397d01f011ec86f52b4b7124b0b8200df711b",
+    "@area/UNCOOLING_FOUNDRY_AREA_05": "ee97c736d9de4850ec7b7acddd872027d32ea4e9189bc34a42b74f18be3424a5",
+    "@area/UNCOOLING_FOUNDRY_AREA_06": "35143dc88df863334cafce96f1127db25c14d23c1284c818b637389b6274b21c",
+    "@area/UNCOOLING_FOUNDRY_AREA_07": "e49d9980443ab16a2bc2939c5c8a7d9cbaa3d48884c4544c60a07c5c0b63b1cc",
     "@area/WAILING_BASIN_AREA_01": "2aaa05d6cc32ac0540723c75d6101a43402df70416ccfe31203ca8d7a9e0bdb5",
     "@area/WAILING_BASIN_AREA_02": "4f6b37dc47c0972d677ec8808cb14ef1521ada61d9193ae1d305fcd916de4524",
     "@area/WAILING_BASIN_AREA_03": "9e781887d1c0de783d04d1ce7226ae508c7a88e85f1cd1962fd8cde408dc8387",
@@ -149,7 +170,7 @@
       "魔王": null
     }
   },
-  "latest": "41ea0bf875ec79a235090f4ec986eddea3fafb9da6a72b062ffbb353e47759ff",
+  "latest": "8a2d51b9d10b18554f99992eff44dc6fd1c642eabab7bfdcb13970a1d89a03b7",
   "rules": "NB-SUPPLY-CONTACT-1.115.0",
   "scenes": [
     {
@@ -759,6 +780,1444 @@
       "skip": true,
       "template": "dialogue",
       "title": "執行の間"
+    },
+    {
+      "area": "RTR_MILITARY_ROAD_ENTRANCE",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR01_BANNER_ORDER"
+      },
+      "id": "D1_RTR01",
+      "order": 170,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "王都の奥に、折れた軍旗が並ぶ石畳が続いていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「凱旋する軍を迎えるための道だったみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今は誰も迎えに来ないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。あの旗だけが残ってる。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "軍旗の残る道"
+    },
+    {
+      "area": "RTR_MILITARY_ROAD_ENTRANCE",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR01_SIDEPATH_1"
+      },
+      "id": "D1_QRTR01",
+      "order": 171,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "伝令の脇道で、帰還命令の写しが見つかった。日付の欄はやはり空白だった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこを探しても、帰る日だけわからないな。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帰還予定日の空白"
+    },
+    {
+      "area": "RTR_SUPPLY_DEPOT_RUINS",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR02_RATION_LEDGER"
+      },
+      "id": "D1_RTR02",
+      "order": 172,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "配給台帳には、食料の量と兵の人数が残っている。帰還予定日の欄だけが空白だった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帰る日は決めてなかったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「決められなかったのかもしれないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。奥に何かいる。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空白の日付"
+    },
+    {
+      "area": "RTR_SUPPLY_DEPOT_RUINS",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR02_ELITE_HUNT_1"
+      },
+      "id": "D1_QRTR02",
+      "order": 173,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「糧秣庫の大粘体は退けた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「食べる人がいなくても、食料だけはここへ運ばれてたんだな。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "糧秣庫を塞ぐ大粘体"
+    },
+    {
+      "area": "RTR_RUSTED_TRAINING_GROUND",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR03_DRILL_BOARD"
+      },
+      "id": "D1_RTR03",
+      "order": 174,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "日課板には、凱旋式の隊列を繰り返し練習した跡があった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一番後ろの兵まで向きを揃えるって書いてある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「軍はとうにいなくなったのに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの教練長には、まだ終わってないんだろうか。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の号令"
+    },
+    {
+      "area": "RTR_RUSTED_TRAINING_GROUND",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR03_SIDEPATH_1"
+      },
+      "id": "D1_QRTR03",
+      "order": 175,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "回収した木札には、全員で列を揃えるための刻みがあった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「訓練する時は、足音も揃えてたんだろうな。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "号令の残響"
+    },
+    {
+      "area": "RTR_SIEGE_ENGINE_HILL",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_RTR04",
+      "order": 176,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工兵長を退けると、丘の重い歯車が止まり、風の音だけが残った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの作業札には、帰還する軍の援護ってあったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……戻ってくる軍を待ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰も命令を出しに来なかったみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう、待たなくていいのにな。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "撤収の命令"
+    },
+    {
+      "area": "RTR_SIEGE_ENGINE_HILL",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR04_ELITE_HUNT_1"
+      },
+      "id": "D1_QRTR04",
+      "order": 177,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "試射台の守り手が止まり、から回りしていた仕掛けも静かになった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう何も撃たなくていい。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "暴走する試射台"
+    },
+    {
+      "area": "RTR_BANNER_AVENUE",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR05_ROSTER"
+      },
+      "id": "D1_RTR05",
+      "order": 178,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "指図書には、帰る軍が門をくぐる時、先頭の旗を下げるよう記されていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんな揃って戻るための合図だったんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿の兵、最後まで揃わなかったんだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それでも……旗は残ってる。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "旗を下ろす日"
+    },
+    {
+      "area": "RTR_BANNER_AVENUE",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR05_SIDEPATH_1"
+      },
+      "id": "D1_QRTR05",
+      "order": 179,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗の下の埋蔵箱から、携行薬が見つかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが帰れるように取っておいたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……無駄にはしないよ。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "翻らない軍旗の並木"
+    },
+    {
+      "area": "RTR_TRIUMPHAL_GATE_FORECOURT",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR06_HINGE"
+      },
+      "id": "D1_RTR06",
+      "order": 180,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "点呼札に刻まれた名前は、何度も指でなぞったように薄くなっていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「外から返事があれば、門を開ける手順らしい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「返事を待つ側も、ずっとここにいたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「返事がなくても、開けるしかない時はあるだろ。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "門の向こう"
+    },
+    {
+      "area": "RTR_TRIUMPHAL_GATE_FORECOURT",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR06_ELITE_HUNT_1"
+      },
+      "id": "D1_QRTR06",
+      "order": 181,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「門前を塞いでた重殻も退けたな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「余分な遠回りはしなくて済みそうだ。」"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "門前の重殻群"
+    },
+    {
+      "area": "RTR_TRIUMPHAL_GATE",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_RTR07",
+      "order": 182,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "敗軍の凱旋者が膝をつき、重い鎧が石畳に沈んだ。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の銘には、勝っても負けても帰った者すべてに門を開く、とある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……負けたら、帰っちゃ駄目だったわけじゃないのに。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は裂けた軍旗を拾い、門の内側へ置いた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "遠くから響いていた足音が、ふっと止んだ。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……おかえり。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は返事をせず、門の奥へ顔を向けた。残った旗が風の中で一度だけ揺れた。"
+        }
+      ],
+      "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "cut",
+      "title": "帰ってきた軍旗"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF01_BANNER_ORDER"
+      },
+      "id": "D1_UF01",
+      "order": 184,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "凱旋門を越えると、道の脇に煤けた炭俵が積まれていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ暖かいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷札も炉へ続いてる。軍は戻らなかったのに、炭は運び続けられたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何のために、だろうな。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "火を絶やすな"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF01_SIDEPATH_1"
+      },
+      "id": "D1_QUF01",
+      "order": 185,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "煤を払うと、炭を届ける場所と荷数が読めた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「荷を送る人も、受け取る人もいたんだな。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "煤けた送り状"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF02_RATION_LEDGER"
+      },
+      "id": "D1_UF02",
+      "order": 186,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "選別台帳に、金属の色と音で仕分ける方法が書き込まれていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「昔、あの壊れた留め具も直してくれたよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「新品は買えなかったからな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう工夫、どこの工房にもあったんだな。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "使える金属"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF02_ELITE_HUNT_1"
+      },
+      "id": "D1_QUF02",
+      "order": 187,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「排滓口の粘体は倒した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「溜まった滓を逃がす場所だったのか。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "排滓口を塞ぐ粘体"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF03_DRILL_BOARD"
+      },
+      "id": "D1_UF03",
+      "order": 188,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房街の奥で、同じ間隔の鎚音が続いていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「刃を返す時だけ、音が止まる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ずっと同じ仕事をしてるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そろそろ終わればいいのに。もう、受け取るやつもいないだろ。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "止まらない鎚"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF03_SIDEPATH_1"
+      },
+      "id": "D1_QUF03",
+      "order": 189,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "見本には、同じ形の小さな打刻がいくつも並んでいた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「教わる人が何度も真似したのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「最初から上手くできるやつはいないだろ。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "親方の打刻見本"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_UF04",
+      "order": 190,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "炉守を退けると、噴き返していた熱い風が収まった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "ふいごの下に、人の手で何度も直した継ぎ目があった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火が消えないように、いろんな人が手を掛けてきたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火を守ってたことまで、悪かったわけじゃない。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "炉の息"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF04_ELITE_HUNT_1"
+      },
+      "id": "D1_QUF04",
+      "order": 191,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水路の硬殻獣を退けた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「冷ます水にも、通る道が要ったんだな。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "水路に潜む硬殻獣"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF05_ROSTER"
+      },
+      "id": "D1_UF05",
+      "order": 192,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "倉庫の帳面には、武具の寸法や重量が並ぶ。在庫の合計だけが増え続けている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「出来上がっても、誰も取りに来なかったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作る数だけ決まってたんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「受け取る人がいなくなった時、誰が止めてやればよかったんだろう。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渡す相手のいない武具"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF05_SIDEPATH_1"
+      },
+      "id": "D1_QUF05",
+      "order": 193,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "出庫控えには、かつて運ばれた品と数が書かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここから誰かの手に渡ってた時もあったんだ。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "焼け残った出庫控え"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF06_HINGE"
+      },
+      "id": "D1_UF06",
+      "order": 194,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "通風口の脇には、鋳型室へ向かう細い保守路が続いていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに来るまで、ずっと煙が上がってたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火を起こす人も、刃を研ぐ人も、みんな別の仕事をしてたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……最後のところを見ていこう。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "煙の向こう"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF06_ELITE_HUNT_1"
+      },
+      "id": "D1_QUF06",
+      "order": 195,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「煙抜きが通るようになった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「働いてた人たちも、こうして煙を逃がしてたんだな。」"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "煙抜きを占める灰の怨霊"
+    },
+    {
+      "area": "UNCOOLING_FOUNDRY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_UF07",
+      "order": 196,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "最後の鋳型を守る者を退けると、鎚が敷居に落ち、一度だけ硬い音を立てた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "鋳型には魔王軍の銘が刻まれている。注文札には武器の数だけが残り、渡す相手は削られていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何本作るかは決まってても、誰のためかはもうわからなかったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……これで終わりだな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "炉の火だけは、まだ赤く灯っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火まで消さなくていい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。次は誰のために使うか、決められる人が来るといいな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は自分の剣を握り直し、炉を背に歩き出した。"
+        }
+      ],
+      "region": "NR_UNCOOLING_FOUNDRY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "cut",
+      "title": "次の一振り"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP01_GATE_SIGIL"
+      },
+      "id": "D1_FP01",
+      "order": 198,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房の先には、白い布で覆われた棺が並んでいた。足跡は同じ場所に重なっている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「葬列だ。……最後の一人が着くまで待て、って旗に書いてある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう、何日待ってるんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「わからない。ただ、ここから進んでない。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "動かない葬列"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP01_SIDEPATH_1"
+      },
+      "id": "D1_QFP01",
+      "order": 199,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "棺の裏手から、ひとつの名札が見つかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前を残そうとしてたんだな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の名札"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP02_STOREROOM_SEAL"
+      },
+      "id": "D1_FP02",
+      "order": 200,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "丘にはいくつもの棺が並び、数え札は一枚余っていた。空の棺にも名がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ戻ってない誰かの分か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……遺体が戻らなくても、名前を残したかったのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そういうこと、あの村でもあったな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空の棺"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP02_ELITE_HUNT_1"
+      },
+      "id": "D1_QFP02",
+      "order": 201,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「納骨穴の粘体は倒した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここに置くはずだった骨もあったのかもしれない。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "骨を包む粘体"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP03_FORMATION_MARKER"
+      },
+      "id": "D1_FP03",
+      "order": 202,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘の縁は欠けている。音が遅れるたび、同じ余韻が道の向こうから戻ってきた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう三つ目の音を待たなくていいのに。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鐘を止めれば、何か聞こえるかもしれないな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鐘が止む時"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP03_SIDEPATH_1"
+      },
+      "id": "D1_QFP03",
+      "order": 203,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘の欠片には、無数の細い傷がついていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何度も撞いたんだな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鐘の欠片"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_FP04",
+      "order": 204,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "担ぎ手長が退くと、輿がゆっくり地面に置かれた。中には底へ送るはずだった古い武具が眠っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと担いでたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「生きてた時の仕事が残ってるんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今は、下ろせるんだな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "輿を置く"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP04_ELITE_HUNT_1"
+      },
+      "id": "D1_QFP04",
+      "order": 205,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「輿の下にいた番兵は退けた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「通る者の邪魔はしばらくされないな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "参道の番兵"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP05_ROSTER"
+      },
+      "id": "D1_FP05",
+      "order": 206,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗の名簿には、最後の旗に記すはずの名がない。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんなの名前を集めようとしてたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前が分からなくても、送ってやることはできるだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……うん。忘れたわけじゃないもんな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の旗"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP05_SIDEPATH_1"
+      },
+      "id": "D1_QFP05",
+      "order": 207,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "縫いかけの紋の脇には、短い糸が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「作る人が途中で離れたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かのための旗だったんだろうな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "縫い残した紋"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP06_HINGE"
+      },
+      "id": "D1_FP06",
+      "order": 208,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鎖の傷の先で、階段を上るように冷たい風が吹いた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ下がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「王都の納骨路も、葬列も、底へ向かってたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、あっちで何があるのか見てみよう。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "下から吹く風"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP06_ELITE_HUNT_1"
+      },
+      "id": "D1_QFP06",
+      "order": 209,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎖に絡んでた怨霊を退けた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「階段へ向かう道も静かになったな。」"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鎖に絡む怨霊"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D1_FP07",
+      "order": 210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "大葬儀官の動きが止まり、広間に白い布のはためく音が戻った。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "誓文には率いる者は行く先を告げよ、とある。削られたのは死者を軍に戻す命を出した者の名だった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死んでまで軍へ帰る必要はないって、あの人は思ってたのかな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "大葬儀官は、底への階段へ杖の先を向けた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「軍には戻さない。底へ送る。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行っていいってことか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "棺の列が、初めて歩み出した。白い旗が一斉に階段の方を指した。"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "cut",
+      "title": "軍には戻さない"
+    },
+    {
+      "area": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 1,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_FP_DEPTH_1_GATEKEEPER"
+      },
+      "id": "D1_DEPTH_END",
+      "order": 212,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "底への門番を退けると、重い扉の奥から、わずかな灯が見えた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "先に歩き出した葬列の足音が、階段の向こうへ遠ざかっていく。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あいつら、行けたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこへ行くのかもわからないけどな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちも遅れないように行こうか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。魔王に会わずに終わる気はないぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、俺も一緒に行く。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は灯を持ち直した。深い階段へ、二人分の声を抱いて足を踏み出した。"
+        }
+      ],
+      "region": "NR_STOPPED_FUNERAL_PROCESSION",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "cut",
+      "title": "底へ向かう二人"
     },
     {
       "area": "BOTTOMLESS_WELL_TOWN_AREA_01",
@@ -7960,6 +9419,20 @@
     "ROT_FOREST_AREA_05": "89557452875173f8af28fc53e48942b1298dd7ad3fe490f84aa94514b9e3d2b4",
     "ROT_FOREST_AREA_06": "3c1a9b04390ec827671d89da9746f44497eb22de4ec9c6bd2e8a88bfdc998313",
     "ROT_FOREST_AREA_07": "5c76a711523c868063093dfa5ca73ca5ad11feae55fbf89adce4a3311709b18c",
+    "RTR_BANNER_AVENUE": "208d54cb194c946fb8fedd3fdea89ce9ea97b48b61708f41cd808f85c44a00f2",
+    "RTR_MILITARY_ROAD_ENTRANCE": "b107634efc72dc6b321956c708ce541a32faa44ccc281692b34a40a3e3b290b9",
+    "RTR_RUSTED_TRAINING_GROUND": "1886ac4761da227759bad97c23b28a5687b27572e8c77429f2fa47eae479c94f",
+    "RTR_SIEGE_ENGINE_HILL": "8aca95ea82b2be19de072ac66435e2dfdec9378488b7ee1cbd562fe0829c7fb5",
+    "RTR_SUPPLY_DEPOT_RUINS": "e651f3811574e422dcb0aeda7923be39483b1fcd61ee779ec1ec5eecfb2ed43c",
+    "RTR_TRIUMPHAL_GATE": "65b1c25419e284284e959722445cfaac6b6d0d35ca5d4b4c68c8175016c8def8",
+    "RTR_TRIUMPHAL_GATE_FORECOURT": "1c539f1c231f3391cec025cde4f686732177dd31f87e7e474a1624ad645ed7bf",
+    "STOPPED_FUNERAL_PROCESSION_AREA_01": "697a259065c7ecec22182f158a0cf6720146305aee38feb8d0b978f0dfca0bcd",
+    "STOPPED_FUNERAL_PROCESSION_AREA_02": "d2710dccfc3649661dc7228fda1dac44aff99ebb9642e1fb43a09c2a78201bfb",
+    "STOPPED_FUNERAL_PROCESSION_AREA_03": "f8386677c29518fee4dc141b3b1507939671d63aad9c8f62f6b744429420c697",
+    "STOPPED_FUNERAL_PROCESSION_AREA_04": "e8d49a9e23060ab57ea9cc9493733d537dc907cad19633d1e32c08214dafbce3",
+    "STOPPED_FUNERAL_PROCESSION_AREA_05": "2cf74cb84502edb758d2e7a900709dadbb75368745121122fc440a649b9563d5",
+    "STOPPED_FUNERAL_PROCESSION_AREA_06": "737435290e7f44b509abbf908ad59c9b648b9c3cc49a4bb7ed972374dc268e70",
+    "STOPPED_FUNERAL_PROCESSION_AREA_07": "686cc46905a5ac4d782327e783431fd4155a6ac45bf3b4088cd2e1d01356526f",
     "TRIAL_CORRIDOR_AREA_01": "d1383ebbfd6261c94d854152333fb7f1b263e6b9255bf6af17a50368f01f4c16",
     "TRIAL_CORRIDOR_AREA_02": "47a09bdc3bbe4dfeab42aea031dba024d4ad9e24b1b31f661e55e7e23964b595",
     "TRIAL_CORRIDOR_AREA_03": "b1ddc5e2cc7b9285a0fbe99082a0be02a43a6a89486c35abc116e14e85e8eef6",
@@ -7967,6 +9440,13 @@
     "TRIAL_CORRIDOR_AREA_05": "2abe8b0941cdbed681e1a6b72a9f9088c8bd6710bb1d05e4a80248c0b7a4e331",
     "TRIAL_CORRIDOR_AREA_06": "9fc8864111d562903640ab072b92a4bbb3f0d61c162ff16f0a77c8adbe0a65c2",
     "TRIAL_CORRIDOR_AREA_07": "749f7e1ed853578ac066b1e1ac5716345b8573131a0b6be141131e90d0362969",
+    "UNCOOLING_FOUNDRY_AREA_01": "7c842b85253596b7a41b0129ace6af9052840d7cc58fd67353aebb7f9e0aab1b",
+    "UNCOOLING_FOUNDRY_AREA_02": "9331e7062ff258eb84a0bae5eea62f202bdbea0975dee0cc3edc281cc3991cca",
+    "UNCOOLING_FOUNDRY_AREA_03": "8a0e104fd53ab7826d843e42cdf790212be06f7a057db14d28a6ce1f12e66c57",
+    "UNCOOLING_FOUNDRY_AREA_04": "a1c26d7b51b2565e5c11c5d7c41a33e519e023bcf4f0979ee2076d70d595bdf1",
+    "UNCOOLING_FOUNDRY_AREA_05": "0652496f93b1d30d625ab110c79a190b8bc716772ea1dcd5beac06e5854a120d",
+    "UNCOOLING_FOUNDRY_AREA_06": "c315f529590ca56ff8a92cbed6ebd14af0d360ecefa0355fd260893c6078d8f2",
+    "UNCOOLING_FOUNDRY_AREA_07": "4dd194ce8b061fc68d6339715bb42e12313b089721fd0e18e18e3b048769c71c",
     "WAILING_BASIN_AREA_01": "11dd24f11bdb20e59d3909b32144d4c861cf17956c5d64e3c73c057ea6982c51",
     "WAILING_BASIN_AREA_02": "cf3f131f7387365ba482772eb91b0cff68492261b18d13c7c0f8bf9666771454",
     "WAILING_BASIN_AREA_03": "fa6a1b7f7cbc3bb3d7aadf23c30d27a78815388beb62bcb766e53a3ee1aa4d68",

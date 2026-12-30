@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_TRIUMPHAL_GATE",
+  "scenes": [
+    {
+      "id": "D1_RTR07",
+      "revision": 1,
+      "order": 182,
+      "title": "帰ってきた軍旗",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "敗軍の凱旋者が膝をつき、重い鎧が石畳に沈んだ。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の銘には、勝っても負けても帰った者すべてに門を開く、とある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……負けたら、帰っちゃ駄目だったわけじゃないのに。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は裂けた軍旗を拾い、門の内側へ置いた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "遠くから響いていた足音が、ふっと止んだ。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……おかえり。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は返事をせず、門の奥へ顔を向けた。残った旗が風の中で一度だけ揺れた。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

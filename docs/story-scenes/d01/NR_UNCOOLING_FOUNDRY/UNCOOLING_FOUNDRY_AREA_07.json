@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_07",
+  "scenes": [
+    {
+      "id": "D1_UF07",
+      "revision": 1,
+      "order": 196,
+      "title": "次の一振り",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "最後の鋳型を守る者を退けると、鎚が敷居に落ち、一度だけ硬い音を立てた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "鋳型には魔王軍の銘が刻まれている。注文札には武器の数だけが残り、渡す相手は削られていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何本作るかは決まってても、誰のためかはもうわからなかったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……これで終わりだな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "炉の火だけは、まだ赤く灯っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火まで消さなくていい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。次は誰のために使うか、決められる人が来るといいな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は自分の剣を握り直し、炉を背に歩き出した。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

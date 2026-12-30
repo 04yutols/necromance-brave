@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_05",
+  "scenes": [
+    {
+      "id": "D1_UF05",
+      "revision": 1,
+      "order": 192,
+      "title": "渡す相手のいない武具",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF05_ROSTER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "倉庫の帳面には、武具の寸法や重量が並ぶ。在庫の合計だけが増え続けている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「出来上がっても、誰も取りに来なかったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作る数だけ決まってたんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「受け取る人がいなくなった時、誰が止めてやればよかったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF05",
+      "revision": 1,
+      "order": 193,
+      "title": "焼け残った出庫控え",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "出庫控えには、かつて運ばれた品と数が書かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここから誰かの手に渡ってた時もあったんだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

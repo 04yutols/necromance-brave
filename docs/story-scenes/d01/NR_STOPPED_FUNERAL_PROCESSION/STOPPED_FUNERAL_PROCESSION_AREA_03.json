@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_03",
+  "scenes": [
+    {
+      "id": "D1_FP03",
+      "revision": 1,
+      "order": 202,
+      "title": "鐘が止む時",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘の縁は欠けている。音が遅れるたび、同じ余韻が道の向こうから戻ってきた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう三つ目の音を待たなくていいのに。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鐘を止めれば、何か聞こえるかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP03",
+      "revision": 1,
+      "order": 203,
+      "title": "鐘の欠片",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘の欠片には、無数の細い傷がついていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何度も撞いたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_MILITARY_ROAD_ENTRANCE",
+  "scenes": [
+    {
+      "id": "D1_RTR01",
+      "revision": 1,
+      "order": 170,
+      "title": "軍旗の残る道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR01_BANNER_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "王都の奥に、折れた軍旗が並ぶ石畳が続いていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「凱旋する軍を迎えるための道だったみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今は誰も迎えに来ないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。あの旗だけが残ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR01",
+      "revision": 1,
+      "order": 171,
+      "title": "帰還予定日の空白",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "伝令の脇道で、帰還命令の写しが見つかった。日付の欄はやはり空白だった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこを探しても、帰る日だけわからないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
