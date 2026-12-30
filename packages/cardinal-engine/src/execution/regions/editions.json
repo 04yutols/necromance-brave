@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.107.0",
+  "latest": "NB-SUPPLY-CONTACT-1.111.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -5135,6 +5135,219 @@
         "NBQ_CN05_SIDEPATH_1",
         "NBQ_CN06_ELITE_HUNT_1"
       ]
+    },
+    {
+      "regionId": "NR_BONE_SEEDBED",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.75.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.108.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.112.0",
+        "equipment": "NB-EQUIPMENT-1.101.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.107.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.111.0",
+        "equipment": "NB-EQUIPMENT-1.100.0"
+      },
+      "bossBalance": {
+        "ENC_BONE_SEEDBED_AREA_01_BOSS": {
+          "bossHpBps": 101949,
+          "bossAttackBps": 64586,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_02_BOSS": {
+          "bossHpBps": 40922,
+          "bossAttackBps": 77670,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_03_BOSS": {
+          "bossHpBps": 93921,
+          "bossAttackBps": 91742,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_04_BOSS": {
+          "bossHpBps": 82597,
+          "bossAttackBps": 81421,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_05_BOSS": {
+          "bossHpBps": 62930,
+          "bossAttackBps": 98173,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_06_BOSS": {
+          "bossHpBps": 85608,
+          "bossAttackBps": 85633,
+          "bossDefBps": 1
+        },
+        "ENC_BONE_SEEDBED_AREA_07_BOSS": {
+          "bossHpBps": 70482,
+          "bossAttackBps": 145411,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_PACK_PLAIN",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.76.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.109.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.113.0",
+        "equipment": "NB-EQUIPMENT-1.102.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.108.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.112.0",
+        "equipment": "NB-EQUIPMENT-1.101.0"
+      },
+      "bossBalance": {
+        "ENC_PACK_PLAIN_AREA_01_BOSS": {
+          "bossHpBps": 107996,
+          "bossAttackBps": 65948,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_02_BOSS": {
+          "bossHpBps": 43342,
+          "bossAttackBps": 79305,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_03_BOSS": {
+          "bossHpBps": 99465,
+          "bossAttackBps": 93670,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_04_BOSS": {
+          "bossHpBps": 87449,
+          "bossAttackBps": 83136,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_05_BOSS": {
+          "bossHpBps": 65941,
+          "bossAttackBps": 99871,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_06_BOSS": {
+          "bossHpBps": 89762,
+          "bossAttackBps": 87114,
+          "bossDefBps": 1
+        },
+        "ENC_PACK_PLAIN_AREA_07_BOSS": {
+          "bossHpBps": 120009,
+          "bossAttackBps": 154346,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_DEVOURING_SWAMP",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.77.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.110.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.114.0",
+        "equipment": "NB-EQUIPMENT-1.103.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.109.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.113.0",
+        "equipment": "NB-EQUIPMENT-1.102.0"
+      },
+      "bossBalance": {
+        "ENC_DEVOURING_SWAMP_AREA_01_BOSS": {
+          "bossHpBps": 113132,
+          "bossAttackBps": 67085,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_02_BOSS": {
+          "bossHpBps": 45445,
+          "bossAttackBps": 80662,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_03_BOSS": {
+          "bossHpBps": 104179,
+          "bossAttackBps": 95273,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_04_BOSS": {
+          "bossHpBps": 90782,
+          "bossAttackBps": 84277,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_05_BOSS": {
+          "bossHpBps": 69109,
+          "bossAttackBps": 101575,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_06_BOSS": {
+          "bossHpBps": 93985,
+          "bossAttackBps": 88590,
+          "bossDefBps": 1
+        },
+        "ENC_DEVOURING_SWAMP_AREA_07_BOSS": {
+          "bossHpBps": 111749,
+          "bossAttackBps": 157016,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_COCOON_NEST",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.78.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.111.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.115.0",
+        "equipment": "NB-EQUIPMENT-1.104.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.110.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.114.0",
+        "equipment": "NB-EQUIPMENT-1.103.0"
+      },
+      "bossBalance": {
+        "ENC_COCOON_NEST_AREA_01_BOSS": {
+          "bossHpBps": 118531,
+          "bossAttackBps": 68217,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_02_BOSS": {
+          "bossHpBps": 47556,
+          "bossAttackBps": 82020,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_03_BOSS": {
+          "bossHpBps": 109078,
+          "bossAttackBps": 96862,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_04_BOSS": {
+          "bossHpBps": 95872,
+          "bossAttackBps": 85987,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_05_BOSS": {
+          "bossHpBps": 72293,
+          "bossAttackBps": 103273,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_06_BOSS": {
+          "bossHpBps": 98405,
+          "bossAttackBps": 90072,
+          "bossDefBps": 1
+        },
+        "ENC_COCOON_NEST_AREA_07_BOSS": {
+          "bossHpBps": 80908,
+          "bossAttackBps": 153086,
+          "bossDefBps": 1
+        },
+        "ENC_CN_DEPTH_7_MOTHER": {
+          "bossHpBps": 92964,
+          "bossAttackBps": 161375,
+          "bossDefBps": 1
+        }
+      }
     }
   ]
 }

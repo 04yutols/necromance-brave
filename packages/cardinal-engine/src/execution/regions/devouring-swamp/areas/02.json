@@ -335,7 +335,7 @@
       "hazard": "NONE",
       "combat": {
         "firstAttackWindup": true,
-        "intentLabel": "配給の一撃",
+        "intentLabel": "喰い合いの一撃",
         "hpBps": 865000,
         "attackBps": 44000
       }

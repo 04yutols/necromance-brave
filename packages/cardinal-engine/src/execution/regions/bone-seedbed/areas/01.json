@@ -310,7 +310,7 @@
       "hazard": "NONE",
       "combat": {
         "firstAttackWindup": true,
-        "intentLabel": "検札の一撃",
+        "intentLabel": "芽吹きの一撃",
         "hpBps": 497000,
         "attackBps": 44000
       }

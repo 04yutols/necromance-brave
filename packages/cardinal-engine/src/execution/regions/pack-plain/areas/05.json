@@ -343,7 +343,7 @@
       "hazard": "NONE",
       "combat": {
         "firstAttackWindup": true,
-        "intentLabel": "帳簿の一撃",
+        "intentLabel": "群れの一撃",
         "hpBps": 793000,
         "attackBps": 44000
       }

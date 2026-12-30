@@ -366,7 +366,7 @@
       "hazard": "NONE",
       "combat": {
         "firstAttackWindup": true,
-        "intentLabel": "名簿の一撃",
+        "intentLabel": "巣の一撃",
         "hpBps": 745000,
         "attackBps": 44000
       }
