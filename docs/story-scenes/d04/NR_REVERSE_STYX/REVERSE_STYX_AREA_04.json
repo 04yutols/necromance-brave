@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_04",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1040,
+      "title": "渡れなかった者の舟",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "舟を離れない亡霊を退けた。岸辺の舟が、流れに揺られている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……なあ、ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もしこの川を逆に辿れば、お前を元に戻せたりしないかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺が死ぬ前に戻れるかって？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……そうできるなら、って思ってさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって戻れるもんなら戻りたいよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、そこに答えがあるかも分からないのに、無茶はするな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。ここじゃ、何が起こるかも分からないしな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は舟から離れ、岸沿いの道へ戻った。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1041,
+      "title": "渡れなかった舟",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの舟は、誰かを待っていたんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

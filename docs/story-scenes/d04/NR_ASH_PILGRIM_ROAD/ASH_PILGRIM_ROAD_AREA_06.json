@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_06",
+  "scenes": [
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_06_MAIN",
+      "revision": 1,
+      "order": 860,
+      "title": "灰を払って",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「マントが灰だらけだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「振り払っとけよ。先の見えない道で目に入ったらかなわないぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_06_QUEST",
+      "revision": 1,
+      "order": 861,
+      "title": "獣道の灰喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灰の下に何があるか分からない道だ。帰りも気をつけような。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

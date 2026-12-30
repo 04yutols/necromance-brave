@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_02",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1020,
+      "title": "逆巻く浅瀬",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「浅瀬なのに、足を取られそうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「流れが強い。無理に渡るより、通れる所を探した方がよさそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1021,
+      "title": "浅瀬の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「浅瀬の鎧は片づいた。足場が悪いのは変わらないからな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

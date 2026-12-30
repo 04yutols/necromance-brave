@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_EMBER_HAMLET",
+  "area": "EMBER_HAMLET_AREA_06",
+  "scenes": [
+    {
+      "id": "D4_EMBER_HAMLET_AREA_06_MAIN",
+      "revision": 1,
+      "order": 960,
+      "title": "裏山から見えるもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火種を喰う魔狼までいるのか。物騒な集落だな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火を守れって声がしてたわけだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_EMBER_HAMLET_AREA_06_QUEST",
+      "revision": 1,
+      "order": 961,
+      "title": "裏山の火種喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの魔狼のせいで火がなくなった家もあったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

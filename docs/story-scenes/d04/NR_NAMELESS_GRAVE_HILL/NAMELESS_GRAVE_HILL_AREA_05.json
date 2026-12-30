@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_05",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1150,
+      "title": "石に刻めないもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石に刻んだ名前も、岩が崩れたら残らないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石がなくなったって、覚えてるやつがいるだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1151,
+      "title": "崩れた岩場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「崩れた岩場に隠れてた墓もあるかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

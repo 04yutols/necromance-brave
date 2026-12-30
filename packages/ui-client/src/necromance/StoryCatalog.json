@@ -7,6 +7,13 @@
     "@area/ARTISAN_GRAVEYARD_AREA_05": "e864f3199365cfb11241f4c3232a7b3c5b88b4e147d8e21e6b64c0e15daa77a6",
     "@area/ARTISAN_GRAVEYARD_AREA_06": "b03dd5985f1b395d298431f8679470e6ba2af49b985c4767322b738e807535d8",
     "@area/ARTISAN_GRAVEYARD_AREA_07": "f6cee6e3a5d376cf0ac5dbd40ed5a393a86c73e020530707a529ed06f401d05f",
+    "@area/ASH_PILGRIM_ROAD_AREA_01": "4df219002be50b9dbf7c4d32db7dfd33a8045540ab7d7e627176ac54707e88ca",
+    "@area/ASH_PILGRIM_ROAD_AREA_02": "a8213c09653ac3ec71e956d897603f73ff798b01ed6426abc824fe4c9fcf4287",
+    "@area/ASH_PILGRIM_ROAD_AREA_03": "d405307c7500b2b19f20f94f0260928e9e8282763c5762ae349c2612c2369885",
+    "@area/ASH_PILGRIM_ROAD_AREA_04": "c47381d2a5d04b743a8eb6e32f011d6b97b20ed2f5aaab0e3bbcb3f20073319f",
+    "@area/ASH_PILGRIM_ROAD_AREA_05": "aeaaa37f26aebaecb6ad4fea2a99eb5e30192c1f7dbe79e49a980847c1dbe99e",
+    "@area/ASH_PILGRIM_ROAD_AREA_06": "e46273c046435746d2b6fefd103e9788378a56c0cb99a1ef123c27f61943f54e",
+    "@area/ASH_PILGRIM_ROAD_AREA_07": "29210dda925c16d337f59242dd1b750ff627673d11ac49f991b771ee34af2ba4",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_01": "a6eb615ed6560f4da12df6571a16ad92ee795444bc7017ba5e80ee58a604dc83",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_02": "7a39e7268e7fe6ed3a25b0161c2967c045d4df8bf18b827d794f84c1e31cd691",
     "@area/BOTTOMLESS_WELL_TOWN_AREA_03": "8eb9e1858f868e289ce520edf29ac82284034eedb2789adc4f1bd9261e1e7eb6",
@@ -28,6 +35,13 @@
     "@area/DEMON_ALTAR_AREA_05": "f3fc28217636602320016b57a6981bcd86ae414123f023971ed11a44de308168",
     "@area/DEMON_ALTAR_AREA_06": "b03ae222f4f29c0794fba40d302a3101018afeaea680d6eb27269dedd520eec3",
     "@area/DEMON_ALTAR_AREA_07": "5974307e582897952547f27d1dab44d2acf19269d79b5e94e7a3d1695fe59dae",
+    "@area/EMBER_HAMLET_AREA_01": "e8676e10b685b6f933a5987fcdbbb4e2386e5535444cb199c3d451512026c673",
+    "@area/EMBER_HAMLET_AREA_02": "6167f2d885fbb1c9643306a59876a810040f345469e7b5904a88f0ab4b63fdb6",
+    "@area/EMBER_HAMLET_AREA_03": "d46d930f5e5e7627da1733486cef59cb61777acea72a32acbb8ba2e300388c3f",
+    "@area/EMBER_HAMLET_AREA_04": "cce83331a6180d1da2d95d6b6258ad7e06e9b0b84ed3af92dccf6787c8a999aa",
+    "@area/EMBER_HAMLET_AREA_05": "ac0f0050329d79a625d6d4a9e684276e277e59e3a121fa78793b8acd02c6636c",
+    "@area/EMBER_HAMLET_AREA_06": "0aa7a17855d7e5ce5bf5bdbba05571c49f179747008779714bb24fcf1082b26c",
+    "@area/EMBER_HAMLET_AREA_07": "c6a5844fcbf360ef695a92b02def80dc6f637f83daf92da8308776a5bd5e8e30",
     "@area/INVERTED_CEMETERY_AREA_01": "516a58e8e60b66b35353e79c263334cc56a7ec7238a5112a05a7492018f75fc3",
     "@area/INVERTED_CEMETERY_AREA_02": "c48bceda7e34bd8c80e65a3dbaf2dc981b3d3b507e1ca79f809709748977936d",
     "@area/INVERTED_CEMETERY_AREA_03": "236a88f38b4fd745a64534cb50e3cadb76036ce61c9b95a293ea5bc24eb46313",
@@ -42,6 +56,13 @@
     "@area/MERCENARY_LODGE_AREA_05": "f4a5fd65af80520c2a078c6e49096918048638c75b00c1c41f98836d06b54c09",
     "@area/MERCENARY_LODGE_AREA_06": "5c08471ce44663d3291690ad96c433b58b2f5b79c5ecd756aa1f15f74721f243",
     "@area/MERCENARY_LODGE_AREA_07": "e45b6a3f51848d7d4d7eb9a745589fcfecd491331d94e7765714332e55e227ef",
+    "@area/NAMELESS_GRAVE_HILL_AREA_01": "19503e58c14b3d3050bc66bfd6132f0d3a49153faa52eb98e5142443c2f12bd4",
+    "@area/NAMELESS_GRAVE_HILL_AREA_02": "7a9b10b2be105cb893cc3ffcf9f6af38d6ec0aa8a86f278430756ba2c8e2c5b1",
+    "@area/NAMELESS_GRAVE_HILL_AREA_03": "23abd24193d4d62a6353408a6d482119142f3140a72c105c618aee6a672cc855",
+    "@area/NAMELESS_GRAVE_HILL_AREA_04": "6a7ed4056959365a3b96a63a72214ebe99fb715723b5c538e25f380cbb6569d3",
+    "@area/NAMELESS_GRAVE_HILL_AREA_05": "6bcf6b086ccc0ca7c8341cc93ac1f3a9ed9bd3e32695379a831c7b3a5f06c882",
+    "@area/NAMELESS_GRAVE_HILL_AREA_06": "9ebe418d63d80c41357e5d62fd914012be42ed242122de4bf26db50c07b460d8",
+    "@area/NAMELESS_GRAVE_HILL_AREA_07": "11f4d4f6ebd30ce2f2ca90da556dafe3830625a60a2f9e4ea2cbb63148c2fc6c",
     "@area/NAME_MARKET_INN_AREA_01": "d1a3cf282c11672155aba051bcbc400a992c520845aa34b9a1e224416649c730",
     "@area/NAME_MARKET_INN_AREA_02": "7ddb0d1a9499ce008873af123fb094470fb71c62b76e3f4e7eb6adfb3c8d18a0",
     "@area/NAME_MARKET_INN_AREA_03": "c9cc1184fdd9691009e449bb1d890702f2342ba447d956a7b47109cada07c739",
@@ -49,6 +70,13 @@
     "@area/NAME_MARKET_INN_AREA_05": "d3a3eb5fc70567a4049bb0e977e78920dd173711303901fb991a9e5666fe4d27",
     "@area/NAME_MARKET_INN_AREA_06": "ea6d7323e5475e46cf9f1c3f1014ac1ac4d81d1e0580b191a6b56e059366e18d",
     "@area/NAME_MARKET_INN_AREA_07": "998a9addf77f528a8c9db1026183dc692093ec3e4e0de7e722ad763cad8f5aae",
+    "@area/REVERSE_STYX_AREA_01": "562e2472a5089b618447b0a882c0c31d7caa6e8304694cfddd70cd9d2d7bcc25",
+    "@area/REVERSE_STYX_AREA_02": "c32a7d3291e5d118bebcfbdd75099f566cd2c550144eda5237a5c59754f8ecd0",
+    "@area/REVERSE_STYX_AREA_03": "d9c010f533f073289c91588290013abd7736645e5cdebd3dba110429f94fccdc",
+    "@area/REVERSE_STYX_AREA_04": "8de3cdf4071fcb529093a05a4689e1809ec350b0e0b58c1658b987eb7a377419",
+    "@area/REVERSE_STYX_AREA_05": "bf4e520ab0077a97ba0dfa8715894de656b48afb55924f7417a2b87b058ffd02",
+    "@area/REVERSE_STYX_AREA_06": "0d7504ba50e3b627524733feb8137063fc6668b55a1874357ef23362b8944bee",
+    "@area/REVERSE_STYX_AREA_07": "cba2a4cb1453a24a749691b6d3bbd96e035ca63e8101e87078e9df6b598e7a14",
     "@area/TRIAL_CORRIDOR_AREA_01": "6f93fa4a785e2909895585fdf4cc8c9fad6d403d5b3bd338a4e774cdac2ad54b",
     "@area/TRIAL_CORRIDOR_AREA_02": "1217de721779c27133b7edf51e3f050f095bbf90ac60b5f6452a4eb7f69358cc",
     "@area/TRIAL_CORRIDOR_AREA_03": "083f0fa377edc49a78eefc46614e9a902d4d600dc13631563ca2b3af1dd656ba",
@@ -93,7 +121,7 @@
       "魔王": null
     }
   },
-  "latest": "5b2605130a6c20b2617b5445f5645eda0dc6aab44779bea0a20ea92588823489",
+  "latest": "8d299a8702ca6a8462db38cb43d15e4c6121040a387831153e7c07f17a20052c",
   "rules": "NB-SUPPLY-CONTACT-1.100.0",
   "scenes": [
     {
@@ -4193,6 +4221,1751 @@
       "skip": true,
       "template": "cut",
       "title": "受け継ぐ力"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D4_ARRIVAL_ASH",
+      "order": 800,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度4。燻る石畳の先に、灰をかぶった巡礼路が続いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うわ、灰だらけだな。灯を持っててよかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ先は長そうだな。……行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おう。任せろ。ただし、足元には気をつけろよ。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度4：消えない灯"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_01_MAIN",
+      "order": 810,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『残り火を消すな』だってさ。こんな所で、まだ火を守ってるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちの灯も消さないようにしないとな。灰がひどい。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "灰の中の灯"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP01_SIDEPATH_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_01_QUEST",
+      "order": 811,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「札を落とした巡礼者は、どこまで行くつもりだったんだろう。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした巡礼札"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_02_MAIN",
+      "order": 820,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そこ、踏むなよ。石の隙間が赤い。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……っと。悪い、先ばかり見てた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「下も見ろよな。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "足元の熱"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP02_ELITE_HUNT_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_02_QUEST",
+      "order": 821,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石畳の鎧に足を取られずに済むな。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石畳の鎧"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_03_MAIN",
+      "order": 830,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「灰に足跡が残ってる。向こうへ歩いていったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんな同じ方へ向かってたみたいだな。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "歩みの跡"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP03_SIDEPATH_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_03_QUEST",
+      "order": 831,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「手に取っても温かくない。火があったのはずっと前なのか。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "冷めた灰"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_04_MAIN",
+      "order": 840,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "休み場を守る亡霊を退けた。風が弱まり、石の上に灰が積もっていく。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「向こうに続きが見える。行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ちょっと待て。せっかく風が収まったんだ。少し休んでいかないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんな所で時間を使ってる場合じゃないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「だからだよ。肝心なところで倒れたらどうすんだよ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は灯を足元に置き、石に腰を下ろした。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……少しだけな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。少しでいい。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "少しだけ座っていこう"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP04_ELITE_HUNT_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_04_QUEST",
+      "order": 841,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊も、誰かを待っていたのかもしれないな。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "休み場の亡霊"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG05_ORDER"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_05_MAIN",
+      "order": 850,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「関所みたいだな。あの甲殻がどいたら通れそうだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「急ぐのは後だ。まず、道を開けよう。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "道を閉ざすもの"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP05_SIDEPATH_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_05_QUEST",
+      "order": 851,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「関札がここに残っている。何かを通した証だったのかもしれない。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた関札"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_06_MAIN",
+      "order": 860,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「マントが灰だらけだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「振り払っとけよ。先の見えない道で目に入ったらかなわないぞ。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "灰を払って"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP06_ELITE_HUNT_1"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_06_QUEST",
+      "order": 861,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灰の下に何があるか分からない道だ。帰りも気をつけような。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の灰喰い"
+    },
+    {
+      "area": "ASH_PILGRIM_ROAD_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_07_MAIN",
+      "order": 870,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての巡礼者を導く先達を退けた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここまで来ても、まだ火の気配があるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かが先へ持っていった火なのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「追ってみるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。今ならまだ先へ進める。」"
+        }
+      ],
+      "region": "NR_ASH_PILGRIM_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "次の灯"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_01_MAIN",
+      "order": 910,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「声が変わったな。『火種を絶やすな』か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あちこちに炉がある。ここへ火を運んできたのかな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "門の外まで"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH01_SIDEPATH_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_01_QUEST",
+      "order": 911,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火種が落ちてたのか。拾ったやつが次の家へ運べたらよかったのにな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落とした火種"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_02_MAIN",
+      "order": 920,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「広場の真ん中に炉があるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「家ごとに火を起こすより、ここで分ければ少ない薪で済んだんだろうな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "人が囲んだ炉"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH02_ELITE_HUNT_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_02_QUEST",
+      "order": 921,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これで広場の炉に近づく邪魔は減ったな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "広場の鎧"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_03_MAIN",
+      "order": 930,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「煤で何も見えないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここには火があったんだ。何を温めていたかは、もう分からないけど。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "煤の向こう"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH03_SIDEPATH_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_03_QUEST",
+      "order": 931,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「湿ってる。これじゃ火を起こすにも手間がかかるな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "湿った薪"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_04_MAIN",
+      "order": 940,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "燃え残る亡霊を退けた。煤けた家には、かすかな火の跡が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この家の火、隣にも分けてたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだとしたら、自分の分まで渡しちまったのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……お前、一人で何もかもやろうとするのはやめろよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何だよ。お前こそ何かあったら言えよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分かってる。無理そうなときは、無理だって言う。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺もそうする。黙って抱え込むのはなしだ。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "消えかけた炉"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH04_ELITE_HUNT_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_04_QUEST",
+      "order": 941,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かを迎えるつもりで残っていたのかもしれないな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "燃え残る家"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG05_ORDER"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_05_MAIN",
+      "order": 950,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これだけ薪があれば、しばらくはもっただろうにな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火がなきゃ薪も使えない。誰か先に火を持ってたんだろう。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "薪の行き先"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH05_SIDEPATH_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_05_QUEST",
+      "order": 951,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「薪を拾い集めて、きっと冬を越そうとしてたんだな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた薪山"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_06_MAIN",
+      "order": 960,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火種を喰う魔狼までいるのか。物騒な集落だな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火を守れって声がしてたわけだ。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "裏山から見えるもの"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EH06_ELITE_HUNT_1"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_06_QUEST",
+      "order": 961,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの魔狼のせいで火がなくなった家もあったのかな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "裏山の火種喰い"
+    },
+    {
+      "area": "EMBER_HAMLET_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_EMBER_HAMLET_AREA_07_MAIN",
+      "order": 970,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての火を預かる炉守りとの戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにいたやつら、火を分けてもらって、また誰かに分けてたんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一人だけが火の番をしなくて済むもんな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちもそうだといいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうしようって決めたんじゃなかったのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだったな。」"
+        }
+      ],
+      "region": "NR_EMBER_HAMLET",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残り火を守る者"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG01_GATE_SIGIL"
+      },
+      "id": "D4_REVERSE_STYX_AREA_01_MAIN",
+      "order": 1010,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「川が逆に流れてる……。気味が悪いな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『流れに逆らうな』って聞こえたぞ。ここじゃ、どっちが上流なんだ？」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "流れに逆らうな"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS01_SIDEPATH_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_01_QUEST",
+      "order": 1011,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「この札を持ったやつは、渡し場まで辿り着けたのかな。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "流された渡し札"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG02_STOREROOM_SEAL"
+      },
+      "id": "D4_REVERSE_STYX_AREA_02_MAIN",
+      "order": 1020,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「浅瀬なのに、足を取られそうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「流れが強い。無理に渡るより、通れる所を探した方がよさそうだ。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "逆巻く浅瀬"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS02_ELITE_HUNT_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_02_QUEST",
+      "order": 1021,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「浅瀬の鎧は片づいた。足場が悪いのは変わらないからな。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "浅瀬の鎧"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG03_FORMATION_MARKER"
+      },
+      "id": "D4_REVERSE_STYX_AREA_03_MAIN",
+      "order": 1030,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「流されたものが、ここで引っ掛かってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……死者の川なら、逆向きに流れたらどこへ行くんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さあな。こっちから見ただけじゃ分からない。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "澱みを見て"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS03_SIDEPATH_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_03_QUEST",
+      "order": 1031,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「水がこんなに濁ってる。流れの底に何があったんだろう。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "澱んだ水"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_REVERSE_STYX_AREA_04_MAIN",
+      "order": 1040,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "舟を離れない亡霊を退けた。岸辺の舟が、流れに揺られている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……なあ、ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もしこの川を逆に辿れば、お前を元に戻せたりしないかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺が死ぬ前に戻れるかって？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……そうできるなら、って思ってさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって戻れるもんなら戻りたいよ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、そこに答えがあるかも分からないのに、無茶はするな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。ここじゃ、何が起こるかも分からないしな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は舟から離れ、岸沿いの道へ戻った。"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渡れなかった者の舟"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS04_ELITE_HUNT_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_04_QUEST",
+      "order": 1041,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの舟は、誰かを待っていたんだろうか。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渡れなかった舟"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG05_ORDER"
+      },
+      "id": "D4_REVERSE_STYX_AREA_05_MAIN",
+      "order": 1050,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「岩が流れを塞いでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの堰の向こうにも川が続いてるのかな。足場を見て行こう。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "堰の手前"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS05_SIDEPATH_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_05_QUEST",
+      "order": 1051,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「堰が崩れたのは、流れが変わる前か後か……。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた堰"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "id": "D4_REVERSE_STYX_AREA_06_MAIN",
+      "order": 1060,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきから、川に沿って同じ方を回ってる気がする。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「岸に戻る小道がある。そっちを行こう。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渦の外へ"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS06_ELITE_HUNT_1"
+      },
+      "id": "D4_REVERSE_STYX_AREA_06_QUEST",
+      "order": 1061,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「川沿いの魔狼を倒した。帰りに背後を取られずに済むな。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の流れ喰い"
+    },
+    {
+      "area": "REVERSE_STYX_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_REVERSE_STYX_AREA_07_MAIN",
+      "order": 1070,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての流れを預かる川守りを退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「川を追ってきたけど、どうして逆に流れてるのかは分からなかったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。でも少なくとも、次に行ける道は見つけた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悪いな。昔のことばかり考えてた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺も考えるよ。それでも今は、先に行こう。」"
+        }
+      ],
+      "region": "NR_REVERSE_STYX",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "源のその先"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA01_GATE_SIGIL"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_01_MAIN",
+      "order": 1110,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「『名を継ぐ者だけが先へ進め』だってさ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこに並んでるの、名前も刻まれてない墓じゃないか。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名を継ぐ者だけ"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG01_SIDEPATH_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_01_QUEST",
+      "order": 1111,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けてるけど、墓を作った誰かはいたんだよな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた墓標"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA02_STOREROOM_SEAL"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_02_MAIN",
+      "order": 1120,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を削った跡なのか、最初から書いてないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どっちにしても、ここには誰かがいたんだろうな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空白の墓標"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG02_ELITE_HUNT_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_02_QUEST",
+      "order": 1121,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓標の前で武器を振るうやつは片づいた。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "墓標群の鎧"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA03_FORMATION_MARKER"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_03_MAIN",
+      "order": 1130,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石が土に埋もれかけてる。いつからあるんだろう。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いつからかも、誰のものかも分からないか。……ここじゃ、残った物だけが手掛かりだな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "土と石"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG03_SIDEPATH_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_03_QUEST",
+      "order": 1131,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が土に還れなかったのか……今じゃ分からないな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "還らない土"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_04_MAIN",
+      "order": 1140,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "名を残さなかった亡霊を退けた。古い碑には、この先に継がれぬ上位の職があると刻まれている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「まだ先の職があるってさ。誰が残した言葉なんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者って呼ばれるようになっても、新しい技を覚え続けてたのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。狭い所で大きな剣を振り回したり、昔は失敗もしたけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「技を覚えた数だけ、選べる手も増えるってことか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうそう。どれを使うかは、お前次第だよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前にそう言われると、少しうれしいな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "まだ継がれぬ職"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG04_ELITE_HUNT_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_04_QUEST",
+      "order": 1141,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「古い墓の前にいたやつはもういない。……静かになったな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "先達の墓"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA05_ORDER"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_05_MAIN",
+      "order": 1150,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石に刻んだ名前も、岩が崩れたら残らないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石がなくなったって、覚えてるやつがいるだろ。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石に刻めないもの"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG05_SIDEPATH_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_05_QUEST",
+      "order": 1151,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「崩れた岩場に隠れてた墓もあるかもしれないな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた岩場"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA06_ROLL"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_06_MAIN",
+      "order": 1160,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前を喰う魔狼か。嫌なやつだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の名前は忘れないよ。何があっても。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ。俺もお前を忘れない。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名を喰うもの"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG06_ELITE_HUNT_1"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_06_QUEST",
+      "order": 1161,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を喰われないように守ってた墓守もいたのかな。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の名喰い"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_07_MAIN",
+      "order": 1170,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名なしを預かる墓守長との戦いが終わった。頂の碑には、灰の巡礼者の先に新たな職の道が拓けるとある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灰の巡礼者……。最初の道で聞いた声と関係がありそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここまで道を導いてきたのが、そいつなのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「会って確かめるか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。その先にも道があるなら、切り拓こう。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頂の碑"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_NG_DEPTH_4_ASH_PILGRIM"
+      },
+      "id": "D4_DEPTH_BOSS_ASH_PILGRIM_END",
+      "order": 1190,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "灰の巡礼者を退けた。碑の向こうへ道が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ここまで来たんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。まだまだ先はありそうだけどな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺は、お前を殺した理由を魔王に聞きたい。どうして俺たちを結び付けたのかも。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの帳面の数が合わなかった理由もな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。答えを聞いて、それから魔王を倒す。必ずな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一人じゃないからな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分かってる。次も一緒に行こう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "先へ向かう道が開いた。墓灯の火は、灰の風の中でも消えなかった。"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "消えない灯"
+    },
+    {
+      "area": "NAMELESS_GRAVE_HILL_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 1,
+      "depth": 4,
+      "gate": {
+        "kind": "JOB_TIER",
+        "ref": 3
+      },
+      "id": "D4_RETURN_JOB",
+      "order": 1191,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "拠点へ帰還した。新たな職の道が開かれた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「丘の碑文は本当だったみたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「次に行く前に、今の力で何ができるか確かめておこう。」"
+        }
+      ],
+      "region": "NR_NAMELESS_GRAVE_HILL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "新たな職の道"
     }
   ],
   "schema": 1,
@@ -4204,6 +5977,13 @@
     "ARTISAN_GRAVEYARD_AREA_05": "bdba52a40d18f4272882fe46c4c6635f1627b294a783e44f7d489c6c44db2bd5",
     "ARTISAN_GRAVEYARD_AREA_06": "def3193fc9caff3e60283a127270d94dc6cb3199393e75078343c8d1525d08ce",
     "ARTISAN_GRAVEYARD_AREA_07": "4a726e63f62455c11aeaadcce84d520f4f037e2bf49c641e5e8c2adff45883f1",
+    "ASH_PILGRIM_ROAD_AREA_01": "5e6c058a3bb89ad956d3032ab358c902bab9e4be48a55389307f48d16e8d226a",
+    "ASH_PILGRIM_ROAD_AREA_02": "5a5aa85d954a1d404f02b1c5541e53d1b374d94707e9b9cd79c5674bec434826",
+    "ASH_PILGRIM_ROAD_AREA_03": "b6cbe232b296be5e680bb031d3d6644bccc3f612e2eeddccde2304f17db128e6",
+    "ASH_PILGRIM_ROAD_AREA_04": "a2fa93c7a74c8e8c82732b9abc90c225dca840af292675583ac8bc528bb157e7",
+    "ASH_PILGRIM_ROAD_AREA_05": "4d33f61019ae235118b25c5141fb8272ac456777537e7a378ad2561c21e14a18",
+    "ASH_PILGRIM_ROAD_AREA_06": "42b3bc9e80ad164c26249988621288778068222738aedb1ff156acb667189119",
+    "ASH_PILGRIM_ROAD_AREA_07": "f7b223a518c68983b4f2d2cb53de8ebbd8361abbaacb0e54a70921f787f2bf53",
     "BELL_TOWER_RUINS": "a61c0dc4b0ab114876dd32ee79e94c70bb9ed1183cff91172c19afa26a348b08",
     "BOTTOMLESS_WELL_TOWN_AREA_01": "f69f8002e1ca0dda8adf975ca11249cab537022c9a12fa09e1689d051a11a3d5",
     "BOTTOMLESS_WELL_TOWN_AREA_02": "2cf7aa77e47a71f1047eecfbe66717f9148c6ec3bd73d3008fac3be516098d52",
@@ -4228,6 +6008,13 @@
     "DEMON_ALTAR_AREA_05": "b22ee34d92a7c7ee170028222aa9b5add5bac64fbc3cc91145a05a2b5572eb05",
     "DEMON_ALTAR_AREA_06": "7e46330ce7f29420955ab395fcde2594fb216e1dcc3f6e27e348855cfd0f06c6",
     "DEMON_ALTAR_AREA_07": "eebe9f75bb76973d291409d6ec47ceef898da27f025d58e08b996d8680523eb3",
+    "EMBER_HAMLET_AREA_01": "ca19fa712695cacf52c590f66ecf09824f7c072545d780eb29cc80b1bd3bf617",
+    "EMBER_HAMLET_AREA_02": "eb3c1211bbfa2d3926041e220418750021d99c48e998233ad94121f7c2b78f59",
+    "EMBER_HAMLET_AREA_03": "13b53a7339fab04cacedb93b84f8b6c7a8c45fd531c197f1bfeb164a26a2de14",
+    "EMBER_HAMLET_AREA_04": "17d7b9839741d721e55cd49590c8e957c6921720657876b683e016c60dedf618",
+    "EMBER_HAMLET_AREA_05": "1339aacb621d3e8d79f37828b08f5d669dc81b9557d0515b9471f29bec98c853",
+    "EMBER_HAMLET_AREA_06": "d49fe742d198bd2255012da264cb631eca5a6c2601625064b326cd8b799337e4",
+    "EMBER_HAMLET_AREA_07": "ec8eaa03543e0d498d05a5dad64429db80354ab841151e0f9c979ba607055d3e",
     "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
     "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
     "INVERTED_CEMETERY_AREA_01": "1649e7df8524cc06198971064acb37219da6c566d80a0e9d497243d7264fe53b",
@@ -4244,6 +6031,13 @@
     "MERCENARY_LODGE_AREA_05": "c62d07cc2f7d536e0287bdc42d46c623ad98faa08aab0e060bdf4ca223261dbf",
     "MERCENARY_LODGE_AREA_06": "ed000e0d968f7d7762103c54daf56aed51527c63e8df568d94c3fbd5fe1487b3",
     "MERCENARY_LODGE_AREA_07": "a72f7c95d24225d7c9a815f345fa4bba7dfb9a0046be617992c48f9ebb78788d",
+    "NAMELESS_GRAVE_HILL_AREA_01": "9426859da8c2cfb57e1a59a166135e6462f4fc73b5a39886ff541071b0ec03ea",
+    "NAMELESS_GRAVE_HILL_AREA_02": "814c465228ed892faa9339d799c416d06debb684a467f9baf6bf41d72fac3534",
+    "NAMELESS_GRAVE_HILL_AREA_03": "570f4099222fc6c51636a55fe8ec317a9f165833559cb9d9501289c6a782ad16",
+    "NAMELESS_GRAVE_HILL_AREA_04": "f0a8f449c203f7b682a03230b91d418f372eb4a6d03d1adfd66f4744b086aafb",
+    "NAMELESS_GRAVE_HILL_AREA_05": "57d18cd6e11055af843460d76be296d8720c5b21ea6e0cdca77e27c19a41598d",
+    "NAMELESS_GRAVE_HILL_AREA_06": "80cb1ba132602d1650f4e464d6dc9c6c61a1ca8bf8be688d3d1894c943764098",
+    "NAMELESS_GRAVE_HILL_AREA_07": "f7ae070e9275ab4900eb6e37f0c55a863af57e0559b3b5ca49cc2228ab9674a7",
     "NAME_MARKET_INN_AREA_01": "13e1fb5d57b1baae9d23d9fbdeb83331e6c738a08deb7610fbc49cbc98647616",
     "NAME_MARKET_INN_AREA_02": "edea8ee9514881b8e2226384b66447e40be91544a9c4fbbe6f16854b07dd7698",
     "NAME_MARKET_INN_AREA_03": "029082a8ff223b51ed1a10251c227d95d6d28899a66e0d27f3c22f7c9b6c02c3",
@@ -4253,6 +6047,13 @@
     "NAME_MARKET_INN_AREA_07": "61918418a35736bfbfc4655f179dba77c7a5a07a41c6cffefaecc25ab1b6fac4",
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
     "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc",
+    "REVERSE_STYX_AREA_01": "27db81bc1558c576b0ff61392f8be482591ca5aa26b45983e5d7c45b3e49f1f0",
+    "REVERSE_STYX_AREA_02": "aa6a13d2dad5b638dd93c15f972d15cb800081d481f316bb571bda746331d401",
+    "REVERSE_STYX_AREA_03": "fa8768cf9f45506733980e447f6728ebad6053dfcab5824a75d38fa95171b473",
+    "REVERSE_STYX_AREA_04": "e3a065b342787090c93c24ede3ce3e8f7b9c450eb2cd182dbf9de769d00c56f5",
+    "REVERSE_STYX_AREA_05": "3ca383baf86b45a64b6e0d8e1024a7a66800cdfb2bb1555f718f171f5f2c3077",
+    "REVERSE_STYX_AREA_06": "3dbf146edc9e408ef543f9149031d9bda750971ac8c498fd92480482326d3776",
+    "REVERSE_STYX_AREA_07": "c1068157c2f753b1945fee803d5831352fefbdecff96ba5cf1be3634554fa6da",
     "TRIAL_CORRIDOR_AREA_01": "d1383ebbfd6261c94d854152333fb7f1b263e6b9255bf6af17a50368f01f4c16",
     "TRIAL_CORRIDOR_AREA_02": "47a09bdc3bbe4dfeab42aea031dba024d4ad9e24b1b31f661e55e7e23964b595",
     "TRIAL_CORRIDOR_AREA_03": "b1ddc5e2cc7b9285a0fbe99082a0be02a43a6a89486c35abc116e14e85e8eef6",

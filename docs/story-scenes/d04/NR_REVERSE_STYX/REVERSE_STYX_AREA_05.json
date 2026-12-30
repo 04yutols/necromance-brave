@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_05",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1050,
+      "title": "堰の手前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「岩が流れを塞いでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの堰の向こうにも川が続いてるのかな。足場を見て行こう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1051,
+      "title": "崩れた堰",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「堰が崩れたのは、流れが変わる前か後か……。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

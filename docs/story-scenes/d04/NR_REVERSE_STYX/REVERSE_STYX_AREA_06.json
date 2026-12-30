@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_REVERSE_STYX",
+  "area": "REVERSE_STYX_AREA_06",
+  "scenes": [
+    {
+      "id": "D4_REVERSE_STYX_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1060,
+      "title": "渦の外へ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきから、川に沿って同じ方を回ってる気がする。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「岸に戻る小道がある。そっちを行こう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_REVERSE_STYX_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1061,
+      "title": "獣道の流れ喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RS06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「川沿いの魔狼を倒した。帰りに背後を取られずに済むな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

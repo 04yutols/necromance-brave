@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_07",
+  "scenes": [
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_07_MAIN",
+      "revision": 1,
+      "order": 870,
+      "title": "次の灯",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての巡礼者を導く先達を退けた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここまで来ても、まだ火の気配があるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰かが先へ持っていった火なのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「追ってみるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。今ならまだ先へ進める。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

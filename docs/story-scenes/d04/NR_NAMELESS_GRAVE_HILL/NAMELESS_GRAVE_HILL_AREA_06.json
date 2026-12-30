@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_06",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1160,
+      "title": "名を喰うもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前を喰う魔狼か。嫌なやつだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の名前は忘れないよ。何があっても。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ。俺もお前を忘れない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1161,
+      "title": "獣道の名喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を喰われないように守ってた墓守もいたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

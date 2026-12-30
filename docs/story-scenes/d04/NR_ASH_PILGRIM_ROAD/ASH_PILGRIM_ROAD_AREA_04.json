@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_ASH_PILGRIM_ROAD",
+  "area": "ASH_PILGRIM_ROAD_AREA_04",
+  "scenes": [
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_04_MAIN",
+      "revision": 1,
+      "order": 840,
+      "title": "少しだけ座っていこう",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "休み場を守る亡霊を退けた。風が弱まり、石の上に灰が積もっていく。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「向こうに続きが見える。行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ちょっと待て。せっかく風が収まったんだ。少し休んでいかないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんな所で時間を使ってる場合じゃないだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「だからだよ。肝心なところで倒れたらどうすんだよ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は灯を足元に置き、石に腰を下ろした。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……少しだけな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。少しでいい。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_ASH_PILGRIM_ROAD_AREA_04_QUEST",
+      "revision": 1,
+      "order": 841,
+      "title": "休み場の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AP04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊も、誰かを待っていたのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

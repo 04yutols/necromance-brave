@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 4,
+  "region": "NR_NAMELESS_GRAVE_HILL",
+  "area": "NAMELESS_GRAVE_HILL_AREA_02",
+  "scenes": [
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1120,
+      "title": "空白の墓標",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を削った跡なのか、最初から書いてないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どっちにしても、ここには誰かがいたんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D4_NAMELESS_GRAVE_HILL_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1121,
+      "title": "墓標群の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_NG02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓標の前で武器を振るうやつは片づいた。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
