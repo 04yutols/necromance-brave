@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_02",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_02_MAIN",
+      "revision": 1,
+      "order": 420,
+      "title": "酒場から消えた者",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここの契約書も、帳面と数が合わない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どこかで失くしたのか、誰かが抜いたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「書いたやつがいれば話を聞けるんだけどな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_02_QUEST",
+      "revision": 1,
+      "order": 421,
+      "title": "酒場の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう酒代の取り立てに来る鎧はいない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

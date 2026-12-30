@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_04",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_04_MAIN",
+      "revision": 1,
+      "order": 640,
+      "title": "返さなくていい",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "貸しを背負う亡霊が倒れた。少しの間、二人は黙っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王を倒したら、少しはお前に報いられると思ってた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「報いるって、どういうことだ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺だけ生きてるのに、その上、お前の力まで使ってるんだぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺は一緒に戦いたいから力を合わせてるんだよ。何か返せって言いたいわけじゃない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王に縛られたからじゃないのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「縛られたのは俺の魂だ。どうするかまで魔王に決めさせてたまるか。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEMON_ALTAR_AREA_04_QUEST",
+      "revision": 1,
+      "order": 641,
+      "title": "返しきれなかった者",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつには、返す物がもうなかったのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

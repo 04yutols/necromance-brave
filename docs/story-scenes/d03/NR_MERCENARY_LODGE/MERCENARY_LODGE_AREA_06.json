@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_06",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_06_MAIN",
+      "revision": 1,
+      "order": 460,
+      "title": "まだ帰らない馬",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「馬小屋まである。傭兵たちはここから仕事に出ていったのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帰ってくるつもりだったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_06_QUEST",
+      "revision": 1,
+      "order": 461,
+      "title": "馬小屋の名喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「馬の名まで喰うなんてな。……もう行こう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

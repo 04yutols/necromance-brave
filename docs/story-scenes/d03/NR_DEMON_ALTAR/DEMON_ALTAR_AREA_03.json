@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_03",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_03_MAIN",
+      "revision": 1,
+      "order": 630,
+      "title": "返せない代償",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この蔵でも『返せ』って聞こえるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺はお前の力まで使ってるのに、何も返せてないんだよな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何だよ、急に。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEMON_ALTAR_AREA_03_QUEST",
+      "revision": 1,
+      "order": 631,
+      "title": "溶けた代償",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「すっかり形が崩れてる。何を納めたのかも分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

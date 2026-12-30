@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_06",
+  "scenes": [
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_06_MAIN",
+      "revision": 1,
+      "order": 360,
+      "title": "屑鉄の裏庭",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "AG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「屑鉄を喰う魔狼か。あんな物まで食べられるのかよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「先に行こう。こっちの武器まで喰われたくない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_06_QUEST",
+      "revision": 1,
+      "order": 361,
+      "title": "裏庭の屑喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_AG06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「これ以上、工房の道具が喰われずに済むといいな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

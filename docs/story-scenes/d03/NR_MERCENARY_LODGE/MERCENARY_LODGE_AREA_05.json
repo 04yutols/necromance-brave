@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_MERCENARY_LODGE",
+  "area": "MERCENARY_LODGE_AREA_05",
+  "scenes": [
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_05_MAIN",
+      "revision": 1,
+      "order": 450,
+      "title": "武器庫の跡",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "ML05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「傭兵たちは雇い主のために武器を振るったんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。少なくとも、俺は魔王に命じられて戦ってるわけじゃない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_MERCENARY_LODGE_AREA_05_QUEST",
+      "revision": 1,
+      "order": 451,
+      "title": "錆びた武器",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_ML05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ずいぶん錆びてる。手入れするやつはもういなかったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

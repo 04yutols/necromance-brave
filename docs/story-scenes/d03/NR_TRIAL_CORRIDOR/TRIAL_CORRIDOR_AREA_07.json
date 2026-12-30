@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_07",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_07_MAIN",
+      "revision": 1,
+      "order": 570,
+      "title": "名乗る資格",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての職を格付ける審査長を倒した。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつなら、俺たちをどう格付けしたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔族か勇者か、どっちかにしろって言うんじゃないか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どっちにするんだ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どっちも俺だろ。選びようがないさ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_ARTISAN_GRAVEYARD",
+  "area": "ARTISAN_GRAVEYARD_AREA_07",
+  "scenes": [
+    {
+      "id": "D3_ARTISAN_GRAVEYARD_AREA_07_MAIN",
+      "revision": 1,
+      "order": 370,
+      "title": "手に残るもの",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "作りかけすべてを預かる親方を退けた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作りかけでも、いつか別の使い道が見つかるかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。ここに残ってた職人の道具も、俺たちの力もな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺に合った使い方を探すか。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

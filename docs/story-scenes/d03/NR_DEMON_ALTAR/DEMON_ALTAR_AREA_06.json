@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_DEMON_ALTAR",
+  "area": "DEMON_ALTAR_AREA_06",
+  "scenes": [
+    {
+      "id": "D3_DEMON_ALTAR_AREA_06_MAIN",
+      "revision": 1,
+      "order": 660,
+      "title": "祭具の書庫",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DA06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「祭具まで喰う魔狼か。きっと大事にしまってあった物なのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここを抜けたら奥だ。……さっきの話は後でな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_DEMON_ALTAR_AREA_06_QUEST",
+      "revision": 1,
+      "order": 661,
+      "title": "書庫の祭具喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DA06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「祭具を喰うやつは片づけた。残った物は無事だといいな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

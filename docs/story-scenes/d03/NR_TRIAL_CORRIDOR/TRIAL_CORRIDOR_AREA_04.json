@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_04",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_04_MAIN",
+      "revision": 1,
+      "order": 540,
+      "title": "勇者の称号",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "亡霊を退けた控え室には、格付けを待つ者の気配が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前が勇者と呼ばれるまで、どれくらい訓練したんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何年かなんて数えてないな。失敗もしたし、助けてもらったこともある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔族の俺が勇者の力を使うのを、お前はどう思う？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「変だって言うやつはいるだろうな。でも、俺はお前がその力で何をするかの方が気になる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前らしい答えだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「お前もそう思うだろ？」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_04_QUEST",
+      "revision": 1,
+      "order": 541,
+      "title": "控え室の落第者",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「一度落第したら、もう挑ませてもらえなかったのか？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

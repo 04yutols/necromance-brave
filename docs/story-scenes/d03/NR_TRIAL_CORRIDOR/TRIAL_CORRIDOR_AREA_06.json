@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 3,
+  "region": "NR_TRIAL_CORRIDOR",
+  "area": "TRIAL_CORRIDOR_AREA_06",
+  "scenes": [
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_06_MAIN",
+      "revision": 1,
+      "order": 560,
+      "title": "読めない記録",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "TC06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「記録を喰う魔狼か。せっかくの試練も、覚えてるやつがいなくなったら忘れられるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙がなくなっても、覚えた技まで消えるわけじゃないだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D3_TRIAL_CORRIDOR_AREA_06_QUEST",
+      "revision": 1,
+      "order": 561,
+      "title": "記録庫の喰い手",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_TC06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ残ってる記録は、喰われずに済んだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
