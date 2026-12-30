@@ -7,6 +7,7 @@ test.use({actionTimeout:15000});
 async function bounds(page:Page){return page.locator('#nb-opening').evaluate(root=>{const stage=root.querySelector<HTMLElement>('[data-opening-stage]')!,header=root.querySelector<HTMLElement>('.nb-frame-header')!,footer=root.querySelector<HTMLElement>('.nb-frame-footer')!;return {width:root.getBoundingClientRect().width,height:root.getBoundingClientRect().height,rootWidth:root.clientWidth,rootContent:root.scrollWidth,stageWidth:stage.clientWidth,stageContent:stage.scrollWidth,paddingTop:parseFloat(getComputedStyle(header).paddingTop),paddingBottom:parseFloat(getComputedStyle(footer).paddingBottom)};});}
 async function noOverflow(page:Page){const b=await bounds(page);expect(b.rootContent).toBeLessThanOrEqual(b.rootWidth+1);expect(b.stageContent).toBeLessThanOrEqual(b.stageWidth+1);return b;}
 async function keyboardTo(page:Page,selector:string){for(let i=0;i<100;i++){if(await page.evaluate(s=>document.activeElement?.matches(s),selector))return;await page.keyboard.press('Tab');}throw new Error('Keyboard could not reach '+selector);}
+async function skipFilmsByKeyboard(page:Page){const dialog=page.locator('dialog.nb-film[open]'),skip=dialog.locator('[data-skip]');await expect(skip).toBeVisible();for(let i=0;i<10&&await skip.isVisible();i++){await keyboardTo(page,'dialog.nb-film[open] [data-skip]');await page.keyboard.press('Enter');}await expect(dialog).toHaveCount(0);}
 test('simulated safe areas keep all controls reachable in home preparation and combat',async({page},info)=>{
  test.setTimeout(120000);await start(page);const frames=[];
  for(const [width,height] of [[390,844],[320,568]]){
@@ -56,13 +57,16 @@ test('keyboard commits real operations and accessible names identify state witho
      await keyboardTo(page,selector);await page.keyboard.press('Enter');
    }
  }
- for(const selector of ['[data-route-choice="D1_ENTRY"]','[data-map-confirm]','[data-primary-action="depart-map"]','[data-route-choice="board-wolf"]',
-   '[data-district-confirm="board-wolf"]']){
+ for(const selector of ['[data-route-choice="D1_ENTRY"]','[data-map-confirm]','[data-primary-action="depart-map"]']){
+   await keyboardTo(page,selector);await page.keyboard.press('Enter');
+ }
+ await skipFilmsByKeyboard(page);
+ for(const selector of ['[data-route-choice="board-wolf"]','[data-district-confirm="board-wolf"]']){
    await keyboardTo(page,selector);await page.keyboard.press('Enter');
  }
  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase','WAITING_INPUT');await keyboardTo(page,'[data-command="NRA_HERO_ATTACK"]');const before=await state(page);await page.keyboard.press('Enter');await expect.poll(async()=>(await state(page)).revision).toBeGreaterThan(before.revision);await expect.poll(async()=>(await state(page)).combat!.phase).toBe('WAITING_INPUT');
  expect((await state(page)).receipts.commands.slice(before.receipts.commands.length).filter(c=>c.operation.kind.startsWith('ACT'))).toHaveLength(1);expect(await page.evaluate(()=>document.activeElement?.matches('h1,[data-command]'))).toBe(true);
- const battleTree=await page.locator('main').ariaSnapshot();expect(battleTree).toContain('主人公の手番');expect(battleTree).toContain('手番の列');expect(battleTree).toContain('主人公のHP');await finish(page);const body=(await state(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await route(page,'D1_SAFE');await tab(page,'roster').click();await expect(page.locator('[data-reserve-count="1"]')).toBeVisible();
+ const battleTree=await page.locator('main').ariaSnapshot();expect(battleTree).toContain('主人公の手番');expect(battleTree).toContain('手番の列');expect(battleTree).toContain('主人公のHP');await finish(page);await skipFilmsByKeyboard(page);const body=(await state(page)).ownership.opportunities.find(o=>o.choice===null)!;await route(page,body.opportunityId+'_ACQUIRE');await skipFilmsByKeyboard(page);await route(page,'D1_SAFE');await skipFilmsByKeyboard(page);await tab(page,'roster').click();await expect(page.locator('[data-reserve-count="1"]')).toBeVisible();
  const id=(await state(page)).ownership.ownedIds[0];await deployUndead(page,id,1);await expect(page.locator('[data-party-slot="1"][data-slot-state="filled"]')).toBeVisible();await expect(tab(page,'roster')).toHaveAttribute('aria-current','page');
  await evidence(page,info,'CHROME_KEYBOARD_AND_ACCESSIBILITY_TREE_NOT_VOICEOVER_OR_TALKBACK',{outline,battleTree,keyboardStartAndRecoveryAndBattle:true,facilityNavigationInput:'KEYBOARD',physicalScreenReader:false});
 });
