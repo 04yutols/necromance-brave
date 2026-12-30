@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_PACK_PLAIN",
+  "label": "群れの原",
+  "depth": 7,
+  "definitionVersion": "NB-REGION-PACK_PLAIN-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_BONE_SEEDBED"
+  },
+  "clearAreaId": "PACK_PLAIN_AREA_07",
+  "levelBand": {
+    "entryLevel": 147,
+    "levelCap": 152
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "PACK_PLAIN_AREA_01",
+      "label": "原の入り口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 147,
+      "targetLevel": 148,
+      "xpBudget": 14700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_02",
+      "label": "足跡の交わる丘",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "PACK_PLAIN_AREA_01",
+      "entryLevel": 148,
+      "targetLevel": 149,
+      "xpBudget": 14800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_03",
+      "label": "群れの水飲み場",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "PACK_PLAIN_AREA_02",
+      "entryLevel": 149,
+      "targetLevel": 150,
+      "xpBudget": 14900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_04",
+      "label": "影の溜まる窪地",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "PACK_PLAIN_AREA_03",
+      "entryLevel": 150,
+      "targetLevel": 151,
+      "xpBudget": 15000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_05",
+      "label": "群れの通り道",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "PACK_PLAIN_AREA_04",
+      "entryLevel": 151,
+      "targetLevel": 152,
+      "xpBudget": 15100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_06",
+      "label": "原の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "PACK_PLAIN_AREA_05",
+      "entryLevel": 152,
+      "targetLevel": 152,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "PACK_PLAIN_AREA_07",
+      "label": "原の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "PACK_PLAIN_AREA_06",
+      "entryLevel": 152,
+      "targetLevel": 152,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "PACK_PLAIN_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "PACK_PLAIN_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "PACK_PLAIN_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "PACK_PLAIN_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "PACK_PLAIN_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "PACK_PLAIN_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "PACK_PLAIN_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "PACK_PLAIN_AREA_01",
+        "to": "PACK_PLAIN_AREA_02"
+      },
+      {
+        "from": "PACK_PLAIN_AREA_02",
+        "to": "PACK_PLAIN_AREA_03"
+      },
+      {
+        "from": "PACK_PLAIN_AREA_03",
+        "to": "PACK_PLAIN_AREA_04"
+      },
+      {
+        "from": "PACK_PLAIN_AREA_04",
+        "to": "PACK_PLAIN_AREA_05"
+      },
+      {
+        "from": "PACK_PLAIN_AREA_05",
+        "to": "PACK_PLAIN_AREA_06"
+      },
+      {
+        "from": "PACK_PLAIN_AREA_06",
+        "to": "PACK_PLAIN_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "原の先で、喰い合いの音が聞こえる。"
+}

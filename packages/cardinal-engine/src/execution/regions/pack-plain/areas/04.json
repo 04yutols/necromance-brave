@@ -1,0 +1,471 @@
+{
+  "areaId": "PACK_PLAIN_AREA_04",
+  "label": "影の溜まる窪地",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-PACK_PLAIN_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "pack_plain_area_04_entry",
+  "exitTileId": "pack_plain_area_04_exit",
+  "bossTileId": "pack_plain_area_04_boss",
+  "tiles": [
+    {
+      "id": "pack_plain_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "pack_plain_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "pack_plain_area_04_stop_01",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "pack_plain_area_04_stop_02",
+        "pack_plain_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_02",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "pack_plain_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_03",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "pack_plain_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_04",
+      "label": "原を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "pack_plain_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP04_ARMOR",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_05",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "pack_plain_area_04_stop_06",
+        "pack_plain_area_04_stop_10",
+        "pack_plain_area_04_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      },
+      "grantsClue": "LC04_BALLISTA_MARK"
+    },
+    {
+      "id": "pack_plain_area_04_stop_06",
+      "label": "原を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "pack_plain_area_04_stop_07",
+        "pack_plain_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP04_SKELETON",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_07",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "pack_plain_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_08",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "pack_plain_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_09",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "pack_plain_area_04_stop_14"
+      ],
+      "grantsClue": "LC04_CATAPULT_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_10",
+      "label": "原を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "pack_plain_area_04_stop_12",
+        "pack_plain_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP04_SHELL",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_11",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "pack_plain_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_12",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "pack_plain_area_04_stop_13",
+        "pack_plain_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_13",
+      "label": "原を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "pack_plain_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PP04_ARMOR",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_stop_14",
+      "label": "群れを離れない亡霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "pack_plain_area_04_boss",
+        "pack_plain_area_04_exit"
+      ],
+      "grantsClue": "LC04_SAPPER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_boss",
+      "label": "群れを離れない亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "pack_plain_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_PACK_PLAIN_AREA_04_BOSS",
+        "label": "名のない足跡が、原を横切って続いている。"
+      }
+    },
+    {
+      "id": "pack_plain_area_04_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_PP04_ARMOR",
+      "label": "原を守る鎧",
+      "level": 150,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PP04_SKELETON",
+      "label": "原を守る骸骨",
+      "level": 150,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PP04_SHELL",
+      "label": "原を守る甲殻",
+      "level": 150,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_PACK_PLAIN_AREA_04_BOSS",
+      "label": "群れを離れない亡霊",
+      "level": 151,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "帳簿の一撃",
+        "hpBps": 704000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_PACK_PLAIN_AREA_04_BOSS",
+    "name": "群れを離れない亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "群れの一撃"
+    }
+  },
+  "texts": {
+    "description": "影の溜まる窪地に、原の気配が満ちている。",
+    "bossCleared": "群れを離れない亡霊が退き、道が開いた。",
+    "tileEvents": {
+      "pack_plain_area_04_stop_01": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_04_stop_02": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_04_stop_03": "包みから物資を回収した。",
+      "pack_plain_area_04_stop_05": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_04_stop_07": "包みから物資を回収した。",
+      "pack_plain_area_04_stop_08": "物陰で傷を手当てした。",
+      "pack_plain_area_04_stop_09": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_04_stop_11": "包みから物資を回収した。",
+      "pack_plain_area_04_stop_12": "名のない足跡が、原を横切って続いている。",
+      "pack_plain_area_04_stop_14": "名のない足跡が、原を横切って続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_PACK_PLAIN_AREA_04",
+    "rewards": {
+      "ENC_PP04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1363,
+        "repeat": 1363
+      },
+      "ENC_PP04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1363,
+        "repeat": 1363
+      },
+      "ENC_PP04_SHELL": {
+        "kind": "ROUTE",
+        "first": 1363,
+        "repeat": 1363
+      },
+      "ENC_PACK_PLAIN_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 2733,
+        "repeat": 1363
+      }
+    },
+    "runs": [
+      [
+        "ENC_PP04_ARMOR"
+      ],
+      [
+        "ENC_PP04_ARMOR",
+        "ENC_PP04_SKELETON"
+      ],
+      [
+        "ENC_PP04_ARMOR",
+        "ENC_PP04_SHELL"
+      ],
+      [
+        "ENC_PP04_ARMOR",
+        "ENC_PP04_SKELETON"
+      ],
+      [
+        "ENC_PP04_ARMOR",
+        "ENC_PP04_SHELL",
+        "ENC_PACK_PLAIN_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "PP04_BALLISTA_MARK": "原の跡",
+    "PP04_CATAPULT_PLATE": "原の奥",
+    "PP04_SAPPER_TAG": "原の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "pack_plain_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "pack_plain_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "pack_plain_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

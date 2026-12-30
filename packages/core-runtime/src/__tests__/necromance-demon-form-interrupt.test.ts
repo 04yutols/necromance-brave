@@ -199,7 +199,7 @@ function startTrialBattleWithUndead(worldId: string, seed = 42, rulesetVersion =
 }
 
 test('feature gate, versioned tuning inheritance, common demon skills preservation, and legacy rulesDigest invariance', () => {
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.102.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.107.0');
   assert.equal(TRIAL_SUPPLY, 'NB-SUPPLY-CONTACT-1.70.0');
   assert.equal(TRIAL_CAMPAIGN, 'NB-CAMPAIGN-ENTRY-1.74.0');
   assert.equal(TRIAL_EQUIPMENT, 'NB-EQUIPMENT-1.63.0');
@@ -259,7 +259,7 @@ test('normal saves upgrade along the promoted branch and replay with all demon f
   const r = createRunner(LEGACY_LATEST, 'DF_LATEST_UPGRADE', 11);
   r.send({ kind: 'OPENING_DISMISS_PROLOGUE' });
   const original = encodeNecromanceSave(r.s);
-  for (const expected of ['1.70.0', '1.74.0', '1.75.0', '1.83.0', '1.84.0', '1.85.0', '1.86.0', '1.87.0', '1.88.0', '1.89.0', '1.90.0', '1.91.0', '1.92.0', '1.93.0', '1.94.0', '1.95.0', '1.96.0', '1.97.0', '1.98.0', '1.99.0', '1.100.0', '1.101.0', '1.102.0']) {
+  for (const expected of ['1.70.0', '1.74.0', '1.75.0', '1.83.0', '1.84.0', '1.85.0', '1.86.0', '1.87.0', '1.88.0', '1.89.0', '1.90.0', '1.91.0', '1.92.0', '1.93.0', '1.94.0', '1.95.0', '1.96.0', '1.97.0', '1.98.0', '1.99.0', '1.100.0', '1.101.0', '1.102.0', '1.103.0', '1.104.0', '1.105.0', '1.106.0', '1.107.0']) {
     const rulesetVersion = nextRegionUpgradeVersion(r.s.rules.rulesetVersion);
     assert.equal(rulesetVersion, 'NB-SUPPLY-CONTACT-' + expected);
     r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion });

@@ -570,7 +570,7 @@ export function openingBalancePolicy(
 
     if (policy === 'reactive' && intent && !intent.broken && intent.resolveAt >= battle.count) {
       if (bossBreak) {
-        const bind = ['NRA_LEDGER_WEDGE', 'NRA_ROSTER_WEDGE', 'NRA_RATION_WEDGE', 'NRA_WAILING_WEDGE', 'NRA_OBLIVION_WEDGE', 'NRA_INSPECTION_WEDGE', 'NRA_ROT_WEDGE', 'NRA_SILENCE_WEDGE', 'NRA_ENGRAVE_WEDGE', 'NRA_CURRENT_CUT_WEDGE', 'NRA_SHARED_FIRE_WEDGE', 'NRA_ASH_CLEAR_WEDGE', 'NRA_DEBT_WEDGE', 'NRA_GRADE_WEDGE', 'NRA_CONTRACT_WEDGE', 'NRA_FINISH_WEDGE', 'NRA_VERDICT_WEDGE', 'NRA_GRAVE_WEDGE', 'NRA_NAME_WEDGE', 'NRA_ECHO_WEDGE', 'NRA_EMBER_WEDGE', 'NRA_FOUNDRY_WEDGE'].find(id => equipped.includes(id)) ?? 'NRA_BIND';
+        const bind = ['NRA_PACK_SCATTER_WEDGE', 'NRA_LEDGER_WEDGE', 'NRA_COCOON_WEDGE', 'NRA_ROSTER_WEDGE', 'NRA_JAW_WEDGE', 'NRA_RATION_WEDGE', 'NRA_WAILING_WEDGE', 'NRA_OBLIVION_WEDGE', 'NRA_SPROUT_WEDGE', 'NRA_INSPECTION_WEDGE', 'NRA_ROT_WEDGE', 'NRA_SILENCE_WEDGE', 'NRA_ENGRAVE_WEDGE', 'NRA_CURRENT_CUT_WEDGE', 'NRA_SHARED_FIRE_WEDGE', 'NRA_ASH_CLEAR_WEDGE', 'NRA_DEBT_WEDGE', 'NRA_GRADE_WEDGE', 'NRA_CONTRACT_WEDGE', 'NRA_FINISH_WEDGE', 'NRA_VERDICT_WEDGE', 'NRA_GRAVE_WEDGE', 'NRA_NAME_WEDGE', 'NRA_ECHO_WEDGE', 'NRA_EMBER_WEDGE', 'NRA_FOUNDRY_WEDGE'].find(id => equipped.includes(id)) ?? 'NRA_BIND';
         const guard = bestGuard;
         if (battle.count >= control.interruptImmuneUntil && legal(bind)) {
           return act(bind);

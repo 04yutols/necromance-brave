@@ -1,0 +1,444 @@
+{
+  "areaId": "COCOON_NEST_AREA_05",
+  "label": "殻で塞がれた通路",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-COCOON_NEST_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "cocoon_nest_area_05_entry",
+  "exitTileId": "cocoon_nest_area_05_exit",
+  "bossTileId": "cocoon_nest_area_05_boss",
+  "tiles": [
+    {
+      "id": "cocoon_nest_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "cocoon_nest_area_05_stop_04",
+        "cocoon_nest_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_01",
+      "label": "巣窟の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "cocoon_nest_area_05_stop_02",
+        "cocoon_nest_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_02",
+      "label": "巣窟の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "cocoon_nest_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_03",
+      "label": "巣窟の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_04",
+      "label": "巣窟の角",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "cocoon_nest_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_05",
+      "label": "巣窟を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "cocoon_nest_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_CN05_WISP",
+        "label": "繭の中で、何かが生まれようとしている。"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_06",
+      "label": "巣窟の陰",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "cocoon_nest_area_05_stop_07",
+        "cocoon_nest_area_05_stop_08",
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_07",
+      "label": "巣窟を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "cocoon_nest_area_05_stop_11",
+        "cocoon_nest_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_CN05_WOLF",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_08",
+      "label": "巣窟を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "cocoon_nest_area_05_stop_11",
+        "cocoon_nest_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_CN05_SKELETON",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_09",
+      "label": "巣窟の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_10",
+      "label": "巣窟の境",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_11",
+      "label": "巣窟の裏口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "cocoon_nest_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      },
+      "grantsClue": "RG05_ORDER"
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_12",
+      "label": "巣窟の壁際",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "cocoon_nest_area_05_boss",
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      },
+      "grantsClue": "RG05_ROSTER"
+    },
+    {
+      "id": "cocoon_nest_area_05_stop_13",
+      "label": "巣窟の階段",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "繭の中で、何かが生まれようとしている。"
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_boss",
+      "label": "通路を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "cocoon_nest_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_COCOON_NEST_AREA_05_BOSS",
+        "label": "繭の中で、何かが生まれようとしている。"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "cocoon_nest_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_CN05_WISP",
+      "label": "巣窟を守る怨霊",
+      "level": 161,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_CN05_WOLF",
+      "label": "巣窟を守る怨霊",
+      "level": 161,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_CN05_SKELETON",
+      "label": "巣窟を守る骸骨",
+      "level": 161,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_COCOON_NEST_AREA_05_BOSS",
+      "label": "通路を塞ぐ甲殻",
+      "level": 162,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "名簿の一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_COCOON_NEST_AREA_05_BOSS",
+    "name": "通路を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "巣の一撃"
+    }
+  },
+  "texts": {
+    "description": "殻で塞がれた通路に、巣窟の気配が満ちている。",
+    "bossCleared": "通路を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "cocoon_nest_area_05_stop_01": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_02": "包みから物資を回収した。",
+      "cocoon_nest_area_05_stop_03": "物陰で傷を手当てした。",
+      "cocoon_nest_area_05_stop_04": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_06": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_09": "包みから物資を回収した。",
+      "cocoon_nest_area_05_stop_10": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_11": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_12": "繭の中で、何かが生まれようとしている。",
+      "cocoon_nest_area_05_stop_13": "繭の中で、何かが生まれようとしている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_COCOON_NEST_AREA_05",
+    "rewards": {
+      "ENC_CN05_WISP": {
+        "kind": "ROUTE",
+        "first": 1463,
+        "repeat": 1463
+      },
+      "ENC_CN05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1463,
+        "repeat": 1463
+      },
+      "ENC_CN05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1463,
+        "repeat": 1463
+      },
+      "ENC_COCOON_NEST_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 2933,
+        "repeat": 1463
+      }
+    },
+    "runs": [
+      [
+        "ENC_CN05_WISP"
+      ],
+      [
+        "ENC_CN05_WISP",
+        "ENC_CN05_WOLF"
+      ],
+      [
+        "ENC_CN05_WISP",
+        "ENC_CN05_SKELETON"
+      ],
+      [
+        "ENC_CN05_WISP",
+        "ENC_CN05_WOLF"
+      ],
+      [
+        "ENC_CN05_WISP",
+        "ENC_CN05_SKELETON",
+        "ENC_COCOON_NEST_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "CN05_ORDER": "巣窟の跡",
+    "CN05_ROSTER": "巣窟の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "cocoon_nest_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "cocoon_nest_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

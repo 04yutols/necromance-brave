@@ -1,0 +1,478 @@
+{
+  "areaId": "DEVOURING_SWAMP_AREA_06",
+  "label": "沼裏の獣道",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "devouring_swamp_area_06_entry",
+  "exitTileId": "devouring_swamp_area_06_exit",
+  "bossTileId": "devouring_swamp_area_06_boss",
+  "tiles": [
+    {
+      "id": "devouring_swamp_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_06_stop_01",
+        "devouring_swamp_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_01",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "devouring_swamp_area_06_stop_02",
+        "devouring_swamp_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_02",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "devouring_swamp_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_03",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_04",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "devouring_swamp_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_05",
+      "label": "沼を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "devouring_swamp_area_06_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS06_SHELL",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_06",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "devouring_swamp_area_06_stop_07",
+        "devouring_swamp_area_06_stop_08",
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_07",
+      "label": "沼を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "devouring_swamp_area_06_stop_13",
+        "devouring_swamp_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS06_ARMOR",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_08",
+      "label": "沼を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "devouring_swamp_area_06_stop_13",
+        "devouring_swamp_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS06_WISP",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_09",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "devouring_swamp_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_10",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_11",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "devouring_swamp_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_12",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_13",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "devouring_swamp_area_06_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "grantsClue": "RA06_ROLL"
+    },
+    {
+      "id": "devouring_swamp_area_06_stop_14",
+      "label": "沼を喰う魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "devouring_swamp_area_06_boss",
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "grantsClue": "RA06_HINGE"
+    },
+    {
+      "id": "devouring_swamp_area_06_boss",
+      "label": "沼を喰う魔狼",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "devouring_swamp_area_06_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEVOURING_SWAMP_AREA_06_BOSS",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "devouring_swamp_area_06_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DS06_SHELL",
+      "label": "沼を守る甲殻",
+      "level": 157,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS06_ARMOR",
+      "label": "沼を守る鎧",
+      "level": 157,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS06_WISP",
+      "label": "沼を守る怨霊",
+      "level": 157,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEVOURING_SWAMP_AREA_06_BOSS",
+      "label": "沼を喰う魔狼",
+      "level": 157,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 745000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEVOURING_SWAMP_AREA_06_BOSS",
+    "name": "沼を喰う魔狼",
+    "speciesId": "NRS_WOLF",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "喰い合いの一撃"
+    }
+  },
+  "texts": {
+    "description": "沼裏の獣道に、沼の気配が満ちている。",
+    "bossCleared": "沼を喰う魔狼が退き、道が開いた。",
+    "tileEvents": {
+      "devouring_swamp_area_06_stop_01": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_06_stop_02": "包みから物資を回収した。",
+      "devouring_swamp_area_06_stop_03": "物陰で傷を手当てした。",
+      "devouring_swamp_area_06_stop_04": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_06_stop_06": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_06_stop_09": "包みから物資を回収した。",
+      "devouring_swamp_area_06_stop_10": "物陰で傷を手当てした。",
+      "devouring_swamp_area_06_stop_11": "包みから物資を回収した。",
+      "devouring_swamp_area_06_stop_12": "包みから物資を回収した。",
+      "devouring_swamp_area_06_stop_13": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_06_stop_14": "沼の水面で、顎と顎が噛み合っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_DEVOURING_SWAMP_AREA_06",
+    "rewards": {
+      "ENC_DS06_SHELL": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DS06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DS06_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DEVOURING_SWAMP_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_DS06_SHELL"
+      ],
+      [
+        "ENC_DS06_SHELL",
+        "ENC_DS06_ARMOR"
+      ],
+      [
+        "ENC_DS06_SHELL",
+        "ENC_DS06_WISP"
+      ],
+      [
+        "ENC_DS06_SHELL",
+        "ENC_DS06_ARMOR"
+      ],
+      [
+        "ENC_DS06_SHELL",
+        "ENC_DS06_WISP",
+        "ENC_DEVOURING_SWAMP_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DS06_ROLL": "沼の跡",
+    "DS06_HINGE": "沼の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "devouring_swamp_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "devouring_swamp_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "devouring_swamp_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

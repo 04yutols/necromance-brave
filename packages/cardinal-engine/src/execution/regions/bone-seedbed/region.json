@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_BONE_SEEDBED",
+  "label": "骸の苗床",
+  "depth": 7,
+  "definitionVersion": "NB-REGION-BONE_SEEDBED-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_ROSTER_GRAVEYARD"
+  },
+  "clearAreaId": "BONE_SEEDBED_AREA_07",
+  "levelBand": {
+    "entryLevel": 141,
+    "levelCap": 147
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "BONE_SEEDBED_AREA_01",
+      "label": "苗床の縁",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 141,
+      "targetLevel": 142,
+      "xpBudget": 14100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_02",
+      "label": "骨の畝",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_01",
+      "entryLevel": 142,
+      "targetLevel": 143,
+      "xpBudget": 14200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_03",
+      "label": "芽吹く骸溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_02",
+      "entryLevel": 143,
+      "targetLevel": 144,
+      "xpBudget": 14300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_04",
+      "label": "根の張る窪地",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_03",
+      "entryLevel": 144,
+      "targetLevel": 145,
+      "xpBudget": 14400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_05",
+      "label": "骨で塞がれた裂け目",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_04",
+      "entryLevel": 145,
+      "targetLevel": 146,
+      "xpBudget": 14500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_06",
+      "label": "苗床裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_05",
+      "entryLevel": 146,
+      "targetLevel": 147,
+      "xpBudget": 14600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BONE_SEEDBED_AREA_07",
+      "label": "苗床の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "BONE_SEEDBED_AREA_06",
+      "entryLevel": 147,
+      "targetLevel": 147,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "BONE_SEEDBED_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "BONE_SEEDBED_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "BONE_SEEDBED_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "BONE_SEEDBED_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "BONE_SEEDBED_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "BONE_SEEDBED_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "BONE_SEEDBED_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "BONE_SEEDBED_AREA_01",
+        "to": "BONE_SEEDBED_AREA_02"
+      },
+      {
+        "from": "BONE_SEEDBED_AREA_02",
+        "to": "BONE_SEEDBED_AREA_03"
+      },
+      {
+        "from": "BONE_SEEDBED_AREA_03",
+        "to": "BONE_SEEDBED_AREA_04"
+      },
+      {
+        "from": "BONE_SEEDBED_AREA_04",
+        "to": "BONE_SEEDBED_AREA_05"
+      },
+      {
+        "from": "BONE_SEEDBED_AREA_05",
+        "to": "BONE_SEEDBED_AREA_06"
+      },
+      {
+        "from": "BONE_SEEDBED_AREA_06",
+        "to": "BONE_SEEDBED_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "苗床の奥から、群れの気配が近づいている。"
+}

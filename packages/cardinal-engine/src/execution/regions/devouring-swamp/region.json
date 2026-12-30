@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DEVOURING_SWAMP",
+  "label": "喰い合いの沼",
+  "depth": 7,
+  "definitionVersion": "NB-REGION-DEVOURING_SWAMP-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_PACK_PLAIN"
+  },
+  "clearAreaId": "DEVOURING_SWAMP_AREA_07",
+  "levelBand": {
+    "entryLevel": 152,
+    "levelCap": 157
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_01",
+      "label": "沼の縁",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 152,
+      "targetLevel": 153,
+      "xpBudget": 15200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_02",
+      "label": "沈んだ鎧の浅瀬",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_01",
+      "entryLevel": 153,
+      "targetLevel": 154,
+      "xpBudget": 15300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_03",
+      "label": "喰い合いの澱み",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_02",
+      "entryLevel": 154,
+      "targetLevel": 155,
+      "xpBudget": 15400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_04",
+      "label": "顎の開く深み",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_03",
+      "entryLevel": 155,
+      "targetLevel": 156,
+      "xpBudget": 15500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_05",
+      "label": "骨の堤",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_04",
+      "entryLevel": 156,
+      "targetLevel": 157,
+      "xpBudget": 15600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_06",
+      "label": "沼裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_05",
+      "entryLevel": 157,
+      "targetLevel": 157,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEVOURING_SWAMP_AREA_07",
+      "label": "沼の最深部",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DEVOURING_SWAMP_AREA_06",
+      "entryLevel": 157,
+      "targetLevel": 157,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "DEVOURING_SWAMP_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DEVOURING_SWAMP_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DEVOURING_SWAMP_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DEVOURING_SWAMP_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DEVOURING_SWAMP_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DEVOURING_SWAMP_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DEVOURING_SWAMP_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DEVOURING_SWAMP_AREA_01",
+        "to": "DEVOURING_SWAMP_AREA_02"
+      },
+      {
+        "from": "DEVOURING_SWAMP_AREA_02",
+        "to": "DEVOURING_SWAMP_AREA_03"
+      },
+      {
+        "from": "DEVOURING_SWAMP_AREA_03",
+        "to": "DEVOURING_SWAMP_AREA_04"
+      },
+      {
+        "from": "DEVOURING_SWAMP_AREA_04",
+        "to": "DEVOURING_SWAMP_AREA_05"
+      },
+      {
+        "from": "DEVOURING_SWAMP_AREA_05",
+        "to": "DEVOURING_SWAMP_AREA_06"
+      },
+      {
+        "from": "DEVOURING_SWAMP_AREA_06",
+        "to": "DEVOURING_SWAMP_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "沼の奥に、繭の並ぶ巣窟が開いている。"
+}

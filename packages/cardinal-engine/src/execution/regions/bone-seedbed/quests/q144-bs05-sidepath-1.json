@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BS05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "塞がれた裂け目",
+  "areaId": "BONE_SEEDBED_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-BONE_SEEDBED_AREA_05-1.0.0",
+  "recommendedLevel": 146,
+  "requires": {
+    "afterAreaClear": "BONE_SEEDBED_AREA_04"
+  },
+  "entryFrom": "bone_seedbed_area_05_stop_03",
+  "tileId": "bone_seedbed_area_05_request",
+  "tile": {
+    "label": "骨で塞がれた裂け目の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "bone_seedbed_area_05_request_cache",
+  "treasureTile": {
+    "label": "塞がれた裂け目",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "骨で塞がれた裂け目の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "塞がれた裂け目を回収した。"
+  },
+  "rewardXp": 876,
+  "brief": "塞がれた裂け目を回収する。",
+  "objectiveText": "骨で塞がれた裂け目の裏手で塞がれた裂け目を回収する。",
+  "completionText": "塞がれた裂け目を回収した。"
+}

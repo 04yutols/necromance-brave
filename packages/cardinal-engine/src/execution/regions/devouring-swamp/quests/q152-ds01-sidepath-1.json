@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DS01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "喰い残しの骸",
+  "areaId": "DEVOURING_SWAMP_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_01-1.0.0",
+  "recommendedLevel": 153,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "devouring_swamp_area_01_stop_03",
+  "tileId": "devouring_swamp_area_01_request",
+  "tile": {
+    "label": "沼の縁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "devouring_swamp_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "devouring_swamp_area_01_request_cache",
+  "treasureTile": {
+    "label": "喰い残しの骸",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "devouring_swamp_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "沼の縁の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "喰い残しの骸を回収した。"
+  },
+  "rewardXp": 918,
+  "brief": "喰い残しの骸を回収する。",
+  "objectiveText": "沼の縁の裏手で喰い残しの骸を回収する。",
+  "completionText": "喰い残しの骸を回収した。"
+}

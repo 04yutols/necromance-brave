@@ -1,0 +1,444 @@
+{
+  "areaId": "DEVOURING_SWAMP_AREA_05",
+  "label": "骨の堤",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "devouring_swamp_area_05_entry",
+  "exitTileId": "devouring_swamp_area_05_exit",
+  "bossTileId": "devouring_swamp_area_05_boss",
+  "tiles": [
+    {
+      "id": "devouring_swamp_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_05_stop_04",
+        "devouring_swamp_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_01",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "devouring_swamp_area_05_stop_02",
+        "devouring_swamp_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_02",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "devouring_swamp_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_03",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_04",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "devouring_swamp_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_05",
+      "label": "沼を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "devouring_swamp_area_05_stop_06"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS05_WISP",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "requiredBattle": true
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_06",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "devouring_swamp_area_05_stop_07",
+        "devouring_swamp_area_05_stop_08",
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_07",
+      "label": "沼を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "devouring_swamp_area_05_stop_11",
+        "devouring_swamp_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS05_WOLF",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_08",
+      "label": "沼を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "devouring_swamp_area_05_stop_11",
+        "devouring_swamp_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS05_SKELETON",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_09",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_10",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_11",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "devouring_swamp_area_05_stop_12"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "grantsClue": "RA05_ORDER"
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_12",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "devouring_swamp_area_05_boss",
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "grantsClue": "RA05_ROSTER"
+    },
+    {
+      "id": "devouring_swamp_area_05_stop_13",
+      "label": "堤を塞ぐ甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_boss",
+      "label": "堤を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "devouring_swamp_area_05_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEVOURING_SWAMP_AREA_05_BOSS",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      },
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      }
+    },
+    {
+      "id": "devouring_swamp_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DS05_WISP",
+      "label": "沼を守る怨霊",
+      "level": 156,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS05_WOLF",
+      "label": "沼を守る怨霊",
+      "level": 156,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS05_SKELETON",
+      "label": "沼を守る骸骨",
+      "level": 156,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEVOURING_SWAMP_AREA_05_BOSS",
+      "label": "堤を塞ぐ甲殻",
+      "level": 157,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 793000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEVOURING_SWAMP_AREA_05_BOSS",
+    "name": "堤を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "喰い合いの一撃"
+    }
+  },
+  "texts": {
+    "description": "骨の堤に、沼の気配が満ちている。",
+    "bossCleared": "堤を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "devouring_swamp_area_05_stop_01": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_02": "包みから物資を回収した。",
+      "devouring_swamp_area_05_stop_03": "物陰で傷を手当てした。",
+      "devouring_swamp_area_05_stop_04": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_06": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_09": "包みから物資を回収した。",
+      "devouring_swamp_area_05_stop_10": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_11": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_12": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_05_stop_13": "沼の水面で、顎と顎が噛み合っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_DEVOURING_SWAMP_AREA_05",
+    "rewards": {
+      "ENC_DS05_WISP": {
+        "kind": "ROUTE",
+        "first": 1418,
+        "repeat": 1418
+      },
+      "ENC_DS05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1418,
+        "repeat": 1418
+      },
+      "ENC_DS05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1418,
+        "repeat": 1418
+      },
+      "ENC_DEVOURING_SWAMP_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 2838,
+        "repeat": 1418
+      }
+    },
+    "runs": [
+      [
+        "ENC_DS05_WISP"
+      ],
+      [
+        "ENC_DS05_WISP",
+        "ENC_DS05_WOLF"
+      ],
+      [
+        "ENC_DS05_WISP",
+        "ENC_DS05_SKELETON"
+      ],
+      [
+        "ENC_DS05_WISP",
+        "ENC_DS05_WOLF"
+      ],
+      [
+        "ENC_DS05_WISP",
+        "ENC_DS05_SKELETON",
+        "ENC_DEVOURING_SWAMP_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DS05_ORDER": "沼の跡",
+    "DS05_ROSTER": "沼の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "devouring_swamp_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

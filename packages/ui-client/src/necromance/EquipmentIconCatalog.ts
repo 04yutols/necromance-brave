@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth7EquipmentIconData } from './art/depth7EquipmentIconData.js';
 import { depth6EquipmentIconData } from './art/depth6EquipmentIconData.js';
 import { depth5EquipmentIconData } from './art/depth5EquipmentIconData.js';
 import { depth4EquipmentIconData } from './art/depth4EquipmentIconData.js';
@@ -76,6 +77,19 @@ const depthFourNames: typeof EQUIPMENT_NAMES = {
   leg: { RARE: '巡礼札の護符', EPIC: '名を刻む護符', FLOOR_UNIQUE: '名なしすべてを守る護符' },
 };
 
+const depthSevenNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '苗床主の剣', EPIC: '芽を摘む剣', FLOOR_UNIQUE: '名簿の外で育った剣' },
+  staff: { RARE: '巣主の杖', EPIC: '孵化を呼ぶ杖', FLOOR_UNIQUE: '母の声を呼ぶ杖' },
+  bow: { RARE: '原の弓', EPIC: '群れを散らす弓', FLOOR_UNIQUE: '巣窟の中心を射る弓' },
+  axe: { RARE: '沼主の斧', EPIC: '顎を止める斧', FLOOR_UNIQUE: '名簿の外すべてを砕く斧' },
+  spear: { RARE: '苗床の槍', EPIC: '根を突く槍', FLOOR_UNIQUE: '繭の先を突く槍' },
+  dagger: { RARE: '巣窟の短剣', EPIC: '繭を裂く短剣', FLOOR_UNIQUE: 'すべての繭を断つ短剣' },
+  head: { RARE: '巣窟の兜', EPIC: '群れの声を聞く兜', FLOOR_UNIQUE: 'すべての巣を被る兜' },
+  body: { RARE: '原の鎧', EPIC: '群れを背負う鎧', FLOOR_UNIQUE: '名簿の外を纏う鎧' },
+  arm: { RARE: '沼の籠手', EPIC: '沼を受け止める籠手', FLOOR_UNIQUE: 'すべての群れを引き受ける籠手' },
+  leg: { RARE: '苗床の護符', EPIC: '芽吹きを守る護符', FLOOR_UNIQUE: '名簿の外で生まれた護符' },
+};
+
 const depthSixNames: typeof EQUIPMENT_NAMES = {
   sword: { RARE: '関門長の剣', EPIC: '検札を裂く剣', FLOOR_UNIQUE: '名簿の外すべてを斬る剣' },
   staff: { RARE: '書記長の杖', EPIC: '帳簿を呼ぶ杖', FLOOR_UNIQUE: 'すべての名を消す杖' },
@@ -133,7 +147,7 @@ export function equipmentDisplayName(
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return (item.depth === 6 ? depthSixNames : item.depth === 5 ? depthFiveNames : item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 7 ? depthSevenNames : item.depth === 6 ? depthSixNames : item.depth === 5 ? depthFiveNames : item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {
@@ -182,6 +196,7 @@ export function resolveAdoptedEquipmentIcon(
       ? item.rarity
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+  if (item.depth === 7) return depth7EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 6) return depth6EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 5) return depth5EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   // Talisman icons (ACCESSORY / leg, rare-and-above) are retroactively applied across Depth 1-4.

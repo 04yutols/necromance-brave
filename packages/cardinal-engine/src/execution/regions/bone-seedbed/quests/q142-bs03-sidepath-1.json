@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BS03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "骸溜まり",
+  "areaId": "BONE_SEEDBED_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-BONE_SEEDBED_AREA_03-1.0.0",
+  "recommendedLevel": 144,
+  "requires": {
+    "afterAreaClear": "BONE_SEEDBED_AREA_02"
+  },
+  "entryFrom": "bone_seedbed_area_03_stop_03",
+  "tileId": "bone_seedbed_area_03_request",
+  "tile": {
+    "label": "芽吹く骸溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "bone_seedbed_area_03_request_cache",
+  "treasureTile": {
+    "label": "骸溜まり",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "bone_seedbed_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "芽吹く骸溜まりの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "骸溜まりを回収した。"
+  },
+  "rewardXp": 864,
+  "brief": "骸溜まりを回収する。",
+  "objectiveText": "芽吹く骸溜まりの裏手で骸溜まりを回収する。",
+  "completionText": "骸溜まりを回収した。"
+}

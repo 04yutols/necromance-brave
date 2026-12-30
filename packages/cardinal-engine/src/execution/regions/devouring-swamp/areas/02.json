@@ -1,0 +1,445 @@
+{
+  "areaId": "DEVOURING_SWAMP_AREA_02",
+  "label": "沈んだ鎧の浅瀬",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "devouring_swamp_area_02_entry",
+  "exitTileId": "devouring_swamp_area_02_exit",
+  "bossTileId": "devouring_swamp_area_02_boss",
+  "tiles": [
+    {
+      "id": "devouring_swamp_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_01",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_02_stop_02",
+        "devouring_swamp_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_02",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "devouring_swamp_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_03",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "devouring_swamp_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_04",
+      "label": "沼を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "devouring_swamp_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS02_SLIME",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_05",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "devouring_swamp_area_02_stop_06",
+        "devouring_swamp_area_02_stop_10"
+      ],
+      "grantsClue": "RA02_RATION_LEDGER",
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_06",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "devouring_swamp_area_02_stop_07",
+        "devouring_swamp_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_07",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "devouring_swamp_area_02_stop_08",
+        "devouring_swamp_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_08",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "devouring_swamp_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_09",
+      "label": "沼を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "devouring_swamp_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS02_SKELETON",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_10",
+      "label": "沼を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "devouring_swamp_area_02_stop_11",
+        "devouring_swamp_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS02_WOLF",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_11",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "devouring_swamp_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_stop_12",
+      "label": "浅瀬に立つ鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "devouring_swamp_area_02_boss",
+        "devouring_swamp_area_02_exit"
+      ],
+      "grantsClue": "RA02_STOREROOM_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_boss",
+      "label": "沼を守る鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "devouring_swamp_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEVOURING_SWAMP_AREA_02_BOSS",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_02_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DS02_SLIME",
+      "label": "沼を守る粘体",
+      "level": 153,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS02_WOLF",
+      "label": "沼を守る魔狼",
+      "level": 153,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS02_SKELETON",
+      "label": "沼を守る骸骨",
+      "level": 153,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEVOURING_SWAMP_AREA_02_BOSS",
+      "label": "浅瀬に立つ鎧",
+      "level": 154,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 865000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEVOURING_SWAMP_AREA_02_BOSS",
+    "name": "浅瀬に立つ鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "喰い合いの一撃"
+    }
+  },
+  "texts": {
+    "description": "沈んだ鎧の浅瀬に、沼の気配が満ちている。",
+    "bossCleared": "浅瀬に立つ鎧が退き、道が開いた。",
+    "tileEvents": {
+      "devouring_swamp_area_02_stop_01": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_02_stop_02": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_02_stop_03": "包みから物資を回収した。",
+      "devouring_swamp_area_02_stop_05": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_02_stop_06": "包みから物資を回収した。",
+      "devouring_swamp_area_02_stop_07": "物陰で傷を手当てした。",
+      "devouring_swamp_area_02_stop_08": "包みから物資を回収した。",
+      "devouring_swamp_area_02_stop_11": "包みから物資を回収した。",
+      "devouring_swamp_area_02_stop_12": "沼の水面で、顎と顎が噛み合っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_DEVOURING_SWAMP_AREA_02",
+    "rewards": {
+      "ENC_DS02_SLIME": {
+        "kind": "ROUTE",
+        "first": 1390,
+        "repeat": 1390
+      },
+      "ENC_DS02_WOLF": {
+        "kind": "ROUTE",
+        "first": 1390,
+        "repeat": 1390
+      },
+      "ENC_DS02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1390,
+        "repeat": 1390
+      },
+      "ENC_DEVOURING_SWAMP_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 2790,
+        "repeat": 1390
+      }
+    },
+    "runs": [
+      [
+        "ENC_DS02_SLIME"
+      ],
+      [
+        "ENC_DS02_SLIME",
+        "ENC_DS02_WOLF"
+      ],
+      [
+        "ENC_DS02_SLIME",
+        "ENC_DS02_SKELETON"
+      ],
+      [
+        "ENC_DS02_SLIME",
+        "ENC_DS02_WOLF"
+      ],
+      [
+        "ENC_DS02_SLIME",
+        "ENC_DS02_SKELETON",
+        "ENC_DEVOURING_SWAMP_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DS02_DSTION_LEDGER": "沼の跡",
+    "DS02_STOREROOM_SEAL": "沼の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "devouring_swamp_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

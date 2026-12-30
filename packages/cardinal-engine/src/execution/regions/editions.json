@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.102.0",
+  "latest": "NB-SUPPLY-CONTACT-1.107.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -4957,6 +4957,184 @@
         "equipment": "NB-EQUIPMENT-1.94.0"
       },
       "undeadAwakening": true
+    },
+    {
+      "regionId": "NR_BONE_SEEDBED",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.70.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.103.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.107.0",
+        "equipment": "NB-EQUIPMENT-1.96.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.102.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.106.0",
+        "equipment": "NB-EQUIPMENT-1.95.0"
+      },
+      "depthGrowth": {
+        "depth": 7,
+        "levelCap": 162,
+        "equipmentSet": "NRE_DEPTH_7",
+        "skills": [
+          {
+            "level": 143,
+            "abilityId": "NRA_SPROUT_WEDGE"
+          },
+          {
+            "level": 145,
+            "abilityId": "NRA_SEEDBED_ORDER"
+          },
+          {
+            "level": 149,
+            "abilityId": "NRA_PACK_SCATTER_WEDGE"
+          },
+          {
+            "level": 151,
+            "abilityId": "NRA_PACK_ORDER"
+          },
+          {
+            "level": 154,
+            "abilityId": "NRA_JAW_WEDGE"
+          },
+          {
+            "level": 156,
+            "abilityId": "NRA_SWAMP_ORDER"
+          },
+          {
+            "level": 159,
+            "abilityId": "NRA_COCOON_WEDGE"
+          },
+          {
+            "level": 161,
+            "abilityId": "NRA_NEST_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_BONE_SEEDBED",
+      "areaIds": [
+        "BONE_SEEDBED_AREA_01",
+        "BONE_SEEDBED_AREA_02",
+        "BONE_SEEDBED_AREA_03",
+        "BONE_SEEDBED_AREA_04",
+        "BONE_SEEDBED_AREA_05",
+        "BONE_SEEDBED_AREA_06",
+        "BONE_SEEDBED_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.71.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.104.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.108.0",
+        "equipment": "NB-EQUIPMENT-1.97.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.103.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.107.0",
+        "equipment": "NB-EQUIPMENT-1.96.0"
+      },
+      "questIds": [
+        "NBQ_BS01_SIDEPATH_1",
+        "NBQ_BS02_ELITE_HUNT_1",
+        "NBQ_BS03_SIDEPATH_1",
+        "NBQ_BS04_ELITE_HUNT_1",
+        "NBQ_BS05_SIDEPATH_1",
+        "NBQ_BS06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_PACK_PLAIN",
+      "areaIds": [
+        "PACK_PLAIN_AREA_01",
+        "PACK_PLAIN_AREA_02",
+        "PACK_PLAIN_AREA_03",
+        "PACK_PLAIN_AREA_04",
+        "PACK_PLAIN_AREA_05",
+        "PACK_PLAIN_AREA_06",
+        "PACK_PLAIN_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.72.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.105.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.109.0",
+        "equipment": "NB-EQUIPMENT-1.98.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.104.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.108.0",
+        "equipment": "NB-EQUIPMENT-1.97.0"
+      },
+      "questIds": [
+        "NBQ_PP01_SIDEPATH_1",
+        "NBQ_PP02_ELITE_HUNT_1",
+        "NBQ_PP03_SIDEPATH_1",
+        "NBQ_PP04_ELITE_HUNT_1",
+        "NBQ_PP05_SIDEPATH_1",
+        "NBQ_PP06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_DEVOURING_SWAMP",
+      "areaIds": [
+        "DEVOURING_SWAMP_AREA_01",
+        "DEVOURING_SWAMP_AREA_02",
+        "DEVOURING_SWAMP_AREA_03",
+        "DEVOURING_SWAMP_AREA_04",
+        "DEVOURING_SWAMP_AREA_05",
+        "DEVOURING_SWAMP_AREA_06",
+        "DEVOURING_SWAMP_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.73.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.106.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.110.0",
+        "equipment": "NB-EQUIPMENT-1.99.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.105.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.109.0",
+        "equipment": "NB-EQUIPMENT-1.98.0"
+      },
+      "questIds": [
+        "NBQ_DS01_SIDEPATH_1",
+        "NBQ_DS02_ELITE_HUNT_1",
+        "NBQ_DS03_SIDEPATH_1",
+        "NBQ_DS04_ELITE_HUNT_1",
+        "NBQ_DS05_SIDEPATH_1",
+        "NBQ_DS06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_COCOON_NEST",
+      "areaIds": [
+        "COCOON_NEST_AREA_01",
+        "COCOON_NEST_AREA_02",
+        "COCOON_NEST_AREA_03",
+        "COCOON_NEST_AREA_04",
+        "COCOON_NEST_AREA_05",
+        "COCOON_NEST_AREA_06",
+        "COCOON_NEST_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.74.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.107.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.111.0",
+        "equipment": "NB-EQUIPMENT-1.100.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.106.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.110.0",
+        "equipment": "NB-EQUIPMENT-1.99.0"
+      },
+      "questIds": [
+        "NBQ_CN01_SIDEPATH_1",
+        "NBQ_CN02_ELITE_HUNT_1",
+        "NBQ_CN03_SIDEPATH_1",
+        "NBQ_CN04_ELITE_HUNT_1",
+        "NBQ_CN05_SIDEPATH_1",
+        "NBQ_CN06_ELITE_HUNT_1"
+      ]
     }
   ]
 }

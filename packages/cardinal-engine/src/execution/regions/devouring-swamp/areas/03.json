@@ -1,0 +1,411 @@
+{
+  "areaId": "DEVOURING_SWAMP_AREA_03",
+  "label": "喰い合いの澱み",
+  "depth": 7,
+  "boardVersion": "NB-AREA-BOARD-DEVOURING_SWAMP_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "devouring_swamp_area_03_entry",
+  "exitTileId": "devouring_swamp_area_03_exit",
+  "bossTileId": "devouring_swamp_area_03_boss",
+  "tiles": [
+    {
+      "id": "devouring_swamp_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_01",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_02",
+        "devouring_swamp_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_02",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "devouring_swamp_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_03",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "devouring_swamp_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_04",
+      "label": "沼を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS03_SKELETON",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_05",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_06",
+        "devouring_swamp_area_03_stop_09"
+      ],
+      "grantsClue": "RA03_DRILL_BOARD",
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_06",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "devouring_swamp_area_03_stop_07",
+        "devouring_swamp_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_07",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "devouring_swamp_area_03_exit",
+        "devouring_swamp_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_08",
+      "label": "沼を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "devouring_swamp_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS03_WOLF",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_09",
+      "label": "沼を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_10",
+        "devouring_swamp_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS03_ARMOR",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_10",
+      "label": "沼を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DS03_SKELETON",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_stop_11",
+      "label": "澱みに溶けた粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "devouring_swamp_area_03_boss",
+        "devouring_swamp_area_03_exit"
+      ],
+      "grantsClue": "RA03_FORMATION_MARKER",
+      "event": {
+        "kind": "RECORD",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_boss",
+      "label": "澱みに溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "devouring_swamp_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEVOURING_SWAMP_AREA_03_BOSS",
+        "label": "沼の水面で、顎と顎が噛み合っている。"
+      }
+    },
+    {
+      "id": "devouring_swamp_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DS03_SKELETON",
+      "label": "沼を守る骸骨",
+      "level": 154,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS03_ARMOR",
+      "label": "沼を守る鎧",
+      "level": 154,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DS03_WOLF",
+      "label": "沼を守る魔狼",
+      "level": 154,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEVOURING_SWAMP_AREA_03_BOSS",
+      "label": "澱みに溶けた粘体",
+      "level": 155,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "配給の一撃",
+        "hpBps": 450000,
+        "attackBps": 44000
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEVOURING_SWAMP_AREA_03_BOSS",
+    "name": "澱みに溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "喰い合いの一撃"
+    }
+  },
+  "texts": {
+    "description": "喰い合いの澱みに、沼の気配が満ちている。",
+    "bossCleared": "澱みに溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "devouring_swamp_area_03_stop_01": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_03_stop_02": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_03_stop_03": "包みから物資を回収した。",
+      "devouring_swamp_area_03_stop_05": "沼の水面で、顎と顎が噛み合っている。",
+      "devouring_swamp_area_03_stop_06": "包みから物資を回収した。",
+      "devouring_swamp_area_03_stop_07": "物陰で傷を手当てした。",
+      "devouring_swamp_area_03_stop_11": "沼の水面で、顎と顎が噛み合っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P7_DEVOURING_SWAMP_AREA_03",
+    "rewards": {
+      "ENC_DS03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1400,
+        "repeat": 1400
+      },
+      "ENC_DS03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1400,
+        "repeat": 1400
+      },
+      "ENC_DS03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1400,
+        "repeat": 1400
+      },
+      "ENC_DEVOURING_SWAMP_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 2800,
+        "repeat": 1400
+      }
+    },
+    "runs": [
+      [
+        "ENC_DS03_SKELETON"
+      ],
+      [
+        "ENC_DS03_SKELETON",
+        "ENC_DS03_ARMOR"
+      ],
+      [
+        "ENC_DS03_SKELETON",
+        "ENC_DS03_WOLF"
+      ],
+      [
+        "ENC_DS03_SKELETON",
+        "ENC_DS03_ARMOR"
+      ],
+      [
+        "ENC_DS03_SKELETON",
+        "ENC_DS03_WOLF",
+        "ENC_DEVOURING_SWAMP_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DS03_DRILL_BOARD": "沼の跡",
+    "DS03_FORMATION_MARKER": "沼の奥"
+  },
+  "supplies": [
+    {
+      "tileId": "devouring_swamp_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "devouring_swamp_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

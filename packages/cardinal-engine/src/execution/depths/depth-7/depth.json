@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_7",
+  "depth": 7,
+  "label": "管理を漏れた死",
+  "definitionVersion": "NB-DEPTH-7-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度6から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_BONE_SEEDBED",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_6",
+          "regionId": "NR_ROSTER_GRAVEYARD",
+          "areaId": "ROSTER_GRAVEYARD_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_PACK_PLAIN",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_BONE_SEEDBED"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_BONE_SEEDBED"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_DEVOURING_SWAMP",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_PACK_PLAIN"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_PACK_PLAIN"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_COCOON_NEST",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_DEVOURING_SWAMP"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_DEVOURING_SWAMP"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_6",
+    "regionId": "NR_ROSTER_GRAVEYARD",
+    "areaId": "ROSTER_GRAVEYARD_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_COCOON_NEST",
+    "areaId": "COCOON_NEST_AREA_07",
+    "encounterId": "ENC_CN_DEPTH_7_MOTHER",
+    "targetWinRate": 0.15,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "名簿の外の母を退けた。巣の奥に、まだ名のない道が続いている。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 162,
+    "equipmentSet": "NRE_DEPTH_7",
+    "skills": [
+      {
+        "level": 143,
+        "abilityId": "NRA_SPROUT_WEDGE"
+      },
+      {
+        "level": 145,
+        "abilityId": "NRA_SEEDBED_ORDER"
+      },
+      {
+        "level": 149,
+        "abilityId": "NRA_PACK_SCATTER_WEDGE"
+      },
+      {
+        "level": 151,
+        "abilityId": "NRA_PACK_ORDER"
+      },
+      {
+        "level": 154,
+        "abilityId": "NRA_JAW_WEDGE"
+      },
+      {
+        "level": 156,
+        "abilityId": "NRA_SWAMP_ORDER"
+      },
+      {
+        "level": 159,
+        "abilityId": "NRA_COCOON_WEDGE"
+      },
+      {
+        "level": 161,
+        "abilityId": "NRA_NEST_ORDER"
+      }
+    ]
+  }
+}
