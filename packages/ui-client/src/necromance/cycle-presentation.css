@@ -8173,3 +8173,29 @@ dialog.nb-film {box-sizing:border-box;width:min(100vw,480px);height:100dvh;max-h
 @keyframes nb-ship {from{transform:translateX(-100%)}to{transform:translateX(22%)}}
 [data-session-motion-enabled=false] .nb-film-art img,.nb-film[data-reduced=true] img {animation:none}
 @media(prefers-reduced-motion:reduce){.nb-film-art img {animation:none!important}}
+
+/* Owned undead and individual controls */
+#nb-opening .nu-filter {display:flex; flex-wrap:wrap; gap:4px; padding:5px 0}
+#nb-opening .nu-filter button {min-height:38px; padding:4px 8px; color:#ccc6b3; font-size:12px; border:1px solid #554c3b; background:#122022; border-radius:4px}
+#nb-opening .nu-filter button[aria-pressed=true] {color:#ffe6ae; background:#493921; border-color:#ba9758}
+#nb-opening .nu-filter ~ .nc-s2-reserve-chips {display:grid; grid-template-columns:1fr; gap:5px}
+#nb-opening .nu-filter ~ .nc-s2-reserve-chips button {min-height:52px; width:100%; max-width:none; text-align:left; white-space:normal; gap:8px; padding:5px 8px}
+#nb-opening .nu-filter ~ .nc-s2-reserve-chips small {display:block; color:#d2c8b3}
+#nb-opening .nu-controls {display:grid; gap:6px; font-size:13px; line-height:1.55}
+#nb-opening .nu-step {border:1px solid #685639; background:#101d20; padding:6px 9px; border-radius:5px}
+#nb-opening .nu-step summary {color:#edce90; padding:9px 0; cursor:pointer}
+#nb-opening .nu-controls button {width:100%;min-height:42px}
+
+#nb-opening .nu-note {font-size:12px; color:#ddc79f; margin:5px 0 0}
+#nb-opening .nu-points {margin-left:auto; text-align:right; flex:none; color:#c3bda9; font-size:12px}
+#nb-opening .nu-points[data-ready=true], #nb-opening .nu-points[data-ready=true] small {color:#f5d58a}
+#nb-opening .nu-awake {background:linear-gradient(115deg,#302a1c,#101c20); border:1px solid #92723a; padding:10px; margin:7px 0; border-radius:6px; line-height:1.5; color:#f1e7d7}
+#nb-opening .nu-awake>div {display:flex; align-items:center; justify-content:space-between; color:#f3d28d; flex-wrap:wrap}
+#nb-opening .nu-awake p {margin:4px 0; font-size:13px}
+#nb-opening .nu-awake small {color:#d9c7aa; font-size:12px}
+#nb-opening .nu-awake [data-run=awaken] {background:#d2b272; border:1px solid #e9cc93; font-weight:700; color:#17170f; width:100%; min-height:44px}
+#nb-opening .nu-battle {pointer-events:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#0e161dee;color:#ffe3a5;border:1px solid #856632;padding:3px 7px;border-radius:3px;font-size:12px;z-index:6;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  #nb-opening .nu-flash {animation:nu-seal .56s ease-out}
+  @keyframes nu-seal {from{box-shadow:inset 0 0 28px #f3d693}to{box-shadow:none}}
+}

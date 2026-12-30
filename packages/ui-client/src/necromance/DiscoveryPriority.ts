@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import {
   executionTuning,
   getRegisteredDefinitionEncounter,
@@ -195,7 +196,7 @@ const REASON_LABELS: Readonly<Record<AutoMaterialReason, string>> = {
   FIRST_BINDING_GUARANTEED: '初回確定化のため保護',
   UNACQUIRED_SPECIES: '未獲得種のため保護',
   OWNED_SPECIES_DISPERSED: '保有個体が離散中のため保護',
-  ROSTER_FULL: '所持枠が満杯（12/12）のため手動確認',
+  ROSTER_FULL: '所持枠が満杯のため手動確認',
   FORMATION_SLOTS_OPEN: '現編成に空き枠があるため保護',
   BOSS_OR_UNIQUE_ENCOUNTER: '固有ボス・特別戦のため保護',
   RARE_OR_ELITE_INDIVIDUAL: 'レア・強敵個体のため保護',
@@ -455,7 +456,7 @@ function isPositiveFiniteStatBlock(stats: Record<string, unknown> | null | undef
  * 3. Multiple pending candidates (`pending.length > 1`) protected.
  * 4. First binding guaranteed (`firstBindingGuaranteed` / 100% / `firstOpportunityId` / 0 owned) protected.
  * 5. Unacquired species & dispersed-only owned species protected.
- * 6. Ownership capacity (`ownedIds.length >= 12`) & open formation slots (`deployedIds.length < deploymentLimit` or `ownedIds.length < deploymentLimit`) protected.
+ * 6. Ownership capacity (`ownedIds.length >= capacity`) & open formation slots (`deployedIds.length < deploymentLimit` or `ownedIds.length < deploymentLimit`) protected.
  * 7. Boss / unique / story / once encounters & depth boss species protected.
  * 8. Rare / elite individuals (`combat.definition.rank !== 'NORMAL'`) & deeper-than-safe encounters protected.
  * 9. Fail-closed metadata & stat-delta verification: inspects `opportunity` keys (`speciesId`, `bodyId`, `choice`, `individualId`, etc.)
@@ -575,7 +576,7 @@ export function evaluateAutoMaterialization(input: AutoMaterialEvalInput): AutoM
 
   // Ownership capacity & formation protection (保有枠・現編成)
   checked.push('ownership-capacity');
-  if (save.ownership.ownedIds.length >= 12) {
+  if (save.ownership.ownedIds.length >= undeadCapacity(save.rules.rulesetVersion)) {
     return decision('MANUAL', 'ROSTER_FULL', save, opp, checked);
   }
 
@@ -751,7 +752,7 @@ export function renderDiscoveryPrioritySettingsSection(
       <input type="checkbox" data-discovery-enabled${settings.enabled ? ' checked' : ''}>
       <span>指定した既知種を自動素材化する</span>
     </label>
-    <p class="nc-discovery-protection-note" data-discovery-protection-note>常時保護：未獲得種・希望種・所持満杯（12/12）・現編成の空き枠・初回確定化・固有ボス・レア／強敵・能力差不明・複数候補</p>
+    <p class="nc-discovery-protection-note" data-discovery-protection-note>常時保護：未獲得種・希望種・所持満杯・現編成の空き枠・初回確定化・固有ボス・レア／強敵・能力差不明・複数候補</p>
     ${speciesRowsHtml}
     <details class="nc-discovery-log" data-discovery-log>
       <summary>自動判断ログ（${recentLog.length}件）</summary>

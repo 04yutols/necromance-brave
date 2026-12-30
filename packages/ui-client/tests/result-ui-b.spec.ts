@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
@@ -237,7 +238,7 @@ test('v4.1 portrait geometry: 1:1 square frame + object-fit:contain across shell
   const renderSettlement = async (speciesId: string, withUnique: boolean, customArtUrl?: string, fullRoster = false) => {
     const s = structuredClone(base);
     if (fullRoster) {
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < undeadCapacity(s.rules.rulesetVersion); i++) {
         const id = 'U_' + i;
         s.ownership.ownedIds.push(id);
         s.actors.undeadById[id] = {
@@ -348,7 +349,7 @@ test('v4.1 portrait geometry: 1:1 square frame + object-fit:contain across shell
     }
   }
 
-  // Full roster (12/12) disables ACQUIRE and leaves MATERIAL/PASS enabled
+  // Full roster (満員) disables ACQUIRE and leaves MATERIAL/PASS enabled
   await page.setViewportSize({ width: 320, height: 568 });
   await renderSettlement('NRS_SHELL', false, undefined, true);
   await expect(page.locator('[data-route-choice$="_ACQUIRE"]')).toHaveCount(0);

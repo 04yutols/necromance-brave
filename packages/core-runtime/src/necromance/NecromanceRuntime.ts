@@ -1,3 +1,6 @@
+import { awaken, stageAwakening, settleAwakening } from './NecromanceUndead.js';
+import { undeadGrowthRules } from '@necromance/cardinal-engine';
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import type { JobTrialEncounterId } from './NecromanceJobProgression.js';
 import { applyJobStats, canChangeNecromanceJob, grantJobVictory, initialJobProgression, jobTrialEncounters, necromanceJobEdition, necromanceJobIds } from './NecromanceJobProgression.js';
 import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceDemonFormAllJobs, hasNecromanceDemonFormInterrupt, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
@@ -330,7 +333,7 @@ function validateCommand(c: Command) {
     PREPARE_FIRST_UNDEAD: ['individualId'], SET_OPENING_TACTIC_PRESET: ['individualId', 'preset'],
     SET_UNDEAD_TACTICS: ['individualId', 'rows'], SET_TACTIC_BIAS: ['bias'],
     CHECKPOINT: [], PREPARE: ['deployedIds', 'core'], UPGRADE_EXECUTION: ['rulesetVersion'], DEPART: [], ENCOUNTER: ['speciesId', 'rank'], ACT: ['abilityId', 'targetId'], ADVANCE: [],
-    ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'],
+    ACQUIRE: ['opportunityId', 'choice'], RETURN: [], RECONSTRUCT: ['individualId'], RECOVER: [], CATCH_UP: ['individualId'], AWAKEN: ['individualId', 'payment'],
     AUDIT_BATTLE_PROFILE: ['profileId'], ACT_FORM: ['abilityId', 'targetId', 'mode', 'strikeBinding', 'directive', 'policyChanges'], FORM_ACTIVATE: ['windowId'], FORM_PASS: ['windowId'], AUDIT_FORM_LEARNING: ['scenarioId'], RETREAT: [],
     TACTICAL_ENCOUNTER: ['speciesId', 'rank', 'objective', 'hazard', 'enemyInitiative'], ACT_TACTICAL: ['abilityId', 'targetId', 'directive', 'policyChanges'], TRAIN: ['lessonId'], PREPARE_TACTICS: ['loadout', 'policies'],
     FAVORITE: ['individualId', 'value'], RELEASE: ['individualId', 'confirmedId'],
@@ -467,6 +470,7 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
     }
     if (jobs.gate === 2 && cleared(jobEdition.tier3AfterDepth)) openJobGate(s, command, 3);
   }
+  settleAwakening(s,command,atBase(s) && !atBase(state));
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
   if (hasNecromanceWorld(s)) settleNecromanceWorld(state, s, command);
   s.revision++;
@@ -531,6 +535,22 @@ function connectCampaign(s: NecromanceSave, version: string) {
   if (hasEquipmentSystem(s)) initializeNecromanceEquipment(s);
   if (hasNecromanceWorldFactions(version)) initializeNecromanceWorldFactions(s);
 }
+export function clearedUndeadGate(s: NecromanceSave) {
+  const rules = undeadGrowthRules(s.rules.rulesetVersion);
+  if (!rules || s.receipts.initial.purpose) return false;
+  const door = necromanceJobEdition(s.rules.rulesetVersion)?.doors.find(d => d.encounterId === rules.unlock);
+  return Boolean(door && hasReturnedAfterClearingDefinitionArea(s, door.areaId) &&
+    Object.values(s.story?.encounters ?? {}).some(e => e.definitionId === door.encounterId && e.outcome === 'VICTORY'));
+}
+
+export function undeadCatchUpLevel(s: NecromanceSave) {
+  const current = Rules.catchUpLevel(s.progression.highestSafeDepth);
+  const rules = undeadGrowthRules(s.rules.rulesetVersion);
+  return rules && clearedUndeadGate(s)
+    ? Math.max(1, current, Math.min(s.progression.hero.level - rules.gap, necromanceEffectiveLevelCap(s)))
+    : current;
+}
+
 function openJobGate(s: NecromanceSave, c: Command, tier: 2 | 3) {
   const jobs = s.progression.jobs!;
   if (tier <= jobs.gate) return;
@@ -565,6 +585,10 @@ function resolveOperation(s: NecromanceSave, c: Command) {
   const op = c.operation, hero = s.identity.protagonistId;
   const jobTrial = s.receipts.initial.purpose === 'JOB_PROGRESSION_TRIAL';
   const demonFormTrial = s.receipts.initial.purpose === 'DEMON_FORM_TRIAL';
+  if (op.kind === 'AWAKEN') {
+    safe(s); noPending(s); identifier(op.individualId);
+    return awaken(s,c,op.individualId,op.payment);
+  }
   if (op.kind === 'JOB_CHANGE') {
     const jobs = s.progression.jobs;
     if (!jobs || (!jobTrial && !demonFormTrial && !necromanceJobEdition(s.rules.rulesetVersion))) fail('CAPABILITY_UNAVAILABLE');
@@ -1027,7 +1051,7 @@ function resolveOperation(s: NecromanceSave, c: Command) {
       const o = s.ownership.opportunities.find(o => o.opportunityId === op.opportunityId); if (!o || o.choice !== null) fail('OPPORTUNITY_CONSUMED');
       member(op.choice, ['ACQUIRE', 'MATERIAL', 'PASS']);
       if (op.choice === 'ACQUIRE') {
-        if (s.ownership.ownedIds.length >= 12) fail('OWNERSHIP_FULL');
+        if (s.ownership.ownedIds.length >= undeadCapacity(s.rules.rulesetVersion)) fail('OWNERSHIP_FULL');
         if (hasNecromanceCycleRewards(s.rules.rulesetVersion)) {
           o.bindingAttempt = Rules.bodyBinding(s.identity.seed, s.expedition.encounterSerial, firstBindingGuaranteed(s), depthBossBindingChance(s, o.encounterId));
         }
@@ -1069,7 +1093,13 @@ function resolveOperation(s: NecromanceSave, c: Command) {
     }
     case 'CATCH_UP': {
       safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED');
-      const target = Rules.catchUpLevel(s.progression.highestSafeDepth); if (u.growth.level < target) u.growth = { level: target, xp: 0 }; break;
+      const target = undeadCatchUpLevel(s);
+      if (undeadGrowthRules(s.rules.rulesetVersion)) {
+        noPending(s);
+        if (!atBase(s) || u.dispersedExpeditionId !== null || u.growth.level >= target) fail('CATCH_UP_UNAVAILABLE');
+      }
+      if (u.growth.level < target) u.growth = { level: target, xp: 0 };
+      break;
     }
     case 'FAVORITE': {
       safe(s); const u = s.actors.undeadById[op.individualId]; if (!u) fail('NOT_OWNED'); if (typeof op.value !== 'boolean') fail('INVALID_BOOLEAN'); u.favorite = op.value; break;
@@ -1174,6 +1204,7 @@ export function settleNecromanceVictory(s: NecromanceSave, c: Command) {
   for (const id of owned) grant(id, 'INDIVIDUAL', s.actors.undeadById[id].growth);
   s.progression.rewards[rewardId] = { preAcquisitionOwnedIds: owned, grants }; s.inventory.wallet.col += b.definition.col;
   if ((isCampaignHunt(s) ? campaignBodyEligible(s) : !hasOpeningRuntime(s) || openingBodyEligible(s)) && !b.storyActor && regionalBodyEligible(s) && b.definition.enemyTarget?.kind !== 'ENEMY_ONLY') s.ownership.opportunities.push({ opportunityId: stableId('opportunity', b.encounterId), bodyId: stableId('body', b.encounterId), encounterId: b.encounterId, victoryResultId, speciesId: b.definition.speciesId, choice: null, individualId: null });
+  stageAwakening(s,rewardId);
   emitNecromanceEvent(s, c, 'GROWTH_GRANTED', { rewardId, preAcquisitionOwnedIds: owned, grants });
   projectJobVictory(s, c);
   if (hasEquipmentSystem(s) && s.inventory.equipment) {

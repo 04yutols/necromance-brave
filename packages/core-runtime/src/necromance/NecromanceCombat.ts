@@ -1,3 +1,4 @@
+import { undeadAction, undeadDamage, enhancedGuard, absorbed } from './NecromanceUndead.js';
 import { NECROMANCE_EXECUTION_REGISTRY } from '@necromance/cardinal-engine';
 import { JOB_PILOT_BREAK_THRESHOLD_BPS, JOB_PILOT_RESONANCE_BPS } from './NecromanceJobPilot.js';
 import { funeralPressureBps } from '@necromance/cardinal-engine';
@@ -1200,6 +1201,7 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
       }
     }
   }
+  undeadAction(s,c,actor,abilityId,effective);
   if (effective && ['DAMAGE', 'BIND', 'INTERRUPT'].includes(a.effect)) acceptFormContribution(s, c, c.commandId);
   if (supportBonus > 0 && effective && oneUseSupport) acceptFormContribution(s, c, oneUseSupport.sourceActionId);
   if (u) ctrl.effects = ctrl.effects.filter(e => !(e.consumable && e.targetId === actor.id));
@@ -1263,13 +1265,17 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
       ? (breakCfgForCap?.guardAbsorbCapHeavyBps ?? necromanceBossBreakRules.guardAbsorbCapHeavyBps)
       : (breakCfgForCap?.guardAbsorbCapBps ?? necromanceBossBreakRules.guardAbsorbCapBps))
     : (damageKind === 'HEAVY' ? BR1.guardAbsorbCapHeavyBps : BR1.guardAbsorbCapBps);
-  const genericMaxAbsorb = hasBattleRedesignStage1(s)
+  const enhanced = enhancedGuard(s,guard,target,actor.role === 'ENEMY' && abilityId === 'ENEMY_DIRECT',guardPool);
+  const baseAbsorb = hasBattleRedesignStage1(s)
     ? Math.min(guardPool, Math.floor(afterWeakPoint * capBps / 10000))
     : guardPool;
+  const genericMaxAbsorb = enhanced ? Math.min(enhanced.pool, Math.floor(afterWeakPoint * capBps / 10000)) : baseAbsorb;
   const omenAbsorb = omenWard ? Math.floor(afterWeakPoint * omenWard.omenReductionBps! / 10000) : 0;
   const useOmenWard = Boolean(omenWard && omenAbsorb >= genericMaxAbsorb && omenAbsorb > 0);
   const maxAbsorb = useOmenWard ? omenAbsorb : genericMaxAbsorb;
-  const damage = Math.max(1, afterWeakPoint - maxAbsorb), resource = s.inventory.resourcesByOwner[target.id], actual = Math.min(resource.hp, damage);
+  const damage = Math.max(1, afterWeakPoint - maxAbsorb), resource = s.inventory.resourcesByOwner[target.id];
+  const baseDamage = Math.min(resource.hp,damage);
+  const actual = Math.min(resource.hp,undeadDamage(s,c,actor,abilityId,baseDamage,weakPointBonusBps > 0,resource.hp));
   if (useOmenWard && omenWard) {
     const prevented = afterWeakPoint - damage;
     ctrl.metrics.prevented += prevented;
@@ -1279,6 +1285,7 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
   } else if (guard) {
     const prevented = afterWeakPoint - damage; ctrl.metrics.prevented += prevented;
     if (prevented > 0) acceptFormContribution(s, c, guard.sourceActionId);
+    absorbed(s,c,guard,prevented,baseAbsorb,enhanced);
     if (guard.oneHit) {
       ctrl.effects = ctrl.effects.filter(e => e.id !== guard.id);
     } else if (guard.remainingPool !== undefined) {
@@ -1312,7 +1319,7 @@ function hit(s: NecromanceSave, c: Command, actor: Participant, target: Particip
         if (bonus > 0) emit(s, c, 'JOB_PILOT_RESONANCE', {
           bonus, decisive: before + actual + strikeBonus + bonus === threshold,
         });
-        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', actual + strikeBonus + bonus);
+        advanceBossBreakGauge(s, c, actor, target, abilityId ?? 'ATTACK', baseDamage + strikeBonus + bonus);
       }
     } else if (isBossOrElite(b)) {
       ctrl.enemyIntent.hitCount = (ctrl.enemyIntent.hitCount ?? 0) + 1;
@@ -1435,7 +1442,7 @@ function executeEnemy(s: NecromanceSave, c: Command, actor: Participant) {
       ? necromanceBossFrenzyDirectPowerBps(baseDirectPowerBps, frenzyStageDef)
       : baseDirectPowerBps;
     const directPower = breakFCfg ? necromanceApplyDirectAttackPower(enemyAtk, directPowerBps) : enemyAtk;
-    const damage = hit(s, c, actor, target, directPower, false, 'PHYSICAL');
+    const damage = hit(s, c, actor, target, directPower, false, 'PHYSICAL', 'ENEMY_DIRECT');
     if (breakFCfg) {
       ctrl.metrics.directAttacks = (ctrl.metrics.directAttacks ?? 0) + 1;
     }

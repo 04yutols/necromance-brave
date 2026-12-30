@@ -1,3 +1,4 @@
+import { undeadCapacity } from '@necromance/cardinal-engine';
 import { regionEditionForVersion, hasNecromanceOpeningIntroPrologue, hasNecromanceCollapsedRoadGatePassThrough } from '@necromance/cardinal-engine';
 import { hasNecromanceBossBreakF, necromanceOpeningPreparationRules, openingBalanceForRegionEdition, enabledDefinitionAreaIdsForVersion, getEditionLevelCap } from '@necromance/cardinal-engine';
 import { NecromanceRules as Foundation, NecromanceExecutionRules, openingGrowthEnemyTarget, CardinalProgressionRules, enemyTargetFromEncounterRef, NECROMANCE_REGION_COMPLETION_VERSION } from '@necromance/cardinal-engine';
@@ -2971,7 +2972,7 @@ export function getNecromanceOpeningProgress(s: NecromanceSave) {
     (known(s, e.requiresFact) || unitedFlow && location.id === 'B0' && e.b === 'D1_ENTRY')).map(e => R.site(e.a === location.id ? e.b : e.a)) : [];
   const investigations = available ? R.snapshot().investigations.filter(i => i.siteId === location.id && !s.story!.results[i.eventId] && R.event(i.eventId).requires.every(f => known(s, f))).map(i => ({ id: i.id, label: i.label })) : [];
   const encounters = available && !hasOpeningBoard(s) ? R.snapshot().encounters.filter(e => e.siteId === location.id && e.requires.every(f => known(s, f)) && (!e.once || !e.eventId || !s.story!.results[e.eventId])).map(e => ({ id: e.id, rank: e.rank })) : [];
-  const full = s.ownership.ownedIds.length >= 12;
+  const full = s.ownership.ownedIds.length >= undeadCapacity(s.rules.rulesetVersion);
   const bindingChance = !full && hasNecromanceCycleRewards(s.rules.rulesetVersion)
     ? firstBindingGuaranteed(s) ? necromanceOpeningPreparationRules.firstBindingChanceBps : necromanceCycleRules.bindingChanceBps
     : null;
