@@ -5,6 +5,14 @@ import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
 
 const presentation = NecromanceAuthoring.resources().abilities;
 export const depthTwoSkills = [
+  { abilityId: 'NRA_SPROUT_WEDGE', name: '芽を摘む楔', description: '軽く速い楔。大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_SEEDBED_ORDER', name: '苗床の号令', description: '軽く速い号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_PACK_SCATTER_WEDGE', name: '群れを散らす楔', description: '重い一撃の楔。大技の発動を大きく遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_PACK_ORDER', name: '群れの号令', description: '重い号令。出撃中の死霊全員の手番を大きく早め、SPを回復する。' },
+  { abilityId: 'NRA_JAW_WEDGE', name: '顎を止める楔', description: 'SP効率のよい楔。大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_SWAMP_ORDER', name: '沼の号令', description: 'SP効率のよい号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_COCOON_WEDGE', name: '繭を裂く楔', description: '大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_NEST_ORDER', name: '巣の号令', description: '出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_INSPECTION_WEDGE', name: '検札を裂く楔', description: '軽く速い楔。大技の発動を遅らせ、予兆ゲージを削る。' },
   { abilityId: 'NRA_GATE_ORDER', name: '関門の号令', description: '軽く速い号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_LEDGER_WEDGE', name: '帳簿を断つ楔', description: '重い一撃の楔。大技の発動を大きく遅らせ、予兆ゲージを削る。' },

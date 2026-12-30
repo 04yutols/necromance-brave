@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_PP04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "群れの亡霊",
+  "areaId": "PACK_PLAIN_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-PACK_PLAIN_AREA_04-1.0.0",
+  "recommendedLevel": 151,
+  "requires": {
+    "afterAreaClear": "PACK_PLAIN_AREA_03"
+  },
+  "entryFrom": "pack_plain_area_04_stop_09",
+  "tileId": "pack_plain_area_04_request",
+  "tile": {
+    "label": "影の溜まる窪地の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "pack_plain_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_PP04_QUEST_ELITE",
+    "label": "群れの亡霊",
+    "level": 151,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1500,
+    "repeat": 0
+  },
+  "rewardXp": 906,
+  "brief": "群れの亡霊を討伐する。",
+  "objectiveText": "影の溜まる窪地の裏手で群れの亡霊を討伐する。",
+  "completionText": "群れの亡霊を討伐した。"
+}

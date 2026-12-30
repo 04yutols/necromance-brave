@@ -1,3 +1,59 @@
+import regionCli_cocoon_nest_0 from './cocoon-nest/region.json' with { type: 'json' };
+import regionCli_cocoon_nest_1 from './cocoon-nest/areas/01.json' with { type: 'json' };
+import regionCli_cocoon_nest_2 from './cocoon-nest/areas/02.json' with { type: 'json' };
+import regionCli_cocoon_nest_3 from './cocoon-nest/areas/03.json' with { type: 'json' };
+import regionCli_cocoon_nest_4 from './cocoon-nest/areas/04.json' with { type: 'json' };
+import regionCli_cocoon_nest_5 from './cocoon-nest/areas/05.json' with { type: 'json' };
+import regionCli_cocoon_nest_6 from './cocoon-nest/areas/06.json' with { type: 'json' };
+import regionCli_cocoon_nest_7 from './cocoon-nest/areas/07.json' with { type: 'json' };
+import regionCli_cocoon_nest_8 from './cocoon-nest/quests/q158-cn01-sidepath-1.json' with { type: 'json' };
+import regionCli_cocoon_nest_9 from './cocoon-nest/quests/q159-cn02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_cocoon_nest_10 from './cocoon-nest/quests/q160-cn03-sidepath-1.json' with { type: 'json' };
+import regionCli_cocoon_nest_11 from './cocoon-nest/quests/q161-cn04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_cocoon_nest_12 from './cocoon-nest/quests/q162-cn05-sidepath-1.json' with { type: 'json' };
+import regionCli_cocoon_nest_13 from './cocoon-nest/quests/q163-cn06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_0 from './devouring-swamp/region.json' with { type: 'json' };
+import regionCli_devouring_swamp_1 from './devouring-swamp/areas/01.json' with { type: 'json' };
+import regionCli_devouring_swamp_2 from './devouring-swamp/areas/02.json' with { type: 'json' };
+import regionCli_devouring_swamp_3 from './devouring-swamp/areas/03.json' with { type: 'json' };
+import regionCli_devouring_swamp_4 from './devouring-swamp/areas/04.json' with { type: 'json' };
+import regionCli_devouring_swamp_5 from './devouring-swamp/areas/05.json' with { type: 'json' };
+import regionCli_devouring_swamp_6 from './devouring-swamp/areas/06.json' with { type: 'json' };
+import regionCli_devouring_swamp_7 from './devouring-swamp/areas/07.json' with { type: 'json' };
+import regionCli_devouring_swamp_8 from './devouring-swamp/quests/q152-ds01-sidepath-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_9 from './devouring-swamp/quests/q153-ds02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_10 from './devouring-swamp/quests/q154-ds03-sidepath-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_11 from './devouring-swamp/quests/q155-ds04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_12 from './devouring-swamp/quests/q156-ds05-sidepath-1.json' with { type: 'json' };
+import regionCli_devouring_swamp_13 from './devouring-swamp/quests/q157-ds06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_pack_plain_0 from './pack-plain/region.json' with { type: 'json' };
+import regionCli_pack_plain_1 from './pack-plain/areas/01.json' with { type: 'json' };
+import regionCli_pack_plain_2 from './pack-plain/areas/02.json' with { type: 'json' };
+import regionCli_pack_plain_3 from './pack-plain/areas/03.json' with { type: 'json' };
+import regionCli_pack_plain_4 from './pack-plain/areas/04.json' with { type: 'json' };
+import regionCli_pack_plain_5 from './pack-plain/areas/05.json' with { type: 'json' };
+import regionCli_pack_plain_6 from './pack-plain/areas/06.json' with { type: 'json' };
+import regionCli_pack_plain_7 from './pack-plain/areas/07.json' with { type: 'json' };
+import regionCli_pack_plain_8 from './pack-plain/quests/q146-pp01-sidepath-1.json' with { type: 'json' };
+import regionCli_pack_plain_9 from './pack-plain/quests/q147-pp02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_pack_plain_10 from './pack-plain/quests/q148-pp03-sidepath-1.json' with { type: 'json' };
+import regionCli_pack_plain_11 from './pack-plain/quests/q149-pp04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_pack_plain_12 from './pack-plain/quests/q150-pp05-sidepath-1.json' with { type: 'json' };
+import regionCli_pack_plain_13 from './pack-plain/quests/q151-pp06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_0 from './bone-seedbed/region.json' with { type: 'json' };
+import regionCli_bone_seedbed_1 from './bone-seedbed/areas/01.json' with { type: 'json' };
+import regionCli_bone_seedbed_2 from './bone-seedbed/areas/02.json' with { type: 'json' };
+import regionCli_bone_seedbed_3 from './bone-seedbed/areas/03.json' with { type: 'json' };
+import regionCli_bone_seedbed_4 from './bone-seedbed/areas/04.json' with { type: 'json' };
+import regionCli_bone_seedbed_5 from './bone-seedbed/areas/05.json' with { type: 'json' };
+import regionCli_bone_seedbed_6 from './bone-seedbed/areas/06.json' with { type: 'json' };
+import regionCli_bone_seedbed_7 from './bone-seedbed/areas/07.json' with { type: 'json' };
+import regionCli_bone_seedbed_8 from './bone-seedbed/quests/q140-bs01-sidepath-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_9 from './bone-seedbed/quests/q141-bs02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_10 from './bone-seedbed/quests/q142-bs03-sidepath-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_11 from './bone-seedbed/quests/q143-bs04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_12 from './bone-seedbed/quests/q144-bs05-sidepath-1.json' with { type: 'json' };
+import regionCli_bone_seedbed_13 from './bone-seedbed/quests/q145-bs06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_roster_graveyard_0 from './roster-graveyard/region.json' with { type: 'json' };
 import regionCli_roster_graveyard_1 from './roster-graveyard/areas/01.json' with { type: 'json' };
 import regionCli_roster_graveyard_2 from './roster-graveyard/areas/02.json' with { type: 'json' };
@@ -1064,6 +1120,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_cocoon_nest_0.regionId]: buildRegisteredRegionEntry(regionCli_cocoon_nest_0, [regionCli_cocoon_nest_1, regionCli_cocoon_nest_2, regionCli_cocoon_nest_3, regionCli_cocoon_nest_4, regionCli_cocoon_nest_5, regionCli_cocoon_nest_6, regionCli_cocoon_nest_7], [regionCli_cocoon_nest_8, regionCli_cocoon_nest_9, regionCli_cocoon_nest_10, regionCli_cocoon_nest_11, regionCli_cocoon_nest_12, regionCli_cocoon_nest_13]),
+  [regionCli_devouring_swamp_0.regionId]: buildRegisteredRegionEntry(regionCli_devouring_swamp_0, [regionCli_devouring_swamp_1, regionCli_devouring_swamp_2, regionCli_devouring_swamp_3, regionCli_devouring_swamp_4, regionCli_devouring_swamp_5, regionCli_devouring_swamp_6, regionCli_devouring_swamp_7], [regionCli_devouring_swamp_8, regionCli_devouring_swamp_9, regionCli_devouring_swamp_10, regionCli_devouring_swamp_11, regionCli_devouring_swamp_12, regionCli_devouring_swamp_13]),
+  [regionCli_pack_plain_0.regionId]: buildRegisteredRegionEntry(regionCli_pack_plain_0, [regionCli_pack_plain_1, regionCli_pack_plain_2, regionCli_pack_plain_3, regionCli_pack_plain_4, regionCli_pack_plain_5, regionCli_pack_plain_6, regionCli_pack_plain_7], [regionCli_pack_plain_8, regionCli_pack_plain_9, regionCli_pack_plain_10, regionCli_pack_plain_11, regionCli_pack_plain_12, regionCli_pack_plain_13]),
+  [regionCli_bone_seedbed_0.regionId]: buildRegisteredRegionEntry(regionCli_bone_seedbed_0, [regionCli_bone_seedbed_1, regionCli_bone_seedbed_2, regionCli_bone_seedbed_3, regionCli_bone_seedbed_4, regionCli_bone_seedbed_5, regionCli_bone_seedbed_6, regionCli_bone_seedbed_7], [regionCli_bone_seedbed_8, regionCli_bone_seedbed_9, regionCli_bone_seedbed_10, regionCli_bone_seedbed_11, regionCli_bone_seedbed_12, regionCli_bone_seedbed_13]),
   [regionCli_roster_graveyard_0.regionId]: buildRegisteredRegionEntry(regionCli_roster_graveyard_0, [regionCli_roster_graveyard_1, regionCli_roster_graveyard_2, regionCli_roster_graveyard_3, regionCli_roster_graveyard_4, regionCli_roster_graveyard_5, regionCli_roster_graveyard_6, regionCli_roster_graveyard_7], [regionCli_roster_graveyard_8, regionCli_roster_graveyard_9, regionCli_roster_graveyard_10, regionCli_roster_graveyard_11, regionCli_roster_graveyard_12, regionCli_roster_graveyard_13]),
   [regionCli_ration_storehouse_0.regionId]: buildRegisteredRegionEntry(regionCli_ration_storehouse_0, [regionCli_ration_storehouse_1, regionCli_ration_storehouse_2, regionCli_ration_storehouse_3, regionCli_ration_storehouse_4, regionCli_ration_storehouse_5, regionCli_ration_storehouse_6, regionCli_ration_storehouse_7], [regionCli_ration_storehouse_8, regionCli_ration_storehouse_9, regionCli_ration_storehouse_10, regionCli_ration_storehouse_11, regionCli_ration_storehouse_12, regionCli_ration_storehouse_13]),
   [regionCli_ledger_corridor_0.regionId]: buildRegisteredRegionEntry(regionCli_ledger_corridor_0, [regionCli_ledger_corridor_1, regionCli_ledger_corridor_2, regionCli_ledger_corridor_3, regionCli_ledger_corridor_4, regionCli_ledger_corridor_5, regionCli_ledger_corridor_6, regionCli_ledger_corridor_7], [regionCli_ledger_corridor_8, regionCli_ledger_corridor_9, regionCli_ledger_corridor_10, regionCli_ledger_corridor_11, regionCli_ledger_corridor_12, regionCli_ledger_corridor_13]),

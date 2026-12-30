@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/pack-plain/region.json": "fcd4fba8ae49a1700ca65db99cfd33271eddc22c934d9966a8a55976c7048dbb",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/01.draft": "260d54328c1e006d477959b015d0135b031b000af7dd1cdc8efd9da3d9b50dcd",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/02.draft": "4c8af87ac075bc339539076ef5ea829d1b02e28bc3c4e04577f5d57b380cf426",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/03.draft": "d17cce62809eb860d07aa0d0e47e72886707c5e1c0443a2f87e7ed097dccd934",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/04.draft": "e074bccecb20bc4ffb272d229f2c17d63df16b21cd145d47cc448a3248a1f353",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/05.draft": "be52bd36725a6243a689c6f3e2b560d783eef256482692b93473f0264beb080e",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/06.draft": "998c1a076b6e3edac91107a599b2cd87dcf0ee26bf5845ed370428b549345e86",
+  "packages/cardinal-engine/src/execution/regions/pack-plain/areas/07.draft": "547f45a5cbc25c70fc4561286b508d9d0d653e541c19b7c23d9cf93debffbf58"
+}

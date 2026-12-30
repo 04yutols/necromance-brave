@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_CN01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "割れた卵殻",
+  "areaId": "COCOON_NEST_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-COCOON_NEST_AREA_01-1.0.0",
+  "recommendedLevel": 158,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "cocoon_nest_area_01_stop_03",
+  "tileId": "cocoon_nest_area_01_request",
+  "tile": {
+    "label": "巣窟の入り口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "cocoon_nest_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "cocoon_nest_area_01_request_cache",
+  "treasureTile": {
+    "label": "割れた卵殻",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "cocoon_nest_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "巣窟の入り口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "割れた卵殻を回収した。"
+  },
+  "rewardXp": 948,
+  "brief": "割れた卵殻を回収する。",
+  "objectiveText": "巣窟の入り口の裏手で割れた卵殻を回収する。",
+  "completionText": "割れた卵殻を回収した。"
+}

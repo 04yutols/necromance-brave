@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_PP05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "塞がれた通り道",
+  "areaId": "PACK_PLAIN_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-PACK_PLAIN_AREA_05-1.0.0",
+  "recommendedLevel": 152,
+  "requires": {
+    "afterAreaClear": "PACK_PLAIN_AREA_04"
+  },
+  "entryFrom": "pack_plain_area_05_stop_03",
+  "tileId": "pack_plain_area_05_request",
+  "tile": {
+    "label": "群れの通り道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "pack_plain_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "pack_plain_area_05_request_cache",
+  "treasureTile": {
+    "label": "塞がれた通り道",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "pack_plain_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "群れの通り道の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "塞がれた通り道を回収した。"
+  },
+  "rewardXp": 912,
+  "brief": "塞がれた通り道を回収する。",
+  "objectiveText": "群れの通り道の裏手で塞がれた通り道を回収する。",
+  "completionText": "塞がれた通り道を回収した。"
+}
