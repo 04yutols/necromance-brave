@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_07",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1870,
+      "title": "登録待ち",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての配給を預かる蔵守長との戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「保留の票に、『名簿の墓原にて登録完了後、配給再開』とある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「登録を終えるまで、受け取れないんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、墓原でこの番号の続きを見てみよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。今度こそ名前が見つかるといいな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

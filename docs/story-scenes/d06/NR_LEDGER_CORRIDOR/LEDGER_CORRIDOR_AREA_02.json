@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_02",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1720,
+      "title": "番号と名前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「棚ごとに違う番号が振られてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前で探すんじゃなく、番号で探すみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1721,
+      "title": "棚道の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これで棚の奥の帳簿も落ち着いて読めるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

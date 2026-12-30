@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_06",
+  "scenes": [
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1660,
+      "title": "裏の道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう裏道まで見張ってるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「札を持ってないやつが、こっちを通ったのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1661,
+      "title": "裏道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「裏道で札のないやつを狙っていたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

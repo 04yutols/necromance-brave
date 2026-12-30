@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_02",
+  "scenes": [
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1620,
+      "title": "待つ列",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待つ場所まできっちり分けられてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いつから待ってたんだろうな。ここだけ時間が止まってるみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1621,
+      "title": "待合の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎧は倒したけど、待合の列の跡は残ったままなんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

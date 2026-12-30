@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_06",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1960,
+      "title": "名簿喰い",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつ、名簿を喰うのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿から消えても、その死者の居場所まで消えるわけじゃないよな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1961,
+      "title": "名簿喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「喰われず残った名簿に、あの亡霊たちの名前があるだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

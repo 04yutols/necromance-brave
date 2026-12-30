@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_03",
+  "scenes": [
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1630,
+      "title": "水底の札",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「槽の中にも札が沈んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここで何かを調べてたのか。文字はもう読めないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1631,
+      "title": "澱んだ検疫槽",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「槽の底の札はふやけてる。これじゃ、持ち主が分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

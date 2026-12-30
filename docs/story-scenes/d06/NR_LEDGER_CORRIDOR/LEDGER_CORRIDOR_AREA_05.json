@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_05",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1750,
+      "title": "封じられた棚",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにも閉じた門がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「読む帳簿まで、誰かが決めてるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1751,
+      "title": "封じられた書庫",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封印札が貼られていた書庫か。何を人に読ませたくなかったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

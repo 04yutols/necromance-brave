@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_03",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1730,
+      "title": "消えた文字",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墨が床まで流れ出してる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「文字が滲んだら、また書き直すんだろうか。……読めなくなった名前はどうなるんだ？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1731,
+      "title": "墨の澱み",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「筆の先に墨が残ってる。何を書こうとしてたんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

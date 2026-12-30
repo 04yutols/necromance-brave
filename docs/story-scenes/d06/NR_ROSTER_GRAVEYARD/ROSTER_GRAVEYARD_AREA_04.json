@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_04",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1940,
+      "title": "名前を書く手",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "小屋を離れない亡霊との戦いが終わった。机には、名前の書かれていない札が置かれていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この亡霊も、ここで自分の名前を書いてもらうのを待ってたのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からないな。……でも、札に書かれなきゃ誰だか分からないって言われるのは嫌だな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もしお前の名前が登録簿にあったら、見たいか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見てみたいよ。何が書かれてるか知りたい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、そこに俺の名前がなくたって、俺はここにいるだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。声も聞こえてるしな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「だろ？」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1941,
+      "title": "登録待ちの亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「いつか名を書いてもらえると思って、あそこに残ってたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
