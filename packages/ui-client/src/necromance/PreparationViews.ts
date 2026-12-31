@@ -12,7 +12,12 @@ import {
   resolveNecromanceUpgradeAreaId,
   actorStats,
   actorStats18,
+  jobCurrentBps,
+  jobStars,
+  necromanceJobs,
+  necromanceJobStatLabels,
 } from '@necromance/core-runtime';
+import type { NecromanceJobId } from '@necromance/core-runtime';
 import {
   getRegisteredRegions, isDefinitionAreaEnabledForVersion,
   hasNecromanceBossBreak, NECROMANCE_EQUIPMENT_BOSS_BREAK_VERSION,
@@ -59,6 +64,8 @@ import {
   canUpgradeNecromanceCampaign,
   hasNecromanceEquipmentSystem,
   regionEditionForVersion,
+  openingEncounterDefinitionForLegacy,
+  resolveNecromanceEncounterDefinition,
 } from '@necromance/cardinal-engine';
 import type {
   NecromanceEquipmentArchetype,
@@ -641,8 +648,8 @@ function renderInventoryScreen(save: NecromanceSave, values: Values, button: But
       </span>
     </button>`;
   }).join('');
-  const changes = current && candidate ? statDeltaRows(displayEquipmentItemStats(current, version),
-    displayEquipmentItemStats(candidate, version), candidate.slot, version) : [];
+  const heroComparison = current && candidate ? equipmentHeroComparison(save, candidate.id) : undefined;
+  const changes = heroComparison ? heroComparison.rows : [];
   // Show a trade-off even when gains occupy the first several priority rows.
   const loss = changes.find(row => row.delta < 0);
   const gain = changes.find(row => row.delta > 0);
@@ -651,7 +658,7 @@ function renderInventoryScreen(save: NecromanceSave, values: Values, button: But
     <div><span>装備中</span><b>${esc(equipmentNameWithType(current))} +${current.plusLevel}</b></div>
     ${candidate ? `<div data-rarity="${candidate.rarity}"><span>候補</span><b>${esc(equipmentNameWithType(candidate))} +${candidate.plusLevel}</b></div>
       <div class="eq-delta">${preview.map(row =>
-        `<strong class="${row.delta > 0 ? 'is-pos' : 'is-neg'}">${row.label} ${formatEquipmentStatDelta(row.key, row.delta)}</strong>`).join('') || '能力差なし'}
+        `<strong class="${row.delta > 0 ? 'is-pos' : 'is-neg'}" data-inventory-delta-stat="${row.key}" data-before="${row.before}" data-after="${row.after}" data-delta="${row.delta}">${esc(row.label)} ${esc(amount(row.key, row.before))}→${esc(amount(row.key, row.after))} (${esc(formatEquipmentStatDelta(row.key, row.delta))})</strong>`).join('') || '能力差なし'}
       ${changes.length > preview.length ? `<span>ほか${changes.length - preview.length}件</span>` : ''}</div>` : ''}
     </div>` : '';
   return `<section class="nc-forge nc-s2-screen nc-s3-screen eq-mobile" data-s3-screen="inventory" data-gear-screen-mode="equip" data-gear-screen-view="inventory" data-gear-slot="${filter === 'ALL' ? (selected?.slot ?? 'WEAPON') : filter}" aria-label="所持品一覧">
@@ -736,6 +743,7 @@ function renderCompareScreen(save: NecromanceSave, values: Values, button: Butto
     ${s2SectionHead('付け替え後の能力', `${EQUIPMENT_SLOT_LABELS[candidate.slot]} · ${subType}`)}
     <section class="nc-s2-card nc-s3-compare-table-card" aria-label="付け替え後の能力">
       ${statDeltaTable(curStats, candStats, candidate.slot, ['現在', '変更後'], undefined, save.rules.rulesetVersion, true)}
+      ${renderHeroEquipmentCompareSummary(save, candidate.id)}
       ${passiveDiffHtml}
     </section>
     <div class="nc-s3-compare-notes">
@@ -1300,29 +1308,410 @@ function statDeltaSpan(before: number, after: number): string {
   return `<span class="${cls}">${after}</span>`;
 }
 
+const AWAKENING_CONDITION_TEXT: Record<string, string> = {
+  NO_OMEN: '予兆・弱点中を除く',
+  GUARDED: '護りのある敵に対して、弱点中を除く',
+  DIRECT: '予兆なしの直撃を受け止めた時',
+  LOW: 'HPが半分以下の味方を護った時',
+  HERO_LOW: 'HPが半分以下の主人公を護った時',
+  SELF_LOW: '成功後、自分のHPが半分以下の時',
+  SUCCESS: '妨害に成功した時',
+};
+
+function formatAwakeningEffectText(profile: NonNullable<ReturnType<typeof undeadProfile>>): string {
+  switch (profile.effect) {
+    case 'fixedDamageBps': return `ダメージ +${profile.value / 100}%`;
+    case 'guardAmountBps': return `護りの吸収量 +${profile.value / 100}%`;
+    case 'selfHealMaxHpBps': return `自分の最大HPの${profile.value / 100}%を回復`;
+    case 'selfSpGain': return `自分のSP +${profile.value}`;
+    default: return '';
+  }
+}
+
+function formatAwakeningConditionText(profile: NonNullable<ReturnType<typeof undeadProfile>>): string {
+  const base = AWAKENING_CONDITION_TEXT[profile.condition] ?? '';
+  return `${base}${profile.limit ? `　1戦${profile.limit}回` : ''}`;
+}
+
+const JOB_ROLE_SUMMARY: Record<NecromanceJobId, { short: string; detail: string }> = {
+  WARRIOR: { short: '物攻・物防', detail: '物攻・物防で前線を支える' },
+  MAGE: { short: '魔攻・魔防', detail: '魔攻・魔防で術式火力を伸ばす' },
+  WARDEN: { short: '最大HP・物防', detail: '最大HP・物防で受けを安定させる' },
+  WEDGE: { short: '器用・最大SP', detail: '器用・最大SPで楔と妨害を回す' },
+  HEALER: { short: '最大HP・魔防', detail: '最大HP・魔防で護りと回復を支える' },
+  BREAKER_KNIGHT: { short: '物攻・物防', detail: '物攻・物防で攻めと受けを両立する' },
+  SOUL_MARSHAL: { short: '魔攻・魔防', detail: '魔攻・魔防で術式と死霊を支える' },
+  RIFT_KNIGHT: { short: '物攻・物防', detail: '物攻・物防で単体の削りと受けを担う' },
+  GHOST_GENERAL: { short: '魔攻・魔防', detail: '魔攻・魔防で術式火力と耐久を伸ばす' },
+  TIME_WARDEN: { short: '器用・最大SP', detail: '器用・最大SPで遅延と手数管理を担う' },
+  SANCTUARY: { short: '最大HP・魔防', detail: '最大HP・魔防で護りと回復を厚くする' },
+  SOUL_MASTER: { short: '魔攻・最大SP', detail: '魔攻・最大SPで死霊連携と技回転を担う' },
+  OATH_HERO: { short: '物攻・魔攻混成', detail: '物攻・魔攻の混成と両防御で幅広く対応する' },
+};
+
+export interface EquipmentHeroComparisonRow {
+  readonly key: NecromanceStatKey18;
+  readonly label: string;
+  readonly before: number;
+  readonly after: number;
+  readonly delta: number;
+}
+
+export function equipmentHeroComparison(save: NecromanceSave, candidateId: string): {
+  readonly current: NecromanceEquipmentItem;
+  readonly candidate: NecromanceEquipmentItem;
+  readonly before: NecromanceStats18;
+  readonly after: NecromanceStats18;
+  readonly rows: readonly EquipmentHeroComparisonRow[];
+} | undefined {
+  const eq = save.inventory.equipment;
+  if (!eq || !hasNecromanceEquipmentSystem(save.rules.rulesetVersion)) return undefined;
+  const candidate = eq.items.find(item => item.id === candidateId);
+  if (!candidate) return undefined;
+  const current = eq.items.find(item => item.id === eq.equipped[candidate.slot]);
+  if (!current) return undefined;
+  const heroId = save.identity.protagonistId;
+  const before = actorStats18(save, heroId);
+  const after = candidate.id === current.id
+    ? before
+    : actorStats18({
+        ...save,
+        inventory: {
+          ...save.inventory,
+          equipment: {
+            ...eq,
+            equipped: { ...eq.equipped, [candidate.slot]: candidate.id },
+          },
+        },
+      }, heroId);
+  const rows = statDeltaRows(before, after, candidate.slot, save.rules.rulesetVersion);
+  return { current, candidate, before, after, rows };
+}
+
+function renderHeroEquipmentCompareSummary(save: NecromanceSave, candidateId: string): string {
+  const comparison = equipmentHeroComparison(save, candidateId);
+  if (!comparison || comparison.candidate.id === comparison.current.id) return '';
+  if (!comparison.rows.length) return '';
+  return `<div class="nc-gear-hero-compare" data-gear-hero-compare aria-label="装備後の主人公能力">
+    <h3 class="nc-gear-hero-compare-title">装備後の主人公合計（現在→装備後）</h3>
+    <ul class="nc-gear-hero-compare-list">${comparison.rows.map(row => {
+      const cls = row.delta > 0 ? 'is-pos' : row.delta < 0 ? 'is-neg' : 'is-eq';
+      return `<li data-hero-compare-stat="${row.key}" data-before="${row.before}" data-after="${row.after}" data-delta="${row.delta}">
+        <span>${esc(row.label)}</span>
+        <strong class="${cls}">${esc(amount(row.key, row.before))} → ${esc(amount(row.key, row.after))} (${esc(formatEquipmentStatDelta(row.key, row.delta))})</strong>
+      </li>`;
+    }).join('')}</ul>
+  </div>`;
+}
+
+export interface PreparationOpponentSummary {
+  readonly known: boolean;
+  readonly label: string;
+  readonly traits: readonly string[];
+  readonly traitText: string;
+}
+
+export function resolveComparisonOpponent(save: NecromanceSave): PreparationOpponentSummary {
+  const battle = save.combat;
+  const preparingRematch = Boolean(
+    battle && (battle.outcome === 'DEFEAT' || battle.outcome === 'RETREAT' || battle.phase !== 'SETTLED'),
+  );
+  if (!preparingRematch || !battle) {
+    return { known: false, label: '未遭遇・未特定', traits: [], traitText: '特徴未判明' };
+  }
+  const encounter = save.story?.encounters[battle.encounterId];
+  const encounterDef = encounter
+    ? (hasNecromanceMonsterVarietyVersion(save.rules.rulesetVersion)
+      ? resolveNecromanceEncounterDefinition(encounter.definitionId, save.rules.rulesetVersion)
+      : openingEncounterDefinitionForLegacy(encounter.definitionId))
+    : undefined;
+  const resolvedEnemy = NecromanceExecutionRules.resolveEnemyTarget(
+    battle.definition.enemyTarget ?? battle.definition.speciesId,
+    save.rules.rulesetVersion,
+  );
+  const label = battle.storyActor?.label
+    ?? (encounterDef && 'label' in encounterDef ? encounterDef.label : undefined)
+    ?? (encounterDef?.origin === 'UNKNOWN' && resolvedEnemy.kind === 'SPECIES' ? '番獣' : resolvedEnemy.label);
+  const traits: string[] = [];
+  if (battle.definition.rank === 'ELITE' || Boolean(battle.storyActor)) traits.push('強敵');
+  if (battle.control?.hazard === 'POISON') traits.push('毒あり');
+  if (battle.control?.hazard === 'STUN') traits.push('行動阻害あり');
+  if ((battle.control?.metrics.frenzyMaxStage ?? 0) > 0 || (battle.control?.bossFrenzy?.stage ?? 0) > 0) {
+    traits.push('長期戦で狂暴化');
+  }
+  if (battle.control?.objective === 'RESCUE') traits.push('救援対象あり');
+  return {
+    known: true,
+    label,
+    traits,
+    traitText: traits.length ? traits.join('・') : '特徴未判明',
+  };
+}
+
+export interface PreparationJobSummary {
+  readonly unlocked: boolean;
+  readonly jobId?: NecromanceJobId;
+  readonly label: string;
+  readonly tier?: 1 | 2 | 3;
+  readonly stars?: number;
+  readonly roleShort: string;
+  readonly roleDetail: string;
+  readonly bonusText: string;
+}
+
+export function summarizePreparationJob(save: NecromanceSave): PreparationJobSummary {
+  const jobs = save.progression.jobs;
+  if (!jobs || jobs.gate < 2) {
+    return {
+      unlocked: false,
+      label: '未解放',
+      roleShort: '主人公の技と装備',
+      roleDetail: '転職は深度2突破・帰還で解放されます',
+      bonusText: '現職補正なし',
+    };
+  }
+  const job = necromanceJobs[jobs.current];
+  const stars = jobStars(jobs, jobs.current);
+  const currentBps = jobCurrentBps(jobs);
+  const bonusParts = (Object.entries(currentBps) as [keyof typeof necromanceJobStatLabels, number][])
+    .filter(([, bps]) => bps > 0)
+    .map(([stat, bps]) => `${necromanceJobStatLabels[stat]} +${bps / 100}%`);
+  const role = JOB_ROLE_SUMMARY[jobs.current];
+  return {
+    unlocked: true,
+    jobId: jobs.current,
+    label: job.label,
+    tier: job.tier,
+    stars,
+    roleShort: role.short,
+    roleDetail: role.detail,
+    bonusText: bonusParts.length ? bonusParts.join(' · ') : '現職補正なし',
+  };
+}
+
+export interface PreparationUndeadSlotSummary {
+  readonly slot: 1 | 2 | 3;
+  readonly state: 'LOCKED' | 'EMPTY' | 'DEPLOYED' | 'DISPERSED';
+  readonly actorId?: string;
+  readonly name?: string;
+  readonly level?: number;
+  readonly role?: string;
+  readonly awakeningStatus?: 'AWAKENED' | 'UNAWAKENED' | 'UNAVAILABLE';
+  readonly awakeningLabel?: string;
+  readonly awakeningEffectLine?: string;
+}
+
+export function summarizePreparationUndead(save: NecromanceSave): readonly PreparationUndeadSlotSummary[] {
+  const limit = necromanceDeploymentLimit(save);
+  const { deployedIds } = save.ownership;
+  const unitById = save.actors.undeadById;
+  const awakening = save.progression.awakening;
+  return ([1, 2, 3] as const).map(slot => {
+    if (slot > limit) {
+      return { slot, state: 'LOCKED' as const };
+    }
+    const actorId = deployedIds[slot - 1];
+    const unit = actorId ? unitById[actorId] : undefined;
+    if (!actorId || !unit) {
+      return { slot, state: 'EMPTY' as const };
+    }
+    const dispersed = unit.dispersedExpeditionId !== null;
+    const role = undeadRoleLabel(unit.origin.speciesId);
+    const profile = undeadProfile(save, actorId);
+    if (!profile) {
+      return {
+        slot,
+        state: dispersed ? 'DISPERSED' as const : 'DEPLOYED' as const,
+        actorId,
+        name: formatUndeadDisplayName(save, actorId),
+        level: unit.growth.level,
+        role,
+        awakeningStatus: 'UNAVAILABLE' as const,
+        awakeningLabel: '覚醒対象外',
+      };
+    }
+    const unitAwake = awakening?.units[actorId];
+    const effectText = formatAwakeningEffectText(profile);
+    const condText = formatAwakeningConditionText(profile);
+    if (unitAwake?.awakened) {
+      return {
+        slot,
+        state: dispersed ? 'DISPERSED' as const : 'DEPLOYED' as const,
+        actorId,
+        name: formatUndeadDisplayName(save, actorId),
+        level: unit.growth.level,
+        role,
+        awakeningStatus: 'AWAKENED' as const,
+        awakeningLabel: '覚醒済',
+        awakeningEffectLine: `${profile.name}：${effectText}（${condText}）`,
+      };
+    }
+    const progress = awakening ? ` · ${unitAwake?.points ?? 0}/${awakeningCost} pt` : ' · 深度6突破・帰還で解放';
+    return {
+      slot,
+      state: dispersed ? 'DISPERSED' as const : 'DEPLOYED' as const,
+      actorId,
+      name: formatUndeadDisplayName(save, actorId),
+      level: unit.growth.level,
+      role,
+      awakeningStatus: 'UNAWAKENED' as const,
+      awakeningLabel: `未覚醒（未発動${progress}）`,
+      awakeningEffectLine: `覚醒後の効果（未発動）：${profile.name}・${effectText}（${condText}）`,
+    };
+  });
+}
+
+export function buildPreparationIntentText(save: NecromanceSave): string {
+  const job = summarizePreparationJob(save);
+  const slots = summarizePreparationUndead(save);
+  const activeSlots = slots.filter(slot => slot.state === 'DEPLOYED' && slot.role);
+  const dispersedCount = slots.filter(slot => slot.state === 'DISPERSED').length;
+  const activeRoles = [...new Set(activeSlots.map(slot => slot.role!))];
+  const opponent = resolveComparisonOpponent(save);
+
+  const first = job.unlocked
+    ? (activeRoles.length
+      ? `${job.label}（${job.roleShort}）を軸に、死霊の${activeRoles.join('・')}で支える組み方です。`
+      : `${job.label}（${job.roleShort}）を軸に、主人公単騎で戦う組み方です。`)
+    : (activeRoles.length
+      ? `主人公の技を軸に、死霊の${activeRoles.join('・')}で支える組み方です。`
+      : '主人公単騎で戦う組み方です。');
+
+  const missing = [
+    !activeRoles.some(role => role === '強打' || role === '追撃') && '攻め',
+    !activeRoles.includes('庇う') && '守り',
+    !activeRoles.some(role => role === '予兆妨害' || role === '着弾遅延') && '妨害',
+  ].filter(Boolean) as string[];
+
+  const second = dispersedCount > 0
+    ? `出撃枠に離散中の死霊が${dispersedCount}体いるため、再構成または入れ替えが必要です。`
+    : opponent.known && opponent.traits.length > 0
+      ? `相手「${opponent.label}」（${opponent.traitText}）に対し、足りない役割は主人公の技や装備で補います。`
+      : activeRoles.length === 0
+        ? '死霊を配置すると攻め・守り・妨害の役割を分担できます。'
+        : missing.length > 0
+          ? `死霊に${missing.join('・')}役がないため、必要に応じて主人公の技や装備で補います。`
+          : '死霊で攻め・守り・妨害を分担できる構成です。';
+
+  return `${first}${second}`;
+}
+
+export function renderPreparationComparisonCard(save: NecromanceSave): string {
+  const opponent = resolveComparisonOpponent(save);
+  const job = summarizePreparationJob(save);
+  const undeadSlots = summarizePreparationUndead(save);
+  const intentText = buildPreparationIntentText(save);
+  const hasGear = equipmentActive(save);
+  const heroId = save.identity.protagonistId;
+
+  const gearHtml = hasGear ? (() => {
+    const eq = save.inventory.equipment!;
+    const hero18 = actorStats18(save, heroId);
+    const activePassives = areEquipmentPassivesActive(save.rules.rulesetVersion)
+      ? collectActivePassives(eq.items, eq.equipped, save.rules.rulesetVersion)
+      : [];
+    const equippedRows = NECROMANCE_EQUIPMENT_SLOTS.map(slot => {
+      const item = eq.items.find(candidate => candidate.id === eq.equipped[slot]);
+      if (!item) return '';
+      const mainStat = primaryStatForItem(item, save.rules.rulesetVersion);
+      return `<li data-prep-gear-slot="${slot}">
+        <span class="nc-prep-compare-slot-tag">${slot === 'ACCESSORY' ? '護符' : EQUIPMENT_SLOT_LABELS[slot]}</span>
+        <strong class="nc-prep-compare-gear-name">${esc(equipmentDisplayName(item))} +${item.plusLevel}</strong>
+        <small>${esc(mainStat.label)} ${esc(amount(mainStat.key, mainStat.value))}</small>
+      </li>`;
+    }).join('');
+    const totals: readonly [NecromanceStatKey18, string][] = [
+      ['patk', '物攻'],
+      ['matk', '魔攻'],
+      ['maxHp', 'HP'],
+      ['maxSp', 'SP'],
+      ['pdef', '物防'],
+      ['mdef', '魔防'],
+      ['agi', '素早さ'],
+    ];
+    return `<div class="nc-prep-compare-block" data-prep-compare-gear>
+      <div class="nc-prep-compare-row-head">
+        <h3>装備中（現在値）</h3>
+        <button type="button" class="nc-s2-sub-pill nc-prep-compare-jump" data-tab="prep" data-prep-category="equipment">武具で比較</button>
+      </div>
+      <dl class="nc-prep-compare-totals" aria-label="現在の主人公能力">${totals.map(([key, label]) =>
+        `<div data-prep-hero-stat="${key}"><dt>${label}</dt><dd>${esc(amount(key, hero18[key]))}</dd></div>`,
+      ).join('')}</dl>
+      <ul class="nc-prep-compare-gear-list">${equippedRows}</ul>
+      ${activePassives.length ? `<p class="nc-prep-compare-sub">発動中の固有特性：${esc(activePassives.map(p => formatEquipmentPassive(p, save.rules.rulesetVersion)).join(' / '))}</p>` : ''}
+    </div>`;
+  })() : `<div class="nc-prep-compare-block" data-prep-compare-gear>
+    <div class="nc-prep-compare-row-head"><h3>装備</h3></div>
+    <p class="nc-prep-compare-sub">武器深度 ${save.inventory.weapon.depth}（武具の付け替え・比較は崩落街道突破・帰還後に解放）</p>
+  </div>`;
+
+  const undeadRowsHtml = undeadSlots.map(slot => {
+    if (slot.state === 'LOCKED') {
+      return `<li class="is-muted" data-prep-undead-slot="${slot.slot}" data-prep-undead-state="LOCKED">
+        <span class="nc-prep-compare-slot-tag">枠${slot.slot}</span>
+        <span>未解禁</span>
+      </li>`;
+    }
+    if (slot.state === 'EMPTY') {
+      return `<li class="is-muted" data-prep-undead-slot="${slot.slot}" data-prep-undead-state="EMPTY">
+        <span class="nc-prep-compare-slot-tag">枠${slot.slot}</span>
+        <span>空き枠</span>
+      </li>`;
+    }
+    const isUnawakened = slot.awakeningStatus === 'UNAWAKENED';
+    const isAwakened = slot.awakeningStatus === 'AWAKENED';
+    return `<li data-prep-undead-slot="${slot.slot}" data-prep-undead-state="${slot.state}" data-prep-undead-awakening="${slot.awakeningStatus ?? 'UNAVAILABLE'}">
+      <div class="nc-prep-compare-undead-top">
+        <span class="nc-prep-compare-slot-tag">枠${slot.slot}</span>
+        <strong>${esc(slot.name!)} <small>Lv.${slot.level}</small></strong>
+        <span class="nc-s2-pill-badge${slot.state === 'DISPERSED' ? ' is-warn' : ''}">${esc(slot.state === 'DISPERSED' ? '離散中' : slot.role!)}</span>
+      </div>
+      <div class="nc-prep-compare-undead-awake${isAwakened ? ' is-active' : isUnawakened ? ' is-unactive' : ''}">
+        <span class="nc-prep-awake-tag">${esc(slot.awakeningLabel ?? '')}</span>
+        ${slot.awakeningEffectLine ? `<small>${esc(slot.awakeningEffectLine)}</small>` : ''}
+      </div>
+    </li>`;
+  }).join('');
+
+  return `<section class="nc-s2-card nc-prep-compare" data-prep-comparison aria-label="現在の組み方の比較">
+    <div class="nc-prep-compare-opponent" data-prep-opponent-known="${opponent.known}">
+      <span class="nc-prep-compare-eyebrow">検討中の相手</span>
+      <p><strong>${esc(opponent.known ? opponent.label : '未遭遇')}</strong> · <span data-prep-opponent-traits>${esc(opponent.traitText)}</span></p>
+    </div>
+    <div class="nc-prep-compare-block" data-prep-compare-job data-prep-job-unlocked="${job.unlocked}">
+      <div class="nc-prep-compare-row-head">
+        <h3>現職</h3>
+        ${job.unlocked ? '<button type="button" class="nc-s2-sub-pill nc-prep-compare-jump" data-tab="prep" data-prep-category="jobs">転職へ</button>' : ''}
+      </div>
+      <p class="nc-prep-compare-job-line"><strong>${esc(job.label)}</strong>${job.unlocked && job.tier !== undefined && job.stars !== undefined ? ` <small>${job.tier}次職 · ★${job.stars}</small>` : ''}</p>
+      <p class="nc-prep-compare-sub">${esc(job.roleDetail)} / ${esc(job.bonusText)}</p>
+    </div>
+    <div class="nc-prep-compare-block" data-prep-compare-undead>
+      <div class="nc-prep-compare-row-head"><h3>死霊（最大3枠）</h3></div>
+      <ul class="nc-prep-compare-undead-list">${undeadRowsHtml}</ul>
+    </div>
+    ${gearHtml}
+    <div class="nc-prep-compare-intent" data-prep-intent>
+      <h3>この組み方の狙い</h3>
+      <p>${esc(intentText)}</p>
+    </div>
+  </section>`;
+}
+
 function awakeningPanel(save: NecromanceSave, id: string, button: Button) {
   const p = undeadProfile(save,id);
   if (!p) return '';
   const a = save.progression.awakening;
   const u = a?.units[id];
   const offer = awakeningOffer(save,id);
-  const condition: Record<string,string> = {
-    NO_OMEN:'予兆・弱点中を除く', GUARDED:'護りのある敵に対して、弱点中を除く',
-    DIRECT:'予兆なしの直撃を受け止めた時', LOW:'HPが半分以下の味方を護った時',
-    HERO_LOW:'HPが半分以下の主人公を護った時', SELF_LOW:'成功後、自分のHPが半分以下の時', SUCCESS:'妨害に成功した時',
-  };
-  const effects: Record<string,string> = {
-    fixedDamageBps:'ダメージ +' + p.value/100 + '%', guardAmountBps:'護りの吸収量 +' + p.value/100 + '%',
-    selfHealMaxHpBps:'自分の最大HPの' + p.value/100 + '%を回復', selfSpGain:'自分のSP +' + p.value,
-  };
   const state = !a ? '深度6の登録官を倒し、拠点に帰還すると解放' : u?.awakened ? '覚醒済' :
     save.actors.undeadById[id].dispersedExpeditionId !== null ? '再構成後に覚醒できます' :
     !atDepartureHub(save) ? '帰還後に覚醒できます' : offer ? '覚醒可能' : '戦闘で貢献して帰還すると覚醒ptを獲得';
   const price = offer === 'FREE' ? '初回無料権を使う' : awakeningCost + 'ptを使う';
   return `<section class="nu-awake" data-awake-state="${u?.awakened ? 'done' : offer ?? 'waiting'}">
     <div><strong>${esc(p.name)}</strong><small>${a && !u?.awakened ? (u?.points ?? 0) + ' / ' + awakeningCost + ' pt' : '覚醒'}</small></div>
-    <p>${esc(abilityName(p.abilityId))} · ${esc(effects[p.effect])}</p>
-    <small>${esc(condition[p.condition])}${p.limit ? '　1戦' + p.limit + '回' : ''}</small>
+    <p>${u?.awakened ? '' : '<span class="nu-awake-unactive" data-awake-unactive="true">覚醒後の効果 · 未発動</span> '}${esc(abilityName(p.abilityId))} · ${esc(formatAwakeningEffectText(p))}</p>
+    <small>${esc(formatAwakeningConditionText(p))}</small>
     <p role="status">${state}</p>
     ${offer ? `<details class="nu-step"><summary>覚醒を確認　${price}</summary>
       <p>${esc(save.actors.undeadById[id].name)}の「${esc(p.name)}」を解放します。取り消しはできません。</p>
@@ -1785,6 +2174,7 @@ export function rosterPreparation(save: NecromanceSave, values: Values, button: 
       ${heroCardHtml}
       ${undeadSlotCardsHtml}
     </div>
+    ${renderPreparationComparisonCard(save)}
     <section class="nc-s2-card nc-s2-reserve-card" data-roster-reserve-summary aria-label="控えの死霊">
       <div class="nc-s2-reserve-head">
         <strong>${growth ? '所持死霊 ' + ownedIds.length + ' / ' + undeadCapacity(save.rules.rulesetVersion) : '控えの死霊'}</strong>
