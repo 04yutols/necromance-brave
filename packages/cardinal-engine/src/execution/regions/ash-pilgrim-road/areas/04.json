@@ -101,7 +101,7 @@
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
       },
-      "grantsClue": "AG04_BALLISTA_MARK"
+      "grantsClue": "AP04_BALLISTA_MARK"
     },
     {
       "id": "ash_pilgrim_road_area_04_stop_06",
@@ -163,7 +163,7 @@
       "next": [
         "ash_pilgrim_road_area_04_stop_14"
       ],
-      "grantsClue": "AG04_CATAPULT_PLATE",
+      "grantsClue": "AP04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
@@ -246,7 +246,7 @@
         "ash_pilgrim_road_area_04_boss",
         "ash_pilgrim_road_area_04_exit"
       ],
-      "grantsClue": "AG04_SAPPER_TAG",
+      "grantsClue": "AP04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"

@@ -1214,7 +1214,11 @@ export function getRegisteredRegionArea(areaId: string) {
   return areaLookup.get(areaId);
 }
 
-const LEGACY_DEPTH7_CLUE_PREFIX_BY_REGION: Readonly<Record<string, readonly [string, string]>> = Object.freeze({
+const LEGACY_CLUE_PREFIX_BY_REGION: Readonly<Record<string, readonly [string, string]>> = Object.freeze({
+  NR_ASH_PILGRIM_ROAD: ['AG', 'AP'],
+  NR_EMBER_HAMLET: ['AG', 'EH'],
+  NR_REVERSE_STYX: ['AG', 'RS'],
+  NR_NAMELESS_GRAVE_HILL: ['DA', 'NG'],
   NR_BONE_SEEDBED: ['DG', 'BS'],
   NR_PACK_PLAIN: ['LC', 'PP'],
   NR_DEVOURING_SWAMP: ['RA', 'DS'],
@@ -1226,8 +1230,8 @@ export function normalizeDefinitionAreaClueId(areaId: string, clueId: string): s
   const clueLabels = found?.area.clueLabels;
   if (!found || !clueLabels) return clueId;
   if (Object.hasOwn(clueLabels, clueId)) return clueId;
-  const mapping = Object.hasOwn(LEGACY_DEPTH7_CLUE_PREFIX_BY_REGION, found.region.regionId)
-    ? LEGACY_DEPTH7_CLUE_PREFIX_BY_REGION[found.region.regionId]
+  const mapping = Object.hasOwn(LEGACY_CLUE_PREFIX_BY_REGION, found.region.regionId)
+    ? LEGACY_CLUE_PREFIX_BY_REGION[found.region.regionId]
     : undefined;
   if (!mapping) return clueId;
   const [legacyPrefix, currentPrefix] = mapping;

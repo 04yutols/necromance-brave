@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
       },
-      "grantsClue": "AG07_INSCRIPTION"
+      "grantsClue": "RS07_INSCRIPTION"
     },
     {
       "id": "reverse_styx_area_07_stop_06",
@@ -152,7 +152,7 @@
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
       },
-      "grantsClue": "AG07_BANNER"
+      "grantsClue": "RS07_BANNER"
     },
     {
       "id": "reverse_styx_area_07_stop_09",

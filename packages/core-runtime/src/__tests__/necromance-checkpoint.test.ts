@@ -188,6 +188,224 @@ test('late upgrade, projection and storage failures leave every byte intact acro
   }
 });
 
+test('legacy depth-4 clue IDs in events and folded openingProgress normalize for labels, unlock, and stay area-scoped', () => {
+  // 1. Event-log path (unfolded save with legacy AG02_* clue IDs in ASH_PILGRIM_ROAD_AREA_02)
+  const fromEvents = createNecromanceGame(initial);
+  delete fromEvents.openingProgress;
+  fromEvents.events.outbox.push(
+    {
+      seq: 1,
+      eventId: 'EV_1',
+      causeCommandId: 'C_1',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: { areaId: 'ASH_PILGRIM_ROAD_AREA_02', tileId: 'ash_pilgrim_road_area_02_entry' },
+    },
+    {
+      seq: 2,
+      eventId: 'EV_2',
+      causeCommandId: 'C_2',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: {
+        areaId: 'ASH_PILGRIM_ROAD_AREA_02',
+        tileId: 'ash_pilgrim_road_area_02_stop_05',
+        clueId: 'AG02_RATION_LEDGER',
+        discoveredClue: true,
+      },
+    },
+    {
+      seq: 3,
+      eventId: 'EV_3',
+      causeCommandId: 'C_3',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_ENTERED',
+      payload: { areaId: 'ASH_PILGRIM_ROAD_AREA_02', tileId: 'ash_pilgrim_road_area_02_stop_12' },
+    },
+    {
+      seq: 4,
+      eventId: 'EV_4',
+      causeCommandId: 'C_4',
+      encounterCount: null,
+      kind: 'OPENING_BOARD_CLUE_FOUND',
+      payload: {
+        areaId: 'ASH_PILGRIM_ROAD_AREA_02',
+        tileId: 'ash_pilgrim_road_area_02_stop_12',
+        clueId: 'AG02_STOREROOM_SEAL',
+      },
+    },
+  );
+
+  const eventBoard = getNecromanceOpeningBoard(fromEvents);
+  assert.ok(eventBoard);
+  assert.deepEqual(eventBoard.clues, ['鋳型の跡', '鋳型の壁際']);
+  assert.equal(eventBoard.clue, '鋳型の壁際');
+  assert.equal(eventBoard.unlocked, true);
+  assert.equal(eventBoard.allClues, true);
+  assert.equal(eventBoard.tiles.find(t => t.id === 'ash_pilgrim_road_area_02_stop_05')?.clueKnown, true);
+  assert.equal(eventBoard.tiles.find(t => t.id === 'ash_pilgrim_road_area_02_stop_12')?.clueKnown, true);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_ASH_PILGRIM_ROAD', 'ASH_PILGRIM_ROAD_AREA_02').cluesCount, 2);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_ARTISAN_GRAVEYARD', 'ARTISAN_GRAVEYARD_AREA_02').cluesCount, 0);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_EMBER_HAMLET', 'EMBER_HAMLET_AREA_02').cluesCount, 0);
+  assert.equal(getDefinitionRegionAreaStatus(fromEvents, 'NR_REVERSE_STYX', 'REVERSE_STYX_AREA_02').cluesCount, 0);
+
+  // 2. Folded checkpoint path (openingProgress.board with legacy AG01_* in ASH_PILGRIM_ROAD_AREA_01)
+  const foldedAg = createNecromanceGame(initial);
+  const agArrivalEvent = {
+    seq: 10,
+    eventId: 'EV_10',
+    causeCommandId: 'C_10',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'ASH_PILGRIM_ROAD_AREA_01',
+      tileId: 'ash_pilgrim_road_area_01_stop_05',
+      clueId: 'AG01_BANNER_ORDER',
+      discoveredClue: true,
+    },
+  };
+  foldedAg.openingProgress!.board.activeArea = 'ASH_PILGRIM_ROAD_AREA_01';
+  (foldedAg.openingProgress!.board.definitionAreas as Record<string, unknown>).ASH_PILGRIM_ROAD_AREA_01 = {
+    sortie: 1,
+    boardVersion: 'NB-AREA-BOARD-ASH_PILGRIM_ROAD_AREA_01-1.0.0',
+    path: ['ash_pilgrim_road_area_01_entry', 'ash_pilgrim_road_area_01_stop_05'],
+    visited: { setValues: ['ash_pilgrim_road_area_01_entry', 'ash_pilgrim_road_area_01_stop_05'] },
+    arrival: agArrivalEvent,
+    cleared: false,
+    returnedAfterClear: false,
+    clearedResultId: undefined,
+    clues: { setValues: ['AG01_BANNER_ORDER'] },
+    keys: { setValues: [] },
+    lastClueEvent: agArrivalEvent,
+    lastKeyEvent: undefined,
+  };
+
+  const foldedAgBefore = getNecromanceOpeningBoard(foldedAg);
+  assert.ok(foldedAgBefore);
+  assert.deepEqual(foldedAgBefore.clues, ['鋳型の跡']);
+  assert.equal(foldedAgBefore.clue, '鋳型の跡');
+  assert.equal(foldedAgBefore.unlocked, false);
+  assert.equal(foldedAgBefore.tiles.find(t => t.id === 'ash_pilgrim_road_area_01_stop_05')?.clueKnown, true);
+  assert.equal(foldedAgBefore.tiles.find(t => t.id === 'ash_pilgrim_road_area_01_stop_11')?.clueKnown, false);
+  assert.equal(getDefinitionRegionAreaStatus(foldedAg, 'NR_ARTISAN_GRAVEYARD', 'ARTISAN_GRAVEYARD_AREA_01').cluesCount, 0);
+
+  // Re-observing the same clue under the new ID does not double-count or falsely unlock.
+  advanceOpeningProgress(foldedAg, {
+    seq: 11,
+    eventId: 'EV_11',
+    causeCommandId: 'C_11',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_CLUE_FOUND',
+    payload: {
+      areaId: 'ASH_PILGRIM_ROAD_AREA_01',
+      tileId: 'ash_pilgrim_road_area_01_stop_05',
+      clueId: 'AP01_BANNER_ORDER',
+    },
+  });
+  assert.equal(getDefinitionRegionAreaStatus(foldedAg, 'NR_ASH_PILGRIM_ROAD', 'ASH_PILGRIM_ROAD_AREA_01').cluesCount, 1);
+  assert.equal(getNecromanceOpeningBoard(foldedAg)?.unlocked, false);
+
+  // Finding the second clue unlocks the area with both normalized labels.
+  advanceOpeningProgress(foldedAg, {
+    seq: 12,
+    eventId: 'EV_12',
+    causeCommandId: 'C_12',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'ASH_PILGRIM_ROAD_AREA_01',
+      tileId: 'ash_pilgrim_road_area_01_stop_11',
+      clueId: 'AP01_GATE_SIGIL',
+      discoveredClue: true,
+    },
+  });
+  const foldedAgAfter = getNecromanceOpeningBoard(foldedAg);
+  assert.ok(foldedAgAfter);
+  assert.deepEqual(foldedAgAfter.clues, ['鋳型の跡', '鋳型の裏口']);
+  assert.equal(foldedAgAfter.clue, '鋳型の裏口');
+  assert.equal(foldedAgAfter.unlocked, true);
+  assert.equal(getDefinitionRegionAreaStatus(foldedAg, 'NR_ASH_PILGRIM_ROAD', 'ASH_PILGRIM_ROAD_AREA_01').cluesCount, 2);
+  assert.equal(getDefinitionRegionAreaStatus(foldedAg, 'NR_ARTISAN_GRAVEYARD', 'ARTISAN_GRAVEYARD_AREA_01').cluesCount, 0);
+
+  // 3. Folded checkpoint path (openingProgress.board with legacy DA01_* in NAMELESS_GRAVE_HILL_AREA_01)
+  const foldedDa = createNecromanceGame(initial);
+  const daArrivalEvent = {
+    seq: 20,
+    eventId: 'EV_20',
+    causeCommandId: 'C_20',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'NAMELESS_GRAVE_HILL_AREA_01',
+      tileId: 'nameless_grave_hill_area_01_stop_05',
+      clueId: 'DA01_BANNER_ORDER',
+      discoveredClue: true,
+    },
+  };
+  foldedDa.openingProgress!.board.activeArea = 'NAMELESS_GRAVE_HILL_AREA_01';
+  (foldedDa.openingProgress!.board.definitionAreas as Record<string, unknown>).NAMELESS_GRAVE_HILL_AREA_01 = {
+    sortie: 1,
+    boardVersion: 'NB-AREA-BOARD-NAMELESS_GRAVE_HILL_AREA_01-1.0.0',
+    path: ['nameless_grave_hill_area_01_entry', 'nameless_grave_hill_area_01_stop_05'],
+    visited: { setValues: ['nameless_grave_hill_area_01_entry', 'nameless_grave_hill_area_01_stop_05'] },
+    arrival: daArrivalEvent,
+    cleared: false,
+    returnedAfterClear: false,
+    clearedResultId: undefined,
+    clues: { setValues: ['DA01_BANNER_ORDER'] },
+    keys: { setValues: [] },
+    lastClueEvent: daArrivalEvent,
+    lastKeyEvent: undefined,
+  };
+
+  const foldedDaBefore = getNecromanceOpeningBoard(foldedDa);
+  assert.ok(foldedDaBefore);
+  assert.deepEqual(foldedDaBefore.clues, ['墓標の跡']);
+  assert.equal(foldedDaBefore.clue, '墓標の跡');
+  assert.equal(foldedDaBefore.unlocked, false);
+  assert.equal(foldedDaBefore.tiles.find(t => t.id === 'nameless_grave_hill_area_01_stop_05')?.clueKnown, true);
+  assert.equal(foldedDaBefore.tiles.find(t => t.id === 'nameless_grave_hill_area_01_stop_11')?.clueKnown, false);
+  assert.equal(getDefinitionRegionAreaStatus(foldedDa, 'NR_DEMON_ALTAR', 'DEMON_ALTAR_AREA_01').cluesCount, 0);
+
+  // Re-observing the same clue under NG01_BANNER_ORDER does not double-count or falsely unlock.
+  advanceOpeningProgress(foldedDa, {
+    seq: 21,
+    eventId: 'EV_21',
+    causeCommandId: 'C_21',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_CLUE_FOUND',
+    payload: {
+      areaId: 'NAMELESS_GRAVE_HILL_AREA_01',
+      tileId: 'nameless_grave_hill_area_01_stop_05',
+      clueId: 'NG01_BANNER_ORDER',
+    },
+  });
+  assert.equal(getDefinitionRegionAreaStatus(foldedDa, 'NR_NAMELESS_GRAVE_HILL', 'NAMELESS_GRAVE_HILL_AREA_01').cluesCount, 1);
+  assert.equal(getNecromanceOpeningBoard(foldedDa)?.unlocked, false);
+
+  // Finding NG01_GATE_SIGIL unlocks the area with both normalized labels.
+  advanceOpeningProgress(foldedDa, {
+    seq: 22,
+    eventId: 'EV_22',
+    causeCommandId: 'C_22',
+    encounterCount: null,
+    kind: 'OPENING_BOARD_ENTERED',
+    payload: {
+      areaId: 'NAMELESS_GRAVE_HILL_AREA_01',
+      tileId: 'nameless_grave_hill_area_01_stop_11',
+      clueId: 'NG01_GATE_SIGIL',
+      discoveredClue: true,
+    },
+  });
+  const foldedDaAfter = getNecromanceOpeningBoard(foldedDa);
+  assert.ok(foldedDaAfter);
+  assert.deepEqual(foldedDaAfter.clues, ['墓標の跡', '墓標の裏口']);
+  assert.equal(foldedDaAfter.clue, '墓標の裏口');
+  assert.equal(foldedDaAfter.unlocked, true);
+  assert.equal(getDefinitionRegionAreaStatus(foldedDa, 'NR_NAMELESS_GRAVE_HILL', 'NAMELESS_GRAVE_HILL_AREA_01').cluesCount, 2);
+  assert.equal(getDefinitionRegionAreaStatus(foldedDa, 'NR_DEMON_ALTAR', 'DEMON_ALTAR_AREA_01').cluesCount, 0);
+});
+
 test('legacy depth-7 clue IDs in events and folded openingProgress normalize for labels, unlock, and stay area-scoped', () => {
   // 1. Event-log path (unfolded save with legacy DG02_* clue IDs in BONE_SEEDBED_AREA_02)
   const fromEvents = createNecromanceGame(initial);

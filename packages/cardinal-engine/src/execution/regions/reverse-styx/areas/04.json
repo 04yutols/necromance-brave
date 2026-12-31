@@ -101,7 +101,7 @@
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
       },
-      "grantsClue": "AG04_BALLISTA_MARK"
+      "grantsClue": "RS04_BALLISTA_MARK"
     },
     {
       "id": "reverse_styx_area_04_stop_06",
@@ -163,7 +163,7 @@
       "next": [
         "reverse_styx_area_04_stop_14"
       ],
-      "grantsClue": "AG04_CATAPULT_PLATE",
+      "grantsClue": "RS04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
@@ -246,7 +246,7 @@
         "reverse_styx_area_04_boss",
         "reverse_styx_area_04_exit"
       ],
-      "grantsClue": "AG04_SAPPER_TAG",
+      "grantsClue": "RS04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"

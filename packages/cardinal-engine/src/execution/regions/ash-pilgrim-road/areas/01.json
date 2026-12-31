@@ -96,7 +96,7 @@
         "ash_pilgrim_road_area_01_stop_06",
         "ash_pilgrim_road_area_01_stop_09"
       ],
-      "grantsClue": "AG01_BANNER_ORDER",
+      "grantsClue": "AP01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
@@ -193,7 +193,7 @@
         "ash_pilgrim_road_area_01_boss",
         "ash_pilgrim_road_area_01_exit"
       ],
-      "grantsClue": "AG01_GATE_SIGIL",
+      "grantsClue": "AP01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"

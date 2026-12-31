@@ -96,7 +96,7 @@
         "ember_hamlet_area_03_stop_06",
         "ember_hamlet_area_03_stop_09"
       ],
-      "grantsClue": "AG03_DRILL_BOARD",
+      "grantsClue": "EH03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
@@ -195,7 +195,7 @@
         "ember_hamlet_area_03_boss",
         "ember_hamlet_area_03_exit"
       ],
-      "grantsClue": "AG03_FORMATION_MARKER",
+      "grantsClue": "EH03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"

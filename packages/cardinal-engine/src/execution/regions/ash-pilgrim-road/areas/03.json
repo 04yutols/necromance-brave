@@ -96,7 +96,7 @@
         "ash_pilgrim_road_area_03_stop_06",
         "ash_pilgrim_road_area_03_stop_09"
       ],
-      "grantsClue": "AG03_DRILL_BOARD",
+      "grantsClue": "AP03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
@@ -195,7 +195,7 @@
         "ash_pilgrim_road_area_03_boss",
         "ash_pilgrim_road_area_03_exit"
       ],
-      "grantsClue": "AG03_FORMATION_MARKER",
+      "grantsClue": "AP03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"

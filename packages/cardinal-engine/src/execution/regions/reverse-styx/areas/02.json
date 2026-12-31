@@ -96,7 +96,7 @@
         "reverse_styx_area_02_stop_06",
         "reverse_styx_area_02_stop_10"
       ],
-      "grantsClue": "AG02_RATION_LEDGER",
+      "grantsClue": "RS02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
@@ -218,7 +218,7 @@
         "reverse_styx_area_02_boss",
         "reverse_styx_area_02_exit"
       ],
-      "grantsClue": "AG02_STOREROOM_SEAL",
+      "grantsClue": "RS02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"

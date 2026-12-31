@@ -857,6 +857,104 @@ test('funeral procession gates encounters, pressure, skills and six quest reward
     <= region.areas.reduce((sum, a) => sum + a.xpBudget, 0) * 0.14);
 });
 
+test('depth 4 all 28 areas grant only clues defined in their own clueLabels', () => {
+  const depth4Regions = [
+    ['NR_ASH_PILGRIM_ROAD', 'AP'],
+    ['NR_EMBER_HAMLET', 'EH'],
+    ['NR_REVERSE_STYX', 'RS'],
+    ['NR_NAMELESS_GRAVE_HILL', 'NG'],
+  ] as const;
+
+  let areaCount = 0;
+  let grantsCount = 0;
+  for (const [regionId, prefix] of depth4Regions) {
+    const entry = getRegisteredRegion(regionId);
+    if (!entry) assert.fail(`Missing region ${regionId}`);
+    assert.equal(entry.region.depth, 4, regionId);
+    assert.equal(entry.implementedAreaIds.length, 7, regionId);
+
+    let regionGrants = 0;
+    for (const areaId of entry.implementedAreaIds) {
+      areaCount++;
+      const area: AreaDefinition = entry.areasById[areaId];
+      const labels: Readonly<Record<string, string>> = area.clueLabels ?? {};
+      for (const tile of area.tiles) {
+        const clueId: string | undefined = tile.grantsClue;
+        if (!clueId) continue;
+        regionGrants++;
+        grantsCount++;
+        assert.equal(
+          clueId.startsWith(prefix),
+          true,
+          `${areaId}/${tile.id}: expected ${prefix}* clueId, got ${clueId}`,
+        );
+        assert.equal(
+          Object.hasOwn(labels, clueId),
+          true,
+          `${areaId}/${tile.id}: grantsClue ${clueId} missing from clueLabels`,
+        );
+        assert.equal(labels[clueId].length > 0, true, `${areaId}: empty label for ${clueId}`);
+      }
+    }
+    assert.equal(regionGrants, 15, `${regionId} expected 15 grantsClue`);
+  }
+  assert.equal(areaCount, 28);
+  assert.equal(grantsCount, 60);
+  assert.equal(
+    getRegisteredRegionArea('ASH_PILGRIM_ROAD_AREA_02')?.area.clueLabels?.AP02_RATION_LEDGER,
+    '鋳型の跡',
+  );
+  assert.equal(
+    getRegisteredRegionArea('NAMELESS_GRAVE_HILL_AREA_02')?.area.clueLabels?.NG02_RATION_LEDGER,
+    '墓標の跡',
+  );
+});
+
+test('normalizeDefinitionAreaClueId maps legacy depth-4 clue IDs without affecting depth 3 or unrelated IDs', () => {
+  // Same legacy AG01_BANNER_ORDER resolves per region across the 3 AG-donor depth-4 regions
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_01', 'AG01_BANNER_ORDER'), 'AP01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('EMBER_HAMLET_AREA_01', 'AG01_BANNER_ORDER'), 'EH01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('REVERSE_STYX_AREA_01', 'AG01_BANNER_ORDER'), 'RS01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_02', 'AG02_RATION_LEDGER'), 'AP02_RATION_LEDGER');
+  assert.equal(normalizeDefinitionAreaClueId('NAMELESS_GRAVE_HILL_AREA_01', 'DA01_BANNER_ORDER'), 'NG01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('NAMELESS_GRAVE_HILL_AREA_02', 'DA02_RATION_LEDGER'), 'NG02_RATION_LEDGER');
+
+  // Already normalized depth-4 IDs stay unchanged
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_01', 'AP01_BANNER_ORDER'), 'AP01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('EMBER_HAMLET_AREA_01', 'EH01_BANNER_ORDER'), 'EH01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('REVERSE_STYX_AREA_01', 'RS01_BANNER_ORDER'), 'RS01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('NAMELESS_GRAVE_HILL_AREA_01', 'NG01_BANNER_ORDER'), 'NG01_BANNER_ORDER');
+
+  // Depth 3 donor areas keep their own AG/DA clue IDs untouched
+  assert.equal(normalizeDefinitionAreaClueId('ARTISAN_GRAVEYARD_AREA_01', 'AG01_BANNER_ORDER'), 'AG01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('DEMON_ALTAR_AREA_01', 'DA01_BANNER_ORDER'), 'DA01_BANNER_ORDER');
+
+  // Wrong area, wrong region prefix, unrelated clue ID, or unknown area stays unchanged
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_01', 'AG02_RATION_LEDGER'), 'AG02_RATION_LEDGER');
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_01', 'DA01_BANNER_ORDER'), 'DA01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('NAMELESS_GRAVE_HILL_AREA_01', 'AG01_BANNER_ORDER'), 'AG01_BANNER_ORDER');
+  assert.equal(normalizeDefinitionAreaClueId('ASH_PILGRIM_ROAD_AREA_01', 'UNRELATED_CLUE_ID'), 'UNRELATED_CLUE_ID');
+  assert.equal(normalizeDefinitionAreaClueId('UNKNOWN_AREA_ID', 'AG01_BANNER_ORDER'), 'AG01_BANNER_ORDER');
+});
+
+test('published depth-4 rulesDigest (NB-SUPPLY-CONTACT-1.93.0) remains bit-identical after clue ID normalization', () => {
+  const version = 'NB-SUPPLY-CONTACT-1.93.0';
+  assert.equal(
+    NecromanceExecutionRules.binding(version).rulesDigest,
+    '536cdcb0482887ad1eaf83886f735cb89966299f4a7721fc26f3e95dbe3b37a4',
+    version,
+  );
+  // Runtime snapshot itself keeps the normalized region-specific clue IDs without mutation.
+  const snap = getRegisteredDefinitionRegionsSnapshot(
+    enabledDefinitionAreaIdsForVersion(version),
+    enabledDefinitionQuestIdsForVersion(version),
+  );
+  const ashArea01 = snap.NR_ASH_PILGRIM_ROAD.areas.find(a => a.areaId === 'ASH_PILGRIM_ROAD_AREA_01');
+  assert.ok(ashArea01);
+  assert.equal(ashArea01.tiles.some(t => t.grantsClue === 'AP01_BANNER_ORDER'), true);
+  assert.equal(ashArea01.tiles.some(t => t.grantsClue === 'AG01_BANNER_ORDER'), false);
+});
+
 test('depth 7 all 28 areas grant only clues defined in their own clueLabels', () => {
   const depth7Regions = [
     ['NR_BONE_SEEDBED', 'BS'],

@@ -198,7 +198,7 @@
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
       },
-      "grantsClue": "DA05_ORDER"
+      "grantsClue": "NG05_ORDER"
     },
     {
       "id": "nameless_grave_hill_area_05_stop_12",
@@ -215,7 +215,7 @@
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
       },
-      "grantsClue": "DA05_ROSTER"
+      "grantsClue": "NG05_ROSTER"
     },
     {
       "id": "nameless_grave_hill_area_05_stop_13",
