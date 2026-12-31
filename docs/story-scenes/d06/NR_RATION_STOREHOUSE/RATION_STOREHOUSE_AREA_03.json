@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_03",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1830,
+      "title": "渡らないまま",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「槽の中身が腐ってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「せっかく用意したのに、受け取るやつがいなかったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1831,
+      "title": "腐る配給槽",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「票が槽に沈んでた。ここで受け取れなかったのかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -35,6 +35,13 @@
     "@area/DEMON_ALTAR_AREA_05": "f3fc28217636602320016b57a6981bcd86ae414123f023971ed11a44de308168",
     "@area/DEMON_ALTAR_AREA_06": "b03ae222f4f29c0794fba40d302a3101018afeaea680d6eb27269dedd520eec3",
     "@area/DEMON_ALTAR_AREA_07": "5974307e582897952547f27d1dab44d2acf19269d79b5e94e7a3d1695fe59dae",
+    "@area/DIRECT_DOMAIN_GATE_AREA_01": "ea77a79fcf862d7cd0317178406fcc475e53f531355a5c1d331ec67130580ee1",
+    "@area/DIRECT_DOMAIN_GATE_AREA_02": "c5ecfce73a5d46501cde3847325c013c6c234a3d8f84b5c50b1c45fd17ccaafb",
+    "@area/DIRECT_DOMAIN_GATE_AREA_03": "21ce355ae686f828b7cc8b6ea2f5a7568fe1f5cce98053de160fb120725dfce1",
+    "@area/DIRECT_DOMAIN_GATE_AREA_04": "385cc2f92534153c00bc7c81bd3814591f843dd6650ebb7878f16ff2531b609b",
+    "@area/DIRECT_DOMAIN_GATE_AREA_05": "c279adbd5f2e82f96e430030c1b65ac69b439bc78072644b492e98d05a6a8099",
+    "@area/DIRECT_DOMAIN_GATE_AREA_06": "53eafbd4822eedbf6f39a99cc0c23651bcb060f370108437f12b8fb3d529e1e3",
+    "@area/DIRECT_DOMAIN_GATE_AREA_07": "5375121781f46624f031ce5fc98a9a9ddbcdbe161b1ed374a20c30f63bc376bd",
     "@area/EMBER_HAMLET_AREA_01": "e8676e10b685b6f933a5987fcdbbb4e2386e5535444cb199c3d451512026c673",
     "@area/EMBER_HAMLET_AREA_02": "6167f2d885fbb1c9643306a59876a810040f345469e7b5904a88f0ab4b63fdb6",
     "@area/EMBER_HAMLET_AREA_03": "d46d930f5e5e7627da1733486cef59cb61777acea72a32acbb8ba2e300388c3f",
@@ -56,6 +63,13 @@
     "@area/INVERTED_CEMETERY_AREA_05": "53701f23303cad76df53b664d1afebe2e6563aa9abce5ecb2f08b2ed09fed5ac",
     "@area/INVERTED_CEMETERY_AREA_06": "e331c67c60d3d7851076c0d0178951fa96415dea254cab1da7ec1ad4ae15a527",
     "@area/INVERTED_CEMETERY_AREA_07": "cf4570fa6969ab3397658408bd126c786967937683238f8514861116ddc4012b",
+    "@area/LEDGER_CORRIDOR_AREA_01": "669db0edf27a48ad7998523342d4aab4224d887b830b803122249cece771267d",
+    "@area/LEDGER_CORRIDOR_AREA_02": "8102d409f80a0f77452e7ddc1fc8bd6c0aebd765bbcec63ebe59d309103bab8e",
+    "@area/LEDGER_CORRIDOR_AREA_03": "a24059aeebdd7a0a8795df3f617649f1a1e61c453d2be73b2cebf2b359f9b2e7",
+    "@area/LEDGER_CORRIDOR_AREA_04": "55c23d4c62c7ef694c3de9813e587e28dab20ccdf28866d3de286eaf5afd6d37",
+    "@area/LEDGER_CORRIDOR_AREA_05": "445151760a2cdcb3d8b2f1b2ac837f4fb10ea2914368fc47c2d4a939e12a6386",
+    "@area/LEDGER_CORRIDOR_AREA_06": "6e5bdc218e06b734fb9632660cc984d914f864d622a152697ad4bebdb87fbf61",
+    "@area/LEDGER_CORRIDOR_AREA_07": "c8d62e85a9d05fe3ed88472a1a08880c633eefd5cabf18ab8919dd594167a7a4",
     "@area/MERCENARY_LODGE_AREA_01": "2dae1690395cca1eb845ce9f1b33fd4ef0928b632ad5da3ebd9ceb6b9ce75e5e",
     "@area/MERCENARY_LODGE_AREA_02": "0d55a070bd14551a34f241104a415431140c6aafb5bba00e42934cdbeebacd83",
     "@area/MERCENARY_LODGE_AREA_03": "275457e7b532b1a51934540868a2b72525642ef326d9883e09f1c14129043a95",
@@ -84,6 +98,13 @@
     "@area/OBLIVION_RIDGE_AREA_05": "6a6b14bf255ee267a94c9f9b57af33998ec0e7103efc3401a00b404513b47634",
     "@area/OBLIVION_RIDGE_AREA_06": "bab31025f197107c456dceb55e5ae087b8683100ff0a8b5668c90067b4345b93",
     "@area/OBLIVION_RIDGE_AREA_07": "1e7ca35765d18954f8b51e0a9f167565495e438ba594b4d92a322d54dc220c44",
+    "@area/RATION_STOREHOUSE_AREA_01": "d9530d6d7a091ad52cdb2fa33873a7d4447c67fa57df53121eeb7c0d779a4727",
+    "@area/RATION_STOREHOUSE_AREA_02": "267c4bf1e5ac5f4f5dd8ef7fd529b13a69f3b9805db31ec6eed619071de398ed",
+    "@area/RATION_STOREHOUSE_AREA_03": "3e2f84dabbebda90a7a20bc097aedea478cb73363d7af39b628265cf0e2c616c",
+    "@area/RATION_STOREHOUSE_AREA_04": "291f5379f052dcdda91903d93a234a4442c132ed0e8019b193873918b2e94c84",
+    "@area/RATION_STOREHOUSE_AREA_05": "fb3fa9d81fb7c3071989becc6b26b097138d22aaa808f7c7b6113d27d1f53967",
+    "@area/RATION_STOREHOUSE_AREA_06": "4be1cf46a201d4692bd927db4b72589e9178e3323f24dba65997e478547d3015",
+    "@area/RATION_STOREHOUSE_AREA_07": "6d2f399bacb337999d8ec5a58631591f382f8069acfbac7804261b66ebbc28b6",
     "@area/REVERSE_STYX_AREA_01": "562e2472a5089b618447b0a882c0c31d7caa6e8304694cfddd70cd9d2d7bcc25",
     "@area/REVERSE_STYX_AREA_02": "c32a7d3291e5d118bebcfbdd75099f566cd2c550144eda5237a5c59754f8ecd0",
     "@area/REVERSE_STYX_AREA_03": "d9c010f533f073289c91588290013abd7736645e5cdebd3dba110429f94fccdc",
@@ -91,6 +112,13 @@
     "@area/REVERSE_STYX_AREA_05": "bf4e520ab0077a97ba0dfa8715894de656b48afb55924f7417a2b87b058ffd02",
     "@area/REVERSE_STYX_AREA_06": "0d7504ba50e3b627524733feb8137063fc6668b55a1874357ef23362b8944bee",
     "@area/REVERSE_STYX_AREA_07": "cba2a4cb1453a24a749691b6d3bbd96e035ca63e8101e87078e9df6b598e7a14",
+    "@area/ROSTER_GRAVEYARD_AREA_01": "4890237d410f127be4ee04f0e75ea6da53d590de5e34876b43b62ecc66745506",
+    "@area/ROSTER_GRAVEYARD_AREA_02": "461ccbdba525d529a42403e84e42017865d8e7d8d1e4abcafae525fb4c556ae2",
+    "@area/ROSTER_GRAVEYARD_AREA_03": "e5d52ebe8358a039944e0cca84d98076166df62fda878daed3703cc5a19bde1e",
+    "@area/ROSTER_GRAVEYARD_AREA_04": "dc706494fecf289a5095a9639393fc71a6bb27b5927e7f532f15f03e1c28a1a6",
+    "@area/ROSTER_GRAVEYARD_AREA_05": "ce49ec1feda380b466f1acdff4bc1acd22c4a9a3acfc211604b17cabbe66bbbd",
+    "@area/ROSTER_GRAVEYARD_AREA_06": "2ff652fa25e37bf591555ae68f5157c5be78013b6c116387866dd8f71c1a26a0",
+    "@area/ROSTER_GRAVEYARD_AREA_07": "15309a4ac9340f5fe05b46c6c7a05e4e9bebde2967741d8ee03116858b24d544",
     "@area/ROT_FOREST_AREA_01": "bbb901abd454c27f4a26fee8fd2c9288f94eac7f9d7f8dc05b7a105948c20e9c",
     "@area/ROT_FOREST_AREA_02": "6434c4388061a6b817615e11547cb0c34355497c566a91c9040350f66bd67db1",
     "@area/ROT_FOREST_AREA_03": "b9ae4f50fa75d46ad4751ca28a97bef0d510c8e702f96690d9c96044e0f5e048",
@@ -170,7 +198,7 @@
       "魔王": null
     }
   },
-  "latest": "8a2d51b9d10b18554f99992eff44dc6fd1c642eabab7bfdcb13970a1d89a03b7",
+  "latest": "8fe6a730f3cfc373b7d15bc2808de9fd1ac3413736cf2afdf4e231fa42523e07",
   "rules": "NB-SUPPLY-CONTACT-1.115.0",
   "scenes": [
     {
@@ -9310,6 +9338,1729 @@
       "skip": true,
       "template": "cut",
       "title": "門の向こうへ"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D6_ARRIVAL_INNER_GATE",
+      "order": 1600,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度6。関門の内側から、先ほどと同じ声が聞こえる。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「次の者。札を。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「札なんて持ってないぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……誰に言ってるんだ？」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "返事はない。一定の間を置き、また同じ声が響いた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここでは、名前より先に札を見せなきゃいけないらしいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの門で見た記録の続き、探しに行こうぜ。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度6：管理される死"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG01_GATE_SIGIL"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_01_MAIN",
+      "order": 1610,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "検札の音が止んだ。札の列だけが先へ続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに残ってる札、順番に並べてあるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「通る相手の顔は見ないのか。……妙だな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "途切れた検札"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG01_SIDEPATH_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_01_QUEST",
+      "order": 1611,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「落ちた札は誰のものだったんだろう。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落ちた検札"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG02_STOREROOM_SEAL"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_02_MAIN",
+      "order": 1620,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待つ場所まできっちり分けられてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「いつから待ってたんだろうな。ここだけ時間が止まってるみたいだ。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "待つ列"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG02_ELITE_HUNT_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_02_QUEST",
+      "order": 1621,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎧は倒したけど、待合の列の跡は残ったままなんだな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "待合の鎧"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG03_FORMATION_MARKER"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_03_MAIN",
+      "order": 1630,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「槽の中にも札が沈んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここで何かを調べてたのか。文字はもう読めないな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "水底の札"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG03_SIDEPATH_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_03_QUEST",
+      "order": 1631,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「槽の底の札はふやけてる。これじゃ、持ち主が分からないな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "澱んだ検疫槽"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_04_MAIN",
+      "order": 1640,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "広間に残る亡霊との戦いが終わった。仕切られた受付の上には、照合済と保留の札が並んでいる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちがここで札をもらったら、二枚になるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一枚かもしれないぞ。体は一つだしな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ困るな。俺の欄も空けてもらわなきゃ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……札に何が書かれようと、俺たちは二人だろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうだな。じゃあ、あいつらに決めてもらう必要はないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。俺たちは答えを探しに来たんだ。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二つで一つ"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG04_ELITE_HUNT_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_04_QUEST",
+      "order": 1641,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊も、誰かを振り分けていたのかな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "振り分けの亡霊"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG05_ORDER"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_05_MAIN",
+      "order": 1650,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「裏門まで閉めてある。通っていい道が決められてるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「外周では道が崩れてたけど、ここは閉じられてるんだな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "閉ざす側"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG05_SIDEPATH_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_05_QUEST",
+      "order": 1651,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「通行札があっても、あの裏門は閉じられたままだったんだな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "閉ざされた裏門"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG06_ROLL"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_06_MAIN",
+      "order": 1660,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう裏道まで見張ってるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「札を持ってないやつが、こっちを通ったのかもしれないな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "裏の道"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG06_ELITE_HUNT_1"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_06_QUEST",
+      "order": 1661,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「裏道で札のないやつを狙っていたのかな。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "裏道の魔狼"
+    },
+    {
+      "area": "DIRECT_DOMAIN_GATE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_07_MAIN",
+      "order": 1670,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての検札を預かる関門長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "詰所の案内には、外周から受け取った札の照合先が記されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『帳簿の回廊』か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの門の石碑にあった再照合の場所、ここの先なんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ようやく、あの帳面の続きが読めそうだ。」"
+        }
+      ],
+      "region": "NR_DIRECT_DOMAIN_GATE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "札の行き先"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC01_GATE_SIGIL"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_01_MAIN",
+      "order": 1710,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ずいぶんあるな。誰かが今もここで読んでるのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一冊ずつ読んでたら日が暮れるぞ。外周の印を探そう。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頁をめくる音"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC01_SIDEPATH_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_01_QUEST",
+      "order": 1711,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「欠けた頁にも、誰かの記録が載ってたかもしれないな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた帳簿"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC02_STOREROOM_SEAL"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_02_MAIN",
+      "order": 1720,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「棚ごとに違う番号が振られてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前で探すんじゃなく、番号で探すみたいだな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "番号と名前"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC02_ELITE_HUNT_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_02_QUEST",
+      "order": 1721,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これで棚の奥の帳簿も落ち着いて読めるな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棚道の鎧"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC03_FORMATION_MARKER"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_03_MAIN",
+      "order": 1730,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「墨が床まで流れ出してる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「文字が滲んだら、また書き直すんだろうか。……読めなくなった名前はどうなるんだ？」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "消えた文字"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC03_SIDEPATH_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_03_QUEST",
+      "order": 1731,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「筆の先に墨が残ってる。何を書こうとしてたんだろう。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "墨の澱み"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_04_MAIN",
+      "order": 1740,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "照合を離れない亡霊を退けた。作業台の帳簿に、見覚えのある印が押されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここだ。……『底の裁判所　移送記録一件　受領済』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あそこから移した記録が、本当にこっちにあったんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、あの帳面の抜けも、ただの見落としじゃなかったのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前の欄が空いてる。誰の記録かは分からないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前はないけど、受領番号なら読める。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その番号、覚えておこう。続きを探してみようぜ。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "底の裁判所から"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC04_ELITE_HUNT_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_04_QUEST",
+      "order": 1741,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊が何度も見比べていた帳簿。何が合わなかったんだろうな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "照合の亡霊"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC05_ORDER"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_05_MAIN",
+      "order": 1750,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここにも閉じた門がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「読む帳簿まで、誰かが決めてるんだな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封じられた棚"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC05_SIDEPATH_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_05_QUEST",
+      "order": 1751,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封印札が貼られていた書庫か。何を人に読ませたくなかったのかな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封じられた書庫"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC06_ROLL"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_06_MAIN",
+      "order": 1760,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳簿を喰うやつまでいるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一枚なくなっただけで、誰か一人が数から消えることだってあるのか。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "喰われた頁"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC06_ELITE_HUNT_1"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_06_QUEST",
+      "order": 1761,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳簿喰いは倒した。喰われた頁が戻るわけじゃないけどな。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "帳簿喰いの魔狼"
+    },
+    {
+      "area": "LEDGER_CORRIDOR_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_LEDGER_CORRIDOR_AREA_07_MAIN",
+      "order": 1770,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての帳簿を預かる書記長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "照合を終えていない記録の脇に、小さな注意書きがある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『未照合の対象は配給保留』……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここで名前が決まらなきゃ、何かを受け取れないってことか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何を分けてるんだか、次の場所へ行けば分かるかもしれない。」"
+        }
+      ],
+      "region": "NR_LEDGER_CORRIDOR",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "保留の札"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA01_GATE_SIGIL"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_01_MAIN",
+      "order": 1810,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "蔵の奥で、配給槽の蓋が閉まる音が繰り返されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここも同じ音ばかりだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「受け取りに来るやつが見えないのに、作業だけは続いてるな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "規則的な音"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA01_SIDEPATH_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_01_QUEST",
+      "order": 1811,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けた配給票か。番号が読めなけりゃどうなるんだろうな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた配給票"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA02_STOREROOM_SEAL"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_02_MAIN",
+      "order": 1820,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷がきっちり同じ大きさに積んであるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分ける数が決まってれば、こうなるのか。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じだけ"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA02_ELITE_HUNT_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_02_QUEST",
+      "order": 1821,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「通路の鎧は倒した。人のための倉に、人が通れないってのも妙だな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "通路の鎧"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA03_FORMATION_MARKER"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_03_MAIN",
+      "order": 1830,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「槽の中身が腐ってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「せっかく用意したのに、受け取るやつがいなかったのかな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渡らないまま"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA03_SIDEPATH_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_03_QUEST",
+      "order": 1831,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「票が槽に沈んでた。ここで受け取れなかったのかもしれない。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "腐る配給槽"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_04_MAIN",
+      "order": 1840,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "受付を離れない亡霊を退けた。受付の端には、受領印のない配給票と閉じた槽が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの帳簿で見た受領番号だ。配給する分も残ってるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、ここに『照合待ち』って書いてあるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録が合わないってだけで、渡してもらえないのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……残り火の集落を思い出すよ。あそこでは、火を分けるのに名前なんか要らなかっただろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここじゃ、票があっても印が押されなきゃ何も渡さないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここでは受け取れないやつの声も、聞いてもらえないのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……確かめよう。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "保留された一人"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA04_ELITE_HUNT_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_04_QUEST",
+      "order": 1841,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊は、いつまで受付にいたんだろう。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "受付の亡霊"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA05_ORDER"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_05_MAIN",
+      "order": 1850,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「蔵の門まで閉ざしてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「余った分を勝手に持ち出されないようにしてたのかな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "蓋を閉じた蔵"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA05_SIDEPATH_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_05_QUEST",
+      "order": 1851,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封印札まで残ってる。中身はもうどうなってるか分からないのにな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封じられた蔵門"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA06_ROLL"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_06_MAIN",
+      "order": 1860,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「配給を喰う魔狼が裏にいるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「決めた分がなくなったら、帳簿にはどう書くんだろう。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "数に入らないもの"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA06_ELITE_HUNT_1"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_06_QUEST",
+      "order": 1861,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「配る分を喰うやつがいるなら、帳面通りにはいかないだろうな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "配給喰いの魔狼"
+    },
+    {
+      "area": "RATION_STOREHOUSE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_RATION_STOREHOUSE_AREA_07_MAIN",
+      "order": 1870,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての配給を預かる蔵守長との戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「保留の票に、『名簿の墓原にて登録完了後、配給再開』とある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「登録を終えるまで、受け取れないんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、墓原でこの番号の続きを見てみよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。今度こそ名前が見つかるといいな。」"
+        }
+      ],
+      "region": "NR_RATION_STOREHOUSE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "登録待ち"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG01_GATE_SIGIL"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_01_MAIN",
+      "order": 1910,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "墓標の札が風もなく揺れ、名簿の頁が開いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの名もなき墓守の丘とは、ずいぶん違うな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あっちには名のない墓が並んでたのに、こっちは墓まで札が付いてる。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "揺れる名札"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG01_SIDEPATH_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_01_QUEST",
+      "order": 1911,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「欠けた名簿にも、誰かの名前があったのかな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "欠けた名簿"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG02_STOREROOM_SEAL"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_02_MAIN",
+      "order": 1920,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「札の順番も、墓の並びも同じだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「番号を見ればどこにいるか分かるってことか。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "墓の番号"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG02_ELITE_HUNT_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_02_QUEST",
+      "order": 1921,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石段の鎧を倒した。墓の札を傷めずに通れたらいいな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石段の鎧"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG03_FORMATION_MARKER"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_03_MAIN",
+      "order": 1930,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「花を供える槽まで用意されてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓ごとに分ける分が決まってたのかな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "供えるものまで"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG03_SIDEPATH_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_03_QUEST",
+      "order": 1931,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「供花槽の札か。花を供える相手まで決めてた証なのかな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "澱む供花槽"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_04_MAIN",
+      "order": 1940,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "小屋を離れない亡霊との戦いが終わった。机には、名前の書かれていない札が置かれていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この亡霊も、ここで自分の名前を書いてもらうのを待ってたのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からないな。……でも、札に書かれなきゃ誰だか分からないって言われるのは嫌だな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もしお前の名前が登録簿にあったら、見たいか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見てみたいよ。何が書かれてるか知りたい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、そこに俺の名前がなくたって、俺はここにいるだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。声も聞こえてるしな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「だろ？」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名前を書く手"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG04_ELITE_HUNT_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_04_QUEST",
+      "order": 1941,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「いつか名を書いてもらえると思って、あそこに残ってたのかな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "登録待ちの亡霊"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG05_ORDER"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_05_MAIN",
+      "order": 1950,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓門まで封じてる。墓に入れるやつまで決められてたのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰でも花を供えに行ける場所じゃなかったんだな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "墓門の内側"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG05_SIDEPATH_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_05_QUEST",
+      "order": 1951,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓門の封印札が残っている。閉じたまま長い時間が経ったんだろうな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封じられた墓門"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG06_ROLL"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_06_MAIN",
+      "order": 1960,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつ、名簿を喰うのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿から消えても、その死者の居場所まで消えるわけじゃないよな。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名簿喰い"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG06_ELITE_HUNT_1"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_06_QUEST",
+      "order": 1961,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「喰われず残った名簿に、あの亡霊たちの名前があるだろうか。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "名簿喰いの魔狼"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D6_ROSTER_GRAVEYARD_AREA_07_MAIN",
+      "order": 1970,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名簿を預かる墓原長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "名簿の末尾には、登録されなかった記録をまとめた欄がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『除外』。名前が分からないまま、ここから外されるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「向こうに行く道があるぞ。この名簿の続きも、あっちにあるんじゃないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この先に登録官がいる。あいつの名簿も調べてやろう。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "除外の欄"
+    },
+    {
+      "area": "ROSTER_GRAVEYARD_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 6,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_RG_DEPTH_6_REGISTRAR"
+      },
+      "id": "D6_DEPTH_BOSS_REGISTRAR_END",
+      "order": 1990,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の登録官との戦いが終わった。開いた名簿が机に残されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あった。あの受領番号だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『未照合、除外。以後照合の対象外』……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その次の欄は？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行き先が、空白のままだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「除外された先は、もう調べないことになってるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿から外れたって、いなくなったわけじゃない。……どこに行ったんだろう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "墓原の先には、札の付いていない岩の裂け目がある。白い骨の隙間から、小さな芽が伸びていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あんな所から何か生えてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここには札も名簿もないな。向こうを見てみよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。帳面に載ってないものを、今度は俺たちの目で確かめよう。」"
+        }
+      ],
+      "region": "NR_ROSTER_GRAVEYARD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "名簿の外側"
     }
   ],
   "schema": 1,
@@ -9352,6 +11103,13 @@
     "DEMON_ALTAR_AREA_05": "b22ee34d92a7c7ee170028222aa9b5add5bac64fbc3cc91145a05a2b5572eb05",
     "DEMON_ALTAR_AREA_06": "7e46330ce7f29420955ab395fcde2594fb216e1dcc3f6e27e348855cfd0f06c6",
     "DEMON_ALTAR_AREA_07": "eebe9f75bb76973d291409d6ec47ceef898da27f025d58e08b996d8680523eb3",
+    "DIRECT_DOMAIN_GATE_AREA_01": "c63453cbb204738f33ff1dd7d7411ec4fec6f0ae60d933862d1d49647d142cd1",
+    "DIRECT_DOMAIN_GATE_AREA_02": "b6a0a167f93f27664a29ab9ff6d80830cf2f11efbabb9b6c71bf1e4139f2dcb4",
+    "DIRECT_DOMAIN_GATE_AREA_03": "175316b8397e72f9b1e525abadf0fa9cb223c9247017387df92af0b610072609",
+    "DIRECT_DOMAIN_GATE_AREA_04": "19a3d47c565e20939b153e32188493914b49518a3e2762e44a1933e94f2690d8",
+    "DIRECT_DOMAIN_GATE_AREA_05": "500979559fb6a99eb8fba3eeb05c9d52e81a9f3135b4d425929f8fe706433970",
+    "DIRECT_DOMAIN_GATE_AREA_06": "e2ab3f2957e299b88c3148ccea2f8e0927658d207191c8fd1f2c1c7183ef0219",
+    "DIRECT_DOMAIN_GATE_AREA_07": "e43700c7f73cc700d442224f1c614dff2ebeabbaba6d71d0eae87b0dd726f344",
     "EMBER_HAMLET_AREA_01": "ca19fa712695cacf52c590f66ecf09824f7c072545d780eb29cc80b1bd3bf617",
     "EMBER_HAMLET_AREA_02": "eb3c1211bbfa2d3926041e220418750021d99c48e998233ad94121f7c2b78f59",
     "EMBER_HAMLET_AREA_03": "13b53a7339fab04cacedb93b84f8b6c7a8c45fd531c197f1bfeb164a26a2de14",
@@ -9375,6 +11133,13 @@
     "INVERTED_CEMETERY_AREA_05": "37c7032e50bc9bce2dfb6ebd248ae5272b28aad77f9fc64bf9efd06a1ac79ba4",
     "INVERTED_CEMETERY_AREA_06": "d1c8e0e8edf063d6ca4abf03b70449e2d480fde5a8f005c0ded69a7b9dcc3656",
     "INVERTED_CEMETERY_AREA_07": "46091dad6f35c781b93051d8808e244aa777da906ccc71f34d87974571b996a3",
+    "LEDGER_CORRIDOR_AREA_01": "98f98252535d3e5b8c2a1dbd67ebd1cec4f6f2695b0192e3daa5981f5e9647e2",
+    "LEDGER_CORRIDOR_AREA_02": "b2f694bb33fb560c2b2a869dc025bb436cb572ac57a82622106e64267d6ba6d6",
+    "LEDGER_CORRIDOR_AREA_03": "73d39c279e743baebdb8910223dbbe4aee49ddac35ec0fd9f1dfb65be634f39c",
+    "LEDGER_CORRIDOR_AREA_04": "c2c6ef4c83814a1ed2b15f58915471387b6bb52dbb3e3d4d8230908f12d302be",
+    "LEDGER_CORRIDOR_AREA_05": "0ad66666782715a9a06ee155521ba75ac7fc670f9b3877d42b920193a71acc8f",
+    "LEDGER_CORRIDOR_AREA_06": "cc2377fa29e9acdd39a0421c21331bf00627f9453332f301b23e0ecdd805956d",
+    "LEDGER_CORRIDOR_AREA_07": "67fe1512a6361fcb500fe5adee289311aa62ea17bf03b6ee236a70bea5572fde",
     "MERCENARY_LODGE_AREA_01": "a1b0209f1d403c125b300ca9981a0f53c970f6af776089dee7e5ad78278740fe",
     "MERCENARY_LODGE_AREA_02": "0f46d6e8b35a9a472abb17c9436144739eacf820025793d521c4d54e8d36ad86",
     "MERCENARY_LODGE_AREA_03": "c2afbccfeadb06a051a3f33d54b607ecb237086a5b07d03a3a62a993f6e54287",
@@ -9405,6 +11170,13 @@
     "OBLIVION_RIDGE_AREA_07": "67e46ae8186f849a996fe4a97ba3ee379155ee38175c3f4865036645493cd575",
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
     "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc",
+    "RATION_STOREHOUSE_AREA_01": "480329d53ab770b81984fa6143b20882445001b222c263e284cc3282e73e0c97",
+    "RATION_STOREHOUSE_AREA_02": "5876205fcb4301df8d7feabf48dcd98af0cc11b2de53a0069dfbb975e99384d9",
+    "RATION_STOREHOUSE_AREA_03": "59599707e7533ca1f66532e68eb2909836396aa410e8bac0efe16b98528737d2",
+    "RATION_STOREHOUSE_AREA_04": "83137a7368c5c1819fd4dc61b0da03c765d93c094f40a30bdbd97a61a0e612db",
+    "RATION_STOREHOUSE_AREA_05": "b14adc54dbc991cea0f2e85fc2288da0eed2bd6e812c53594f65d887d2f882a1",
+    "RATION_STOREHOUSE_AREA_06": "ac61b0859f56abbfe7426a36ae1dda3b8544ca27d05c15c9903c1db48ec1869d",
+    "RATION_STOREHOUSE_AREA_07": "fc9098f6d57c0046d67331cd3a48eb7b7883fd8c72f896fad382ad9448e5419e",
     "REVERSE_STYX_AREA_01": "27db81bc1558c576b0ff61392f8be482591ca5aa26b45983e5d7c45b3e49f1f0",
     "REVERSE_STYX_AREA_02": "aa6a13d2dad5b638dd93c15f972d15cb800081d481f316bb571bda746331d401",
     "REVERSE_STYX_AREA_03": "fa8768cf9f45506733980e447f6728ebad6053dfcab5824a75d38fa95171b473",
@@ -9412,6 +11184,13 @@
     "REVERSE_STYX_AREA_05": "3ca383baf86b45a64b6e0d8e1024a7a66800cdfb2bb1555f718f171f5f2c3077",
     "REVERSE_STYX_AREA_06": "3dbf146edc9e408ef543f9149031d9bda750971ac8c498fd92480482326d3776",
     "REVERSE_STYX_AREA_07": "c1068157c2f753b1945fee803d5831352fefbdecff96ba5cf1be3634554fa6da",
+    "ROSTER_GRAVEYARD_AREA_01": "62da48ee334ae288dd8942fa717b1734c655aab95b6d8d67c2e640dbe1d1ac9d",
+    "ROSTER_GRAVEYARD_AREA_02": "d24d4b624043975b520c1b8eac64edccf64b17a4b13b2b0559be0c9c61cce3cd",
+    "ROSTER_GRAVEYARD_AREA_03": "0aae3c5f6bdcc836b445fc253c6befb003425b6d2921f2448a9664de700f53f3",
+    "ROSTER_GRAVEYARD_AREA_04": "9b89a56b81b5caff182b37e0f3d3c5fae1371892e54fc24404a4c2d85f3e0085",
+    "ROSTER_GRAVEYARD_AREA_05": "a52fefbee37994ef790772371e350db678dedd487da340c4bf88703a65c24b76",
+    "ROSTER_GRAVEYARD_AREA_06": "38b27c5daebfdcef2fb5f4068fa43cdddfb874067125929041b2a31808579e23",
+    "ROSTER_GRAVEYARD_AREA_07": "01bcc7aa1fc39bad8dec22e3e67de8f33f30a788ccde8576e2196c3b4d636d53",
     "ROT_FOREST_AREA_01": "358bc6efeb3b3b32bc5bbeadbf77420f6e1281bbedb94785c99fd655fe9fd742",
     "ROT_FOREST_AREA_02": "983f7dbb1424e2a68baa64dd506fbfbed322481a8d6c206abf2f43ec549e1e23",
     "ROT_FOREST_AREA_03": "deea76b3f88e6faed4a9cb39169e43dbd928939ca6b9047de6c7ba1e6267d61c",

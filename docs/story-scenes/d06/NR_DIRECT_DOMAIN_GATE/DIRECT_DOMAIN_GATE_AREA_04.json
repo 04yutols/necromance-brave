@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_04",
+  "scenes": [
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1640,
+      "title": "二つで一つ",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "広間に残る亡霊との戦いが終わった。仕切られた受付の上には、照合済と保留の札が並んでいる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちがここで札をもらったら、二枚になるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一枚かもしれないぞ。体は一つだしな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ困るな。俺の欄も空けてもらわなきゃ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……札に何が書かれようと、俺たちは二人だろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうだな。じゃあ、あいつらに決めてもらう必要はないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。俺たちは答えを探しに来たんだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1641,
+      "title": "振り分けの亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊も、誰かを振り分けていたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
