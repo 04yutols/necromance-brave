@@ -42,6 +42,13 @@
     "@area/COCOON_NEST_AREA_05": "ede3277a2ceb24f9220359eaef75d754b5a16d6073a799dfce23a139dd24d336",
     "@area/COCOON_NEST_AREA_06": "fd0850eb4ceb2d350243c67775d3d9a452235a381a83b2bdd589fa963b5e5063",
     "@area/COCOON_NEST_AREA_07": "a045a83b61aad199542230c8fa136d4b8af7302135101ee819ff920c2919f1d9",
+    "@area/DEAD_WORKSHOP_AREA_01": "55cded24b8680916512be3fc6f4ebe09e27c5bea38a93db26c9096867dd09b48",
+    "@area/DEAD_WORKSHOP_AREA_02": "151ffc379ca81a304847066b3f0dfb9e7137d361542f759ffdf1b2b38b124354",
+    "@area/DEAD_WORKSHOP_AREA_03": "dfbe048b38d360cffa6a3c5861e2ef540433f19b57cc655ccd3a0471be094385",
+    "@area/DEAD_WORKSHOP_AREA_04": "f44559d7d42644741cb9dc9c86f78b060324a5e498dbf8c7460d44488155aa47",
+    "@area/DEAD_WORKSHOP_AREA_05": "46fff045837bad7bb3af530c943ccfdf90e3c923ba81a5192137e548c15b542e",
+    "@area/DEAD_WORKSHOP_AREA_06": "1166141d5e05522b0924eb9be031a9b3799788ad93b52c9470cdd01eb23a28d8",
+    "@area/DEAD_WORKSHOP_AREA_07": "74d7257155aab95ab8ea19dde587b4977941715b70122056bf36d90789a72a73",
     "@area/DEMON_ALTAR_AREA_01": "db08da5ddb5e4c490ec1c6eba0e0947d84f005bff619eee8da68d3f8e7985e00",
     "@area/DEMON_ALTAR_AREA_02": "f9a2841f376f86c2d3b14694dbbacdd4d4a04c19998aa6f5f1d977df1bc85ad7",
     "@area/DEMON_ALTAR_AREA_03": "df6f37bd432ccf32f76198b6103faea9f513908da1ed4e9e11b2604a5e252705",
@@ -63,6 +70,13 @@
     "@area/DIRECT_DOMAIN_GATE_AREA_05": "c279adbd5f2e82f96e430030c1b65ac69b439bc78072644b492e98d05a6a8099",
     "@area/DIRECT_DOMAIN_GATE_AREA_06": "53eafbd4822eedbf6f39a99cc0c23651bcb060f370108437f12b8fb3d529e1e3",
     "@area/DIRECT_DOMAIN_GATE_AREA_07": "5375121781f46624f031ce5fc98a9a9ddbcdbe161b1ed374a20c30f63bc376bd",
+    "@area/DISCARD_VALLEY_AREA_01": "22de7802fd4b8b1ff28a0c209a0e49d363f85b967e7585336906494a6e30fd20",
+    "@area/DISCARD_VALLEY_AREA_02": "e2d142360bd33fd7085dd5454f45729683c7b2d753e4f433ff6d6ce681e79b94",
+    "@area/DISCARD_VALLEY_AREA_03": "f6ba290bf966b8f11452b3126cec34aa05317dd24f04db6379ff0e84fbb51314",
+    "@area/DISCARD_VALLEY_AREA_04": "e2dd13e144601b29215e70dc4949d411ccd32787c4f667ae847d6730dbd70019",
+    "@area/DISCARD_VALLEY_AREA_05": "66b615ee26af065d59f7279b1a6753ff627f1e1c515449c6aa178ce9d57e6f37",
+    "@area/DISCARD_VALLEY_AREA_06": "91f42449e0327a605a63b1516da27728c6cbb2681b6305cebf3fdb6860147c3d",
+    "@area/DISCARD_VALLEY_AREA_07": "8c8db7304f1f6fe4c4999a3429190749e0a090c27e0a26dddad9ad9da15ff249",
     "@area/EMBER_HAMLET_AREA_01": "e8676e10b685b6f933a5987fcdbbb4e2386e5535444cb199c3d451512026c673",
     "@area/EMBER_HAMLET_AREA_02": "6167f2d885fbb1c9643306a59876a810040f345469e7b5904a88f0ab4b63fdb6",
     "@area/EMBER_HAMLET_AREA_03": "d46d930f5e5e7627da1733486cef59cb61777acea72a32acbb8ba2e300388c3f",
@@ -91,6 +105,13 @@
     "@area/LEDGER_CORRIDOR_AREA_05": "445151760a2cdcb3d8b2f1b2ac837f4fb10ea2914368fc47c2d4a939e12a6386",
     "@area/LEDGER_CORRIDOR_AREA_06": "6e5bdc218e06b734fb9632660cc984d914f864d622a152697ad4bebdb87fbf61",
     "@area/LEDGER_CORRIDOR_AREA_07": "c8d62e85a9d05fe3ed88472a1a08880c633eefd5cabf18ab8919dd594167a7a4",
+    "@area/LEVY_SQUARE_AREA_01": "148da78f4c9071ef4cdbddda12a1a294641f39643cb26c857b024ff4a991ecb1",
+    "@area/LEVY_SQUARE_AREA_02": "be0aa999cb90b41f55b67ca032bcd1acdf992501eef81c78ed13bd266e5b808b",
+    "@area/LEVY_SQUARE_AREA_03": "9b75149a12c91bba31b0a8c5d55eef64469dc5d7c28c3d84df42a39079989726",
+    "@area/LEVY_SQUARE_AREA_04": "4d5987ccdfbd60d2aebbec78c2bf7387f8206a630f3df62df5b8214f3bb1afab",
+    "@area/LEVY_SQUARE_AREA_05": "91b5849887adbde4f5e742140ee55289c17e8c4494ebb1f0c8a52d2a336b06eb",
+    "@area/LEVY_SQUARE_AREA_06": "106e278f5d4b2e8071a9999a6a357c07c06bd37db283207193ace539319e0717",
+    "@area/LEVY_SQUARE_AREA_07": "33e4f12272f0d4775eddfdd1946849f8e8b7e2eee31a3e44a15e32453feb46d0",
     "@area/MERCENARY_LODGE_AREA_01": "2dae1690395cca1eb845ce9f1b33fd4ef0928b632ad5da3ebd9ceb6b9ce75e5e",
     "@area/MERCENARY_LODGE_AREA_02": "0d55a070bd14551a34f241104a415431140c6aafb5bba00e42934cdbeebacd83",
     "@area/MERCENARY_LODGE_AREA_03": "275457e7b532b1a51934540868a2b72525642ef326d9883e09f1c14129043a95",
@@ -189,6 +210,13 @@
     "@area/WAILING_BASIN_AREA_05": "4f5ac897d78019ab999667198383e1d372ce33bf61fa2341b8b9a950084711ff",
     "@area/WAILING_BASIN_AREA_06": "06703d6ad4637b3bdd010f9f8fa3d78f32669cd5c90c33206e65dd9ca153292e",
     "@area/WAILING_BASIN_AREA_07": "a6365303607e694e940169d008a2b797b90293be3abe55949b44d3b3bf494da8",
+    "@area/WORN_MINE_AREA_01": "f3a5db4b61477de8c7f3541608d2cbe5d59cde2e28bdc8778cfe6f3e09bb7feb",
+    "@area/WORN_MINE_AREA_02": "92f75322ecdcf2d9f215f880e898d71fa4eba54c248d2d1ee327e3f3971323ed",
+    "@area/WORN_MINE_AREA_03": "de35bb41d8dfb58ff39a04aef8a1d8ba9079876420d3b07901d180935f35e81b",
+    "@area/WORN_MINE_AREA_04": "e79900f815589fb1c23059d10efb1270d83413f5815ada2d8f1c8762b469c13c",
+    "@area/WORN_MINE_AREA_05": "5dc2185c5202a653b886999508995c4bb7b1810c4c5188eae4f762f3a46b40ec",
+    "@area/WORN_MINE_AREA_06": "eff773e29bd88511973a99ef2889919341f99833056e76a7084742177d494931",
+    "@area/WORN_MINE_AREA_07": "f885c56d651e0863b6261716e7587e32ecccedc6f24339f47515ab8c2e8b1795",
     "story-v8/airship.webp": "4502fda2ea68f40bc5ae5bd3e9abc61e78ed2ed35d1c5afb880a2f0fddc9b7d5",
     "story-v8/aldo-dialog.webp": "20106e248a3afb85da814d2af33dbbf9843c4c19c12a03737ef26735895248f6",
     "story-v8/bg-0.webp": "f3ab841165ceb8a000ef3bd4eb1d99bbd469f798c1819bda7adb6dd6364b84b4",
@@ -226,8 +254,8 @@
       "魔王": null
     }
   },
-  "latest": "63122387e2d1af3df9538c0d4f40d01343e5eaf52688eba474259bae147b77ae",
-  "rules": "NB-SUPPLY-CONTACT-1.115.0",
+  "latest": "d6dbd8bec5988d901ec48cb49bd58d0548335840f08cf3265c6d1245eeded420",
+  "rules": "NB-SUPPLY-CONTACT-1.124.0",
   "scenes": [
     {
       "area": "COLLAPSED_ROAD",
@@ -12828,6 +12856,1777 @@
       "skip": true,
       "template": "cut",
       "title": "名簿の外で育ったもの"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D8_ARRIVAL_LEVY",
+      "order": 3000,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度8。巣から伸びる引きずり跡は、何台もの荷車が残した轍へと変わっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの巣から、何台も荷車が通ったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「跡が向こうの広場まで続いてる。何を運んでたのか見に行こうぜ。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度8：使役される死"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS01_LEVY_SEAL"
+      },
+      "id": "D8_LEVY_01_MAIN",
+      "order": 3010,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷車の荷台に、裂けた繭の膜が貼り付いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「巣で見たのと同じ膜だ。……鎖もあるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具の印まで同じだ。他にも運ばれた繭があるかもしれない。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "運ばれた繭"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS01_SIDEPATH_1"
+      },
+      "id": "D8_LEVY_01_QUEST",
+      "order": 3011,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「縄の先が裂けてる。切られたのか、引きちぎれたのか……。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "縄の切れ端"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS02_DISPATCH_TAG"
+      },
+      "id": "D8_LEVY_02_MAIN",
+      "order": 3020,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門じゃ何度も札を確かめてたのに、ここでは見もしないんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷を運べるかどうかしか見てないみたいだ。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "荷の行き先"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS02_ELITE_HUNT_1"
+      },
+      "id": "D8_LEVY_02_QUEST",
+      "order": 3021,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「車列を離れた荷車も残ってた。ここで何度も積み替えられたのかな。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "倒れた荷車"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS03_STACK_SEAL"
+      },
+      "id": "D8_LEVY_03_MAIN",
+      "order": 3030,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘が鳴ると、大小の死者が一斉に錘へ手を伸ばす。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あんな小さな奴にも、こんなに重い荷を持たせるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい、腰を落とせ。こっちに向かって来るぞ。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じ合図"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS03_SIDEPATH_1"
+      },
+      "id": "D8_LEVY_03_QUEST",
+      "order": 3031,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「隠し箱の脇にも荷縄の跡があった。あんな所にも荷を運んでたみたいだ。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "積み場の隠し箱"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_LEVY_04_MAIN",
+      "order": 3040,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "桟橋の亡霊を退けた。鐘が鳴りやんだ後も、奥の死者たちは荷縄を握り続けている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう鐘は鳴ってないのにな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「離し方を忘れたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺だって、死霊に俺の合図で戦わせてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今、ちょっと自分を見てるような気がしたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……。まずあの縄の先を見に行こう。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "声と合図"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS04_ELITE_HUNT_1"
+      },
+      "id": "D8_LEVY_04_QUEST",
+      "order": 3041,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「桟橋の亡霊、あれだけ荷にしがみついていたな。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "桟橋に残る亡霊"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS05_SORT_LINE"
+      },
+      "id": "D8_LEVY_05_MAIN",
+      "order": 3050,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷の列が二手に分かれ、壊れた荷車は別の道へ押しやられている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「向こうの列、荷も死者も崩れかけてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「動けるやつだけ奥に通してるのか。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二つの列"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS05_SIDEPATH_1"
+      },
+      "id": "D8_LEVY_05_QUEST",
+      "order": 3051,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「車輪の裏はすり減ってた。車列は相当長く動いてるみたいだ。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "車輪の裏手"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS06_BANGLE_MARK"
+      },
+      "id": "D8_LEVY_06_MAIN",
+      "order": 3060,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "牽引路に腕輪と荷縄が落ちている。腕輪の内側には繭と同じ膜が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここで運ばれた誰かのものか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんなが無事にここを通ったわけじゃないんだな。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "ほどけた腕輪"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS06_ELITE_HUNT_1"
+      },
+      "id": "D8_LEVY_06_QUEST",
+      "order": 3061,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「魔狼を退けた。荷縄ばかりがあちこちに散ってる。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "牽引路の魔狼"
+    },
+    {
+      "area": "LEVY_SQUARE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_LEVY_07_MAIN",
+      "order": 3070,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "死者を送り出す鐘主を倒した。頭上の大鐘がその動きを止める。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の奥には、同じ車輪の跡が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「止まった。……これで少しは休めるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「他のところでも音がしてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音か。ここで集められた死者は、あっちへ運ばれるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちも行こう。」"
+        }
+      ],
+      "region": "NR_LEVY_SQUARE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鐘が止む"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW01_GATE_GEAR"
+      },
+      "id": "D8_WORKSHOP_01_MAIN",
+      "order": 3110,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房の門の向こうで鎚が同じ間隔で鳴り、歯車が回っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前にも工房に行ったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこには作りかけのものが残ってた。でも、ここは同じ部品ばかりだ。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "手を止めない工房"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW01_SIDEPATH_1"
+      },
+      "id": "D8_WORKSHOP_01_QUEST",
+      "order": 3111,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鋳型の隅に何度も打った痕が残ってる。ずっと同じ物を作ってたみたいだな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "転がった鋳型"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW02_ANVIL_SCAR"
+      },
+      "id": "D8_WORKSHOP_02_MAIN",
+      "order": 3120,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚が上がるたびに、死者も腕を上げてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一度も休んでないな。いつまで打つんだろう。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鎚の間隔"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW02_ELITE_HUNT_1"
+      },
+      "id": "D8_WORKSHOP_02_QUEST",
+      "order": 3121,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音が一つ減った。それでも奥からまだ聞こえてくる。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鎚列の鎧"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW03_REUSE_PART"
+      },
+      "id": "D8_WORKSHOP_03_MAIN",
+      "order": 3130,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "油溜まりの傍らに折れた金属片が積まれ、一部は機械の開口部へ続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「壊れた物を捨てずに、また機械に使うのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの部品、鎧の腕に似てないか？」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "次の歯車"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW03_SIDEPATH_1"
+      },
+      "id": "D8_WORKSHOP_03_QUEST",
+      "order": 3131,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「油の底にも部品が沈んでた。どれが元の機械のものか分からないな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "油溜まりの素材"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_WORKSHOP_04_MAIN",
+      "order": 3140,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "組立台に縛られた亡霊を退けた。奥の作業台から一体が崩れ落ちると、別の死者がその場所に立った。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……早かったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつの場所に、もう次のやつがいる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前も何もいらないんだな。手さえ動けば。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……お前がさっき言ってたこと、まだ考えてるのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺は、そばにいる死霊が何を思ってるのかすら分かってないんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺にも全部は分からない。でも、お前はあいつらがどうなったか、見ようとしてるだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……それだけで違うと言い切れるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「言い切らなくていい。見ていこうぜ。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "代わりの手"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW04_ELITE_HUNT_1"
+      },
+      "id": "D8_WORKSHOP_04_QUEST",
+      "order": 3141,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊を退けても、組立台の動きはまだ続いている。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "組立台の亡霊"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW05_MINE_PART"
+      },
+      "id": "D8_WORKSHOP_05_MAIN",
+      "order": 3150,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎖の先に、軌道の部品や大きな鑿が並んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「次の作業場はここより広そうだな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "運ぶ部品"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW05_SIDEPATH_1"
+      },
+      "id": "D8_WORKSHOP_05_QUEST",
+      "order": 3151,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「搬送鎖の下にも工具が落ちてた。止まる暇もなかったのかな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "搬送鎖の下"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW06_DISCARD_LIMB"
+      },
+      "id": "D8_WORKSHOP_06_MAIN",
+      "order": 3160,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "刃の欠けた工具と、折れた鎧の腕が同じ山に積まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「使えなくなったら、どっちもここに放られるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの中に、さっき動いてたやつもいるのかもしれないな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "捨てられた工具"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW06_ELITE_HUNT_1"
+      },
+      "id": "D8_WORKSHOP_06_QUEST",
+      "order": 3161,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「工具を噛んでた魔狼は退けた。欠けた刃がこんなに残ってるんだな。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "捨て場の魔狼"
+    },
+    {
+      "area": "DEAD_WORKSHOP_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_WORKSHOP_07_MAIN",
+      "order": 3170,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房を止めさせぬ機巧主との戦いが終わった。大きな歯車が何度か軋んで、やがて止まる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「急に静かになったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんなにうるさくなるまで、ずっと働かされてたのか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "荷台に積まれた部品の先に、岩を切り開いた道が見える。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「坑道へ続いてる。あの工房の部品は、そこで使うんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。」"
+        }
+      ],
+      "region": "NR_DEAD_WORKSHOP",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "止まった歯車"
+    },
+    {
+      "area": "WORN_MINE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM01_CART_AXLE"
+      },
+      "id": "D8_MINE_01_MAIN",
+      "order": 3210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "斜坑の入口に並んだ軌道の継ぎ目は、工房で見た部品で補われている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここで使ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この軌道、ずいぶん奥まで続いてるな。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "工房から続く軌道"
+    },
+    {
+      "area": "WORN_MINE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM01_SIDEPATH_1"
+      },
+      "id": "D8_MINE_01_QUEST",
+      "order": 3211,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鉱車は空だった。こっちまで何を運んでいたんだろう。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "鉱車の荷"
+    },
+    {
+      "area": "WORN_MINE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM02_BRACE_MARK"
+      },
+      "id": "D8_MINE_02_MAIN",
+      "order": 3220,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの鎧、曲がった軌道を持ち上げたままだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれじゃ自分の腕が曲がっても気づかないんじゃないか。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "曲がった道"
+    },
+    {
+      "area": "WORN_MINE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM02_ELITE_HUNT_1"
+      },
+      "id": "D8_MINE_02_QUEST",
+      "order": 3221,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軌道に立つ鎧は退けた。線路の歪みはそのままだな。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "軌道の鎧"
+    },
+    {
+      "area": "WORN_MINE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM03_WORN_CHISEL"
+      },
+      "id": "D8_MINE_03_MAIN",
+      "order": 3230,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "宙に舞う石粉の向こうで、粘体が小さな石片を取り込んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの骨も、ここじゃ岩みたいに白くなってたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を削ってるのか、だんだん見分けがつかなくなってきた。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石粉にまみれて"
+    },
+    {
+      "area": "WORN_MINE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM03_SIDEPATH_1"
+      },
+      "id": "D8_MINE_03_QUEST",
+      "order": 3231,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸の縁まで石粉が積もってた。随分長い間掘ってたんだろうな。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石粉の井戸端"
+    },
+    {
+      "area": "WORN_MINE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_MINE_04_MAIN",
+      "order": 3240,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩を刻み続ける亡霊を退けた。鑿の響きが消える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。俺は、お前を無理に戦わせてないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……急に何だよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王にお前の魂を結び付けられてから、俺たちはずっと戦ってる。お前は俺から離れられないんだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ、こんなことになりたくはなかったさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、魔王のところまでお前と行くのは、俺が決めたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺はもう、ひとりで行って失敗したんだからさ。今はお前がいる。頼れるときは頼るよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……俺も、お前に頼らせてくれ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もちろん。だけどお前が倒れるまで進むつもりはないぞ。休める時は休めよ。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頼むこと"
+    },
+    {
+      "area": "WORN_MINE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM04_ELITE_HUNT_1"
+      },
+      "id": "D8_MINE_04_QUEST",
+      "order": 3241,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「岩室の亡霊を倒した。耳に残る音がやっと消えた気がする。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "岩室の亡霊"
+    },
+    {
+      "area": "WORN_MINE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM05_SPARE_PART"
+      },
+      "id": "D8_MINE_05_MAIN",
+      "order": 3250,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "砕けた岩盤の下で、何体もの死者が同じ支柱を背負っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一本倒れたら、その分まで隣のやつが背負うことになるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと持ちこたえられるわけじゃないだろうに。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "支柱の重み"
+    },
+    {
+      "area": "WORN_MINE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM05_SIDEPATH_1"
+      },
+      "id": "D8_MINE_05_QUEST",
+      "order": 3251,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「支柱の陰に折れた鑿が残ってた。替えてはまた使ったんだろうか。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "支柱の脇道"
+    },
+    {
+      "area": "WORN_MINE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM06_VALLEY_TRAIL"
+      },
+      "id": "D8_MINE_06_MAIN",
+      "order": 3260,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鉱車の跡が途切れてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちには軌道がないぞ。削り屑も、壊れた体も、斜面の下へ落としたみたいだ。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "軌道の外"
+    },
+    {
+      "area": "WORN_MINE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM06_ELITE_HUNT_1"
+      },
+      "id": "D8_MINE_06_QUEST",
+      "order": 3261,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「斜面の魔狼は退けた。谷の底まで何かが落ちていってるぞ。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "斜面の魔狼"
+    },
+    {
+      "area": "WORN_MINE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_MINE_07_MAIN",
+      "order": 3270,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩盤を穿ち続ける掘削主を倒した。坑道の奥で振動が収まり、軌道の向こうに谷が見えてくる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれ、鉱石の山じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……鎧も、骨も、工具も見える。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「働けなくなった奴らは、何のためにあっちへ運ばれるんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見に行こう。ここからじゃ分からない。」"
+        }
+      ],
+      "region": "NR_WORN_MINE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "削岩の終わり"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV01_SCRAP_RECORD"
+      },
+      "id": "D8_VALLEY_01_MAIN",
+      "order": 3310,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "落とし口の下に壊れた道具と骨が折り重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓に入れるつもりなんて、初めからなかったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここには荷札すら見当たらないな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "谷へ落ちるもの"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV01_SIDEPATH_1"
+      },
+      "id": "D8_VALLEY_01_QUEST",
+      "order": 3311,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷札の文字は削れてた。ここまで来ると誰が運ばれたかも分からないな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "落ちた荷札"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV02_SLOPE_GROOVE"
+      },
+      "id": "D8_VALLEY_02_MAIN",
+      "order": 3320,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧、手はもうなくなってるのにまだ動いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「腕を上げる場所も、工具もないのにな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "手のない鎧"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV02_ELITE_HUNT_1"
+      },
+      "id": "D8_VALLEY_02_QUEST",
+      "order": 3321,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「道具山の鎧は倒した。あれもこの山から拾ってきた物で動いてたのかな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "道具山の鎧"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV03_COCOON_TRACE"
+      },
+      "id": "D8_VALLEY_03_MAIN",
+      "order": 3330,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "骨と工具の間に、繭の抜け殻がいくつも埋もれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「巣から持ち出された繭も、ここまで来てたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身はどうなったんだろうな。……殻だけじゃ、それ以上は分からない。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空の繭"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV03_SIDEPATH_1"
+      },
+      "id": "D8_VALLEY_03_QUEST",
+      "order": 3331,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「空の殻だけが残ってた。中にいたものはどこへ行ったんだろう。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空殻の影"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_VALLEY_04_MAIN",
+      "order": 3340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "捨てられた手を持つ亡霊を退けた。奥には使い終えた道具の山が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんなにいるのに、名前も顔も分からない。俺にできることなんて、ほとんどないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって誰だか分からないよ。……でも、ここにいたってことまでなかったことにしなくていいだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「前の墓原でもそうだったな。名簿に残ってるかどうかじゃないんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それに、お前は俺の名前を覚えてる。俺はお前のことを覚えてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。ここで見たものも、覚えておくよ。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残していくもの"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV04_ELITE_HUNT_1"
+      },
+      "id": "D8_VALLEY_04_QUEST",
+      "order": 3341,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「積み場の亡霊は退けた。あの手が何を作ってたのかは分からないな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "積み場の亡霊"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV05_OLD_ARMOR_PILE"
+      },
+      "id": "D8_VALLEY_05_MAIN",
+      "order": 3350,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "崩れた投棄口の奥に、荷役用の工具とは違う形の、古い武具が混じっている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待て。あれは掘る道具でも荷を運ぶ道具でもない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「戦うために作られた物か？　こんなところにあるとはな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "違う形の武具"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV05_SIDEPATH_1"
+      },
+      "id": "D8_VALLEY_05_QUEST",
+      "order": 3351,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「投棄口の裏にも古い工具が埋もれてた。ここの幅は荷車が通れるくらいだな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "投棄口の隠し場"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV06_BEAST_PATH"
+      },
+      "id": "D8_VALLEY_06_MAIN",
+      "order": 3360,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「谷の奥に向かって古い武具が散ってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「大きな荷車の跡もある。ここから運び出す物がまだあるのかもしれない。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "さらわれた残骸"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV06_ELITE_HUNT_1"
+      },
+      "id": "D8_VALLEY_06_QUEST",
+      "order": 3361,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「谷底の魔狼を退けた。壊れた物を探して、ここに来る奴もいるんだな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "谷底の魔狼"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D8_VALLEY_07_MAIN",
+      "order": 3370,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "残骸をならす廃棄主との戦いが終わった。谷の先に、太い鎖を備えた大きな設備がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「広場で見た大鐘と似た音がするな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あそこへ荷が集まってたのか。……あの鎖、巣で見たものよりずっと太い。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの印をつけた奴らが何をしてたのか、確かめに行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺たちも、もうひと働きだな。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "最後の作業場"
+    },
+    {
+      "area": "DISCARD_VALLEY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 8,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_DV_DEPTH_8_REQUISITION_OFFICER"
+      },
+      "id": "D8_DEPTH_BOSS_LEVY_OFFICER_END",
+      "order": 3390,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の徴用官との戦いが終わった。巻き取られていた鎖が緩み、遠くの鐘が鳴りやむ。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "床に落ちた鎖の留め具に、巣で見つけたものと同じ印があった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……やっぱり同じだ。巣からここへ、あの繭を運んでいたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「少なくとも、あいつらが使った鎖はここにある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの受領番号の死者まで、同じようにここへ来たのかは分からないけどな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その答えはまだ奥にあるのかもな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "終業場の壁際。積み重なった古い武具の中に、一枚の盾が伏せられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「これは、さっき谷でも見た形だ。……よく見ると、紋章がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……待て。俺、その紋を見たことがある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の知ってる紋章なのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「はっきりとは思い出せない。でも、魔界へ来る前に見たはずだ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "盾のそばには、さらに奥へ向かう荷車の跡が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「次はこの先だ。お前の覚えてるものが、残ってるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。行こう。」"
+        }
+      ],
+      "region": "NR_DISCARD_VALLEY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "止まった鎖"
     }
   ],
   "schema": 1,
@@ -12877,6 +14676,13 @@
     "COCOON_NEST_AREA_07": "fbb0cd15c5441aead0f60820d73cab11c4127831eb3a95a6f6951f1541c5d542",
     "COLLAPSED_BARRACKS": "1e236232b95281f6053ffad1e672d1785a9759207125a8ba7e37897f6c60e8fb",
     "COLLAPSED_ROAD": "9f8cfb0f9671813ae2723678b7af230cc1d40c9dcced54cb64e999d8b59fd020",
+    "DEAD_WORKSHOP_AREA_01": "a98421494b0da5d33a230842e5b60a69008eeeeb33eaae9c254098b2cfa1b382",
+    "DEAD_WORKSHOP_AREA_02": "c0986cbcbcc0e2b854e8de3fd2c81ebc96a9b795b475023cc01d223ec30dc321",
+    "DEAD_WORKSHOP_AREA_03": "a89c5e4582bd9603e830032ff7d2016cef3cf5ca62d39be1f85608fa0a011548",
+    "DEAD_WORKSHOP_AREA_04": "a8630b69822d4040a13588bff6b4c06f03ed9f30c1382f71fa52718ef5d00579",
+    "DEAD_WORKSHOP_AREA_05": "96aa35da1b839d872e96f3368113ce3400a21283981f9e768039b346a28abdc1",
+    "DEAD_WORKSHOP_AREA_06": "cd239782ec786098dd3c06cbf9b89dc70320ca4ef6d73d39913689b47d3593f5",
+    "DEAD_WORKSHOP_AREA_07": "8ffa014331a50ebdaa95ccad497123304834eed5fdfc95322de51918e366ef84",
     "DEMON_ALTAR_AREA_01": "13538acdb1e2c9b1a50509e8e45e854487463019637beb8da6637555eb283d20",
     "DEMON_ALTAR_AREA_02": "51207037ff007c47f531ddc7791e98aa4d83955383ace768f08e740e6f5a93e5",
     "DEMON_ALTAR_AREA_03": "9936e0a8847f7e8b7d62ad3d8c76042b02ff304e2bdfde6a84de4cb9f61cfd04",
@@ -12898,6 +14704,13 @@
     "DIRECT_DOMAIN_GATE_AREA_05": "500979559fb6a99eb8fba3eeb05c9d52e81a9f3135b4d425929f8fe706433970",
     "DIRECT_DOMAIN_GATE_AREA_06": "e2ab3f2957e299b88c3148ccea2f8e0927658d207191c8fd1f2c1c7183ef0219",
     "DIRECT_DOMAIN_GATE_AREA_07": "e43700c7f73cc700d442224f1c614dff2ebeabbaba6d71d0eae87b0dd726f344",
+    "DISCARD_VALLEY_AREA_01": "01b5e9844f2cbcef4adb137b4767b257c7de1ba5fd86d97a9c2040837d8659d4",
+    "DISCARD_VALLEY_AREA_02": "c2de10a02cbb0d0e810c80582b4a9c472fd440aa971d783b78499ad0d74cee00",
+    "DISCARD_VALLEY_AREA_03": "bfeb032ad57fd41833e67dd985b9a56f64dd03f005de4a2afaf0435ea0d86510",
+    "DISCARD_VALLEY_AREA_04": "6ae93f8c0f525b5357f3cfeba76e3602778356f0ac9941fdf6e8035549bcfdfb",
+    "DISCARD_VALLEY_AREA_05": "8e921f280041344f21f304538676b0123a8a30c0afad1a2f6c4b00d01971fd3e",
+    "DISCARD_VALLEY_AREA_06": "a6c62f652c67aa82bf33729221966f9fc714ff76662a59e99dc321cab1354244",
+    "DISCARD_VALLEY_AREA_07": "6d1998e5aaf3bf0c4da83f687a54c22ebe237a85ed1c0a27b28018f4d5cf6baa",
     "EMBER_HAMLET_AREA_01": "ca19fa712695cacf52c590f66ecf09824f7c072545d780eb29cc80b1bd3bf617",
     "EMBER_HAMLET_AREA_02": "eb3c1211bbfa2d3926041e220418750021d99c48e998233ad94121f7c2b78f59",
     "EMBER_HAMLET_AREA_03": "13b53a7339fab04cacedb93b84f8b6c7a8c45fd531c197f1bfeb164a26a2de14",
@@ -12928,6 +14741,13 @@
     "LEDGER_CORRIDOR_AREA_05": "0ad66666782715a9a06ee155521ba75ac7fc670f9b3877d42b920193a71acc8f",
     "LEDGER_CORRIDOR_AREA_06": "cc2377fa29e9acdd39a0421c21331bf00627f9453332f301b23e0ecdd805956d",
     "LEDGER_CORRIDOR_AREA_07": "67fe1512a6361fcb500fe5adee289311aa62ea17bf03b6ee236a70bea5572fde",
+    "LEVY_SQUARE_AREA_01": "567f779b9222888ccf5b8df7733a49432a86a0e497d6a70ca8f383116021b85d",
+    "LEVY_SQUARE_AREA_02": "0452b2ae5987b5ad15ecab88c620f9e4c40e44a4b9ce40e679c89f6e67690519",
+    "LEVY_SQUARE_AREA_03": "d7db8e964111541141027ceb9cb9c378e617cc14561df9af379155956dc5fb5f",
+    "LEVY_SQUARE_AREA_04": "8b9c8c9b99a457c9c7b0960a956e92ac153d4a5e3958fc05308cbff0b2ad547c",
+    "LEVY_SQUARE_AREA_05": "ef67e7e27a65e151c42b2743ded4095d38c113eb75e99d61905c0872e9b77d01",
+    "LEVY_SQUARE_AREA_06": "acda8cef7693ca95567d1547f9b839d221a8f2fd13c46779f6b6add95a447d5e",
+    "LEVY_SQUARE_AREA_07": "9ebb305942ba2f46b037cb4ad692b24a39ddb1cfab420f4b74c10778710191be",
     "MERCENARY_LODGE_AREA_01": "a1b0209f1d403c125b300ca9981a0f53c970f6af776089dee7e5ad78278740fe",
     "MERCENARY_LODGE_AREA_02": "0f46d6e8b35a9a472abb17c9436144739eacf820025793d521c4d54e8d36ad86",
     "MERCENARY_LODGE_AREA_03": "c2afbccfeadb06a051a3f33d54b607ecb237086a5b07d03a3a62a993f6e54287",
@@ -13027,7 +14847,14 @@
     "WAILING_BASIN_AREA_04": "1bda6889cf3f1957c0207cb651782ca22276b67b09167bfaa31ec81106af2543",
     "WAILING_BASIN_AREA_05": "2553677d037d41c138cecaea3288f58b705ba06b196d8942f4d9f054efae396a",
     "WAILING_BASIN_AREA_06": "a8b82a2ed0079f696dd5a7438245e3fb5293725daf1003edf4c4bed361716412",
-    "WAILING_BASIN_AREA_07": "3a2c7ca7fe9f0a239632d99444f19430382ae0acfb4f5a9deda99d3287000043"
+    "WAILING_BASIN_AREA_07": "3a2c7ca7fe9f0a239632d99444f19430382ae0acfb4f5a9deda99d3287000043",
+    "WORN_MINE_AREA_01": "6a4583b318ab553e83d009876f1e1a1c60ad2bbf453a4ce818f7fde1da5e0044",
+    "WORN_MINE_AREA_02": "8e0efbbbe0a7bbed10c27f0fcd19430eea7bc37daf4497c2514f40b4c1dae6db",
+    "WORN_MINE_AREA_03": "e0463a3d856d5e7eb711ea86ff21408516b89789a0d350e9693490d995240ca5",
+    "WORN_MINE_AREA_04": "eaf02fa0c012b6c898dbf03b35000530cd27f4bff7007552fa90c06ad57bd7d8",
+    "WORN_MINE_AREA_05": "1693e8c61ce0042b03f9e1d7fae2a19e14603796ba4694d6646ba3894df5dcb1",
+    "WORN_MINE_AREA_06": "bdf303af12e47441b1d31bc2f21dd20b046ebfeb5fd225b574b9dc66ff481a0b",
+    "WORN_MINE_AREA_07": "e1942cfe107aed708e2f11169d313431425ba969b592f3fe82af80b13421c5fc"
   },
   "storyDigest": "7809da0b4ef589180495c21ebfb9d0cdca2cfdc20120f63a8c86acc4ea0001d6"
 }
