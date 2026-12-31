@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_02",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1920,
+      "title": "墓の番号",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「札の順番も、墓の並びも同じだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「番号を見ればどこにいるか分かるってことか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1921,
+      "title": "石段の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石段の鎧を倒した。墓の札を傷めずに通れたらいいな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

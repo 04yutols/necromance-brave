@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_05",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_05_MAIN",
+      "revision": 1,
+      "order": 1850,
+      "title": "蓋を閉じた蔵",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA05_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「蔵の門まで閉ざしてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「余った分を勝手に持ち出されないようにしてたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_05_QUEST",
+      "revision": 1,
+      "order": 1851,
+      "title": "封じられた蔵門",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封印札まで残ってる。中身はもうどうなってるか分からないのにな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

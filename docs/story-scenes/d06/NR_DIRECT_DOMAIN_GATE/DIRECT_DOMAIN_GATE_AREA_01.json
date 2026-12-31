@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_01",
+  "scenes": [
+    {
+      "id": "D6_ARRIVAL_INNER_GATE",
+      "revision": 1,
+      "order": 1600,
+      "title": "深度6：管理される死",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度6。関門の内側から、先ほどと同じ声が聞こえる。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「次の者。札を。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「札なんて持ってないぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……誰に言ってるんだ？」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "返事はない。一定の間を置き、また同じ声が響いた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここでは、名前より先に札を見せなきゃいけないらしいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの門で見た記録の続き、探しに行こうぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1610,
+      "title": "途切れた検札",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DG01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "検札の音が止んだ。札の列だけが先へ続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに残ってる札、順番に並べてあるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「通る相手の顔は見ないのか。……妙だな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1611,
+      "title": "落ちた検札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DG01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「落ちた札は誰のものだったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

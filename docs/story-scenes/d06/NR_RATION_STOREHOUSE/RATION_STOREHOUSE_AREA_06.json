@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_06",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1860,
+      "title": "数に入らないもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「配給を喰う魔狼が裏にいるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「決めた分がなくなったら、帳簿にはどう書くんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1861,
+      "title": "配給喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「配る分を喰うやつがいるなら、帳面通りにはいかないだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

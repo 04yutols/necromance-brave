@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_07",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1770,
+      "title": "保留の札",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての帳簿を預かる書記長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "照合を終えていない記録の脇に、小さな注意書きがある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『未照合の対象は配給保留』……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここで名前が決まらなきゃ、何かを受け取れないってことか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何を分けてるんだか、次の場所へ行けば分かるかもしれない。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

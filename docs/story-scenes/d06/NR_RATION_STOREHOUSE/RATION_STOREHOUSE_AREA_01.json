@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_01",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1810,
+      "title": "規則的な音",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "蔵の奥で、配給槽の蓋が閉まる音が繰り返されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここも同じ音ばかりだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「受け取りに来るやつが見えないのに、作業だけは続いてるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1811,
+      "title": "欠けた配給票",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「欠けた配給票か。番号が読めなけりゃどうなるんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

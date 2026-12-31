@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_02",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_02_MAIN",
+      "revision": 1,
+      "order": 1820,
+      "title": "同じだけ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RA02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷がきっちり同じ大きさに積んであるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分ける数が決まってれば、こうなるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_02_QUEST",
+      "revision": 1,
+      "order": 1821,
+      "title": "通路の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「通路の鎧は倒した。人のための倉に、人が通れないってのも妙だな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

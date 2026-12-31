@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_01",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1710,
+      "title": "頁をめくる音",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "帳簿の頁がめくれる音だけが、回廊に残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ずいぶんあるな。誰かが今もここで読んでるのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一冊ずつ読んでたら日が暮れるぞ。外周の印を探そう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1711,
+      "title": "欠けた帳簿",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「欠けた頁にも、誰かの記録が載ってたかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

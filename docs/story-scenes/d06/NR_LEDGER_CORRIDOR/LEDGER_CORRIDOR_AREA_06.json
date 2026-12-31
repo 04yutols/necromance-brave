@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_06",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_06_MAIN",
+      "revision": 1,
+      "order": 1760,
+      "title": "喰われた頁",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LC06_ROLL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳簿を喰うやつまでいるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一枚なくなっただけで、誰か一人が数から消えることだってあるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_06_QUEST",
+      "revision": 1,
+      "order": 1761,
+      "title": "帳簿喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「帳簿喰いは倒した。喰われた頁が戻るわけじゃないけどな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

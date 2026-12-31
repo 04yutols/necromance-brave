@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_01",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_01_MAIN",
+      "revision": 1,
+      "order": 1910,
+      "title": "揺れる名札",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "墓標の札が風もなく揺れ、名簿の頁が開いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの名もなき墓守の丘とは、ずいぶん違うな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あっちには名のない墓が並んでたのに、こっちは墓まで札が付いてる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_01_QUEST",
+      "revision": 1,
+      "order": 1911,
+      "title": "欠けた名簿",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「欠けた名簿にも、誰かの名前があったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

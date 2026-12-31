@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_RATION_STOREHOUSE",
+  "area": "RATION_STOREHOUSE_AREA_04",
+  "scenes": [
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1840,
+      "title": "保留された一人",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "受付を離れない亡霊を退けた。受付の端には、受領印のない配給票と閉じた槽が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの帳簿で見た受領番号だ。配給する分も残ってるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、ここに『照合待ち』って書いてあるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「記録が合わないってだけで、渡してもらえないのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……残り火の集落を思い出すよ。あそこでは、火を分けるのに名前なんか要らなかっただろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここじゃ、票があっても印が押されなきゃ何も渡さないのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここでは受け取れないやつの声も、聞いてもらえないのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……確かめよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_RATION_STOREHOUSE_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1841,
+      "title": "受付の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RA04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊は、いつまで受付にいたんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

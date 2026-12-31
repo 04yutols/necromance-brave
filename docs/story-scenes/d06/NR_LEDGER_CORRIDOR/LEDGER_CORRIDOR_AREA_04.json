@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_LEDGER_CORRIDOR",
+  "area": "LEDGER_CORRIDOR_AREA_04",
+  "scenes": [
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_04_MAIN",
+      "revision": 1,
+      "order": 1740,
+      "title": "底の裁判所から",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "照合を離れない亡霊を退けた。作業台の帳簿に、見覚えのある印が押されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここだ。……『底の裁判所　移送記録一件　受領済』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あそこから移した記録が、本当にこっちにあったんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、あの帳面の抜けも、ただの見落としじゃなかったのかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前の欄が空いてる。誰の記録かは分からないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前はないけど、受領番号なら読める。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その番号、覚えておこう。続きを探してみようぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_LEDGER_CORRIDOR_AREA_04_QUEST",
+      "revision": 1,
+      "order": 1741,
+      "title": "照合の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LC04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊が何度も見比べていた帳簿。何が合わなかったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

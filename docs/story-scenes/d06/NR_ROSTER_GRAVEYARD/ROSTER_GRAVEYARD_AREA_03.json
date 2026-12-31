@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_03",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_03_MAIN",
+      "revision": 1,
+      "order": 1930,
+      "title": "供えるものまで",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RG03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「花を供える槽まで用意されてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓ごとに分ける分が決まってたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_03_QUEST",
+      "revision": 1,
+      "order": 1931,
+      "title": "澱む供花槽",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RG03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「供花槽の札か。花を供える相手まで決めてた証なのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

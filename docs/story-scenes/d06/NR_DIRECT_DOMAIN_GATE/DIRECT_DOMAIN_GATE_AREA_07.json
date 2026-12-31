@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_DIRECT_DOMAIN_GATE",
+  "area": "DIRECT_DOMAIN_GATE_AREA_07",
+  "scenes": [
+    {
+      "id": "D6_DIRECT_DOMAIN_GATE_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1670,
+      "title": "札の行き先",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての検札を預かる関門長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "詰所の案内には、外周から受け取った札の照合先が記されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『帳簿の回廊』か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの門の石碑にあった再照合の場所、ここの先なんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ようやく、あの帳面の続きが読めそうだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

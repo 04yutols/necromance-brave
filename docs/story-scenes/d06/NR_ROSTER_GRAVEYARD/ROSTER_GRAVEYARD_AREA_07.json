@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 6,
+  "region": "NR_ROSTER_GRAVEYARD",
+  "area": "ROSTER_GRAVEYARD_AREA_07",
+  "scenes": [
+    {
+      "id": "D6_ROSTER_GRAVEYARD_AREA_07_MAIN",
+      "revision": 1,
+      "order": 1970,
+      "title": "除外の欄",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての名簿を預かる墓原長との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "名簿の末尾には、登録されなかった記録をまとめた欄がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『除外』。名前が分からないまま、ここから外されるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「向こうに行く道があるぞ。この名簿の続きも、あっちにあるんじゃないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この先に登録官がいる。あいつの名簿も調べてやろう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D6_DEPTH_BOSS_REGISTRAR_END",
+      "revision": 1,
+      "order": 1990,
+      "title": "名簿の外側",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_RG_DEPTH_6_REGISTRAR"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の登録官との戦いが終わった。開いた名簿が机に残されている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あった。あの受領番号だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『未照合、除外。以後照合の対象外』……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その次の欄は？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行き先が、空白のままだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「除外された先は、もう調べないことになってるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿から外れたって、いなくなったわけじゃない。……どこに行ったんだろう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "墓原の先には、札の付いていない岩の裂け目がある。白い骨の隙間から、小さな芽が伸びていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あんな所から何か生えてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここには札も名簿もないな。向こうを見てみよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。帳面に載ってないものを、今度は俺たちの目で確かめよう。」"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
