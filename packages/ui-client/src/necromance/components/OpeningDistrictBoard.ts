@@ -46,6 +46,61 @@ export interface DistrictBoardVital {
   maxHp: number;
   sp: number;
   maxSp: number;
+  dispersed?: boolean;
+}
+
+export interface DistrictPendingAwakeningUnit {
+  readonly id: string;
+  readonly name: string;
+  readonly currentPoints: number;
+  readonly pendingPoints: number;
+  readonly afterReturn: number;
+  readonly cost: number;
+  readonly readyAfterReturn: boolean;
+}
+
+export interface DistrictExpeditionStakes {
+  readonly confirmed: {
+    readonly xp: number;
+    readonly col: number;
+    readonly equipmentCount: number;
+    readonly autoDismantledCount: number;
+    readonly remnants: number;
+    readonly medicine: number;
+  };
+  readonly pendingAwakening: {
+    readonly unlocked: boolean;
+    readonly totalPoints: number;
+    readonly units: readonly DistrictPendingAwakeningUnit[];
+  };
+}
+
+export function renderReturnStakesHtml(stakes: DistrictExpeditionStakes): string {
+  const { confirmed, pendingAwakening } = stakes;
+  const confirmedItems = [
+    `XP +${confirmed.xp}`,
+    `Col +${confirmed.col}`,
+    `装備 ${confirmed.equipmentCount}点`,
+    ...(confirmed.autoDismantledCount > 0 ? [`自動分解 ${confirmed.autoDismantledCount}点`] : []),
+    ...(confirmed.remnants > 0 ? [`研究残滓 +${confirmed.remnants}`] : []),
+    ...(confirmed.medicine > 0 ? [`携行薬 +${confirmed.medicine}`] : []),
+  ];
+  const pendingHtml = pendingAwakening.units.length > 0
+    ? `<section class="nc-return-stake is-pending" data-return-pending>
+        <h3>未確定の覚醒pt（帰還で確定／敗北・撤退で消失）</h3>
+        <ul class="nc-return-pending-list">${pendingAwakening.units.map(u =>
+          `<li>${esc(u.name)} +${u.pendingPoints}pt（${u.currentPoints}→${u.afterReturn}/${u.cost}pt${u.readyAfterReturn ? '・覚醒可能' : ''}）</li>`).join('')}</ul>
+        <p>今帰還すると上記の覚醒ptが確定します。遠征中の敗北・撤退では未確定分が消失します。</p>
+      </section>`
+    : '';
+  return `<div class="nc-return-stakes" data-return-stakes>
+    <section class="nc-return-stake is-confirmed" data-return-confirmed>
+      <h3>確定済み（敗北・撤退でも保持）</h3>
+      <ul class="nc-hex-return-loot">${confirmedItems.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+      <p>勝利で得たXP・Col・装備は確定済みのため、敗北・撤退でも失われません。</p>
+    </section>
+    ${pendingHtml}
+  </div>`;
 }
 
 const courtyardBranchSigns = [
@@ -436,6 +491,8 @@ export function openingDistrictBoard(
   pickupKey?: string,
   canReturn = false,
   mobile?: { readonly growth: string; readonly quickActions: string; readonly details: string; readonly detailsLabel: string; readonly feedback?: string },
+  stakes?: DistrictExpeditionStakes,
+  returnReason = '',
 ) {
   const byId = new Map(board.tiles.map(tile => [tile.id, tile]));
   const current = board.current ? byId.get(board.current) : undefined;
@@ -447,20 +504,32 @@ export function openingDistrictBoard(
   const walkRouteSet = new Set(walkRoute);
   const selected = !paused && !walking && selectedId !== current?.id && selectedId ? byId.get(selectedId) : undefined;
   const enterable = Boolean(selected && board.next.includes(selected.id));
-  const showsCard = Boolean(selected && (enterable || isBossTile(selected, board) && current?.next.some(id => id === selected.id)));
+  const showsCard = Boolean(selected && (enterable || (isBossTile(selected, board) || selected.locked) && current?.next.some(id => id === selected.id)));
   const route = selected && !showsCard ? previewDistrictRoute(board, selected.id, byId, false) : [];
   const routeTiles = new Set(route);
   let card = '';
   let selectedHint = '';
 
-  const stepCard = (tile: BoardTile, kind: BoardTile['kind'], name: string, hint: string) => {
+  const stepCard = (
+    tile: BoardTile,
+    kind: BoardTile['kind'],
+    name: string,
+    hint: string,
+    routeTag?: { readonly kind: string; readonly label: string },
+  ) => {
     selectedHint = hint;
+    const isExit = kind === 'EXIT';
+    const confirmLabel = isExit ? '帰還して立て直す' : '進む';
+    const cancelLabel = isExit ? '探索を続ける' : 'やめる';
     return `<section class="nc-district-step" id="nc-district-step" aria-labelledby="nc-district-step-title">
       ${tileMarkSvg(kind, { requestKind: tile.requestKind, pickupItem: tile.pickupItem, sidePathOpen: tile.status === 'open' || tile.status === 'current' || tile.explored })}
-      <div><h3 id="nc-district-step-title">${esc(name)}</h3><p>${esc(hint)}</p></div>
+      <div class="nc-district-step-copy">
+        <div class="nc-district-step-head"><h3 id="nc-district-step-title">${esc(name)}</h3>${routeTag ? `<span class="nc-district-route-tag" data-district-route-tag="${esc(routeTag.kind)}">${esc(routeTag.label)}</span>` : ''}</div>
+        <p>${esc(hint)}</p>
+      </div>
       <div class="nc-district-step-actions">
-        ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">${kind === 'EXIT' ? '拠点へ帰還' : '進む'}</button>` : ''}
-        <button type="button" data-district-cancel aria-describedby="nc-district-step-title">やめる</button>
+        ${enterable ? `<button type="button" data-district-confirm="board-${esc(tile.id)}" aria-describedby="nc-district-step-title">${confirmLabel}</button>` : ''}
+        <button type="button" data-district-cancel aria-describedby="nc-district-step-title">${cancelLabel}</button>
       </div>
     </section>`;
   };
@@ -582,8 +651,13 @@ export function openingDistrictBoard(
       const kindPart = nameForAria.includes(kind) ? '' : `、${kind}`;
       const bossAriaLabel = `${nameForAria}${kindPart}、${sealAria}`;
       if (selectedTile && showsCard) {
+        const bossRouteTag = tile.locked
+          ? { kind: 'locked', label: stage === 'unsealing' ? '封印解除中' : '封印中' }
+          : stage === 'cleared'
+            ? { kind: 'boss-cleared', label: '最奥（突破済）' }
+            : { kind: 'boss', label: `${kind}（最奥）` };
         card = stepCard(tile, 'BATTLE', bossName,
-          [flavor, kind, sealAria].filter(Boolean).join(' · '));
+          [flavor, kind, sealAria].filter(Boolean).join(' · '), bossRouteTag);
       }
       const accessible = tag === 'button' ? ` aria-label="${esc(bossAriaLabel)}"` : ` role="group" aria-label="${esc(bossAriaLabel)}"`;
       const frontMistHtml = stage === 'cleared'
@@ -622,26 +696,78 @@ export function openingDistrictBoard(
       (marked ? '、受注中の依頼' : '') + (!unknown && purpose === 'RESCUE' ? '、救援' : '');
     if (selectedTile && showsCard) {
       const preview = board.stepPreview;
-      const stepKind = preview?.kind ?? tile.kind;
-      const fallback = unknown ? eventLabel[stepKind] : hint;
-      let detail = preview?.hint ?? fallback;
-      if (preview?.enemyName) {
-        const guide = preview.elite ? '強敵' : preview.requiredBattle ? '通過に必要な戦闘' : fallback;
-        detail = guide;
-      } else if (stepKind === 'RECOVERY') {
+      const supplyKindLabel = (item?: 'MEDICINE' | 'REMNANT' | 'COL') =>
+        item === 'MEDICINE' ? '携行薬' : item === 'REMNANT' ? '研究残滓' : item === 'COL' ? 'Col' : '';
+      const visibleSupply = !unknown
+        ? (pickup || supplyKindLabel(preview?.supply?.item))
+        : (tile.requestKind === 'TREASURE' ? pickup : '');
+      const isExitStep = tile.kind === 'EXIT' || preview?.kind === 'EXIT';
+      const stepKind: BoardTile['kind'] = tile.locked ? tile.kind : isExitStep ? 'EXIT' : unknown ? 'UNKNOWN' : tile.kind;
+      let routeTag: { readonly kind: string; readonly label: string };
+      let detail: string;
+      if (tile.locked) {
+        routeTag = { kind: 'locked', label: '施錠中' };
+        detail = '施錠中（裏口の鍵が必要）';
+      } else if (isExitStep) {
+        routeTag = { kind: 'exit', label: '帰還口（拠点へ戻る）' };
+        const pendingCount = stakes?.pendingAwakening.units.length ?? 0;
+        detail = pendingCount > 0
+          ? '確定済みは保持。未確定の覚醒ptは帰還で確定します。踏破した区画・手掛かりは引き継がれます。'
+          : '確定済みは保持。踏破した区画、手掛かり、受注中の依頼は引き継がれます。次に出撃すると入口から始まります。';
+      } else if (tile.requestKind === 'ELITE') {
+        routeTag = { kind: 'elite-detour', label: '強敵へ寄り道（任意・戦闘あり）' };
+        detail = visibleSupply ? `強敵との任意戦闘 · 報酬種別: ${visibleSupply}` : '強敵との任意戦闘';
+      } else if (tile.request && tile.kind === 'RESCUE') {
+        routeTag = { kind: 'rescue-detour', label: '救援へ寄り道（戦闘あり）' };
+        detail = '救援の戦闘あり';
+      } else if (tile.requestKind === 'SIDEPATH') {
+        routeTag = { kind: 'sidepath', label: `横道へ寄り道（${tile.explored ? '踏破済み' : '未踏'}）` };
+        detail = tile.explored ? '踏破済みの横道' : '横道を調べる';
+      } else if (tile.requestKind === 'TREASURE') {
+        routeTag = { kind: 'detour', label: tile.explored ? '寄り道（回収済み）' : visibleSupply ? `寄り道（${visibleSupply}）` : '寄り道（物資）' };
+        detail = tile.explored ? '回収済みの区画' : visibleSupply ? `${visibleSupply}の回収地点` : '物資を調べる';
+      } else if (unknown) {
+        if (preview?.requiredBattle) {
+          routeTag = { kind: 'main-battle', label: '本道（通過に必要な戦闘）' };
+          detail = '通過に必要な戦闘';
+        } else if (purposeLabel) {
+          routeTag = { kind: purpose === 'BATTLE' || purpose === 'RESCUE' ? 'branch-battle' : 'branch', label: `分岐（未踏・${purposeLabel}）` };
+          detail = purpose === 'BATTLE' || purpose === 'RESCUE' ? '未踏の区画 · 戦闘の気配' : `未踏の区画 · ${purposeLabel}の気配`;
+        } else {
+          routeTag = { kind: 'main-unexplored', label: '本道へ進む（未踏）' };
+          detail = tile.explored ? '再調査の区画' : '未踏の区画（先の状況は未確認）';
+        }
+      } else if (tile.kind === 'REFUGE') {
+        routeTag = { kind: 'safe', label: tile.explored ? '安全点へ戻る（踏破済み）' : '安全点' };
+        detail = '安全点に到達し、帰還先として登録する';
+      } else if (tile.kind === 'RECOVERY') {
+        routeTag = { kind: 'recovery', label: tile.explored ? '回復点（踏破済み）' : '回復点' };
         const maxHp = party?.[0]?.maxHp;
         const cap = maxHp === undefined ? undefined : Math.floor(maxHp / NecromanceSupplyRules.snapshot().medicineHealDivisor);
         detail = cap === undefined ? '主人公のHPを回復' : `主人公のHPを最大${cap}回復`;
-      } else if (stepKind === 'REFUGE') {
-        detail = '安全点に到達し、帰還先として登録する';
-      } else if (stepKind === 'SUPPLIES') {
-        detail = tile.explored ? '回収済みの区画' : '物資を調べる';
-      } else if (stepKind === 'EXIT') {
-        detail = '踏破した区画、手掛かり、受注中の依頼は引き継がれます。次に出撃すると入口から始まります。';
-      } else if (preview?.uncollectedClue && (stepKind === 'RECORD' || !preview.hint)) {
-        detail = '手掛かりが眠っている気配';
+      } else if (tile.kind === 'BATTLE' || tile.kind === 'RESCUE') {
+        if (preview?.elite) {
+          routeTag = { kind: 'elite', label: '強敵（戦闘あり）' };
+          detail = visibleSupply ? `強敵 · 報酬種別: ${visibleSupply}` : '強敵との戦闘';
+        } else if (preview?.requiredBattle) {
+          routeTag = { kind: 'main-battle', label: '本道（通過に必要な戦闘）' };
+          detail = '通過に必要な戦闘';
+        } else {
+          routeTag = { kind: 'main-battle', label: tile.kind === 'RESCUE' ? '救援戦（戦闘あり）' : `本道（戦闘あり・${tile.explored ? '踏破済み' : '既知'}）` };
+          detail = visibleSupply ? `戦闘あり · 報酬種別: ${visibleSupply}` : '戦闘あり';
+        }
+      } else if (tile.kind === 'SUPPLIES') {
+        routeTag = { kind: 'main-known', label: tile.explored ? '本道（回収済み）' : visibleSupply ? `本道（${visibleSupply}）` : '本道（物資）' };
+        detail = tile.explored ? '回収済みの区画' : visibleSupply ? `${visibleSupply}の回収地点` : '物資を調べる';
+      } else if (tile.kind === 'RECORD') {
+        routeTag = { kind: 'main-known', label: tile.clueKnown ? '本道（手掛かり発見済）' : '本道（調査）' };
+        detail = preview?.uncollectedClue ? '手掛かりが眠っている気配' : (preview?.hint ?? hint);
+      } else {
+        routeTag = { kind: 'main-known', label: tile.explored ? '本道へ進む（踏破済み）' : '本道へ進む（既知）' };
+        detail = preview?.hint ?? hint;
       }
-      card = stepCard(tile, stepKind, stepKind === 'EXIT' ? '拠点に帰還しますか？' : tile.label, detail);
+      const stepTitle = isExitStep ? '拠点に帰還しますか？' : (unknown && !showName ? '未踏の区画' : tile.label);
+      card = stepCard(tile, stepKind, stepTitle, detail, routeTag);
     }
     const accessible = tag === 'button' ? ` aria-label="${esc(label)}"` : unknown ? ` role="img" aria-label="${esc(label)}"` : '';
     const elite = requestKind === 'ELITE';
@@ -782,22 +908,35 @@ export function openingDistrictBoard(
   const heroPct = hero && hero.maxHp > 0 ? Math.max(0, Math.min(100, Math.round((hero.hp / hero.maxHp) * 100))) : 100;
   const heroTone = heroPct <= 40 ? 'low' : heroPct <= 75 ? 'mid' : 'high';
   const spPct = hero && hero.maxSp > 0 ? Math.max(0, Math.min(100, Math.round((hero.sp / hero.maxSp) * 100))) : 0;
-  const vitalsHtml = hero && mobile ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
-    <div class="nc-district-vitals-mobile">
-      <div class="nc-district-meter"><span>HP <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp} / ${hero.maxHp}</strong></span>
-        <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span></div>
-      <div class="nc-district-meter"><span>SP <strong>${hero.sp} / ${hero.maxSp}</strong></span>
-        <span class="nc-district-sp-bar" aria-hidden="true"><span style="width:${spPct}%"></span></span></div>
-      <small>${medicine !== undefined ? `薬 ${medicine} · ` : ''}死霊 ${allies.length}体</small>
-    </div>
-  </div>` : hero ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗">
+  const dispersedAllies = allies.filter(unit => unit.dispersed || unit.hp <= 0).length;
+  const woundedAllies = allies.filter(unit => !unit.dispersed && unit.hp > 0 && unit.maxHp > 0 && unit.hp * 2 <= unit.maxHp).length;
+  const activeAllies = allies.length - dispersedAllies;
+  const allySummaryText = allies.length === 0
+    ? '死霊 0体'
+    : `死霊 ${activeAllies}/${allies.length}${dispersedAllies > 0 ? ` 離散${dispersedAllies}` : woundedAllies > 0 ? ` 負傷${woundedAllies}` : ' 健在'}`;
+  const allyAriaDetail = allies.length === 0
+    ? '編成死霊なし'
+    : allies.map(unit => `${unit.name} HP ${unit.hp}/${unit.maxHp}${unit.dispersed || unit.hp <= 0 ? ' 離散中' : ''}`).join('、');
+  const vitalsHtml = hero && mobile ? `<div class="nc-district-vitals nc-district-vitals-bar" data-district-vitals aria-label="現在の消耗（${esc(allyAriaDetail)}）">
+    <span class="nc-vital-chip">
+      <span class="nc-vital-k">HP</span>
+      <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp}/${hero.maxHp}</strong>
+      <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span>
+    </span>
+    <span class="nc-vital-chip">
+      <span class="nc-vital-k">SP</span>
+      <strong data-district-hero-sp="${hero.sp}/${hero.maxSp}">${hero.sp}/${hero.maxSp}</strong>
+      <span class="nc-district-sp-bar" aria-hidden="true"><span style="width:${spPct}%"></span></span>
+    </span>
+    <span class="nc-vital-allies" data-district-ally-summary>${esc(allySummaryText)}${medicine !== undefined ? ` · 薬${medicine}` : ''}</span>
+  </div>` : hero ? `<div class="nc-district-vitals" data-district-vitals aria-label="現在の消耗（${esc(allyAriaDetail)}）">
     <div class="nc-district-vitals-hero">
       <span class="nc-district-vitals-label">現在HP</span>
       <strong data-district-hero-hp="${hero.hp}/${hero.maxHp}" data-hp-tone="${heroTone}">${hero.hp} / ${hero.maxHp}</strong>
       <span class="nc-district-hp-bar" aria-hidden="true"><span data-hp-tone="${heroTone}" style="width:${heroPct}%"></span></span>
-      <small>SP ${hero.sp}/${hero.maxSp}${medicine !== undefined ? ` · 薬 ${medicine}` : ''}${mobile && allies.length ? ` · 死霊 ${allies.length}体` : ''}</small>
+      <small>SP ${hero.sp}/${hero.maxSp}${medicine !== undefined ? ` · 薬 ${medicine}` : ''} · <span data-district-ally-summary>${esc(allySummaryText)}</span></small>
     </div>
-    ${!mobile && allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}</span>`).join('')}</div>` : ''}
+    ${allies.length ? `<div class="nc-district-vitals-allies">${allies.map(unit => `<span>${esc(unit.name)} ${unit.hp}/${unit.maxHp}${unit.dispersed || unit.hp <= 0 ? '（離散）' : ''}</span>`).join('')}</div>` : ''}
   </div>` : '';
 
   const branchSignsHtml = isGuardhouse && board.current === 'guardhouse_courtyard' ? `<ul class="nc-district-branch-signs" data-branch-signs aria-label="各方向の気配">
@@ -850,12 +989,58 @@ export function openingDistrictBoard(
   const record = board.requiredClues > 0 ? `<details class="nc-district-record"><summary>${clueRecordTitle}</summary>
       ${board.clues.length ? `<ul>${board.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : `<p>${clueEmptyText}</p>`}
     </details>` : '';
-  const selectionPlaceholder = `<div class="nc-district-selection-idle" role="status"><strong>${walking ? '自動で歩いています' : paused ? '冒険を中断中' : selected ? (route.length ? `あと${route.length - 1}マス` : '進める経路なし') : '次の区画を選択'}</strong><p>${esc(selected ? '地図で経路を確認できます。' : mobile?.feedback || board.observation || message || '進める区画を選んでください。')}</p><button type="button" class="nb-primary-btn" disabled>進む</button></div>`;
+  const confirmedLine = (c: DistrictExpeditionStakes['confirmed']) => {
+    const parts = [`XP +${c.xp}`, `Col +${c.col}`, `装備 ${c.equipmentCount}点`];
+    if (c.autoDismantledCount > 0) parts.push(`自動分解 ${c.autoDismantledCount}点`);
+    return parts.join(' · ');
+  };
+  const pendingUnits = stakes?.pendingAwakening.units ?? [];
+  const pendingPrimary = pendingUnits[0];
+  const pendingCompactText = pendingPrimary
+    ? (pendingUnits.length > 1
+      ? `${pendingPrimary.name} +${pendingPrimary.pendingPoints}pt 他${pendingUnits.length - 1}体（計+${stakes!.pendingAwakening.totalPoints}pt）`
+      : `${pendingPrimary.name} +${pendingPrimary.pendingPoints}pt（${pendingPrimary.currentPoints}→${pendingPrimary.afterReturn}/${pendingPrimary.cost}pt）`)
+    : '';
+  const stakesHtml = stakes ? `<div class="nc-district-stakes" data-expedition-stakes aria-label="今回の遠征の確保と保留">
+    <section class="nc-stake-card is-confirmed" data-expedition-confirmed aria-label="確定済みの獲得">
+      <span class="nc-stake-head"><strong>確定済</strong><small>敗北でも保持</small></span>
+      <span class="nc-stake-values">${esc(confirmedLine(stakes.confirmed))}</span>
+    </section>
+    ${pendingPrimary ? `<section class="nc-stake-card is-pending" data-expedition-pending aria-label="未確定の死霊覚醒pt">
+      <span class="nc-stake-head"><strong>未確定</strong><small>帰還で確定／敗北・撤退で消失</small></span>
+      <span class="nc-stake-values">${esc(pendingCompactText)}</span>
+    </section>` : ''}
+  </div>` : '';
+  const pendingDetailsHtml = pendingUnits.length > 0
+    ? `<section class="nc-district-pending-detail" data-expedition-pending-detail aria-label="保留中の死霊覚醒pt内訳">
+        <h3>保留中の死霊覚醒pt（帰還で確定／敗北・撤退で消失）</h3>
+        <ul>${pendingUnits.map(u => `<li>${esc(u.name)} +${u.pendingPoints}pt（現在 ${u.currentPoints} → 帰還後 ${u.afterReturn} / ${u.cost}pt${u.readyAfterReturn ? ' · 覚醒可能' : ''}）</li>`).join('')}</ul>
+      </section>`
+    : '';
+  const openExitTile = !paused && !walking
+    ? board.tiles.find(tile => board.next.includes(tile.id) &&
+        (tile.kind === 'EXIT' || tile.id === 'exit' || tile.id.endsWith('_exit') || tile.id === defAreaEntry?.area.exitTileId))
+    : undefined;
+  const legalReturnOnIdle = !paused && !walking && !returnReason && (canReturn || Boolean(openExitTile));
+  const idleDescription = selected
+    ? '地図で経路を確認できます。'
+    : paused
+      ? '冒険を再開すると進めます。'
+      : returnReason
+        ? returnReason
+        : mobile?.feedback || board.observation || message || '進める区画を選んでください。';
+  const idleActions = legalReturnOnIdle
+    ? `<div class="nc-district-idle-actions" data-return-choice-row>
+        <button type="button" class="nc-s2-btn-secondary" ${openExitTile ? `data-district-select-exit="${esc(openExitTile.id)}"` : 'data-return-decision="return"'}>帰還して立て直す</button>
+        <button type="button" class="nb-primary-btn" disabled>探索を続ける</button>
+      </div>`
+    : `<button type="button" class="nb-primary-btn" disabled>進む</button>`;
+  const selectionPlaceholder = `<div class="nc-district-selection-idle" role="status"><strong>${walking ? '自動で歩いています' : paused ? '冒険を中断中' : selected ? (route.length ? `あと${route.length - 1}マス` : '進める経路なし') : '次の区画を選択'}</strong><p>${esc(idleDescription)}</p>${idleActions}</div>`;
   const mobileFooter = mobile ? `<div class="nc-district-fixed-footer">
-      <div class="nc-district-resources-row">${vitalsHtml}<details class="nc-district-more" data-district-more>
+      <div class="nc-district-resources-row">${stakesHtml || vitalsHtml}<details class="nc-district-more" data-district-more>
         <summary aria-label="${esc(mobile.detailsLabel)}">${esc(mobile.detailsLabel)}</summary>
         <div class="nc-district-more-panel" aria-label="探索の詳細と準備">
-          ${selectedHint ? `<p class="nc-district-selected-hint">${esc(selectedHint)}</p>` : ''}${event}${record}${mobile.details}
+          ${selectedHint ? `<p class="nc-district-selected-hint">${esc(selectedHint)}</p>` : ''}${pendingDetailsHtml}${event}${record}${mobile.details}
         </div>
       </details></div>
       ${mobile.quickActions ? `<div class="nc-district-quick-actions">${mobile.quickActions}</div>` : ''}
@@ -863,6 +1048,6 @@ export function openingDistrictBoard(
     </div>` : '';
   return `<section class="nc-district" data-district-area="${esc(board.areaId)}" data-hex-board data-hex-position="${esc([board.areaId, board.sortie, board.current].join(':'))}"${mobile ? ' data-district-fixed' : ''} aria-label="${esc(board.areaLabel)}の区画タイル">
     ${cover}
-    ${mobile ? `<div class="nc-district-topline">${statusHtml}${tools}</div><div class="nc-field-growth">${mobile.growth}</div>${autoWalkBarHtml}${grid}${mobileFooter}` : `${statusHtml}${autoWalkBarHtml}${tools}${grid}${card || chestCard}${vitalsHtml}${event}${record}`}
+    ${mobile ? `<div class="nc-district-topline">${statusHtml}${tools}</div><div class="nc-field-growth">${mobile.growth}</div>${stakes ? vitalsHtml : ''}${autoWalkBarHtml}${grid}${mobileFooter}` : `${statusHtml}${vitalsHtml}${autoWalkBarHtml}${tools}${grid}${stakesHtml}${card || chestCard}${event}${record}`}
   </section>`;
 }

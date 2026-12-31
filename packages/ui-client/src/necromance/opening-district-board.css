@@ -2960,7 +2960,7 @@
 }
 #nb-opening .nc-district-fixed-footer {
   flex: none;
-  max-height: 34dvh;
+  max-height: 40dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: #10181c;
@@ -3232,4 +3232,250 @@
   overflow: hidden;
 }
 #nb-opening .nc-district-sp-bar > span { display: block; height: 100%; background: #82b9d0; }
-#nb-opening [data-district-fixed] .nc-district-action-slot { height: 94px; }
+#nb-opening [data-district-fixed] .nc-district-action-slot { height: 96px; }
+
+/* Task C: 1-row vitals strip under header, confirmed/pending separation, route tag, return decision */
+#nb-opening [data-district-fixed] .nc-district-vitals-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #2a343b;
+  background: #0d1418;
+  font-size: .66rem;
+  line-height: 1.15;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#nb-opening .nc-vital-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#nb-opening .nc-vital-k {
+  color: #a9a295;
+  font-size: .6rem;
+}
+#nb-opening .nc-vital-chip strong {
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+  color: #e8e1d3;
+}
+#nb-opening .nc-vital-chip strong[data-hp-tone="mid"] { color: #d5b779; }
+#nb-opening .nc-vital-chip strong[data-hp-tone="low"] { color: #d98c7c; }
+#nb-opening .nc-district-vitals-bar .nc-district-hp-bar,
+#nb-opening .nc-district-vitals-bar .nc-district-sp-bar {
+  width: 24px;
+  min-width: 18px;
+  height: 5px;
+  flex: 0 0 auto;
+}
+#nb-opening .nc-vital-allies {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cfc7b8;
+  font-size: .64rem;
+  font-variant-numeric: tabular-nums;
+}
+#nb-opening .nc-district-stakes {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+#nb-opening .nc-stake-card {
+  display: grid;
+  gap: 1px;
+  padding: 3px 6px;
+  border: 1px solid #354248;
+  border-radius: 3px;
+  background: #131c20;
+  font-size: .64rem;
+  line-height: 1.2;
+  min-width: 0;
+}
+#nb-opening .nc-stake-card.is-confirmed {
+  border-color: #3d5254;
+  background: #111b1e;
+}
+#nb-opening .nc-stake-card.is-pending {
+  border-color: #8c7344;
+  background: #1a1811;
+}
+#nb-opening .nc-stake-head {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+#nb-opening .nc-stake-head strong {
+  font-size: .64rem;
+  letter-spacing: .03em;
+  flex: none;
+}
+#nb-opening .nc-stake-card.is-confirmed .nc-stake-head strong { color: #b7d2cf; }
+#nb-opening .nc-stake-card.is-pending .nc-stake-head strong { color: #efd59a; }
+#nb-opening .nc-stake-head small {
+  color: #a9a295;
+  font-size: .58rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#nb-opening .nc-stake-values {
+  color: #e8e1d3;
+  font-size: .66rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening .nc-district-step-copy {
+  min-width: 0;
+}
+#nb-opening .nc-district-step-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#nb-opening .nc-district-step-head h3 {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#nb-opening .nc-district-route-tag {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 1px 5px;
+  border: 1px solid #4c5a60;
+  border-radius: 2px;
+  background: #121a1e;
+  color: #d6cfc0;
+  font-size: .6rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening .nc-district-route-tag[data-district-route-tag="elite-detour"],
+#nb-opening .nc-district-route-tag[data-district-route-tag="elite"],
+#nb-opening .nc-district-route-tag[data-district-route-tag="boss"] {
+  border-color: #8a64ad;
+  color: #dfc3fa;
+  background: #191322;
+}
+#nb-opening .nc-district-route-tag[data-district-route-tag="safe"],
+#nb-opening .nc-district-route-tag[data-district-route-tag="recovery"] {
+  border-color: #4f7982;
+  color: #bce4ee;
+}
+#nb-opening .nc-district-route-tag[data-district-route-tag="locked"] {
+  border-color: #7c6244;
+  color: #e6c68e;
+}
+#nb-opening .nc-district-idle-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+}
+#nb-opening [data-district-fixed] .nc-district-action-slot .nc-district-selection-idle {
+  grid-template-rows: auto minmax(0,1fr) 44px;
+}
+#nb-opening [data-district-fixed] .nc-district-action-slot :is(.nc-district-step, .nc-hex-chest) {
+  grid-template-rows: minmax(0,1fr) 44px;
+}
+#nb-opening [data-district-fixed] .nc-district-step-actions button,
+#nb-opening [data-district-fixed] .nc-district-selection-idle button,
+#nb-opening .nc-district-more summary {
+  min-height: 44px;
+}
+#nb-opening .nc-district-idle-actions button {
+  padding: 4px 6px;
+  font-size: .74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#nb-opening .nc-district-pending-detail {
+  padding: 6px 8px;
+  border: 1px solid #7f683c;
+  border-radius: 3px;
+  background: #17150f;
+}
+#nb-opening .nc-district-pending-detail h3 {
+  margin: 0 0 4px;
+  font-size: .76rem;
+  color: #efd59a;
+}
+#nb-opening .nc-district-pending-detail ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: .72rem;
+  color: #e8e1d3;
+  display: grid;
+  gap: 2px;
+}
+#nb-opening .nc-return-stakes {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+#nb-opening .nc-return-stake {
+  padding: 8px;
+  border: 1px solid #3c4b52;
+  border-radius: 3px;
+  background: #10171b;
+}
+#nb-opening .nc-return-stake.is-pending {
+  border-color: #8c7344;
+  background: #1a170f;
+}
+#nb-opening .nc-return-stake h3 {
+  margin: 0 0 4px;
+  font-size: .82rem;
+}
+#nb-opening .nc-return-stake.is-confirmed h3 { color: #bce0dc; }
+#nb-opening .nc-return-stake.is-pending h3 { color: #efd59a; }
+#nb-opening .nc-return-stake p {
+  margin: 4px 0 0;
+  font-size: .72rem;
+  color: #cfc7b8;
+}
+#nb-opening .nc-return-pending-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: .76rem;
+  color: #f3ecde;
+  display: grid;
+  gap: 2px;
+}
+#nb-opening .nc-hex-return .nb-sheet-footer button {
+  min-height: 44px;
+}
+#nb-opening .nc-return-blocked {
+  margin: 0;
+  align-self: center;
+  font-size: .74rem;
+  color: #d98c7c;
+}
+@media (max-width: 340px) {
+  #nb-opening [data-district-fixed] .nc-district-vitals-bar {
+    gap: 4px;
+    padding: 2px 5px;
+    font-size: .62rem;
+  }
+  #nb-opening .nc-district-vitals-bar .nc-district-hp-bar,
+  #nb-opening .nc-district-vitals-bar .nc-district-sp-bar {
+    display: none;
+  }
+  #nb-opening .nc-district-idle-actions button {
+    font-size: .69rem;
+    padding: 4px 4px;
+  }
+}
