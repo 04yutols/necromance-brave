@@ -1035,7 +1035,7 @@
     "scripts/audit-necromance-world.mjs": "9bef5973729886815af31205cd0d2b506b41520800e67695718e5c19a1647223",
     "scripts/bake-necromance-authoring.mjs": "65d8f39a168b1b9b079cd0333e70376711d54fe4243a8e447b0163aa72d8f330",
     "scripts/bake-necromance-story.mjs": "da5baad52df768c15e112c93419247ac745825a8f43365df6ac57b563533b314",
-    "scripts/bake-story-scenes.mjs": "eb873eb983d1bbb646df11fea51b0354c76542814ea86f5fe0a5c57b5a479ac0",
+    "scripts/bake-story-scenes.mjs": "3b5cc4ddacd6bb1fcdac69b74ba1dd096ec5c29a6fdfdb2d75d9c2aa78008fa1",
     "scripts/build-service-worker.mjs": "9d1f0d300fe1994a1d04e9ba709454f6e8987851269fc86b2dda13bd3e9d2e20",
     "scripts/check-necromance-bake-export.mjs": "9ba8df222d02f4b031be4fcdd1feaeb1fca5654dd29427e48ca61ee871dd3eab",
     "scripts/check-reproducible-build.mjs": "1886434f29b64f3bf13ad8ca7e1f0e396bc22ba844582354125645736167efff",
@@ -1162,6 +1162,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "21b369fa462565f50027ab65ef06b0e295bafaf6621f509a042f79282fa5e6f8",
-  "buildInputDigest": "032dbbddf8d9df4891270bcaaabc81f8c67870128cca4b0f183b4472608da5d8",
-  "digest": "391968dd9d360c63774f51dde95dcb2003745d6a2ec3eebf536c1c0d4ae2250e"
+  "buildInputDigest": "b4844b0979ad11ab5d3d232c8dc77290e500640a3576c19d88b1a6cba83493dd",
+  "digest": "571b4d33379aa0bda78f89d630fd90045d9468a14ee344a3c07261dff8feb884"
 }
