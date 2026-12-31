@@ -354,6 +354,7 @@ export class BattlePlayback {
       }
 
       if (cue.kind === 'hit' && target) {
+        if (actor && actor !== target && stage1Hit && cue.damage !== undefined) this.sword.react(actor, target, direction);
         target.classList.add('nb-hit-shake');
         if (!stage1Hit) target.classList.add('nb-hit-flash');
         setTimeout(() => {
