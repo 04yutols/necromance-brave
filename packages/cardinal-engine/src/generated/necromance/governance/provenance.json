@@ -893,7 +893,7 @@
     "packages/ui-client/src/main.ts": "6399333d7bd9ba12cb5d02d3b9508edc3b1da3670ea4252d6ca0b253fcbb7380",
     "packages/ui-client/src/necromance/BattleArtwork.ts": "58a406a79a7ab95cbd8fa1f6fb74a9af5173ec058efbfa096a419821e2a7403c",
     "packages/ui-client/src/necromance/BattleEnvCatalog.ts": "0fa6601ab402a5c2cba42525cee3671ef280bc241f915de2a0c6ba4486c95c61",
-    "packages/ui-client/src/necromance/BattlePlayback.ts": "fd0eb68573c20835b812dc1e8dc2ed4a5fcfe47f6936540b631548cca2047256",
+    "packages/ui-client/src/necromance/BattlePlayback.ts": "896255597c84159e347a2f00fc4f3aa88d603aaf4d78427ddb88a4d9aa6fe9d9",
     "packages/ui-client/src/necromance/BellTowerMidbossTrial.ts": "2e02192dc3dd13f685a73be1797898bd77710fec9fa9e3e8d9e9ece51ed6d8a8",
     "packages/ui-client/src/necromance/DemonFormTrialApp.ts": "be0998193d6480891a772cf746d4d2e64ae928e16ed40056b36193df1aecd0ec",
     "packages/ui-client/src/necromance/DiscoveryPriority.ts": "b716aa55db2b41f3d85c578242fb076a2ac05638d0a17739370cab283a08a103",
@@ -903,7 +903,7 @@
     "packages/ui-client/src/necromance/EnemyArtCatalog.ts": "31e16bb13503bf94393ff827e223a8986a121c8b4aa352501b85a9fd467de00f",
     "packages/ui-client/src/necromance/EquipmentIconCatalog.ts": "26367a2c9b29eeeb4240338c120ca914ebac8e5faa3ddd9641caee10287110ec",
     "packages/ui-client/src/necromance/FinalVfx.ts": "88f2b961f2e6bb501ee873f2f9b0aeb76893cd34c01114829d5d1250caaa8966",
-    "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "e113feb501e33b5ed8031849ad0af01716800cdbce56ec2e3b34688c2fb27f4d",
+    "packages/ui-client/src/necromance/HeroSwordPlayback.ts": "f9cac36e145e8e38cca03641cd45830e2d77702298a704eb2f53c0e3c468d6ed",
     "packages/ui-client/src/necromance/IntroPrologue.ts": "3705c0047608ebbacc4bfa9c476f55fac6b188ad58dbf9dbdf5eff0aa0ba8bea",
     "packages/ui-client/src/necromance/JobPilotApp.ts": "413f90e7c8dc67969a7d9f6cb13c6ecd1e8c65310239971d4625dbabd3026052",
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
@@ -1162,6 +1162,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "21b369fa462565f50027ab65ef06b0e295bafaf6621f509a042f79282fa5e6f8",
-  "buildInputDigest": "0be42c9a79fbaa04c53d5cbc1e27b134c8db66f873aae99564fd5d398cffff69",
-  "digest": "faab67758006e12d87d739543001e611b9b3546ef00666d5ac497cdb1b3171bb"
+  "buildInputDigest": "39269450bca869a946f1aba17c8fc0bb2991a2e7cc1db16553afc7d20e414670",
+  "digest": "241cde9aa98817d089b9ce56839055db325593d770a54e143421f7f7730124fa"
 }
