@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_04",
+  "scenes": [
+    {
+      "id": "D1_UF04",
+      "revision": 1,
+      "order": 190,
+      "title": "炉の息",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "炉守を退けると、噴き返していた熱い風が収まった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "ふいごの下に、人の手で何度も直した継ぎ目があった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火が消えないように、いろんな人が手を掛けてきたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「火を守ってたことまで、悪かったわけじゃない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF04",
+      "revision": 1,
+      "order": 191,
+      "title": "水路に潜む硬殻獣",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水路の硬殻獣を退けた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「冷ます水にも、通る道が要ったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

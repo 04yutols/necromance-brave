@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_02",
+  "scenes": [
+    {
+      "id": "D1_FP02",
+      "revision": 1,
+      "order": 200,
+      "title": "空の棺",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "丘にはいくつもの棺が並び、数え札は一枚余っていた。空の棺にも名がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ戻ってない誰かの分か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……遺体が戻らなくても、名前を残したかったのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そういうこと、あの村でもあったな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP02",
+      "revision": 1,
+      "order": 201,
+      "title": "骨を包む粘体",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「納骨穴の粘体は倒した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここに置くはずだった骨もあったのかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

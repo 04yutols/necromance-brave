@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_01",
+  "scenes": [
+    {
+      "id": "D1_FP01",
+      "revision": 1,
+      "order": 198,
+      "title": "動かない葬列",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房の先には、白い布で覆われた棺が並んでいた。足跡は同じ場所に重なっている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「葬列だ。……最後の一人が着くまで待て、って旗に書いてある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう、何日待ってるんだろうな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「わからない。ただ、ここから進んでない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP01",
+      "revision": 1,
+      "order": 199,
+      "title": "最後の名札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "棺の裏手から、ひとつの名札が見つかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名前を残そうとしてたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

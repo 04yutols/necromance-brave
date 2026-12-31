@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_03",
+  "scenes": [
+    {
+      "id": "D1_UF03",
+      "revision": 1,
+      "order": 188,
+      "title": "止まらない鎚",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF03_DRILL_BOARD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房街の奥で、同じ間隔の鎚音が続いていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「刃を返す時だけ、音が止まる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ずっと同じ仕事をしてるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そろそろ終わればいいのに。もう、受け取るやつもいないだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF03",
+      "revision": 1,
+      "order": 189,
+      "title": "親方の打刻見本",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "見本には、同じ形の小さな打刻がいくつも並んでいた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「教わる人が何度も真似したのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「最初から上手くできるやつはいないだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

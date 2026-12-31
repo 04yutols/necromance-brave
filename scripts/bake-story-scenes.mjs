@@ -31,6 +31,18 @@ function read(file) {
   requireThat(!lstatSync(file).isSymbolicLink(),'SYMLINK',file);
   return JSON.parse(readFileSync(file,'utf8'));
 }
+let adoptedBattleEnvText;
+function adoptedAreaBackground(area) {
+  if(!/^[A-Z0-9_]+$/.test(area)) return undefined;
+  if(adoptedBattleEnvText===undefined){
+    const file=resolve(ui,'src/necromance/art/adoptedBattleEnvData.ts');
+    if(existsSync(file)){
+      requireThat(!lstatSync(file).isSymbolicLink(),'SYMLINK',file);
+      adoptedBattleEnvText=readFileSync(file,'utf8');
+    } else adoptedBattleEnvText='';
+  }
+  return adoptedBattleEnvText.match(new RegExp(`^\\s*${area}:\\s*\\{[^{}]*?\\burl:\\s*(['"])(data:image\\/[^'"]+)\\1`,'m'))?.[2];
+}
 function validateGate(row,gate,where) {
   const {area,quests,clear}=areas.get(row.area);
   requireThat(fields(gate,'kind ref'),'GATE',where);
@@ -109,7 +121,9 @@ export function compile(parts,previous=null,cast=read(resolve(source,'cast.json'
       }
       function backdrop(path) {
         if(path!=='@area') return asset(path);
-        const url=read(resolve(ui,'src/necromance/art/registeredRegionArt/'+region+'.json')).areas[area]?.background?.url;
+        const regionFile=resolve(ui,'src/necromance/art/registeredRegionArt/'+region+'.json');
+        const registeredUrl=existsSync(regionFile)?read(regionFile).areas?.[area]?.background?.url:undefined;
+        const url=registeredUrl?.startsWith('data:image/')?registeredUrl:adoptedAreaBackground(area);
         requireThat(url?.startsWith('data:image/'),'MISSING_BACKGROUND',area);
         assets['@area/'+area]=sha(url);
       }

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_RUSTED_TRAINING_GROUND",
+  "scenes": [
+    {
+      "id": "D1_RTR03",
+      "revision": 1,
+      "order": 174,
+      "title": "最後の号令",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR03_DRILL_BOARD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "日課板には、凱旋式の隊列を繰り返し練習した跡があった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一番後ろの兵まで向きを揃えるって書いてある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「軍はとうにいなくなったのに。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの教練長には、まだ終わってないんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR03",
+      "revision": 1,
+      "order": 175,
+      "title": "号令の残響",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "回収した木札には、全員で列を揃えるための刻みがあった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「訓練する時は、足音も揃えてたんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

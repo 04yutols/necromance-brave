@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_SUPPLY_DEPOT_RUINS",
+  "scenes": [
+    {
+      "id": "D1_RTR02",
+      "revision": 1,
+      "order": 172,
+      "title": "空白の日付",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR02_RATION_LEDGER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "配給台帳には、食料の量と兵の人数が残っている。帰還予定日の欄だけが空白だった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「帰る日は決めてなかったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「決められなかったのかもしれないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。奥に何かいる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR02",
+      "revision": 1,
+      "order": 173,
+      "title": "糧秣庫を塞ぐ大粘体",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「糧秣庫の大粘体は退けた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「食べる人がいなくても、食料だけはここへ運ばれてたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

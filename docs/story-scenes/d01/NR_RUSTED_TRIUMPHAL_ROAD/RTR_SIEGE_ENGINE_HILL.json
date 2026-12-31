@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_SIEGE_ENGINE_HILL",
+  "scenes": [
+    {
+      "id": "D1_RTR04",
+      "revision": 1,
+      "order": 176,
+      "title": "撤収の命令",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工兵長を退けると、丘の重い歯車が止まり、風の音だけが残った。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの作業札には、帰還する軍の援護ってあったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……戻ってくる軍を待ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰も命令を出しに来なかったみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう、待たなくていいのにな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR04",
+      "revision": 1,
+      "order": 177,
+      "title": "暴走する試射台",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "試射台の守り手が止まり、から回りしていた仕掛けも静かになった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう何も撃たなくていい。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

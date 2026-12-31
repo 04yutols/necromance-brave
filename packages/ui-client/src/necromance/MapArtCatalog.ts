@@ -4,7 +4,11 @@ import { depth5MapArtData } from './art/depth5MapArtData.js';
 import { getRegisteredDepth, getRegisteredDepths } from '@necromance/cardinal-engine';
 import type { DepthDefinition, DepthSlotRouteOrigin, DepthUnlockCondition } from '@necromance/cardinal-engine';
 import registeredArt from './art/registeredRegionArt/index.js';
-import type { AdoptedBattleEnvAsset } from './art/adoptedBattleEnvData.js';
+import {
+  adoptedBattleBackgroundData,
+  type AdoptedBattleBackgroundKey,
+  type AdoptedBattleEnvAsset,
+} from './art/adoptedBattleEnvData.js';
 
 type PinState = 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin';
 type Point = Readonly<{ x: number; y: number }>;
@@ -50,8 +54,12 @@ export function registeredRegionArt(regionId: string): RegionArt | undefined {
   return Object.hasOwn(regions, regionId) ? regions[regionId] : undefined;
 }
 
-export function registeredAreaBackground(areaId: string) {
-  return areas.get(areaId)?.background;
+export function registeredAreaBackground(areaId: string): AdoptedBattleEnvAsset | undefined {
+  const background = areas.get(areaId)?.background;
+  if (background) return background;
+  return Object.hasOwn(adoptedBattleBackgroundData, areaId)
+    ? adoptedBattleBackgroundData[areaId as AdoptedBattleBackgroundKey]
+    : undefined;
 }
 
 export function registeredBossArt(encounterId: string) {
