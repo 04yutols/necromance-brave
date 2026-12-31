@@ -84,6 +84,13 @@
     "@area/EMBER_HAMLET_AREA_05": "ac0f0050329d79a625d6d4a9e684276e277e59e3a121fa78793b8acd02c6636c",
     "@area/EMBER_HAMLET_AREA_06": "0aa7a17855d7e5ce5bf5bdbba05571c49f179747008779714bb24fcf1082b26c",
     "@area/EMBER_HAMLET_AREA_07": "c6a5844fcbf360ef695a92b02def80dc6f637f83daf92da8308776a5bd5e8e30",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_01": "3207ab8bc98c76e713e469544f5662deeb15ebe8dae1db58cfa03a3d4e2a752c",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_02": "e04fd08273e898a71d0a77cd419699571bd225f9740a94a0e498359ddac0ac7a",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_03": "9ed2bb4edf6d49b90b5eeea37e462332e83fdb98c52884a088cd5e6dd77152dc",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_04": "30ef8915ab361de9a9b92e0ce4b1763f707f741b74ee316589afb0b2fb88625c",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_05": "14596439f451cc87357a714c19b220921a3fad7c6db204916359c06fd256ce5f",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_06": "448ad09903bd466c9666f0ff16010e94fb804af4bfcd9bf75673171aa5023cce",
+    "@area/EMPTY_COFFIN_CHAPEL_AREA_07": "8289c64e465e3b8bc5b1ee9d6d942d2a209b1add1a726d397c05722968d706ed",
     "@area/GHOST_CITY_AREA_01": "5232744b230adacab302df150922fc8e4513a7354b36afe683e3dbda9affae85",
     "@area/GHOST_CITY_AREA_02": "cf51a48a7fe89f8d02f1369e5ea48687ac665257c3afb6ad09eb2d6392ce257a",
     "@area/GHOST_CITY_AREA_03": "b8a2fa8a3cc08b38531576ec929d2ce58b5cc34b4fd77ebf11ffe994461af544",
@@ -91,6 +98,13 @@
     "@area/GHOST_CITY_AREA_05": "1b6890d4fab74cd67167b633c5db0d63bb360f8f94841244beabeac51afb3efd",
     "@area/GHOST_CITY_AREA_06": "6977bcaa12982b84252ec80fae320e4cd0b1f1d57e9aa3f8235f9d288af3fcaa",
     "@area/GHOST_CITY_AREA_07": "2cdd406c4e9243e5667a7e8e098e9515531b852f84547eed45fba5ca15120da8",
+    "@area/HERO_STATUE_PLAZA_AREA_01": "dd4b7624d81c671b80ccf5e6e22a8de92b3f609571c9f8fda8e814a71f3a0176",
+    "@area/HERO_STATUE_PLAZA_AREA_02": "31c692ed9739b18fc9305a72e0e3d6760e3345e854ee91535989a53aa2abd209",
+    "@area/HERO_STATUE_PLAZA_AREA_03": "4716003b4ddda47b4b64ff4b3d6d2fd591f9f22e48b5677a2560dc190334e0c3",
+    "@area/HERO_STATUE_PLAZA_AREA_04": "b1d4e5ecbf5b707f7fa8e7b74a425596f0d1e14b891c950e2c226884f61f14fe",
+    "@area/HERO_STATUE_PLAZA_AREA_05": "51cc75ace91ee867f29d8b400f2303cb48dd22a3b4c10020432123d5e5b3cb91",
+    "@area/HERO_STATUE_PLAZA_AREA_06": "42bc137a61911406819e0acf7aa53a171c7354259f1ab8cf6ff778ee256f6131",
+    "@area/HERO_STATUE_PLAZA_AREA_07": "596e71130666afa44dfaf50b45afe94d9633f1fba72e871c397459668b8e03cc",
     "@area/INVERTED_CEMETERY_AREA_01": "516a58e8e60b66b35353e79c263334cc56a7ec7238a5112a05a7492018f75fc3",
     "@area/INVERTED_CEMETERY_AREA_02": "c48bceda7e34bd8c80e65a3dbaf2dc981b3d3b507e1ca79f809709748977936d",
     "@area/INVERTED_CEMETERY_AREA_03": "236a88f38b4fd745a64534cb50e3cadb76036ce61c9b95a293ea5bc24eb46313",
@@ -154,6 +168,13 @@
     "@area/RATION_STOREHOUSE_AREA_05": "fb3fa9d81fb7c3071989becc6b26b097138d22aaa808f7c7b6113d27d1f53967",
     "@area/RATION_STOREHOUSE_AREA_06": "4be1cf46a201d4692bd927db4b72589e9178e3323f24dba65997e478547d3015",
     "@area/RATION_STOREHOUSE_AREA_07": "6d2f399bacb337999d8ec5a58631591f382f8069acfbac7804261b66ebbc28b6",
+    "@area/RETREAT_ROAD_AREA_01": "2c821c4a9c5a7f617901867d7449733282f00f84381b0748511fa1a4534afdf8",
+    "@area/RETREAT_ROAD_AREA_02": "bc18e8190ee4ad946dc04f1d484d98d9259a99c53e4ad30124701ec102607662",
+    "@area/RETREAT_ROAD_AREA_03": "9edb3977923875ee5b231bfde81cffc50ad13ea0df4e36d8127f8177070f4c5e",
+    "@area/RETREAT_ROAD_AREA_04": "1b1921e7a6f1385965e7fbea8fa64813cbfb8544b0ef0b9a3a9ceb0b4a53ab31",
+    "@area/RETREAT_ROAD_AREA_05": "97cbf7ea7d66d7bbef86df8a53b034e28aec6a57cb8b2b340821a85aca924312",
+    "@area/RETREAT_ROAD_AREA_06": "ba69705f91ad0acc2eac6e1eb842b83ee09d14772836bf7fa987f56618cd339d",
+    "@area/RETREAT_ROAD_AREA_07": "6627313eb0981567686eb604dcbcd12ee5c21a4c8afee1fe29ecf52f58e9b5f3",
     "@area/REVERSE_STYX_AREA_01": "562e2472a5089b618447b0a882c0c31d7caa6e8304694cfddd70cd9d2d7bcc25",
     "@area/REVERSE_STYX_AREA_02": "c32a7d3291e5d118bebcfbdd75099f566cd2c550144eda5237a5c59754f8ecd0",
     "@area/REVERSE_STYX_AREA_03": "d9c010f533f073289c91588290013abd7736645e5cdebd3dba110429f94fccdc",
@@ -161,6 +182,13 @@
     "@area/REVERSE_STYX_AREA_05": "bf4e520ab0077a97ba0dfa8715894de656b48afb55924f7417a2b87b058ffd02",
     "@area/REVERSE_STYX_AREA_06": "0d7504ba50e3b627524733feb8137063fc6668b55a1874357ef23362b8944bee",
     "@area/REVERSE_STYX_AREA_07": "cba2a4cb1453a24a749691b6d3bbd96e035ca63e8101e87078e9df6b598e7a14",
+    "@area/REWRITE_LIBRARY_AREA_01": "34dc75c10a624647229f47f6e50bd40156e70e6e7c0f9f3e983329d59b92ad36",
+    "@area/REWRITE_LIBRARY_AREA_02": "98ef572ec0bdd0a58f239ad9670cd2b345965c4ba12541d34d4fd8ef4c054fed",
+    "@area/REWRITE_LIBRARY_AREA_03": "9873a591633f2d0a864be4dd7f2be2865332643cf29a5da4ccebce3a6a4aa225",
+    "@area/REWRITE_LIBRARY_AREA_04": "e4335cd4a2c5025c955f14fabc6abf3ff82cb1604ced91c160d6ba3928b170f1",
+    "@area/REWRITE_LIBRARY_AREA_05": "fb0af55c4bcde29dc5d4b9700bb69496cd18d161fc04012468aefdfe7047e7d4",
+    "@area/REWRITE_LIBRARY_AREA_06": "75913ebdced51b5bc8a4fadcb0efacfad575534d1480761d7b20654a28f24671",
+    "@area/REWRITE_LIBRARY_AREA_07": "a938f70ca28053f92374783e2080693fbf0537d66c791cb75c50712226554177",
     "@area/ROSTER_GRAVEYARD_AREA_01": "4890237d410f127be4ee04f0e75ea6da53d590de5e34876b43b62ecc66745506",
     "@area/ROSTER_GRAVEYARD_AREA_02": "461ccbdba525d529a42403e84e42017865d8e7d8d1e4abcafae525fb4c556ae2",
     "@area/ROSTER_GRAVEYARD_AREA_03": "e5d52ebe8358a039944e0cca84d98076166df62fda878daed3703cc5a19bde1e",
@@ -254,8 +282,8 @@
       "魔王": null
     }
   },
-  "latest": "ad482c69f3e49b21d9cb9b671cdd9931de96b76ed1d4da2071f4f4724fe3ddb1",
-  "rules": "NB-SUPPLY-CONTACT-1.128.0",
+  "latest": "65b7b16b1845d9e4c7a6319dba7c18b8e204b40bec6f23083c02f9821068312e",
+  "rules": "NB-SUPPLY-CONTACT-1.137.0",
   "scenes": [
     {
       "area": "COLLAPSED_ROAD",
@@ -14627,6 +14655,1797 @@
       "skip": true,
       "template": "cut",
       "title": "止まった鎖"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D9_ARRIVAL_RETREAT",
+      "order": 4000,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度9。廃棄の谷から続く荷車の跡は、古い軍旗の立つ街道に合流している。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの盾の紋章、どこかに残ってるかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。……何だろう、この道、どこかで見た気がする。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度9：勇者の残響"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR01_TORN_BANNER"
+      },
+      "id": "D9_RETREAT_01_MAIN",
+      "order": 4010,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "裂けた旗の端に、終業場で見た盾と同じ形の紋が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ、思い出した。魔界に来る前、何度か見かけた紋だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、どうしてこんな所に掲げてあるんだ？」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じ紋"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR01_SIDEPATH_1"
+      },
+      "id": "D9_RETREAT_01_QUEST",
+      "order": 4011,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この布、昔見た旗と似た織り方だな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "旗布の切れ端"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR02_OLD_DIRECTION"
+      },
+      "id": "D9_RETREAT_02_MAIN",
+      "order": 4020,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……この先に、細い橋があったはずだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「道標は反対を向いてる。それでも行ってみるか。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "逆さになった標"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR02_ELITE_HUNT_1"
+      },
+      "id": "D9_RETREAT_02_QUEST",
+      "order": 4021,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「道標の鎧は片づいた。でも、向きまで直ったわけじゃないな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "道標の鎧"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR03_OLD_FOOTPRINT"
+      },
+      "id": "D9_RETREAT_03_MAIN",
+      "order": 4030,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "古い轍を横切るように、新しい荷車の跡が続いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この道、雨の日に通った気がする。靴の中までびしょ濡れだった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王の所へ向かう途中も、雨に降られたのか。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "雨の轍"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR03_SIDEPATH_1"
+      },
+      "id": "D9_RETREAT_03_QUEST",
+      "order": 4031,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「轍には水が溜まってた。あの日もこんな天気だったのかもな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "轍の残留物"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_RETREAT_04_MAIN",
+      "order": 4040,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗を抱く亡霊を退けた。坂を吹き上がる風が、裂けた布を鳴らす。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……魔王の所へ向かってた時、あの岩の陰で少し休んだんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「魔王まであとどのくらいか、全然分からなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「怖くなかったのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「怖かったに決まってるだろ。剣を持つ手まで震えてたよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そんなに怖くても、一人で先に進んだのか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "二人の間を、しばらく風の音だけが通り過ぎる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今なら、隣で休めるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ふっ。そうだな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "一人で歩いた坂"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR04_ELITE_HUNT_1"
+      },
+      "id": "D9_RETREAT_04_QUEST",
+      "order": 4041,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「坂の亡霊を退けた。風の音がよく聞こえる。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "坂の亡霊"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR05_KNOWN_SCAR"
+      },
+      "id": "D9_RETREAT_05_MAIN",
+      "order": 4050,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ほら、橋だ。端が崩れてて、前に来た時も渡りにくかったんだよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の記憶通りか。標のほうが違ってるんだな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "崩れた橋"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR05_SIDEPATH_1"
+      },
+      "id": "D9_RETREAT_05_QUEST",
+      "order": 4051,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「橋脚にあんな隙間があったのか。昔は気づかなかったな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "橋脚の裏手"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR06_SIDE_TRAIL"
+      },
+      "id": "D9_RETREAT_06_MAIN",
+      "order": 4060,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "風化した石柱に、古い旗とは異なる新しい旗が掛けられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの布は、まだ色が残ってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺が歩いた時は、こんな旗はなかったと思う。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "新しい旗"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR06_ELITE_HUNT_1"
+      },
+      "id": "D9_RETREAT_06_QUEST",
+      "order": 4061,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「獣道の魔狼を退けた。旗の切れ端がここまで飛んでたんだな。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の魔狼"
+    },
+    {
+      "area": "RETREAT_ROAD_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_RETREAT_07_MAIN",
+      "order": 4070,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "帰路を封じる街道の番人を退けた。門の傍らに、周囲の石より新しい碑が立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『勇者、ここより敗走す』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「敗走？　俺、ここを引き返してないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「だったら、何でそんなことが書いてあるんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からない。俺はここを上って、魔王の方へ向かった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の記憶とは逆のことが書いてあるんだな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の先には、巨大な石像の頭が見えている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あれも見てきていいか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もちろん。」"
+        }
+      ],
+      "region": "NR_RETREAT_ROAD",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "敗走という名"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS01_REMOVED_FLOWER"
+      },
+      "id": "D9_STATUE_01_MAIN",
+      "order": 4110,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "高い台座の上に、長い外套と剣を模した石像が立つ。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前に似てるな。あの外套、覚えてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺よりずっと立派な外套だな。……近くまで行ってみようぜ。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "視線の先"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS01_SIDEPATH_1"
+      },
+      "id": "D9_STATUE_01_QUEST",
+      "order": 4111,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「供花は古くなってた。少なくとも誰かが花を置いた跡はあるんだな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "供花の残り"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS02_WHITE_STEPS"
+      },
+      "id": "D9_STATUE_02_MAIN",
+      "order": 4120,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「剣の握り方が違うな。あれじゃ刃を返しにくい。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「先にそこを見るのか。……お前らしいな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "台座の剣"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS02_ELITE_HUNT_1"
+      },
+      "id": "D9_STATUE_02_QUEST",
+      "order": 4121,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石段の鎧は退けた。こっちからなら台座がよく見える。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石段の鎧"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS03_CHISEL_SCAR"
+      },
+      "id": "D9_STATUE_03_MAIN",
+      "order": 4130,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "碑の表面には新しい削り跡があり、一部の文字がなくなっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者って書いてあるところだけ残ってる。名前は見当たらないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺を知ってた奴が作ったのかも分からないな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "削られた碑"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS03_SIDEPATH_1"
+      },
+      "id": "D9_STATUE_03_QUEST",
+      "order": 4131,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「碑の欠片にも新しい削り跡があった。元は何て書いてあったんだろう。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "碑の欠片"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_STATUE_04_MAIN",
+      "order": 4140,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "像を見上げる亡霊を退けた。見物席の中央から石像を見上げると、冷たい顔がこちらを見下ろしている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こうして見ると全然似てないな。お前、そんな怖い顔して立ってなかったぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい、俺だって真面目な顔くらいするぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「知ってるよ。真面目な時ほど眉間にしわ寄せてたろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ふっ。そんなところまで見てたんだな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "似ていない像"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS04_ELITE_HUNT_1"
+      },
+      "id": "D9_STATUE_04_QUEST",
+      "order": 4141,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊も、ずっと像を見上げていたのかな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "見物席の亡霊"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS05_CROWD_GAP"
+      },
+      "id": "D9_STATUE_05_MAIN",
+      "order": 4150,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "像を囲う柵の内側に、枯れた供花が押し込まれている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここへ花を置きに来たやつもいたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「誰に向けて手向けた花だったんだろうな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "柵の向こう"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS05_SIDEPATH_1"
+      },
+      "id": "D9_STATUE_05_QUEST",
+      "order": 4151,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「柵の内側に花が落ちてた。忘れた物なのか、届けた物なのか……。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "柵の隠し場"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS06_RECARVED_MARK"
+      },
+      "id": "D9_STATUE_06_MAIN",
+      "order": 4160,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石が新しく削られてる所がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきの碑と同じだ。何度か作り直したみたいだな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石工の跡"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS06_ELITE_HUNT_1"
+      },
+      "id": "D9_STATUE_06_QUEST",
+      "order": 4161,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「月桂冠を噛んでた魔狼は倒した。石像の飾りも長くは保たないみたいだな。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "小路の魔狼"
+    },
+    {
+      "area": "HERO_STATUE_PLAZA_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_STATUE_07_MAIN",
+      "order": 4170,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "敗者の姿を掲げる像守との戦いが終わった。台座の正面には、街道の碑と似た言葉が刻まれている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「勇者の像ってのは、普通、活躍したことを残すもんだよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「立派な像なのに、台座にはお前が敗れたことばかり書いてあるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……誰に見せたかったんだろうな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の背後に、石像と同じ紋様を刻んだ書庫の門がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作った奴らが記録を残してるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。ちょっと読んでみたい。」"
+        }
+      ],
+      "region": "NR_HERO_STATUE_PLAZA",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "掲げられた敗者"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW01_SEALED_COUNTER"
+      },
+      "id": "D9_LIBRARY_01_MAIN",
+      "order": 4210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "閉ざされた閲覧口の脇に、広場の石像を描いた紙片が挟まっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この絵、さっきの像だ。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じ意匠"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW01_SIDEPATH_1"
+      },
+      "id": "D9_LIBRARY_01_QUEST",
+      "order": 4211,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「抜けた頁は見つかった。どの冊子に入ってたのかは分からないな。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "抜けた頁"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW02_STITCH_CORD"
+      },
+      "id": "D9_LIBRARY_02_MAIN",
+      "order": 4220,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "作業台に、糸を抜かれた冊子と新しい表紙が並んでいる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「綴じ直しの跡が随分あるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「古い頁を外して、別の頁を入れたみたいだ。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "綴じ直す台"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW02_ELITE_HUNT_1"
+      },
+      "id": "D9_LIBRARY_02_QUEST",
+      "order": 4221,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「綴じ台の鎧は退けた。ほどいた糸が山になってる。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "綴じ台の鎧"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW03_OVERWRITTEN_LINE"
+      },
+      "id": "D9_LIBRARY_03_MAIN",
+      "order": 4230,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "削られた紙片の端に、古い文字の一部が残っている。新しく書かれた文字と重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一度消した上から、何か書いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうか。……碑も同じように削られてたよな。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "残った字"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW03_SIDEPATH_1"
+      },
+      "id": "D9_LIBRARY_03_QUEST",
+      "order": 4231,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「削り屑に文字の形が少し残ってる。元の文章を読むのは無理そうだな。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "削り屑の束"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_LIBRARY_04_MAIN",
+      "order": 4240,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "頁に宿る亡霊を退けた。綴じ台の上に、削り直された頁が一枚残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの字は……『街道を進む』。その上に『敗走』って書かれてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺は、やっぱりあの道を上っていったんだよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。これが元の字なら、お前の記憶と合うな。誰が書き換えたかまでは分からないけど。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺のことなら、ずぶ濡れで靴の中まで冷たかったことも書いてくれればいいのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ふっ。……覚えてるよ。お前が自分で話してくれたから。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "上に書かれた文字"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW04_ELITE_HUNT_1"
+      },
+      "id": "D9_LIBRARY_04_QUEST",
+      "order": 4241,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「頁の亡霊は倒した。書き直されたところだけが妙に白く見える。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "頁の亡霊"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW05_SEALED_SHELF"
+      },
+      "id": "D9_LIBRARY_05_MAIN",
+      "order": 4250,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "封印棚の隙間に、抜き取られた冊子の跡だけが残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにあったのなら、元の頁も読めたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「他の記録まで同じように変わってるかは、まだ分からないな。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "無くなった原本"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW05_SIDEPATH_1"
+      },
+      "id": "D9_LIBRARY_05_QUEST",
+      "order": 4251,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封印棚の隙間は空だった。中身はもう持っていかれたのかもな。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封印棚の隙間"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW06_MISSING_PROOF"
+      },
+      "id": "D9_LIBRARY_06_MAIN",
+      "order": 4260,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "散った頁の一枚に、棺を模した小さな印と聖堂への道が描かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この記録、棺をどこかへ運ぶことが書いてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺のことなら、俺はその後のことを知らないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。中に誰がいたのかも分からない。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "行き先の記し"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW06_ELITE_HUNT_1"
+      },
+      "id": "D9_LIBRARY_06_QUEST",
+      "order": 4261,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙片を噛む魔狼は退けた。散った頁を全部拾うのは難しそうだ。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "通路の魔狼"
+    },
+    {
+      "area": "REWRITE_LIBRARY_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_LIBRARY_07_MAIN",
+      "order": 4270,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "記録を綴じ替える司書との戦いが終わった。閲覧室の奥には原本ではなく、綴じ直された冊子が並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「全部読めば何か分かるかと思ったけど……元の記録はここにはないみたいだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきの頁の行き先、まだ確かめてないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「聖堂か。行ってみよう。」"
+        }
+      ],
+      "region": "NR_REWRITE_LIBRARY",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "記録の終わり"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC01_MOURNING_CLOTH"
+      },
+      "id": "D9_CHAPEL_01_MAIN",
+      "order": 4310,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「書庫で見た印と同じだ。……ここだったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……死者を弔う場所か。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "聖堂の印"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC01_SIDEPATH_1"
+      },
+      "id": "D9_CHAPEL_01_QUEST",
+      "order": 4311,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「弔布の端が風に動いてた。ずいぶん長くここに掛けてたのかな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "黒い弔布"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC02_CANDLE_ROW"
+      },
+      "id": "D9_CHAPEL_02_MAIN",
+      "order": 4320,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "回廊の蝋燭は長さが違う。燃え尽きたもののそばに、新しい蝋燭が立っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが取り替えてるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと灯を絶やさないようにしてたのか。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "灯が途切れず"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC02_ELITE_HUNT_1"
+      },
+      "id": "D9_CHAPEL_02_QUEST",
+      "order": 4321,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「回廊の鎧は倒した。灯がまだ残ってる。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "回廊の鎧"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC03_NEW_SHROUD"
+      },
+      "id": "D9_CHAPEL_03_MAIN",
+      "order": 4330,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "折り重なる黒い布の下に、古い石棺の角が見える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「布がまだ新しい。何度か掛け直したんだろうか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身が見えないな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "新しい棺布"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC03_SIDEPATH_1"
+      },
+      "id": "D9_CHAPEL_03_QUEST",
+      "order": 4331,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棺布の端には、たくさんの手で触れたような跡があるな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棺布の端"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_CHAPEL_04_MAIN",
+      "order": 4340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "祈りを続ける亡霊を退けた。回廊の先には、火の灯っていない蝋燭が一本立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前が死んだって分かった時のこと、思い出した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺はあの場にいなかった。いきなりお前の声が聞こえて……。信じたくなかったけど、お前が死んだんだって分かった。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は少し言葉を止めた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの時、俺も何て言えばいいか分からなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悲しむ暇もなかったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって、お前を置いて死にたかったわけじゃないさ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は火の灯っていない蝋燭を見つめる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……いなくなったと思ってた。お前がここにいて、本当によかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺もだ。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "言えなかった言葉"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC04_ELITE_HUNT_1"
+      },
+      "id": "D9_CHAPEL_04_QUEST",
+      "order": 4341,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「祈り場の亡霊を退けた。誰を弔ってたのかは分からないな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "祈り場の亡霊"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC05_STONE_RAIL"
+      },
+      "id": "D9_CHAPEL_05_MAIN",
+      "order": 4350,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "石の柵の前に、何かの板を外したような四角い跡が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を刻んだ板でもあったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が書いてあったか、確かめられないな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "外された石板"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC05_SIDEPATH_1"
+      },
+      "id": "D9_CHAPEL_05_QUEST",
+      "order": 4351,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石柵の下にも板を外した跡が残ってる。元の字は見当たらない。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石柵の隠し場"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC06_TORN_SHROUD"
+      },
+      "id": "D9_CHAPEL_06_MAIN",
+      "order": 4360,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「広い棺が見えてる。奥にも階段が続いてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの頁にあったのはここだろうな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棺の背後"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC06_ELITE_HUNT_1"
+      },
+      "id": "D9_CHAPEL_06_QUEST",
+      "order": 4361,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「弔布を裂いてた魔狼は退けた。奥へ続く道はまだあるな。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の魔狼"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D9_CHAPEL_07_MAIN",
+      "order": 4370,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "空の棺を守る堂守との戦いが終わった。奥に置かれた石棺の蓋はずれている。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "覗き込むと、棺の中には何もない。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺がここに運ばれたのかは分からない。殺されてから、お前に結び付けられるまでのことはよく覚えてないんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここが、お前の墓だと決まったわけじゃない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それより、棺の奥に何かいるぞ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "階段の向こうの壁に、幾つもの異なる影が伸びる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……降りよう。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空の棺"
+    },
+    {
+      "area": "EMPTY_COFFIN_CHAPEL_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 9,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_EC_DEPTH_9_SHADOW_KEEPER"
+      },
+      "id": "D9_DEPTH_BOSS_SHADOW_KEEPER_END",
+      "order": 4390,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "勇者の影を預かる者との戦いが終わった。掲げられていた石板が落ち、地下の壁に伸びていた影が消える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……これも、お前を模した何かだったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺はあんな姿だった覚えはないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの像も、書庫の記録もそうだったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。俺が歩いた道はここに残ってたのに、知らない俺がこんなにたくさんいた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、俺は今ここにいるお前を知ってる。……ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王のところで何があったか、俺はまだ知らない。お前が殺されて、俺と結び付けられた理由も。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって、分からないことばかりだよ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "地下礼拝堂のさらに奥、閉ざされていた道が開く。境目を越えて続く石段には新しい足跡がない。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今度は俺も一緒だ。ここから先も、行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうだな。ひとりで行ったのは、もう前の話だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……行こう。」"
+        }
+      ],
+      "region": "NR_EMPTY_COFFIN_CHAPEL",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "影ではなく、親友と"
     }
   ],
   "schema": 1,
@@ -14718,6 +16537,13 @@
     "EMBER_HAMLET_AREA_05": "1339aacb621d3e8d79f37828b08f5d669dc81b9557d0515b9471f29bec98c853",
     "EMBER_HAMLET_AREA_06": "d49fe742d198bd2255012da264cb631eca5a6c2601625064b326cd8b799337e4",
     "EMBER_HAMLET_AREA_07": "ec8eaa03543e0d498d05a5dad64429db80354ab841151e0f9c979ba607055d3e",
+    "EMPTY_COFFIN_CHAPEL_AREA_01": "74d0a16e92d2cabd5e8139ea2791913aa1b3e048cb18dc581c3f49417f4061b7",
+    "EMPTY_COFFIN_CHAPEL_AREA_02": "d44c4acd9541e972f2290f9cdf796b60cf864c42f712e569a8576e99dc4c93dc",
+    "EMPTY_COFFIN_CHAPEL_AREA_03": "e5b86930467d3eb497f46ba0e43dce35ec374fc40a20a9fa5476ed92f4cb68d9",
+    "EMPTY_COFFIN_CHAPEL_AREA_04": "d647badb56e934b0161b85dc3295af08e94b16de9eeb907822adb1d48c8b1193",
+    "EMPTY_COFFIN_CHAPEL_AREA_05": "a46a99643cfb035602bb82c9b4a933fdd99bfe3fd4a06233272a01848ca0d540",
+    "EMPTY_COFFIN_CHAPEL_AREA_06": "b80f22714cddb33184c1ef8a4e4f737ec23e0eb804c1c3d608262ec0171e1f73",
+    "EMPTY_COFFIN_CHAPEL_AREA_07": "931f2881bc3fa714d8a73f4f27df768622c3b6b1ec0747fc3dce00809b0eb015",
     "EXECUTION_HALL": "6feb1a26997c7dd8648165d24181cc7e64de1e30a3835601e5ed7cdc1959c048",
     "GHOST_CITY_AREA_01": "6de4660cf7d107bcdf60525e35d715d26135cd6e77f0d2c85206de868d99c288",
     "GHOST_CITY_AREA_02": "b75a25ef2d56968d65ba3c175a5d9a3101e3051f30e22977ebbaee25725bbdb7",
@@ -14726,6 +16552,13 @@
     "GHOST_CITY_AREA_05": "73fe7e6464d88a440bcc8493b5390d1319e3d2cc8f4d25d426cc4040a5e93b72",
     "GHOST_CITY_AREA_06": "100176d28f270ff6588ac93995619f5d035b3ffd2f39d8b9b79e160bcd02a14b",
     "GHOST_CITY_AREA_07": "35242a7180527d219b833bd5d08698272a960449ae1825fd4a919b52fc01b1c6",
+    "HERO_STATUE_PLAZA_AREA_01": "e7fbf7c81b78becf5f53b18896e01b402f2c27fb98c2bfda01350242271f5efe",
+    "HERO_STATUE_PLAZA_AREA_02": "b257df9410d08bd4f87f6ec456c1268bf44ac9c5703ab2ef5948469684fd0087",
+    "HERO_STATUE_PLAZA_AREA_03": "38693db1c1404f6f261187bbfe2e5cb908304c27f1fefcbfbe2730a652111406",
+    "HERO_STATUE_PLAZA_AREA_04": "a359747729a512a595a0014d0e6df7490bb91e40ee4488812025782a7b8b8c2e",
+    "HERO_STATUE_PLAZA_AREA_05": "e1ae29f2f2d41b53c4d30329a7255b7637cf6065fe09d6ef07109eeb8fcd58d7",
+    "HERO_STATUE_PLAZA_AREA_06": "0e1084a998bdb1faac6490a989032ccf63bb6feecb6f2b4cb691a798ed065233",
+    "HERO_STATUE_PLAZA_AREA_07": "00e3ca51c3508432d8f87e53a4a5e99ba59bbbb373dfa128ea7ee716bcdba9b4",
     "INNER_OSSUARY": "f9768bc68dfa8e1a5b1f07740b58fd8a4e8c80041d40884ea109a9d13cae2d97",
     "INVERTED_CEMETERY_AREA_01": "1649e7df8524cc06198971064acb37219da6c566d80a0e9d497243d7264fe53b",
     "INVERTED_CEMETERY_AREA_02": "11cd22291e5851eac91fe83ea5bcbaae6d1ef938652266d706624d136da4eba5",
@@ -14792,6 +16625,13 @@
     "RATION_STOREHOUSE_AREA_05": "b14adc54dbc991cea0f2e85fc2288da0eed2bd6e812c53594f65d887d2f882a1",
     "RATION_STOREHOUSE_AREA_06": "ac61b0859f56abbfe7426a36ae1dda3b8544ca27d05c15c9903c1db48ec1869d",
     "RATION_STOREHOUSE_AREA_07": "fc9098f6d57c0046d67331cd3a48eb7b7883fd8c72f896fad382ad9448e5419e",
+    "RETREAT_ROAD_AREA_01": "74e8c0af9f772d0c337609bad5ab8d302e056212bbed32664b9dffd5a8603cd3",
+    "RETREAT_ROAD_AREA_02": "ad806aab3bd166303e93b1927c611f3da214d67539af942a8980fbdd26ba3f12",
+    "RETREAT_ROAD_AREA_03": "49fa339932ab712390f256dcc1cebd7d4146e3db9765f6442288ac430061e062",
+    "RETREAT_ROAD_AREA_04": "0be5eefb1baa31d859541b01800cbb9465543a59ea4182739287071eb8458a2b",
+    "RETREAT_ROAD_AREA_05": "0fa5bc755af0e5b8244820f66b85b9e1864ae255fdd4c494863bcf73aa154c50",
+    "RETREAT_ROAD_AREA_06": "3261aab803d36f1c0b03cc2727fb19c3c64db29bbac0b8286ff1e3bb56206921",
+    "RETREAT_ROAD_AREA_07": "111063caf2e3586674196f3cf229d0bfd9007a842e5c53b533de3523dd9173cb",
     "REVERSE_STYX_AREA_01": "27db81bc1558c576b0ff61392f8be482591ca5aa26b45983e5d7c45b3e49f1f0",
     "REVERSE_STYX_AREA_02": "aa6a13d2dad5b638dd93c15f972d15cb800081d481f316bb571bda746331d401",
     "REVERSE_STYX_AREA_03": "fa8768cf9f45506733980e447f6728ebad6053dfcab5824a75d38fa95171b473",
@@ -14799,6 +16639,13 @@
     "REVERSE_STYX_AREA_05": "3ca383baf86b45a64b6e0d8e1024a7a66800cdfb2bb1555f718f171f5f2c3077",
     "REVERSE_STYX_AREA_06": "3dbf146edc9e408ef543f9149031d9bda750971ac8c498fd92480482326d3776",
     "REVERSE_STYX_AREA_07": "c1068157c2f753b1945fee803d5831352fefbdecff96ba5cf1be3634554fa6da",
+    "REWRITE_LIBRARY_AREA_01": "06ab73fc122963350d096c9f3c3918d00a05615c8375baea46a6b7ea1285bdba",
+    "REWRITE_LIBRARY_AREA_02": "630ded4a7dac34b1695c9491606b2edb8e017ec5f02f1b9d96d2ec245b38776d",
+    "REWRITE_LIBRARY_AREA_03": "e610b7351f0e115726b45ec92262c0f1f4aec2c96c8525baa410ee4ec6b3884a",
+    "REWRITE_LIBRARY_AREA_04": "a95285da95424d9c01b305e82dbc106b1e197e2e606857c7269d4c82ec7a707a",
+    "REWRITE_LIBRARY_AREA_05": "2ba8bb7f700fb8398118869580d37c40a84eeb2da2a2d0edf76517d329bc806b",
+    "REWRITE_LIBRARY_AREA_06": "5a6d1dd8de11d31b72c7e18361010280398ed77c7a65213b80fd2126c6d074ec",
+    "REWRITE_LIBRARY_AREA_07": "4290038b92ac46215936aad30c69ebd90598f5986ea380debc4096db17a71250",
     "ROSTER_GRAVEYARD_AREA_01": "62da48ee334ae288dd8942fa717b1734c655aab95b6d8d67c2e640dbe1d1ac9d",
     "ROSTER_GRAVEYARD_AREA_02": "d24d4b624043975b520c1b8eac64edccf64b17a4b13b2b0559be0c9c61cce3cd",
     "ROSTER_GRAVEYARD_AREA_03": "0aae3c5f6bdcc836b445fc253c6befb003425b6d2921f2448a9664de700f53f3",
