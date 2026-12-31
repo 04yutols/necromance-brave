@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_03",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_03_MAIN",
+      "revision": 1,
+      "order": 3130,
+      "title": "次の歯車",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW03_REUSE_PART"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "油溜まりの傍らに折れた金属片が積まれ、一部は機械の開口部へ続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「壊れた物を捨てずに、また機械に使うのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの部品、鎧の腕に似てないか？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_WORKSHOP_03_QUEST",
+      "revision": 1,
+      "order": 3131,
+      "title": "油溜まりの素材",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「油の底にも部品が沈んでた。どれが元の機械のものか分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

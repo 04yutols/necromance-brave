@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_05",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_05_MAIN",
+      "revision": 1,
+      "order": 3350,
+      "title": "違う形の武具",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV05_OLD_ARMOR_PILE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "崩れた投棄口の奥に、荷役用の工具とは違う形の、古い武具が混じっている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「待て。あれは掘る道具でも荷を運ぶ道具でもない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「戦うために作られた物か？　こんなところにあるとはな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_05_QUEST",
+      "revision": 1,
+      "order": 3351,
+      "title": "投棄口の隠し場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「投棄口の裏にも古い工具が埋もれてた。ここの幅は荷車が通れるくらいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

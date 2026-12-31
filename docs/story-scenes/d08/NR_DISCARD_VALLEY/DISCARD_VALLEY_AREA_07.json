@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_07",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_07_MAIN",
+      "revision": 1,
+      "order": 3370,
+      "title": "最後の作業場",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "残骸をならす廃棄主との戦いが終わった。谷の先に、太い鎖を備えた大きな設備がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「広場で見た大鐘と似た音がするな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あそこへ荷が集まってたのか。……あの鎖、巣で見たものよりずっと太い。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの印をつけた奴らが何をしてたのか、確かめに行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺たちも、もうひと働きだな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_DEPTH_BOSS_LEVY_OFFICER_END",
+      "revision": 1,
+      "order": 3390,
+      "title": "止まった鎖",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_DV_DEPTH_8_REQUISITION_OFFICER"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "直轄深域の徴用官との戦いが終わった。巻き取られていた鎖が緩み、遠くの鐘が鳴りやむ。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "床に落ちた鎖の留め具に、巣で見つけたものと同じ印があった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……やっぱり同じだ。巣からここへ、あの繭を運んでいたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「少なくとも、あいつらが使った鎖はここにある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの受領番号の死者まで、同じようにここへ来たのかは分からないけどな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その答えはまだ奥にあるのかもな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "終業場の壁際。積み重なった古い武具の中に、一枚の盾が伏せられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「これは、さっき谷でも見た形だ。……よく見ると、紋章がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……待て。俺、その紋を見たことがある。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の知ってる紋章なのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「はっきりとは思い出せない。でも、魔界へ来る前に見たはずだ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "盾のそばには、さらに奥へ向かう荷車の跡が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「次はこの先だ。お前の覚えてるものが、残ってるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。行こう。」"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

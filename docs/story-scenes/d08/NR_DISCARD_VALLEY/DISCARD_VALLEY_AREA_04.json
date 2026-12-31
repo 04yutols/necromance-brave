@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_04",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_04_MAIN",
+      "revision": 1,
+      "order": 3340,
+      "title": "残していくもの",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "捨てられた手を持つ亡霊を退けた。奥には使い終えた道具の山が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんなにいるのに、名前も顔も分からない。俺にできることなんて、ほとんどないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって誰だか分からないよ。……でも、ここにいたってことまでなかったことにしなくていいだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「前の墓原でもそうだったな。名簿に残ってるかどうかじゃないんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それに、お前は俺の名前を覚えてる。俺はお前のことを覚えてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ああ。ここで見たものも、覚えておくよ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_04_QUEST",
+      "revision": 1,
+      "order": 3341,
+      "title": "積み場の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「積み場の亡霊は退けた。あの手が何を作ってたのかは分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

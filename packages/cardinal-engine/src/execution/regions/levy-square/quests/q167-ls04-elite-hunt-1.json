@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_LS04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "桟橋に残る亡霊",
+  "areaId": "LEVY_SQUARE_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-LEVY_SQUARE_AREA_04-1.0.0",
+  "recommendedLevel": 166,
+  "requires": {
+    "afterAreaClear": "LEVY_SQUARE_AREA_03"
+  },
+  "entryFrom": "levy_square_area_04_stop_09",
+  "tileId": "levy_square_area_04_request",
+  "tile": {
+    "label": "引き渡しの桟橋の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "levy_square_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_LS04_QUEST_ELITE",
+    "label": "桟橋に残る亡霊",
+    "level": 166,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1650,
+    "repeat": 0
+  },
+  "rewardXp": 996,
+  "brief": "桟橋に残る亡霊を討伐する。",
+  "objectiveText": "引き渡しの桟橋の裏手で桟橋に残る亡霊を討伐する。",
+  "completionText": "桟橋に残る亡霊を討伐した。"
+}

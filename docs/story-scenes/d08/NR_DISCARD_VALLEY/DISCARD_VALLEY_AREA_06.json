@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_06",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_06_MAIN",
+      "revision": 1,
+      "order": 3360,
+      "title": "さらわれた残骸",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV06_BEAST_PATH"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「谷の奥に向かって古い武具が散ってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「大きな荷車の跡もある。ここから運び出す物がまだあるのかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_06_QUEST",
+      "revision": 1,
+      "order": 3361,
+      "title": "谷底の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「谷底の魔狼を退けた。壊れた物を探して、ここに来る奴もいるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

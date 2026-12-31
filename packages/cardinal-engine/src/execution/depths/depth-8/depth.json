@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_8",
+  "depth": 8,
+  "label": "使役される死",
+  "definitionVersion": "NB-DEPTH-8-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度7から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_LEVY_SQUARE",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_7",
+          "regionId": "NR_COCOON_NEST",
+          "areaId": "COCOON_NEST_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_DEAD_WORKSHOP",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_LEVY_SQUARE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_LEVY_SQUARE"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_WORN_MINE",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_DEAD_WORKSHOP"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_DEAD_WORKSHOP"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_DISCARD_VALLEY",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_WORN_MINE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_WORN_MINE"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_7",
+    "regionId": "NR_COCOON_NEST",
+    "areaId": "COCOON_NEST_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_DISCARD_VALLEY",
+    "areaId": "DISCARD_VALLEY_AREA_07",
+    "encounterId": "ENC_DV_DEPTH_8_REQUISITION_OFFICER",
+    "targetWinRate": 0.15,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "直轄深域の徴用官を退けた。廃棄の奥に、まだ残響の続く道がある。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 183,
+    "equipmentSet": "NRE_DEPTH_8",
+    "skills": [
+      {
+        "level": 164,
+        "abilityId": "NRA_LEVY_ROPE_WEDGE"
+      },
+      {
+        "level": 166,
+        "abilityId": "NRA_LEVY_ORDER"
+      },
+      {
+        "level": 170,
+        "abilityId": "NRA_HAMMER_BEAT_WEDGE"
+      },
+      {
+        "level": 172,
+        "abilityId": "NRA_GEAR_ORDER"
+      },
+      {
+        "level": 175,
+        "abilityId": "NRA_PROP_WEDGE"
+      },
+      {
+        "level": 177,
+        "abilityId": "NRA_MINE_CART_ORDER"
+      },
+      {
+        "level": 180,
+        "abilityId": "NRA_SHIFT_END_WEDGE"
+      },
+      {
+        "level": 182,
+        "abilityId": "NRA_VALLEY_ORDER"
+      }
+    ]
+  }
+}

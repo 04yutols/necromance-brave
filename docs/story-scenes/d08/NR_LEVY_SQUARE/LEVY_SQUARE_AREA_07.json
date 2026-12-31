@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_07",
+  "scenes": [
+    {
+      "id": "D8_LEVY_07_MAIN",
+      "revision": 1,
+      "order": 3070,
+      "title": "鐘が止む",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "死者を送り出す鐘主を倒した。頭上の大鐘がその動きを止める。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の奥には、同じ車輪の跡が続いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「止まった。……これで少しは休めるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「他のところでも音がしてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音か。ここで集められた死者は、あっちへ運ばれるんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちも行こう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

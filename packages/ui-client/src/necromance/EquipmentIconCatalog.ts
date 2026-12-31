@@ -10,6 +10,7 @@ import {
   type AdoptedEquipmentIconKind,
   type AdoptedEquipmentIconRarity,
 } from './art/adoptedEquipmentIconData.js';
+import { depth8EquipmentIconData } from './art/depth8EquipmentIconData.js';
 import { depth7EquipmentIconData } from './art/depth7EquipmentIconData.js';
 import { depth6EquipmentIconData } from './art/depth6EquipmentIconData.js';
 import { depth5EquipmentIconData } from './art/depth5EquipmentIconData.js';
@@ -75,6 +76,19 @@ const depthFourNames: typeof EQUIPMENT_NAMES = {
   body: { RARE: '集落の鎧', EPIC: '火を背負う鎧', FLOOR_UNIQUE: 'すべての残り火を纏う鎧' },
   arm: { RARE: '川守りの籠手', EPIC: '流れを受け止める籠手', FLOOR_UNIQUE: 'すべての逆流を引き受ける籠手' },
   leg: { RARE: '巡礼札の護符', EPIC: '名を刻む護符', FLOOR_UNIQUE: '名なしすべてを守る護符' },
+};
+
+const depthEightNames: typeof EQUIPMENT_NAMES = {
+  sword: { RARE: '鐘主の剣', EPIC: '荷縄を切る剣', FLOOR_UNIQUE: '使役の鎖を断つ剣' },
+  staff: { RARE: '機巧主の杖', EPIC: '鎚音を導く杖', FLOOR_UNIQUE: '止まぬ機巧を黙らせる杖' },
+  bow: { RARE: '牽引路の弓', EPIC: '歯車を射抜く弓', FLOOR_UNIQUE: '終業の鐘を射る弓' },
+  axe: { RARE: '削岩場の斧', EPIC: '支柱を砕く斧', FLOOR_UNIQUE: '使い切られた全てを砕く斧' },
+  spear: { RARE: '荷車番の槍', EPIC: '岩盤を穿つ槍', FLOOR_UNIQUE: '廃棄の終端を貫く槍' },
+  dagger: { RARE: '谷底の短剣', EPIC: '荷札を剥ぐ短剣', FLOOR_UNIQUE: '徴用の印を断つ短剣' },
+  head: { RARE: '掘削主の兜', EPIC: '石粉を払う兜', FLOOR_UNIQUE: '尽きない労苦を被る兜' },
+  body: { RARE: '工房門の鎧', EPIC: '搬送鎖を背負う鎧', FLOOR_UNIQUE: '使役の刻印を纏う鎧' },
+  arm: { RARE: '荷役の籠手', EPIC: '鎚を受け止める籠手', FLOOR_UNIQUE: '削られぬ手の籠手' },
+  leg: { RARE: '荷札の護符', EPIC: '作業の終わりを告げる護符', FLOOR_UNIQUE: '捨てられた名を守る護符' },
 };
 
 const depthSevenNames: typeof EQUIPMENT_NAMES = {
@@ -147,7 +161,7 @@ export function equipmentDisplayName(
 ): string {
   const { rarity } = item;
   if (rarity !== 'RARE' && rarity !== 'EPIC' && rarity !== 'FLOOR_UNIQUE') return item.name;
-  return (item.depth === 7 ? depthSevenNames : item.depth === 6 ? depthSixNames : item.depth === 5 ? depthFiveNames : item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
+  return (item.depth === 8 ? depthEightNames : item.depth === 7 ? depthSevenNames : item.depth === 6 ? depthSixNames : item.depth === 5 ? depthFiveNames : item.depth === 4 ? depthFourNames : item.depth === 3 ? depthThreeNames : item.depth === 2 ? depthTwoNames : EQUIPMENT_NAMES)[equipmentIconKindFor(item.slot, item.archetype)][rarity];
 }
 
 const WEAPON_KIND_LABEL_JA: Readonly<Record<AdoptedEquipmentIconKind, string>> = {
@@ -196,6 +210,7 @@ export function resolveAdoptedEquipmentIcon(
       ? item.rarity
       : 'COMMON';
   const key: AdoptedEquipmentIconKey = `${kind}:${rarity}`;
+  if (item.depth === 8) return depth8EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 7) return depth7EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 6) return depth6EquipmentIconData[key] ?? adoptedEquipmentIconData[key];
   if (item.depth === 5) return depth5EquipmentIconData[key] ?? adoptedEquipmentIconData[key];

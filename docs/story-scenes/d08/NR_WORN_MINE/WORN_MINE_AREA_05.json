@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_05",
+  "scenes": [
+    {
+      "id": "D8_MINE_05_MAIN",
+      "revision": 1,
+      "order": 3250,
+      "title": "支柱の重み",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM05_SPARE_PART"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "砕けた岩盤の下で、何体もの死者が同じ支柱を背負っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一本倒れたら、その分まで隣のやつが背負うことになるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと持ちこたえられるわけじゃないだろうに。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_05_QUEST",
+      "revision": 1,
+      "order": 3251,
+      "title": "支柱の脇道",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「支柱の陰に折れた鑿が残ってた。替えてはまた使ったんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

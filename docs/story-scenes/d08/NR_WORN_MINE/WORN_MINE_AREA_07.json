@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_07",
+  "scenes": [
+    {
+      "id": "D8_MINE_07_MAIN",
+      "revision": 1,
+      "order": 3270,
+      "title": "削岩の終わり",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩盤を穿ち続ける掘削主を倒した。坑道の奥で振動が収まり、軌道の向こうに谷が見えてくる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれ、鉱石の山じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……鎧も、骨も、工具も見える。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「働けなくなった奴らは、何のためにあっちへ運ばれるんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見に行こう。ここからじゃ分からない。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

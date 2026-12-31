@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/region.json": "fa745372ec0f865fb9e503dc328b7688ac8d8a0891d8b466dc9617772cd41e6b",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/01.draft": "92301d5aafa8118cade295f92f236af5cdc15be408bd3bb24aa4f1f5783a878f",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/02.draft": "cc143e784230f46aa8e29ad0122ff40967d7724a984107d4927ed7f27c5ec0d8",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/03.draft": "4690412abd0ab959c8d201b38ab55275fb3600612cb6d57f8ef2f107e658c425",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/04.draft": "945593952af19ea48f5001bde47f0a7b4aa7acc86c33de2b1b29eab04c6e4903",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/05.draft": "8a19018f834cc318c0069f479764b77cc45f577c8f78fd3206f97e7d5bfa0bd1",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/06.draft": "a99f8d38dd13055196eaa6e7dc4bc942fa9cd9bb642e9318cdd8328a90c86c88",
+  "packages/cardinal-engine/src/execution/regions/dead-workshop/areas/07.draft": "da7180e58f1722667566b8b6dac4ab25014cc0f617996e8cb6b917c13c6413e7"
+}

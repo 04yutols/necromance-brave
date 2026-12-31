@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DW01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "転がった鋳型",
+  "areaId": "DEAD_WORKSHOP_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-DEAD_WORKSHOP_AREA_01-1.0.0",
+  "recommendedLevel": 169,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "dead_workshop_area_01_stop_03",
+  "tileId": "dead_workshop_area_01_request",
+  "tile": {
+    "label": "動き続ける工房門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "dead_workshop_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "dead_workshop_area_01_request_cache",
+  "treasureTile": {
+    "label": "転がった鋳型",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "dead_workshop_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "動き続ける工房門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "転がった鋳型を回収した。"
+  },
+  "rewardXp": 1014,
+  "brief": "転がった鋳型を回収する。",
+  "objectiveText": "動き続ける工房門の裏手で転がった鋳型を回収する。",
+  "completionText": "転がった鋳型を回収した。"
+}

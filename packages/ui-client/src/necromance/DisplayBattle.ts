@@ -5,6 +5,14 @@ import { uiEscape as escape, uiIcon } from '../UIPrimitives.js';
 
 const presentation = NecromanceAuthoring.resources().abilities;
 export const depthTwoSkills = [
+  { abilityId: 'NRA_LEVY_ROPE_WEDGE', name: '荷縄を切る楔', description: '最小SPの楔。大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_LEVY_ORDER', name: '送り出しの号令', description: '最小SPの号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_HAMMER_BEAT_WEDGE', name: '鎚の拍子をずらす楔', description: '高SP・短待機の重い楔。大技の発動を大きく遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_GEAR_ORDER', name: '歯車の号令', description: '高SP・短待機の重い号令。出撃中の死霊全員の手番を大きく早め、SPを回復する。' },
+  { abilityId: 'NRA_PROP_WEDGE', name: '支柱を留める楔', description: '短待機の中効果な楔。大技の発動を遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_MINE_CART_ORDER', name: '鉱車の号令', description: '中SPの号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
+  { abilityId: 'NRA_SHIFT_END_WEDGE', name: '終業を告げる楔', description: '標準より重い楔。大技の発動を大きく遅らせ、予兆ゲージを削る。' },
+  { abilityId: 'NRA_VALLEY_ORDER', name: '谷底の号令', description: '短待機の号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_SPROUT_WEDGE', name: '芽を摘む楔', description: '軽く速い楔。大技の発動を遅らせ、予兆ゲージを削る。' },
   { abilityId: 'NRA_SEEDBED_ORDER', name: '苗床の号令', description: '軽く速い号令。出撃中の死霊全員の手番を早め、SPを回復する。' },
   { abilityId: 'NRA_PACK_SCATTER_WEDGE', name: '群れを散らす楔', description: '重い一撃の楔。大技の発動を大きく遅らせ、予兆ゲージを削る。' },

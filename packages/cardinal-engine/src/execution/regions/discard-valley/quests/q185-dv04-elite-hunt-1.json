@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DV04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "積み場の亡霊",
+  "areaId": "DISCARD_VALLEY_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-DISCARD_VALLEY_AREA_04-1.0.0",
+  "recommendedLevel": 182,
+  "requires": {
+    "afterAreaClear": "DISCARD_VALLEY_AREA_03"
+  },
+  "entryFrom": "discard_valley_area_04_stop_09",
+  "tileId": "discard_valley_area_04_request",
+  "tile": {
+    "label": "最後の積み場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "discard_valley_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DV04_QUEST_ELITE",
+    "label": "積み場の亡霊",
+    "level": 182,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1810,
+    "repeat": 0
+  },
+  "rewardXp": 1092,
+  "brief": "積み場の亡霊を討伐する。",
+  "objectiveText": "最後の積み場の裏手で積み場の亡霊を討伐する。",
+  "completionText": "積み場の亡霊を討伐した。"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_01",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_01_MAIN",
+      "revision": 1,
+      "order": 3110,
+      "title": "手を止めない工房",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW01_GATE_GEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房の門の向こうで鎚が同じ間隔で鳴り、歯車が回っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前にも工房に行ったよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこには作りかけのものが残ってた。でも、ここは同じ部品ばかりだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_WORKSHOP_01_QUEST",
+      "revision": 1,
+      "order": 3111,
+      "title": "転がった鋳型",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「鋳型の隅に何度も打った痕が残ってる。ずっと同じ物を作ってたみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

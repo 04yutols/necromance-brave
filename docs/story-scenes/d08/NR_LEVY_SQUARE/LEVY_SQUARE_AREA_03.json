@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_03",
+  "scenes": [
+    {
+      "id": "D8_LEVY_03_MAIN",
+      "revision": 1,
+      "order": 3030,
+      "title": "同じ合図",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS03_STACK_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鐘が鳴ると、大小の死者が一斉に錘へ手を伸ばす。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あんな小さな奴にも、こんなに重い荷を持たせるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい、腰を落とせ。こっちに向かって来るぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_03_QUEST",
+      "revision": 1,
+      "order": 3031,
+      "title": "積み場の隠し箱",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「隠し箱の脇にも荷縄の跡があった。あんな所にも荷を運んでたみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_03",
+  "scenes": [
+    {
+      "id": "D8_MINE_03_MAIN",
+      "revision": 1,
+      "order": 3230,
+      "title": "石粉にまみれて",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM03_WORN_CHISEL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "宙に舞う石粉の向こうで、粘体が小さな石片を取り込んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの骨も、ここじゃ岩みたいに白くなってたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何を削ってるのか、だんだん見分けがつかなくなってきた。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_03_QUEST",
+      "revision": 1,
+      "order": 3231,
+      "title": "石粉の井戸端",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「井戸の縁まで石粉が積もってた。随分長い間掘ってたんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

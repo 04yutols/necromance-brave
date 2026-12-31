@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DW06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "捨て場の魔狼",
+  "areaId": "DEAD_WORKSHOP_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-DEAD_WORKSHOP_AREA_06-1.0.0",
+  "recommendedLevel": 173,
+  "requires": {
+    "afterAreaClear": "DEAD_WORKSHOP_AREA_05"
+  },
+  "entryFrom": "dead_workshop_area_06_stop_13",
+  "tileId": "dead_workshop_area_06_request",
+  "tile": {
+    "label": "工具の捨て場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "dead_workshop_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DW06_QUEST_ELITE",
+    "label": "捨て場の魔狼",
+    "level": 173,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1720,
+    "repeat": 0
+  },
+  "rewardXp": 1038,
+  "brief": "捨て場の魔狼を討伐する。",
+  "objectiveText": "工具の捨て場の裏手で捨て場の魔狼を討伐する。",
+  "completionText": "捨て場の魔狼を討伐した。"
+}

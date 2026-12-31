@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DW05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "搬送鎖の下",
+  "areaId": "DEAD_WORKSHOP_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-DEAD_WORKSHOP_AREA_05-1.0.0",
+  "recommendedLevel": 173,
+  "requires": {
+    "afterAreaClear": "DEAD_WORKSHOP_AREA_04"
+  },
+  "entryFrom": "dead_workshop_area_05_stop_03",
+  "tileId": "dead_workshop_area_05_request",
+  "tile": {
+    "label": "搬送鎖の門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "dead_workshop_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "dead_workshop_area_05_request_cache",
+  "treasureTile": {
+    "label": "搬送鎖の下",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "dead_workshop_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "搬送鎖の門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "搬送鎖の下を回収した。"
+  },
+  "rewardXp": 1038,
+  "brief": "搬送鎖の下を回収する。",
+  "objectiveText": "搬送鎖の門の裏手で搬送鎖の下を回収する。",
+  "completionText": "搬送鎖の下を回収した。"
+}

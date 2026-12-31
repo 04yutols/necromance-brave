@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_LEVY_SQUARE",
+  "label": "徴用の広場",
+  "depth": 8,
+  "definitionVersion": "NB-REGION-LEVY_SQUARE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_COCOON_NEST"
+  },
+  "clearAreaId": "LEVY_SQUARE_AREA_07",
+  "levelBand": {
+    "entryLevel": 162,
+    "levelCap": 168
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "LEVY_SQUARE_AREA_01",
+      "label": "徴用の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 162,
+      "targetLevel": 163,
+      "xpBudget": 16200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_02",
+      "label": "車列の広場",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_01",
+      "entryLevel": 163,
+      "targetLevel": 164,
+      "xpBudget": 16300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_03",
+      "label": "錘の積み場",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_02",
+      "entryLevel": 164,
+      "targetLevel": 165,
+      "xpBudget": 16400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_04",
+      "label": "引き渡しの桟橋",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_03",
+      "entryLevel": 165,
+      "targetLevel": 166,
+      "xpBudget": 16500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_05",
+      "label": "荷車の分岐",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_04",
+      "entryLevel": 166,
+      "targetLevel": 167,
+      "xpBudget": 16600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_06",
+      "label": "牽引路",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_05",
+      "entryLevel": 167,
+      "targetLevel": 168,
+      "xpBudget": 16700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "LEVY_SQUARE_AREA_07",
+      "label": "送り出しの大鐘",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "LEVY_SQUARE_AREA_06",
+      "entryLevel": 168,
+      "targetLevel": 168,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "LEVY_SQUARE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "LEVY_SQUARE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "LEVY_SQUARE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "LEVY_SQUARE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "LEVY_SQUARE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "LEVY_SQUARE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "LEVY_SQUARE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "LEVY_SQUARE_AREA_01",
+        "to": "LEVY_SQUARE_AREA_02"
+      },
+      {
+        "from": "LEVY_SQUARE_AREA_02",
+        "to": "LEVY_SQUARE_AREA_03"
+      },
+      {
+        "from": "LEVY_SQUARE_AREA_03",
+        "to": "LEVY_SQUARE_AREA_04"
+      },
+      {
+        "from": "LEVY_SQUARE_AREA_04",
+        "to": "LEVY_SQUARE_AREA_05"
+      },
+      {
+        "from": "LEVY_SQUARE_AREA_05",
+        "to": "LEVY_SQUARE_AREA_06"
+      },
+      {
+        "from": "LEVY_SQUARE_AREA_06",
+        "to": "LEVY_SQUARE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "大鐘が止まる。行き先は死者の工房だった。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DV05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "投棄口の隠し場",
+  "areaId": "DISCARD_VALLEY_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-DISCARD_VALLEY_AREA_05-1.0.0",
+  "recommendedLevel": 183,
+  "requires": {
+    "afterAreaClear": "DISCARD_VALLEY_AREA_04"
+  },
+  "entryFrom": "discard_valley_area_05_stop_03",
+  "tileId": "discard_valley_area_05_request",
+  "tile": {
+    "label": "崩れた投棄口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "discard_valley_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "discard_valley_area_05_request_cache",
+  "treasureTile": {
+    "label": "投棄口の隠し場",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "discard_valley_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "崩れた投棄口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "投棄口の隠し場を回収した。"
+  },
+  "rewardXp": 1098,
+  "brief": "投棄口の隠し場を回収する。",
+  "objectiveText": "崩れた投棄口の裏手で投棄口の隠し場を回収する。",
+  "completionText": "投棄口の隠し場を回収した。"
+}

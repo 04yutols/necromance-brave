@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_06",
+  "scenes": [
+    {
+      "id": "D8_LEVY_06_MAIN",
+      "revision": 1,
+      "order": 3060,
+      "title": "ほどけた腕輪",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS06_BANGLE_MARK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "牽引路に腕輪と荷縄が落ちている。腕輪の内側には繭と同じ膜が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここで運ばれた誰かのものか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんなが無事にここを通ったわけじゃないんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_06_QUEST",
+      "revision": 1,
+      "order": 3061,
+      "title": "牽引路の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「魔狼を退けた。荷縄ばかりがあちこちに散ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

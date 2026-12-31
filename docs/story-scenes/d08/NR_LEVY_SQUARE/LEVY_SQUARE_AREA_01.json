@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_01",
+  "scenes": [
+    {
+      "id": "D8_ARRIVAL_LEVY",
+      "revision": 1,
+      "order": 3000,
+      "title": "深度8：使役される死",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度8。巣から伸びる引きずり跡は、何台もの荷車が残した轍へと変わっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの巣から、何台も荷車が通ったのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「跡が向こうの広場まで続いてる。何を運んでたのか見に行こうぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_01_MAIN",
+      "revision": 1,
+      "order": 3010,
+      "title": "運ばれた繭",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS01_LEVY_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷車の荷台に、裂けた繭の膜が貼り付いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「巣で見たのと同じ膜だ。……鎖もあるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具の印まで同じだ。他にも運ばれた繭があるかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_01_QUEST",
+      "revision": 1,
+      "order": 3011,
+      "title": "縄の切れ端",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「縄の先が裂けてる。切られたのか、引きちぎれたのか……。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

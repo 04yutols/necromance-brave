@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_06",
+  "scenes": [
+    {
+      "id": "D8_MINE_06_MAIN",
+      "revision": 1,
+      "order": 3260,
+      "title": "軌道の外",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM06_VALLEY_TRAIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鉱車の跡が途切れてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちには軌道がないぞ。削り屑も、壊れた体も、斜面の下へ落としたみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_06_QUEST",
+      "revision": 1,
+      "order": 3261,
+      "title": "斜面の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「斜面の魔狼は退けた。谷の底まで何かが落ちていってるぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

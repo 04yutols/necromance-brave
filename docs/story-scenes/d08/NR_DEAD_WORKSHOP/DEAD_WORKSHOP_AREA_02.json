@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_02",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_02_MAIN",
+      "revision": 1,
+      "order": 3120,
+      "title": "鎚の間隔",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW02_ANVIL_SCAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚が上がるたびに、死者も腕を上げてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「一度も休んでないな。いつまで打つんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_WORKSHOP_02_QUEST",
+      "revision": 1,
+      "order": 3121,
+      "title": "鎚列の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎚の音が一つ減った。それでも奥からまだ聞こえてくる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

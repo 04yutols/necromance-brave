@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DV03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "空殻の影",
+  "areaId": "DISCARD_VALLEY_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-DISCARD_VALLEY_AREA_03-1.0.0",
+  "recommendedLevel": 181,
+  "requires": {
+    "afterAreaClear": "DISCARD_VALLEY_AREA_02"
+  },
+  "entryFrom": "discard_valley_area_03_stop_03",
+  "tileId": "discard_valley_area_03_request",
+  "tile": {
+    "label": "空の殻溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "discard_valley_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "discard_valley_area_03_request_cache",
+  "treasureTile": {
+    "label": "空殻の影",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "discard_valley_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "空の殻溜まりの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "空殻の影を回収した。"
+  },
+  "rewardXp": 1086,
+  "brief": "空殻の影を回収する。",
+  "objectiveText": "空の殻溜まりの裏手で空殻の影を回収する。",
+  "completionText": "空殻の影を回収した。"
+}
