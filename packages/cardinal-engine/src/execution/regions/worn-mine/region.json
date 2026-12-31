@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_WORN_MINE",
+  "label": "磨耗の坑道",
+  "depth": 8,
+  "definitionVersion": "NB-REGION-WORN_MINE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DEAD_WORKSHOP"
+  },
+  "clearAreaId": "WORN_MINE_AREA_07",
+  "levelBand": {
+    "entryLevel": 173,
+    "levelCap": 178
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "WORN_MINE_AREA_01",
+      "label": "斜坑の口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 173,
+      "targetLevel": 174,
+      "xpBudget": 17300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_02",
+      "label": "曲がった軌道",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "WORN_MINE_AREA_01",
+      "entryLevel": 174,
+      "targetLevel": 175,
+      "xpBudget": 17400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_03",
+      "label": "石粉の井戸",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "WORN_MINE_AREA_02",
+      "entryLevel": 175,
+      "targetLevel": 176,
+      "xpBudget": 17500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_04",
+      "label": "鑿の響く岩室",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "WORN_MINE_AREA_03",
+      "entryLevel": 176,
+      "targetLevel": 177,
+      "xpBudget": 17600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_05",
+      "label": "崩落止めの支柱",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "WORN_MINE_AREA_04",
+      "entryLevel": 177,
+      "targetLevel": 178,
+      "xpBudget": 17700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_06",
+      "label": "捨て鉱の斜面",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "WORN_MINE_AREA_05",
+      "entryLevel": 178,
+      "targetLevel": 178,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "WORN_MINE_AREA_07",
+      "label": "尽きない採掘面",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "WORN_MINE_AREA_06",
+      "entryLevel": 178,
+      "targetLevel": 178,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "WORN_MINE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "WORN_MINE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "WORN_MINE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "WORN_MINE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "WORN_MINE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "WORN_MINE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "WORN_MINE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "WORN_MINE_AREA_01",
+        "to": "WORN_MINE_AREA_02"
+      },
+      {
+        "from": "WORN_MINE_AREA_02",
+        "to": "WORN_MINE_AREA_03"
+      },
+      {
+        "from": "WORN_MINE_AREA_03",
+        "to": "WORN_MINE_AREA_04"
+      },
+      {
+        "from": "WORN_MINE_AREA_04",
+        "to": "WORN_MINE_AREA_05"
+      },
+      {
+        "from": "WORN_MINE_AREA_05",
+        "to": "WORN_MINE_AREA_06"
+      },
+      {
+        "from": "WORN_MINE_AREA_06",
+        "to": "WORN_MINE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "削岩音が途絶える。線路の先に積み上げられた残骸が見える。"
+}

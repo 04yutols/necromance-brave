@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DV06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "谷底の魔狼",
+  "areaId": "DISCARD_VALLEY_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-DISCARD_VALLEY_AREA_06-1.0.0",
+  "recommendedLevel": 183,
+  "requires": {
+    "afterAreaClear": "DISCARD_VALLEY_AREA_05"
+  },
+  "entryFrom": "discard_valley_area_06_stop_13",
+  "tileId": "discard_valley_area_06_request",
+  "tile": {
+    "label": "谷底の獣道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "discard_valley_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DV06_QUEST_ELITE",
+    "label": "谷底の魔狼",
+    "level": 183,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1820,
+    "repeat": 0
+  },
+  "rewardXp": 1098,
+  "brief": "谷底の魔狼を討伐する。",
+  "objectiveText": "谷底の獣道の裏手で谷底の魔狼を討伐する。",
+  "completionText": "谷底の魔狼を討伐した。"
+}

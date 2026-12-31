@@ -170,6 +170,25 @@ const depthSevenSkills = [
   action('NRA_NEST_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 32000, 'DEPLOYED_UNDEAD'),
 ];
 
+const depthEightSpecies = [
+  { ...species[5], id: 'NRS_LEVY_SQUARE_LORD' },
+  { ...species[2], id: 'NRS_DEAD_WORKSHOP_LORD' },
+  { ...species[4], id: 'NRS_WORN_MINE_LORD' },
+  { ...species[5], id: 'NRS_DISCARD_VALLEY_LORD' },
+  { ...species[1], id: 'NRS_REQUISITION_OFFICER' },
+];
+// Depth 8 skills vary SP, wait and potency within existing wedge/order caps.
+const depthEightSkills = [
+  action('NRA_LEVY_ROPE_WEDGE', 'NECROMANCY', 'BIND', 10, 18, 29000),
+  action('NRA_LEVY_ORDER', 'NECROMANCY', 'SUPPORT', 12, 18, 23000, 'DEPLOYED_UNDEAD'),
+  action('NRA_HAMMER_BEAT_WEDGE', 'NECROMANCY', 'BIND', 26, 18, 52000),
+  action('NRA_GEAR_ORDER', 'NECROMANCY', 'SUPPORT', 26, 16, 37000, 'DEPLOYED_UNDEAD'),
+  action('NRA_PROP_WEDGE', 'NECROMANCY', 'BIND', 17, 16, 36000),
+  action('NRA_MINE_CART_ORDER', 'NECROMANCY', 'SUPPORT', 17, 21, 29000, 'DEPLOYED_UNDEAD'),
+  action('NRA_SHIFT_END_WEDGE', 'NECROMANCY', 'BIND', 20, 20, 49000),
+  action('NRA_VALLEY_ORDER', 'NECROMANCY', 'SUPPORT', 19, 15, 31000, 'DEPLOYED_UNDEAD'),
+];
+
 const funeralSkills = [
   action('NRA_FUNERAL_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 16000, 'DEPLOYED_UNDEAD'),
   action('NRA_EMBER_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 15500),
@@ -201,6 +220,9 @@ const derive = (level: number, gains: GrowthStats): NecromanceStats => {
 };
 
 export class NecromanceRules {
+  static depthEight() {
+    return structuredClone({ species: depthEightSpecies, abilities: depthEightSkills, equipmentBaseBps: 47685 });
+  }
   static depthSeven() {
     return structuredClone({ species: depthSevenSpecies, abilities: depthSevenSkills, equipmentBaseBps: 38148 });
   }
@@ -231,13 +253,13 @@ export class NecromanceRules {
     });
   }
   static species(id: string) {
-    const found = species.find(s => s.id === id) ?? depthSevenSpecies.find(s => s.id === id) ?? depthSixSpecies.find(s => s.id === id) ?? depthFiveSpecies.find(s => s.id === id) ?? depthFourSpecies.find(s => s.id === id) ?? depthThreeSpecies.find(s => s.id === id) ?? depthTwoSpecies.find(s => s.id === id);
+    const found = species.find(s => s.id === id) ?? depthEightSpecies.find(s => s.id === id) ?? depthSevenSpecies.find(s => s.id === id) ?? depthSixSpecies.find(s => s.id === id) ?? depthFiveSpecies.find(s => s.id === id) ?? depthFourSpecies.find(s => s.id === id) ?? depthThreeSpecies.find(s => s.id === id) ?? depthTwoSpecies.find(s => s.id === id);
     if (!found) necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species has no explicit ecological eligibility');
     const skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === found.skeleton)!;
     return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
   }
   static ability(id: string): NecromanceAbility {
-    const found = depthSevenSkills.find(a => a.id === id) ?? depthSixSkills.find(a => a.id === id) ?? depthFiveSkills.find(a => a.id === id) ?? depthFourSkills.find(a => a.id === id) ?? depthThreeSkills.find(a => a.id === id) ?? depthTwoSkills.find(a => a.id === id) ?? abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
+    const found = depthEightSkills.find(a => a.id === id) ?? depthSevenSkills.find(a => a.id === id) ?? depthSixSkills.find(a => a.id === id) ?? depthFiveSkills.find(a => a.id === id) ?? depthFourSkills.find(a => a.id === id) ?? depthThreeSkills.find(a => a.id === id) ?? depthTwoSkills.find(a => a.id === id) ?? abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
     if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
     return structuredClone(found);
   }

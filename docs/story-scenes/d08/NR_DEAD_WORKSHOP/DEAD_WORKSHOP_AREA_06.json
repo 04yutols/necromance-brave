@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_06",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_06_MAIN",
+      "revision": 1,
+      "order": 3160,
+      "title": "捨てられた工具",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DW06_DISCARD_LIMB"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "刃の欠けた工具と、折れた鎧の腕が同じ山に積まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「使えなくなったら、どっちもここに放られるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの中に、さっき動いてたやつもいるのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_WORKSHOP_06_QUEST",
+      "revision": 1,
+      "order": 3161,
+      "title": "捨て場の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「工具を噛んでた魔狼は退けた。欠けた刃がこんなに残ってるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

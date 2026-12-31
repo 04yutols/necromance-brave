@@ -132,7 +132,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.115.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.128.0');
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -1030,4 +1030,49 @@ test('normalizeDefinitionAreaClueId maps legacy depth-7 clue IDs without affecti
   assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'LC01_BANNER_ORDER'), 'LC01_BANNER_ORDER');
   assert.equal(normalizeDefinitionAreaClueId('BONE_SEEDBED_AREA_01', 'UNRELATED_CLUE_ID'), 'UNRELATED_CLUE_ID');
   assert.equal(normalizeDefinitionAreaClueId('UNKNOWN_AREA_ID', 'DG01_BANNER_ORDER'), 'DG01_BANNER_ORDER');
+});
+
+test('depth 8 all 28 areas grant only clues defined in their own clueLabels', () => {
+  const depth8Regions = [
+    ['NR_LEVY_SQUARE', 'LS'],
+    ['NR_DEAD_WORKSHOP', 'DW'],
+    ['NR_WORN_MINE', 'WM'],
+    ['NR_DISCARD_VALLEY', 'DV'],
+  ] as const;
+
+  let areaCount = 0;
+  let grantsCount = 0;
+  for (const [regionId, prefix] of depth8Regions) {
+    const entry = getRegisteredRegion(regionId);
+    if (!entry) assert.fail(`Missing region ${regionId}`);
+    assert.equal(entry.region.depth, 8, regionId);
+    assert.equal(entry.implementedAreaIds.length, 7, regionId);
+
+    let regionGrants = 0;
+    for (const areaId of entry.implementedAreaIds) {
+      areaCount++;
+      const area: AreaDefinition = entry.areasById[areaId];
+      const labels: Readonly<Record<string, string>> = area.clueLabels ?? {};
+      for (const tile of area.tiles) {
+        const clueId: string | undefined = tile.grantsClue;
+        if (!clueId) continue;
+        regionGrants++;
+        grantsCount++;
+        assert.equal(
+          clueId.startsWith(prefix),
+          true,
+          `${areaId}/${tile.id}: expected ${prefix}* clueId, got ${clueId}`,
+        );
+        assert.equal(
+          Object.hasOwn(labels, clueId),
+          true,
+          `${areaId}/${tile.id}: grantsClue ${clueId} missing from clueLabels`,
+        );
+        assert.equal(labels[clueId].length > 0, true, `${areaId}: empty label for ${clueId}`);
+      }
+    }
+    assert.equal(regionGrants, 15, `${regionId} expected 15 grantsClue`);
+  }
+  assert.equal(areaCount, 28);
+  assert.equal(grantsCount, 60);
 });

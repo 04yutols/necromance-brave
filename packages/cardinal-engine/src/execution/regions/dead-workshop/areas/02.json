@@ -1,0 +1,455 @@
+{
+  "areaId": "DEAD_WORKSHOP_AREA_02",
+  "label": "往復する鎚の列",
+  "depth": 8,
+  "boardVersion": "NB-AREA-BOARD-DEAD_WORKSHOP_AREA_02-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "dead_workshop_area_02_entry",
+  "exitTileId": "dead_workshop_area_02_exit",
+  "bossTileId": "dead_workshop_area_02_boss",
+  "tiles": [
+    {
+      "id": "dead_workshop_area_02_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "dead_workshop_area_02_stop_01"
+      ]
+    },
+    {
+      "id": "dead_workshop_area_02_stop_01",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "dead_workshop_area_02_stop_02",
+        "dead_workshop_area_02_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_02",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 18,
+      "next": [
+        "dead_workshop_area_02_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_03",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 18,
+      "next": [
+        "dead_workshop_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_04",
+      "label": "工房を守る粘体",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 62,
+      "next": [
+        "dead_workshop_area_02_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW02_SLIME",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_05",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 62,
+      "next": [
+        "dead_workshop_area_02_stop_06",
+        "dead_workshop_area_02_stop_10"
+      ],
+      "grantsClue": "DW02_HAMMER_RHYTHM",
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_06",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 26,
+      "next": [
+        "dead_workshop_area_02_stop_07",
+        "dead_workshop_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_07",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 26,
+      "next": [
+        "dead_workshop_area_02_stop_08",
+        "dead_workshop_area_02_stop_09"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_08",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 15,
+      "next": [
+        "dead_workshop_area_02_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_09",
+      "label": "工房を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 40,
+      "next": [
+        "dead_workshop_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW02_SKELETON",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_10",
+      "label": "工房を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "dead_workshop_area_02_stop_11",
+        "dead_workshop_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW02_WOLF",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_11",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 84,
+      "next": [
+        "dead_workshop_area_02_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_stop_12",
+      "label": "往復する鎚の列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 52,
+      "next": [
+        "dead_workshop_area_02_boss",
+        "dead_workshop_area_02_exit"
+      ],
+      "grantsClue": "DW02_ANVIL_SCAR",
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_boss",
+      "label": "鎚を振り続ける鎧",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "dead_workshop_area_02_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEAD_WORKSHOP_AREA_02_BOSS",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_02_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DW02_SLIME",
+      "label": "工房を守る粘体",
+      "level": 169,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DW02_WOLF",
+      "label": "工房を守る魔狼",
+      "level": 169,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DW02_SKELETON",
+      "label": "工房を守る骸骨",
+      "level": 169,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEAD_WORKSHOP_AREA_02_BOSS",
+      "label": "鎚を振り続ける鎧",
+      "level": 170,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "反復の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 45509,
+        "attackBps": 83270
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEAD_WORKSHOP_AREA_02_BOSS",
+    "name": "鎚を振り続ける鎧",
+    "speciesId": "NRS_ARMOR",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "反復の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "往復する鎚の列に、反復の気配が満ちている。",
+    "bossCleared": "鎚を振り続ける鎧が退き、道が開いた。",
+    "tileEvents": {
+      "dead_workshop_area_02_stop_01": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_02_stop_02": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_02_stop_03": "包みから物資を回収した。",
+      "dead_workshop_area_02_stop_05": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_02_stop_06": "包みから物資を回収した。",
+      "dead_workshop_area_02_stop_07": "物陰で傷を手当てした。",
+      "dead_workshop_area_02_stop_08": "包みから物資を回収した。",
+      "dead_workshop_area_02_stop_11": "包みから物資を回収した。",
+      "dead_workshop_area_02_stop_12": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+    }
+  },
+  "growth": {
+    "routeId": "P8_DEAD_WORKSHOP_AREA_02",
+    "rewards": {
+      "ENC_DW02_SLIME": {
+        "kind": "ROUTE",
+        "first": 1536,
+        "repeat": 1536
+      },
+      "ENC_DW02_WOLF": {
+        "kind": "ROUTE",
+        "first": 1536,
+        "repeat": 1536
+      },
+      "ENC_DW02_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1536,
+        "repeat": 1536
+      },
+      "ENC_DEAD_WORKSHOP_AREA_02_BOSS": {
+        "kind": "BOSS",
+        "first": 3076,
+        "repeat": 1536
+      }
+    },
+    "runs": [
+      [
+        "ENC_DW02_SLIME"
+      ],
+      [
+        "ENC_DW02_SLIME",
+        "ENC_DW02_WOLF"
+      ],
+      [
+        "ENC_DW02_SLIME",
+        "ENC_DW02_SKELETON"
+      ],
+      [
+        "ENC_DW02_SLIME",
+        "ENC_DW02_WOLF"
+      ],
+      [
+        "ENC_DW02_SLIME",
+        "ENC_DW02_SKELETON",
+        "ENC_DEAD_WORKSHOP_AREA_02_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DW02_HAMMER_RHYTHM": "鎚の拍子",
+    "DW02_ANVIL_SCAR": "金床の傷"
+  },
+  "supplies": [
+    {
+      "tileId": "dead_workshop_area_02_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "dead_workshop_area_02_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "dead_workshop_area_02_stop_08",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "dead_workshop_area_02_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

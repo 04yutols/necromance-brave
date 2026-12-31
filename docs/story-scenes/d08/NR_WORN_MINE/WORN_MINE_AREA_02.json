@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_02",
+  "scenes": [
+    {
+      "id": "D8_MINE_02_MAIN",
+      "revision": 1,
+      "order": 3220,
+      "title": "曲がった道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM02_BRACE_MARK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの鎧、曲がった軌道を持ち上げたままだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれじゃ自分の腕が曲がっても気づかないんじゃないか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_02_QUEST",
+      "revision": 1,
+      "order": 3221,
+      "title": "軌道の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軌道に立つ鎧は退けた。線路の歪みはそのままだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

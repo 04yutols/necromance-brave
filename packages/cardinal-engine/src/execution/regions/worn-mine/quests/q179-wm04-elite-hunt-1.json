@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_WM04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "岩室の亡霊",
+  "areaId": "WORN_MINE_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-WORN_MINE_AREA_04-1.0.0",
+  "recommendedLevel": 177,
+  "requires": {
+    "afterAreaClear": "WORN_MINE_AREA_03"
+  },
+  "entryFrom": "worn_mine_area_04_stop_09",
+  "tileId": "worn_mine_area_04_request",
+  "tile": {
+    "label": "鑿の響く岩室の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "worn_mine_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_WM04_QUEST_ELITE",
+    "label": "岩室の亡霊",
+    "level": 177,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1760,
+    "repeat": 0
+  },
+  "rewardXp": 1062,
+  "brief": "岩室の亡霊を討伐する。",
+  "objectiveText": "鑿の響く岩室の裏手で岩室の亡霊を討伐する。",
+  "completionText": "岩室の亡霊を討伐した。"
+}

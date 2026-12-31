@@ -25,6 +25,10 @@ import NR_BONE_SEEDBED from './NR_BONE_SEEDBED.json' with { type: 'json' };
 import NR_PACK_PLAIN from './NR_PACK_PLAIN.json' with { type: 'json' };
 import NR_DEVOURING_SWAMP from './NR_DEVOURING_SWAMP.json' with { type: 'json' };
 import NR_COCOON_NEST from './NR_COCOON_NEST.json' with { type: 'json' };
+import NR_LEVY_SQUARE from './NR_LEVY_SQUARE.json' with { type: 'json' };
+import NR_DEAD_WORKSHOP from './NR_DEAD_WORKSHOP.json' with { type: 'json' };
+import NR_WORN_MINE from './NR_WORN_MINE.json' with { type: 'json' };
+import NR_DISCARD_VALLEY from './NR_DISCARD_VALLEY.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -53,4 +57,8 @@ export default {
   NR_PACK_PLAIN,
   NR_DEVOURING_SWAMP,
   NR_COCOON_NEST,
+  NR_LEVY_SQUARE,
+  NR_DEAD_WORKSHOP,
+  NR_WORN_MINE,
+  NR_DISCARD_VALLEY,
 };

@@ -1,0 +1,363 @@
+{
+  "areaId": "WORN_MINE_AREA_07",
+  "label": "尽きない採掘面",
+  "depth": 8,
+  "boardVersion": "NB-AREA-BOARD-WORN_MINE_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "worn_mine_area_07_entry",
+  "exitTileId": "worn_mine_area_07_exit",
+  "bossTileId": "worn_mine_area_07_boss",
+  "tiles": [
+    {
+      "id": "worn_mine_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "worn_mine_area_07_stop_03",
+        "worn_mine_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "worn_mine_area_07_stop_01",
+      "label": "斜坑の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "worn_mine_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_02",
+      "label": "坑道の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "worn_mine_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_03",
+      "label": "鉱車の置場",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_04",
+      "label": "坑道を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_stop_05",
+        "worn_mine_area_07_exit"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WM07_ARMOR",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_05",
+      "label": "軌道の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_stop_06",
+        "worn_mine_area_07_stop_08",
+        "worn_mine_area_07_stop_07"
+      ],
+      "grantsClue": "WM07_QUARRY_FACE",
+      "event": {
+        "kind": "RECORD",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_06",
+      "label": "坑道を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "worn_mine_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WM07_WISP",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_07",
+      "label": "支柱の影",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "worn_mine_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_08",
+      "label": "坑道の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_stop_09"
+      ],
+      "grantsClue": "WM07_END_RAIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_stop_09",
+      "label": "採掘の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_boss",
+        "worn_mine_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_boss",
+      "label": "岩盤を穿ち続ける掘削主",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "worn_mine_area_07_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_WORN_MINE_AREA_07_BOSS",
+        "label": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+      }
+    },
+    {
+      "id": "worn_mine_area_07_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_WM07_ARMOR",
+      "label": "坑道を守る鎧",
+      "level": 178,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_WM07_WISP",
+      "label": "坑道を守る怨霊",
+      "level": 178,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_WORN_MINE_AREA_07_BOSS",
+      "label": "岩盤を穿ち続ける掘削主",
+      "level": 178,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WORN_MINE_LORD",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "摩耗の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 89399,
+        "attackBps": 125613
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_WORN_MINE_AREA_07_BOSS",
+    "name": "岩盤を穿ち続ける掘削主",
+    "speciesId": "NRS_WORN_MINE_LORD",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "摩耗の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "尽きない採掘面に、摩耗の気配が満ちている。",
+    "bossCleared": "岩盤を穿ち続ける掘削主が退き、道が開いた。",
+    "tileEvents": {
+      "worn_mine_area_07_stop_01": "包みから物資を回収した。",
+      "worn_mine_area_07_stop_02": "物陰で傷を手当てした。",
+      "worn_mine_area_07_stop_03": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。",
+      "worn_mine_area_07_stop_05": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。",
+      "worn_mine_area_07_stop_07": "包みから物資を回収した。",
+      "worn_mine_area_07_stop_08": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。",
+      "worn_mine_area_07_stop_09": "石粉の舞う斜坑で、削岩の音と軌道の軋みが続く。"
+    }
+  },
+  "growth": {
+    "routeId": "P8_WORN_MINE_AREA_07",
+    "rewards": {
+      "ENC_WM07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_WM07_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_WORN_MINE_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_WM07_ARMOR"
+      ],
+      [
+        "ENC_WM07_ARMOR",
+        "ENC_WM07_WISP"
+      ],
+      [
+        "ENC_WM07_ARMOR",
+        "ENC_WM07_WISP"
+      ],
+      [
+        "ENC_WM07_ARMOR",
+        "ENC_WM07_WISP"
+      ],
+      [
+        "ENC_WM07_ARMOR",
+        "ENC_WM07_WISP",
+        "ENC_WORN_MINE_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "WM07_QUARRY_FACE": "採掘面の亀裂",
+    "WM07_END_RAIL": "終端の線路"
+  },
+  "supplies": [
+    {
+      "tileId": "worn_mine_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "worn_mine_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

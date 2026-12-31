@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_02",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_02_MAIN",
+      "revision": 1,
+      "order": 3320,
+      "title": "手のない鎧",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV02_SLOPE_GROOVE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの鎧、手はもうなくなってるのにまだ動いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「腕を上げる場所も、工具もないのにな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_02_QUEST",
+      "revision": 1,
+      "order": 3321,
+      "title": "道具山の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「道具山の鎧は倒した。あれもこの山から拾ってきた物で動いてたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

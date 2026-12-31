@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/levy-square/region.json": "fb8edb9f0638568702acba16490ca7ea1dbb7d71d676cd260df576ce625f7fb5",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/01.draft": "3a7e7df8ef4e6e3bc43499c10ff5e7054565b403234a7030ed6cf974f6de885b",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/02.draft": "b3ca4afdba299bd254aae5a1b241a724413713aba90e54f2ca6f0fb726695e17",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/03.draft": "8311001dd456d95079d90a1d2acda41d13bd6a1c2cf7fb6bb878300a06e6265f",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/04.draft": "71fc806780e37958fa69db9b744e3d854f8db7ab03cba6078fbdc9ace035b3b8",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/05.draft": "2b59b6e3f103d4bd99da97f27ab2ac7e904b41bc5523e16a534bd5d5173b6ed1",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/06.draft": "a7941f1d2dea48925162eaa3c5fc0e039bd35c9538b6dfac725f43cdf18912bb",
+  "packages/cardinal-engine/src/execution/regions/levy-square/areas/07.draft": "e0331813fed22fe91cd964d683754ddc31f2c3b8f585be86de9bf8112d73e68d"
+}

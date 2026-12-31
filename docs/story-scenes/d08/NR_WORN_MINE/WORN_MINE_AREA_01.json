@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_01",
+  "scenes": [
+    {
+      "id": "D8_MINE_01_MAIN",
+      "revision": 1,
+      "order": 3210,
+      "title": "工房から続く軌道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "WM01_CART_AXLE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "斜坑の入口に並んだ軌道の継ぎ目は、工房で見た部品で補われている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここで使ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この軌道、ずいぶん奥まで続いてるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_01_QUEST",
+      "revision": 1,
+      "order": 3211,
+      "title": "鉱車の荷",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鉱車は空だった。こっちまで何を運んでいたんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

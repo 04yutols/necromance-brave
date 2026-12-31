@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_WM03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "石粉の井戸端",
+  "areaId": "WORN_MINE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-WORN_MINE_AREA_03-1.0.0",
+  "recommendedLevel": 176,
+  "requires": {
+    "afterAreaClear": "WORN_MINE_AREA_02"
+  },
+  "entryFrom": "worn_mine_area_03_stop_03",
+  "tileId": "worn_mine_area_03_request",
+  "tile": {
+    "label": "石粉の井戸の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "worn_mine_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "worn_mine_area_03_request_cache",
+  "treasureTile": {
+    "label": "石粉の井戸端",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "worn_mine_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "石粉の井戸の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "石粉の井戸端を回収した。"
+  },
+  "rewardXp": 1056,
+  "brief": "石粉の井戸端を回収する。",
+  "objectiveText": "石粉の井戸の裏手で石粉の井戸端を回収する。",
+  "completionText": "石粉の井戸端を回収した。"
+}

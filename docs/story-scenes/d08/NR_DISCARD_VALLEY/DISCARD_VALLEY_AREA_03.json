@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_03",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_03_MAIN",
+      "revision": 1,
+      "order": 3330,
+      "title": "空の繭",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV03_COCOON_TRACE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "骨と工具の間に、繭の抜け殻がいくつも埋もれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「巣から持ち出された繭も、ここまで来てたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身はどうなったんだろうな。……殻だけじゃ、それ以上は分からない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_03_QUEST",
+      "revision": 1,
+      "order": 3331,
+      "title": "空殻の影",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「空の殻だけが残ってた。中にいたものはどこへ行ったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

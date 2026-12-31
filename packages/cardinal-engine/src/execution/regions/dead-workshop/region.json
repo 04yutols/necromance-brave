@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DEAD_WORKSHOP",
+  "label": "死者の工房",
+  "depth": 8,
+  "definitionVersion": "NB-REGION-DEAD_WORKSHOP-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_LEVY_SQUARE"
+  },
+  "clearAreaId": "DEAD_WORKSHOP_AREA_07",
+  "levelBand": {
+    "entryLevel": 168,
+    "levelCap": 173
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_01",
+      "label": "動き続ける工房門",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 168,
+      "targetLevel": 169,
+      "xpBudget": 16800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_02",
+      "label": "往復する鎚の列",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_01",
+      "entryLevel": 169,
+      "targetLevel": 170,
+      "xpBudget": 16900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_03",
+      "label": "歯車の油溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_02",
+      "entryLevel": 170,
+      "targetLevel": 171,
+      "xpBudget": 17000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_04",
+      "label": "終わらない組立台",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_03",
+      "entryLevel": 171,
+      "targetLevel": 172,
+      "xpBudget": 17100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_05",
+      "label": "搬送鎖の門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_04",
+      "entryLevel": 172,
+      "targetLevel": 173,
+      "xpBudget": 17200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_06",
+      "label": "工具の捨て場",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_05",
+      "entryLevel": 173,
+      "targetLevel": 173,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEAD_WORKSHOP_AREA_07",
+      "label": "大動力室",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DEAD_WORKSHOP_AREA_06",
+      "entryLevel": 173,
+      "targetLevel": 173,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "DEAD_WORKSHOP_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DEAD_WORKSHOP_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DEAD_WORKSHOP_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DEAD_WORKSHOP_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DEAD_WORKSHOP_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DEAD_WORKSHOP_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DEAD_WORKSHOP_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DEAD_WORKSHOP_AREA_01",
+        "to": "DEAD_WORKSHOP_AREA_02"
+      },
+      {
+        "from": "DEAD_WORKSHOP_AREA_02",
+        "to": "DEAD_WORKSHOP_AREA_03"
+      },
+      {
+        "from": "DEAD_WORKSHOP_AREA_03",
+        "to": "DEAD_WORKSHOP_AREA_04"
+      },
+      {
+        "from": "DEAD_WORKSHOP_AREA_04",
+        "to": "DEAD_WORKSHOP_AREA_05"
+      },
+      {
+        "from": "DEAD_WORKSHOP_AREA_05",
+        "to": "DEAD_WORKSHOP_AREA_06"
+      },
+      {
+        "from": "DEAD_WORKSHOP_AREA_06",
+        "to": "DEAD_WORKSHOP_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "機械の回転を止める。坑道へ部品が運び込まれている。"
+}

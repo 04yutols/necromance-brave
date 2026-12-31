@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DISCARD_VALLEY",
+  "label": "廃棄の谷",
+  "depth": 8,
+  "definitionVersion": "NB-REGION-DISCARD_VALLEY-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_WORN_MINE"
+  },
+  "clearAreaId": "DISCARD_VALLEY_AREA_07",
+  "levelBand": {
+    "entryLevel": 178,
+    "levelCap": 183
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DISCARD_VALLEY_AREA_01",
+      "label": "谷の落とし口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 178,
+      "targetLevel": 179,
+      "xpBudget": 17800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_02",
+      "label": "壊れた道具の斜面",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_01",
+      "entryLevel": 179,
+      "targetLevel": 180,
+      "xpBudget": 17900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_03",
+      "label": "空の殻溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_02",
+      "entryLevel": 180,
+      "targetLevel": 181,
+      "xpBudget": 18000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_04",
+      "label": "最後の積み場",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_03",
+      "entryLevel": 181,
+      "targetLevel": 182,
+      "xpBudget": 18100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_05",
+      "label": "崩れた投棄口",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_04",
+      "entryLevel": 182,
+      "targetLevel": 183,
+      "xpBudget": 18200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_06",
+      "label": "谷底の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_05",
+      "entryLevel": 183,
+      "targetLevel": 183,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DISCARD_VALLEY_AREA_07",
+      "label": "廃棄の終端",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DISCARD_VALLEY_AREA_06",
+      "entryLevel": 183,
+      "targetLevel": 183,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "DISCARD_VALLEY_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DISCARD_VALLEY_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DISCARD_VALLEY_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DISCARD_VALLEY_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DISCARD_VALLEY_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DISCARD_VALLEY_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DISCARD_VALLEY_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DISCARD_VALLEY_AREA_01",
+        "to": "DISCARD_VALLEY_AREA_02"
+      },
+      {
+        "from": "DISCARD_VALLEY_AREA_02",
+        "to": "DISCARD_VALLEY_AREA_03"
+      },
+      {
+        "from": "DISCARD_VALLEY_AREA_03",
+        "to": "DISCARD_VALLEY_AREA_04"
+      },
+      {
+        "from": "DISCARD_VALLEY_AREA_04",
+        "to": "DISCARD_VALLEY_AREA_05"
+      },
+      {
+        "from": "DISCARD_VALLEY_AREA_05",
+        "to": "DISCARD_VALLEY_AREA_06"
+      },
+      {
+        "from": "DISCARD_VALLEY_AREA_06",
+        "to": "DISCARD_VALLEY_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "廃棄の先にまだ設備がある。徴用官へ続く。"
+}

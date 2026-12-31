@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/discard-valley/region.json": "a1b5c7d6377d80665cd49c3fc3723c7e30b5842a2364c9657944c8b0d502e245",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/01.draft": "ce715a8591c9ccc032361968a857ca613179f2283caa3bd220235595b7116023",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/02.draft": "02038f17beaa828d41b57655137813df18b979e32234be26ab6764ec4f8c3ee5",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/03.draft": "b3c240acc299814b2f260719cebcc5234db31f98e267c25aa4d0ed231007d158",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/04.draft": "af8cfde2cffa4cc45c59725e29faf864ced111f83e42822efb6699da91118b2b",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/05.draft": "819aa50f50a529553aeab5830957a2e6e6d94efaf798e73487569c1203b59639",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/06.draft": "27e8ff30db61160d47f6929c37290240dc6218211f27ab68dc98436a970848ce",
+  "packages/cardinal-engine/src/execution/regions/discard-valley/areas/07.draft": "54b8554ac07e7e0623951518738b13d87288c6c8de33a51d470edc7c28476326"
+}

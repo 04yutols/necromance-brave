@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_02",
+  "scenes": [
+    {
+      "id": "D8_LEVY_02_MAIN",
+      "revision": 1,
+      "order": 3020,
+      "title": "荷の行き先",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "LS02_DISPATCH_TAG"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門じゃ何度も札を確かめてたのに、ここでは見もしないんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷を運べるかどうかしか見てないみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_02_QUEST",
+      "revision": 1,
+      "order": 3021,
+      "title": "倒れた荷車",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「車列を離れた荷車も残ってた。ここで何度も積み替えられたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

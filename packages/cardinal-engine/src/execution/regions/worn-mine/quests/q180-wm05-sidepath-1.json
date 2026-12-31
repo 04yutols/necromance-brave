@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_WM05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "支柱の脇道",
+  "areaId": "WORN_MINE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-WORN_MINE_AREA_05-1.0.0",
+  "recommendedLevel": 178,
+  "requires": {
+    "afterAreaClear": "WORN_MINE_AREA_04"
+  },
+  "entryFrom": "worn_mine_area_05_stop_03",
+  "tileId": "worn_mine_area_05_request",
+  "tile": {
+    "label": "崩落止めの支柱の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "worn_mine_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "worn_mine_area_05_request_cache",
+  "treasureTile": {
+    "label": "支柱の脇道",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "worn_mine_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "崩落止めの支柱の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "支柱の脇道を回収した。"
+  },
+  "rewardXp": 1068,
+  "brief": "支柱の脇道を回収する。",
+  "objectiveText": "崩落止めの支柱の裏手で支柱の脇道を回収する。",
+  "completionText": "支柱の脇道を回収した。"
+}

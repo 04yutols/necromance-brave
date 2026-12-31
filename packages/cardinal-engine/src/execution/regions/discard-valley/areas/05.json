@@ -1,0 +1,454 @@
+{
+  "areaId": "DISCARD_VALLEY_AREA_05",
+  "label": "崩れた投棄口",
+  "depth": 8,
+  "boardVersion": "NB-AREA-BOARD-DISCARD_VALLEY_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "discard_valley_area_05_entry",
+  "exitTileId": "discard_valley_area_05_exit",
+  "bossTileId": "discard_valley_area_05_boss",
+  "tiles": [
+    {
+      "id": "discard_valley_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "discard_valley_area_05_stop_04",
+        "discard_valley_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "discard_valley_area_05_stop_01",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "discard_valley_area_05_stop_02",
+        "discard_valley_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_02",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "discard_valley_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_03",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "discard_valley_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_04",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "discard_valley_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_05",
+      "label": "谷底を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "discard_valley_area_05_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DV05_WISP",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_06",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "discard_valley_area_05_stop_07",
+        "discard_valley_area_05_stop_08",
+        "discard_valley_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_07",
+      "label": "谷底を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "discard_valley_area_05_stop_11",
+        "discard_valley_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DV05_WOLF",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_08",
+      "label": "谷底を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "discard_valley_area_05_stop_11",
+        "discard_valley_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DV05_SKELETON",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_09",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "discard_valley_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_10",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "discard_valley_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_11",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "discard_valley_area_05_stop_12"
+      ],
+      "grantsClue": "DV05_DUMP_MOUTH",
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_12",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "discard_valley_area_05_boss",
+        "discard_valley_area_05_exit"
+      ],
+      "grantsClue": "DV05_OLD_ARMOR_PILE",
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_stop_13",
+      "label": "崩れた投棄口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "discard_valley_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_boss",
+      "label": "投棄口を塞ぐ甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "discard_valley_area_05_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DISCARD_VALLEY_AREA_05_BOSS",
+        "label": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+      }
+    },
+    {
+      "id": "discard_valley_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DV05_WISP",
+      "label": "谷底を守る怨霊",
+      "level": 182,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DV05_WOLF",
+      "label": "谷底を守る怨霊",
+      "level": 182,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DV05_SKELETON",
+      "label": "谷底を守る骸骨",
+      "level": 182,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DISCARD_VALLEY_AREA_05_BOSS",
+      "label": "投棄口を塞ぐ甲殻",
+      "level": 183,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "終業の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 79522,
+        "attackBps": 113600
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DISCARD_VALLEY_AREA_05_BOSS",
+    "name": "投棄口を塞ぐ甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "終業の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "崩れた投棄口に、終業の気配が満ちている。",
+    "bossCleared": "投棄口を塞ぐ甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "discard_valley_area_05_stop_01": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_02": "包みから物資を回収した。",
+      "discard_valley_area_05_stop_03": "物陰で傷を手当てした。",
+      "discard_valley_area_05_stop_04": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_06": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_09": "包みから物資を回収した。",
+      "discard_valley_area_05_stop_10": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_11": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_12": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。",
+      "discard_valley_area_05_stop_13": "乾いた骨灰と壊れた工具の山が、谷の斜面を埋めている。"
+    }
+  },
+  "growth": {
+    "routeId": "P8_DISCARD_VALLEY_AREA_05",
+    "rewards": {
+      "ENC_DV05_WISP": {
+        "kind": "ROUTE",
+        "first": 1654,
+        "repeat": 1654
+      },
+      "ENC_DV05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1654,
+        "repeat": 1654
+      },
+      "ENC_DV05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1654,
+        "repeat": 1654
+      },
+      "ENC_DISCARD_VALLEY_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 3314,
+        "repeat": 1654
+      }
+    },
+    "runs": [
+      [
+        "ENC_DV05_WISP"
+      ],
+      [
+        "ENC_DV05_WISP",
+        "ENC_DV05_WOLF"
+      ],
+      [
+        "ENC_DV05_WISP",
+        "ENC_DV05_SKELETON"
+      ],
+      [
+        "ENC_DV05_WISP",
+        "ENC_DV05_WOLF"
+      ],
+      [
+        "ENC_DV05_WISP",
+        "ENC_DV05_SKELETON",
+        "ENC_DISCARD_VALLEY_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DV05_DUMP_MOUTH": "投棄口の崩れ",
+    "DV05_OLD_ARMOR_PILE": "古い武具の束"
+  },
+  "supplies": [
+    {
+      "tileId": "discard_valley_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "discard_valley_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_WORN_MINE",
+  "area": "WORN_MINE_AREA_04",
+  "scenes": [
+    {
+      "id": "D8_MINE_04_MAIN",
+      "revision": 1,
+      "order": 3240,
+      "title": "頼むこと",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "岩を刻み続ける亡霊を退けた。鑿の響きが消える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。俺は、お前を無理に戦わせてないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……急に何だよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王にお前の魂を結び付けられてから、俺たちはずっと戦ってる。お前は俺から離れられないんだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そりゃ、こんなことになりたくはなかったさ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、魔王のところまでお前と行くのは、俺が決めたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺はもう、ひとりで行って失敗したんだからさ。今はお前がいる。頼れるときは頼るよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……俺も、お前に頼らせてくれ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もちろん。だけどお前が倒れるまで進むつもりはないぞ。休める時は休めよ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_MINE_04_QUEST",
+      "revision": 1,
+      "order": 3241,
+      "title": "岩室の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_WM04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「岩室の亡霊を倒した。耳に残る音がやっと消えた気がする。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

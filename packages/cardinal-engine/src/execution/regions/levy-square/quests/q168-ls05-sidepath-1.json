@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_LS05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "車輪の裏手",
+  "areaId": "LEVY_SQUARE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-LEVY_SQUARE_AREA_05-1.0.0",
+  "recommendedLevel": 167,
+  "requires": {
+    "afterAreaClear": "LEVY_SQUARE_AREA_04"
+  },
+  "entryFrom": "levy_square_area_05_stop_03",
+  "tileId": "levy_square_area_05_request",
+  "tile": {
+    "label": "荷車の分岐の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "levy_square_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "levy_square_area_05_request_cache",
+  "treasureTile": {
+    "label": "車輪の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "levy_square_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "荷車の分岐の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "車輪の裏手を回収した。"
+  },
+  "rewardXp": 1002,
+  "brief": "車輪の裏手を回収する。",
+  "objectiveText": "荷車の分岐の裏手で車輪の裏手を回収する。",
+  "completionText": "車輪の裏手を回収した。"
+}

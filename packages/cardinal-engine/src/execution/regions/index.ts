@@ -1,3 +1,59 @@
+import regionCli_discard_valley_0 from './discard-valley/region.json' with { type: 'json' };
+import regionCli_discard_valley_1 from './discard-valley/areas/01.json' with { type: 'json' };
+import regionCli_discard_valley_2 from './discard-valley/areas/02.json' with { type: 'json' };
+import regionCli_discard_valley_3 from './discard-valley/areas/03.json' with { type: 'json' };
+import regionCli_discard_valley_4 from './discard-valley/areas/04.json' with { type: 'json' };
+import regionCli_discard_valley_5 from './discard-valley/areas/05.json' with { type: 'json' };
+import regionCli_discard_valley_6 from './discard-valley/areas/06.json' with { type: 'json' };
+import regionCli_discard_valley_7 from './discard-valley/areas/07.json' with { type: 'json' };
+import regionCli_discard_valley_8 from './discard-valley/quests/q182-dv01-sidepath-1.json' with { type: 'json' };
+import regionCli_discard_valley_9 from './discard-valley/quests/q183-dv02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_discard_valley_10 from './discard-valley/quests/q184-dv03-sidepath-1.json' with { type: 'json' };
+import regionCli_discard_valley_11 from './discard-valley/quests/q185-dv04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_discard_valley_12 from './discard-valley/quests/q186-dv05-sidepath-1.json' with { type: 'json' };
+import regionCli_discard_valley_13 from './discard-valley/quests/q187-dv06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_worn_mine_0 from './worn-mine/region.json' with { type: 'json' };
+import regionCli_worn_mine_1 from './worn-mine/areas/01.json' with { type: 'json' };
+import regionCli_worn_mine_2 from './worn-mine/areas/02.json' with { type: 'json' };
+import regionCli_worn_mine_3 from './worn-mine/areas/03.json' with { type: 'json' };
+import regionCli_worn_mine_4 from './worn-mine/areas/04.json' with { type: 'json' };
+import regionCli_worn_mine_5 from './worn-mine/areas/05.json' with { type: 'json' };
+import regionCli_worn_mine_6 from './worn-mine/areas/06.json' with { type: 'json' };
+import regionCli_worn_mine_7 from './worn-mine/areas/07.json' with { type: 'json' };
+import regionCli_worn_mine_8 from './worn-mine/quests/q176-wm01-sidepath-1.json' with { type: 'json' };
+import regionCli_worn_mine_9 from './worn-mine/quests/q177-wm02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_worn_mine_10 from './worn-mine/quests/q178-wm03-sidepath-1.json' with { type: 'json' };
+import regionCli_worn_mine_11 from './worn-mine/quests/q179-wm04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_worn_mine_12 from './worn-mine/quests/q180-wm05-sidepath-1.json' with { type: 'json' };
+import regionCli_worn_mine_13 from './worn-mine/quests/q181-wm06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_dead_workshop_0 from './dead-workshop/region.json' with { type: 'json' };
+import regionCli_dead_workshop_1 from './dead-workshop/areas/01.json' with { type: 'json' };
+import regionCli_dead_workshop_2 from './dead-workshop/areas/02.json' with { type: 'json' };
+import regionCli_dead_workshop_3 from './dead-workshop/areas/03.json' with { type: 'json' };
+import regionCli_dead_workshop_4 from './dead-workshop/areas/04.json' with { type: 'json' };
+import regionCli_dead_workshop_5 from './dead-workshop/areas/05.json' with { type: 'json' };
+import regionCli_dead_workshop_6 from './dead-workshop/areas/06.json' with { type: 'json' };
+import regionCli_dead_workshop_7 from './dead-workshop/areas/07.json' with { type: 'json' };
+import regionCli_dead_workshop_8 from './dead-workshop/quests/q170-dw01-sidepath-1.json' with { type: 'json' };
+import regionCli_dead_workshop_9 from './dead-workshop/quests/q171-dw02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_dead_workshop_10 from './dead-workshop/quests/q172-dw03-sidepath-1.json' with { type: 'json' };
+import regionCli_dead_workshop_11 from './dead-workshop/quests/q173-dw04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_dead_workshop_12 from './dead-workshop/quests/q174-dw05-sidepath-1.json' with { type: 'json' };
+import regionCli_dead_workshop_13 from './dead-workshop/quests/q175-dw06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_levy_square_0 from './levy-square/region.json' with { type: 'json' };
+import regionCli_levy_square_1 from './levy-square/areas/01.json' with { type: 'json' };
+import regionCli_levy_square_2 from './levy-square/areas/02.json' with { type: 'json' };
+import regionCli_levy_square_3 from './levy-square/areas/03.json' with { type: 'json' };
+import regionCli_levy_square_4 from './levy-square/areas/04.json' with { type: 'json' };
+import regionCli_levy_square_5 from './levy-square/areas/05.json' with { type: 'json' };
+import regionCli_levy_square_6 from './levy-square/areas/06.json' with { type: 'json' };
+import regionCli_levy_square_7 from './levy-square/areas/07.json' with { type: 'json' };
+import regionCli_levy_square_8 from './levy-square/quests/q164-ls01-sidepath-1.json' with { type: 'json' };
+import regionCli_levy_square_9 from './levy-square/quests/q165-ls02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_levy_square_10 from './levy-square/quests/q166-ls03-sidepath-1.json' with { type: 'json' };
+import regionCli_levy_square_11 from './levy-square/quests/q167-ls04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_levy_square_12 from './levy-square/quests/q168-ls05-sidepath-1.json' with { type: 'json' };
+import regionCli_levy_square_13 from './levy-square/quests/q169-ls06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_cocoon_nest_0 from './cocoon-nest/region.json' with { type: 'json' };
 import regionCli_cocoon_nest_1 from './cocoon-nest/areas/01.json' with { type: 'json' };
 import regionCli_cocoon_nest_2 from './cocoon-nest/areas/02.json' with { type: 'json' };
@@ -1120,6 +1176,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_discard_valley_0.regionId]: buildRegisteredRegionEntry(regionCli_discard_valley_0, [regionCli_discard_valley_1, regionCli_discard_valley_2, regionCli_discard_valley_3, regionCli_discard_valley_4, regionCli_discard_valley_5, regionCli_discard_valley_6, regionCli_discard_valley_7], [regionCli_discard_valley_8, regionCli_discard_valley_9, regionCli_discard_valley_10, regionCli_discard_valley_11, regionCli_discard_valley_12, regionCli_discard_valley_13]),
+  [regionCli_worn_mine_0.regionId]: buildRegisteredRegionEntry(regionCli_worn_mine_0, [regionCli_worn_mine_1, regionCli_worn_mine_2, regionCli_worn_mine_3, regionCli_worn_mine_4, regionCli_worn_mine_5, regionCli_worn_mine_6, regionCli_worn_mine_7], [regionCli_worn_mine_8, regionCli_worn_mine_9, regionCli_worn_mine_10, regionCli_worn_mine_11, regionCli_worn_mine_12, regionCli_worn_mine_13]),
+  [regionCli_dead_workshop_0.regionId]: buildRegisteredRegionEntry(regionCli_dead_workshop_0, [regionCli_dead_workshop_1, regionCli_dead_workshop_2, regionCli_dead_workshop_3, regionCli_dead_workshop_4, regionCli_dead_workshop_5, regionCli_dead_workshop_6, regionCli_dead_workshop_7], [regionCli_dead_workshop_8, regionCli_dead_workshop_9, regionCli_dead_workshop_10, regionCli_dead_workshop_11, regionCli_dead_workshop_12, regionCli_dead_workshop_13]),
+  [regionCli_levy_square_0.regionId]: buildRegisteredRegionEntry(regionCli_levy_square_0, [regionCli_levy_square_1, regionCli_levy_square_2, regionCli_levy_square_3, regionCli_levy_square_4, regionCli_levy_square_5, regionCli_levy_square_6, regionCli_levy_square_7], [regionCli_levy_square_8, regionCli_levy_square_9, regionCli_levy_square_10, regionCli_levy_square_11, regionCli_levy_square_12, regionCli_levy_square_13]),
   [regionCli_cocoon_nest_0.regionId]: buildRegisteredRegionEntry(regionCli_cocoon_nest_0, [regionCli_cocoon_nest_1, regionCli_cocoon_nest_2, regionCli_cocoon_nest_3, regionCli_cocoon_nest_4, regionCli_cocoon_nest_5, regionCli_cocoon_nest_6, regionCli_cocoon_nest_7], [regionCli_cocoon_nest_8, regionCli_cocoon_nest_9, regionCli_cocoon_nest_10, regionCli_cocoon_nest_11, regionCli_cocoon_nest_12, regionCli_cocoon_nest_13]),
   [regionCli_devouring_swamp_0.regionId]: buildRegisteredRegionEntry(regionCli_devouring_swamp_0, [regionCli_devouring_swamp_1, regionCli_devouring_swamp_2, regionCli_devouring_swamp_3, regionCli_devouring_swamp_4, regionCli_devouring_swamp_5, regionCli_devouring_swamp_6, regionCli_devouring_swamp_7], [regionCli_devouring_swamp_8, regionCli_devouring_swamp_9, regionCli_devouring_swamp_10, regionCli_devouring_swamp_11, regionCli_devouring_swamp_12, regionCli_devouring_swamp_13]),
   [regionCli_pack_plain_0.regionId]: buildRegisteredRegionEntry(regionCli_pack_plain_0, [regionCli_pack_plain_1, regionCli_pack_plain_2, regionCli_pack_plain_3, regionCli_pack_plain_4, regionCli_pack_plain_5, regionCli_pack_plain_6, regionCli_pack_plain_7], [regionCli_pack_plain_8, regionCli_pack_plain_9, regionCli_pack_plain_10, regionCli_pack_plain_11, regionCli_pack_plain_12, regionCli_pack_plain_13]),

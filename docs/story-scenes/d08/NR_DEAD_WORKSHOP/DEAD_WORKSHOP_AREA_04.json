@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_04",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_04_MAIN",
+      "revision": 1,
+      "order": 3140,
+      "title": "代わりの手",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "組立台に縛られた亡霊を退けた。奥の作業台から一体が崩れ落ちると、別の死者がその場所に立った。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……早かったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつの場所に、もう次のやつがいる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前も何もいらないんだな。手さえ動けば。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……お前がさっき言ってたこと、まだ考えてるのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺は、そばにいる死霊が何を思ってるのかすら分かってないんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺にも全部は分からない。でも、お前はあいつらがどうなったか、見ようとしてるだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……それだけで違うと言い切れるのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「言い切らなくていい。見ていこうぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_WORKSHOP_04_QUEST",
+      "revision": 1,
+      "order": 3141,
+      "title": "組立台の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DW04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊を退けても、組立台の動きはまだ続いている。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

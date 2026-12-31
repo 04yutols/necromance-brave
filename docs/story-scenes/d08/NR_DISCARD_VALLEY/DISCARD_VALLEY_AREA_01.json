@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DISCARD_VALLEY",
+  "area": "DISCARD_VALLEY_AREA_01",
+  "scenes": [
+    {
+      "id": "D8_VALLEY_01_MAIN",
+      "revision": 1,
+      "order": 3310,
+      "title": "谷へ落ちるもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DV01_SCRAP_RECORD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "落とし口の下に壊れた道具と骨が折り重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「墓に入れるつもりなんて、初めからなかったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここには荷札すら見当たらないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_VALLEY_01_QUEST",
+      "revision": 1,
+      "order": 3311,
+      "title": "落ちた荷札",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DV01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷札の文字は削れてた。ここまで来ると誰が運ばれたかも分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

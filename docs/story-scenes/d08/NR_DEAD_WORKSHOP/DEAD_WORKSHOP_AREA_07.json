@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_DEAD_WORKSHOP",
+  "area": "DEAD_WORKSHOP_AREA_07",
+  "scenes": [
+    {
+      "id": "D8_WORKSHOP_07_MAIN",
+      "revision": 1,
+      "order": 3170,
+      "title": "止まった歯車",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "工房を止めさせぬ機巧主との戦いが終わった。大きな歯車が何度か軋んで、やがて止まる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「急に静かになったな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんなにうるさくなるまで、ずっと働かされてたのか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "荷台に積まれた部品の先に、岩を切り開いた道が見える。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「坑道へ続いてる。あの工房の部品は、そこで使うんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行こう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

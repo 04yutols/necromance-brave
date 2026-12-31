@@ -1,0 +1,454 @@
+{
+  "areaId": "DEAD_WORKSHOP_AREA_05",
+  "label": "搬送鎖の門",
+  "depth": 8,
+  "boardVersion": "NB-AREA-BOARD-DEAD_WORKSHOP_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "dead_workshop_area_05_entry",
+  "exitTileId": "dead_workshop_area_05_exit",
+  "bossTileId": "dead_workshop_area_05_boss",
+  "tiles": [
+    {
+      "id": "dead_workshop_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "dead_workshop_area_05_stop_04",
+        "dead_workshop_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "dead_workshop_area_05_stop_01",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "dead_workshop_area_05_stop_02",
+        "dead_workshop_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_02",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "dead_workshop_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_03",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "dead_workshop_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_04",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "dead_workshop_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_05",
+      "label": "工房を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "dead_workshop_area_05_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW05_WISP",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_06",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "dead_workshop_area_05_stop_07",
+        "dead_workshop_area_05_stop_08",
+        "dead_workshop_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_07",
+      "label": "工房を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "dead_workshop_area_05_stop_11",
+        "dead_workshop_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW05_WOLF",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_08",
+      "label": "工房を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "dead_workshop_area_05_stop_11",
+        "dead_workshop_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DW05_SKELETON",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_09",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "dead_workshop_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_10",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "dead_workshop_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_11",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "dead_workshop_area_05_stop_12"
+      ],
+      "grantsClue": "DW05_CONVEYOR_TRACK",
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_12",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "dead_workshop_area_05_boss",
+        "dead_workshop_area_05_exit"
+      ],
+      "grantsClue": "DW05_MINE_PART",
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_stop_13",
+      "label": "搬送鎖の門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "dead_workshop_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_boss",
+      "label": "歯車を抱く甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "dead_workshop_area_05_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEAD_WORKSHOP_AREA_05_BOSS",
+        "label": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+      }
+    },
+    {
+      "id": "dead_workshop_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DW05_WISP",
+      "label": "工房を守る怨霊",
+      "level": 172,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DW05_WOLF",
+      "label": "工房を守る怨霊",
+      "level": 172,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DW05_SKELETON",
+      "label": "工房を守る骸骨",
+      "level": 172,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEAD_WORKSHOP_AREA_05_BOSS",
+      "label": "歯車を抱く甲殻",
+      "level": 173,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "反復の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 73195,
+        "attackBps": 110857
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEAD_WORKSHOP_AREA_05_BOSS",
+    "name": "歯車を抱く甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "反復の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "搬送鎖の門に、反復の気配が満ちている。",
+    "bossCleared": "歯車を抱く甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "dead_workshop_area_05_stop_01": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_02": "包みから物資を回収した。",
+      "dead_workshop_area_05_stop_03": "物陰で傷を手当てした。",
+      "dead_workshop_area_05_stop_04": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_06": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_09": "包みから物資を回収した。",
+      "dead_workshop_area_05_stop_10": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_11": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_12": "歯車と往復鎚の音が、同じ拍子で打ち続けている。",
+      "dead_workshop_area_05_stop_13": "歯車と往復鎚の音が、同じ拍子で打ち続けている。"
+    }
+  },
+  "growth": {
+    "routeId": "P8_DEAD_WORKSHOP_AREA_05",
+    "rewards": {
+      "ENC_DW05_WISP": {
+        "kind": "ROUTE",
+        "first": 1563,
+        "repeat": 1563
+      },
+      "ENC_DW05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1563,
+        "repeat": 1563
+      },
+      "ENC_DW05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1563,
+        "repeat": 1563
+      },
+      "ENC_DEAD_WORKSHOP_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 3133,
+        "repeat": 1563
+      }
+    },
+    "runs": [
+      [
+        "ENC_DW05_WISP"
+      ],
+      [
+        "ENC_DW05_WISP",
+        "ENC_DW05_WOLF"
+      ],
+      [
+        "ENC_DW05_WISP",
+        "ENC_DW05_SKELETON"
+      ],
+      [
+        "ENC_DW05_WISP",
+        "ENC_DW05_WOLF"
+      ],
+      [
+        "ENC_DW05_WISP",
+        "ENC_DW05_SKELETON",
+        "ENC_DEAD_WORKSHOP_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DW05_CONVEYOR_TRACK": "搬送鎖の跡",
+    "DW05_MINE_PART": "坑道用の部品"
+  },
+  "supplies": [
+    {
+      "tileId": "dead_workshop_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "dead_workshop_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

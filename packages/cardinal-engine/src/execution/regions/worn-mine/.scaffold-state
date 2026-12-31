@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/worn-mine/region.json": "2abf2ccd64f0994acea6e9a566009c7753c04d40191de3e6d4096244e0bf2a0f",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/01.draft": "dc27c180a58dc3c33b9dd6a9a0cc86e79359289c5435347e7bd2a2914fc64850",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/02.draft": "24c3b391aae265d41380cf01554324fe6cf59b19429e673434e803e9142fc3b7",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/03.draft": "79d29f8cd492e35d315ec3bdc566b7be9972929a71de8526edc13a244e41c2d6",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/04.draft": "f037b75e8df7b4a669cec5991039a5bbea49e023b6fcc8ba243aec987ad54a72",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/05.draft": "21c13c9355fdac45b8a9f1b65a64466b49744b4497d886bf4f78b38fd66ac87b",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/06.draft": "c9b298c667289e41e4eb0438c5bc74a23c02937271eb3c54899f3b6310d7cdc7",
+  "packages/cardinal-engine/src/execution/regions/worn-mine/areas/07.draft": "0b2c559272bb5bf7c6c19dad4400f8cf30e5ec891b78f75d54b67c620ad8b655"
+}

@@ -143,6 +143,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'DISCARD_VALLEY_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_DV_DEPTH_8_REQUISITION_OFFICER') ? '直轄深域の徴用官に再戦' : '直轄深域の徴用官に挑む';
+  }
   if (areaId === 'COCOON_NEST_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_CN_DEPTH_7_MOTHER') ? '名簿の外の母に再戦' : '名簿の外の母に挑む';
   }

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 8,
+  "region": "NR_LEVY_SQUARE",
+  "area": "LEVY_SQUARE_AREA_04",
+  "scenes": [
+    {
+      "id": "D8_LEVY_04_MAIN",
+      "revision": 1,
+      "order": 3040,
+      "title": "声と合図",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "桟橋の亡霊を退けた。鐘が鳴りやんだ後も、奥の死者たちは荷縄を握り続けている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう鐘は鳴ってないのにな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「離し方を忘れたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……俺だって、死霊に俺の合図で戦わせてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうした？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今、ちょっと自分を見てるような気がしたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……。まずあの縄の先を見に行こう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D8_LEVY_04_QUEST",
+      "revision": 1,
+      "order": 3041,
+      "title": "桟橋に残る亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_LS04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「桟橋の亡霊、あれだけ荷にしがみついていたな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
