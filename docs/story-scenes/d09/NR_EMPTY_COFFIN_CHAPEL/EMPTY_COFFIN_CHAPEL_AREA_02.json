@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_02",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_02_MAIN",
+      "revision": 1,
+      "order": 4320,
+      "title": "灯が途切れず",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC02_CANDLE_ROW"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "回廊の蝋燭は長さが違う。燃え尽きたもののそばに、新しい蝋燭が立っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが取り替えてるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと灯を絶やさないようにしてたのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_02_QUEST",
+      "revision": 1,
+      "order": 4321,
+      "title": "回廊の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「回廊の鎧は倒した。灯がまだ残ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

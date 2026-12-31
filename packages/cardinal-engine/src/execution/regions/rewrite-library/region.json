@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_REWRITE_LIBRARY",
+  "label": "書き換えの書庫",
+  "depth": 9,
+  "definitionVersion": "NB-REGION-REWRITE_LIBRARY-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_HERO_STATUE_PLAZA"
+  },
+  "clearAreaId": "REWRITE_LIBRARY_AREA_07",
+  "levelBand": {
+    "entryLevel": 194,
+    "levelCap": 199
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_01",
+      "label": "閉ざされた閲覧口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 194,
+      "targetLevel": 195,
+      "xpBudget": 19400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_02",
+      "label": "綴じ直し台の列",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_01",
+      "entryLevel": 195,
+      "targetLevel": 196,
+      "xpBudget": 19500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_03",
+      "label": "削り屑の溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_02",
+      "entryLevel": 196,
+      "targetLevel": 197,
+      "xpBudget": 19600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_04",
+      "label": "書き直された一頁",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_03",
+      "entryLevel": 197,
+      "targetLevel": 198,
+      "xpBudget": 19700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_05",
+      "label": "封印棚の門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_04",
+      "entryLevel": 198,
+      "targetLevel": 199,
+      "xpBudget": 19800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_06",
+      "label": "紙片の散る通路",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_05",
+      "entryLevel": 199,
+      "targetLevel": 199,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "REWRITE_LIBRARY_AREA_07",
+      "label": "原本のない閲覧室",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "REWRITE_LIBRARY_AREA_06",
+      "entryLevel": 199,
+      "targetLevel": 199,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "REWRITE_LIBRARY_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "REWRITE_LIBRARY_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "REWRITE_LIBRARY_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "REWRITE_LIBRARY_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "REWRITE_LIBRARY_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "REWRITE_LIBRARY_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "REWRITE_LIBRARY_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "REWRITE_LIBRARY_AREA_01",
+        "to": "REWRITE_LIBRARY_AREA_02"
+      },
+      {
+        "from": "REWRITE_LIBRARY_AREA_02",
+        "to": "REWRITE_LIBRARY_AREA_03"
+      },
+      {
+        "from": "REWRITE_LIBRARY_AREA_03",
+        "to": "REWRITE_LIBRARY_AREA_04"
+      },
+      {
+        "from": "REWRITE_LIBRARY_AREA_04",
+        "to": "REWRITE_LIBRARY_AREA_05"
+      },
+      {
+        "from": "REWRITE_LIBRARY_AREA_05",
+        "to": "REWRITE_LIBRARY_AREA_06"
+      },
+      {
+        "from": "REWRITE_LIBRARY_AREA_06",
+        "to": "REWRITE_LIBRARY_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "原本は確認できず、最後の記録は棺の聖堂へ続く。"
+}

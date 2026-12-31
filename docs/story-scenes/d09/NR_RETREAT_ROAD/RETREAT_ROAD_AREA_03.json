@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_03",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_03_MAIN",
+      "revision": 1,
+      "order": 4030,
+      "title": "雨の轍",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR03_OLD_FOOTPRINT"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "古い轍を横切るように、新しい荷車の跡が続いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この道、雨の日に通った気がする。靴の中までびしょ濡れだった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王の所へ向かう途中も、雨に降られたのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_03_QUEST",
+      "revision": 1,
+      "order": 4031,
+      "title": "轍の残留物",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「轍には水が溜まってた。あの日もこんな天気だったのかもな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

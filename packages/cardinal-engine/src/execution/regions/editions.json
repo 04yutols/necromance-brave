@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.128.0",
+  "latest": "NB-SUPPLY-CONTACT-1.137.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -6085,6 +6085,397 @@
         "ENC_DV_DEPTH_8_REQUISITION_OFFICER": {
           "bossHpBps": 783570,
           "bossAttackBps": 45946
+        }
+      }
+    },
+    {
+      "regionId": "NR_RETREAT_ROAD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.96.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.129.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.133.0",
+        "equipment": "NB-EQUIPMENT-1.122.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.128.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.132.0",
+        "equipment": "NB-EQUIPMENT-1.121.0"
+      },
+      "depthGrowth": {
+        "depth": 9,
+        "levelCap": 204,
+        "equipmentSet": "NRE_DEPTH_9",
+        "skills": [
+          {
+            "level": 185,
+            "abilityId": "NRA_SIGNPOST_WEDGE"
+          },
+          {
+            "level": 187,
+            "abilityId": "NRA_RETREAT_ROAD_ORDER"
+          },
+          {
+            "level": 191,
+            "abilityId": "NRA_STATUE_PEDESTAL_WEDGE"
+          },
+          {
+            "level": 193,
+            "abilityId": "NRA_PLAZA_ORDER"
+          },
+          {
+            "level": 196,
+            "abilityId": "NRA_REWRITE_WEDGE"
+          },
+          {
+            "level": 198,
+            "abilityId": "NRA_PAGE_ORDER"
+          },
+          {
+            "level": 201,
+            "abilityId": "NRA_COFFIN_SEAL_WEDGE"
+          },
+          {
+            "level": 203,
+            "abilityId": "NRA_MOURNING_ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "regionId": "NR_RETREAT_ROAD",
+      "areaIds": [
+        "RETREAT_ROAD_AREA_01",
+        "RETREAT_ROAD_AREA_02",
+        "RETREAT_ROAD_AREA_03",
+        "RETREAT_ROAD_AREA_04",
+        "RETREAT_ROAD_AREA_05",
+        "RETREAT_ROAD_AREA_06",
+        "RETREAT_ROAD_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.97.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.130.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.134.0",
+        "equipment": "NB-EQUIPMENT-1.123.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.129.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.133.0",
+        "equipment": "NB-EQUIPMENT-1.122.0"
+      },
+      "questIds": [
+        "NBQ_RR01_SIDEPATH_1",
+        "NBQ_RR02_ELITE_HUNT_1",
+        "NBQ_RR03_SIDEPATH_1",
+        "NBQ_RR04_ELITE_HUNT_1",
+        "NBQ_RR05_SIDEPATH_1",
+        "NBQ_RR06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_HERO_STATUE_PLAZA",
+      "areaIds": [
+        "HERO_STATUE_PLAZA_AREA_01",
+        "HERO_STATUE_PLAZA_AREA_02",
+        "HERO_STATUE_PLAZA_AREA_03",
+        "HERO_STATUE_PLAZA_AREA_04",
+        "HERO_STATUE_PLAZA_AREA_05",
+        "HERO_STATUE_PLAZA_AREA_06",
+        "HERO_STATUE_PLAZA_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.98.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.131.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.135.0",
+        "equipment": "NB-EQUIPMENT-1.124.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.130.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.134.0",
+        "equipment": "NB-EQUIPMENT-1.123.0"
+      },
+      "questIds": [
+        "NBQ_HS01_SIDEPATH_1",
+        "NBQ_HS02_ELITE_HUNT_1",
+        "NBQ_HS03_SIDEPATH_1",
+        "NBQ_HS04_ELITE_HUNT_1",
+        "NBQ_HS05_SIDEPATH_1",
+        "NBQ_HS06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_REWRITE_LIBRARY",
+      "areaIds": [
+        "REWRITE_LIBRARY_AREA_01",
+        "REWRITE_LIBRARY_AREA_02",
+        "REWRITE_LIBRARY_AREA_03",
+        "REWRITE_LIBRARY_AREA_04",
+        "REWRITE_LIBRARY_AREA_05",
+        "REWRITE_LIBRARY_AREA_06",
+        "REWRITE_LIBRARY_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.99.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.132.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.136.0",
+        "equipment": "NB-EQUIPMENT-1.125.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.131.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.135.0",
+        "equipment": "NB-EQUIPMENT-1.124.0"
+      },
+      "questIds": [
+        "NBQ_RW01_SIDEPATH_1",
+        "NBQ_RW02_ELITE_HUNT_1",
+        "NBQ_RW03_SIDEPATH_1",
+        "NBQ_RW04_ELITE_HUNT_1",
+        "NBQ_RW05_SIDEPATH_1",
+        "NBQ_RW06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+      "areaIds": [
+        "EMPTY_COFFIN_CHAPEL_AREA_01",
+        "EMPTY_COFFIN_CHAPEL_AREA_02",
+        "EMPTY_COFFIN_CHAPEL_AREA_03",
+        "EMPTY_COFFIN_CHAPEL_AREA_04",
+        "EMPTY_COFFIN_CHAPEL_AREA_05",
+        "EMPTY_COFFIN_CHAPEL_AREA_06",
+        "EMPTY_COFFIN_CHAPEL_AREA_07"
+      ],
+      "balanceVersion": "NB-OPENING-BALANCE-1.100.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.133.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.137.0",
+        "equipment": "NB-EQUIPMENT-1.126.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.132.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.136.0",
+        "equipment": "NB-EQUIPMENT-1.125.0"
+      },
+      "questIds": [
+        "NBQ_EC01_SIDEPATH_1",
+        "NBQ_EC02_ELITE_HUNT_1",
+        "NBQ_EC03_SIDEPATH_1",
+        "NBQ_EC04_ELITE_HUNT_1",
+        "NBQ_EC05_SIDEPATH_1",
+        "NBQ_EC06_ELITE_HUNT_1"
+      ]
+    },
+    {
+      "regionId": "NR_RETREAT_ROAD",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.101.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.134.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.138.0",
+        "equipment": "NB-EQUIPMENT-1.127.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.133.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.137.0",
+        "equipment": "NB-EQUIPMENT-1.126.0"
+      },
+      "bossBalance": {
+        "ENC_RETREAT_ROAD_AREA_01_BOSS": {
+          "bossHpBps": 671003,
+          "bossAttackBps": 51514,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_02_BOSS": {
+          "bossHpBps": 966374,
+          "bossAttackBps": 42759,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_03_BOSS": {
+          "bossHpBps": 501257,
+          "bossAttackBps": 42730,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_04_BOSS": {
+          "bossHpBps": 968439,
+          "bossAttackBps": 52638,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_05_BOSS": {
+          "bossHpBps": 1097438,
+          "bossAttackBps": 53214,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_06_BOSS": {
+          "bossHpBps": 1038052,
+          "bossAttackBps": 53622,
+          "bossDefBps": 1
+        },
+        "ENC_RETREAT_ROAD_AREA_07_BOSS": {
+          "bossHpBps": 603889,
+          "bossAttackBps": 43947,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_HERO_STATUE_PLAZA",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.102.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.135.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.139.0",
+        "equipment": "NB-EQUIPMENT-1.128.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.134.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.138.0",
+        "equipment": "NB-EQUIPMENT-1.127.0"
+      },
+      "bossBalance": {
+        "ENC_HERO_STATUE_PLAZA_AREA_01_BOSS": {
+          "bossHpBps": 869349,
+          "bossAttackBps": 67367,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_02_BOSS": {
+          "bossHpBps": 1221716,
+          "bossAttackBps": 54564,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_03_BOSS": {
+          "bossHpBps": 639645,
+          "bossAttackBps": 55044,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS": {
+          "bossHpBps": 926752,
+          "bossAttackBps": 50848,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_05_BOSS": {
+          "bossHpBps": 1053346,
+          "bossAttackBps": 51456,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_06_BOSS": {
+          "bossHpBps": 1005332,
+          "bossAttackBps": 52312,
+          "bossDefBps": 1
+        },
+        "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS": {
+          "bossHpBps": 723745,
+          "bossAttackBps": 52972,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_REWRITE_LIBRARY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.103.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.136.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.140.0",
+        "equipment": "NB-EQUIPMENT-1.129.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.135.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.139.0",
+        "equipment": "NB-EQUIPMENT-1.128.0"
+      },
+      "bossBalance": {
+        "ENC_REWRITE_LIBRARY_AREA_01_BOSS": {
+          "bossHpBps": 838114,
+          "bossAttackBps": 65428,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_02_BOSS": {
+          "bossHpBps": 1216702,
+          "bossAttackBps": 54754,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_03_BOSS": {
+          "bossHpBps": 631213,
+          "bossAttackBps": 54722,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_04_BOSS": {
+          "bossHpBps": 918482,
+          "bossAttackBps": 50690,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_05_BOSS": {
+          "bossHpBps": 1048827,
+          "bossAttackBps": 51609,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_06_BOSS": {
+          "bossHpBps": 989352,
+          "bossAttackBps": 51861,
+          "bossDefBps": 1
+        },
+        "ENC_REWRITE_LIBRARY_AREA_07_BOSS": {
+          "bossHpBps": 955446,
+          "bossAttackBps": 70423,
+          "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.104.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.137.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.141.0",
+        "equipment": "NB-EQUIPMENT-1.130.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.136.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.140.0",
+        "equipment": "NB-EQUIPMENT-1.129.0"
+      },
+      "bossBalance": {
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_01_BOSS": {
+          "bossHpBps": 826987,
+          "bossAttackBps": 65041,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_02_BOSS": {
+          "bossHpBps": 1201146,
+          "bossAttackBps": 54433,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS": {
+          "bossHpBps": 617304,
+          "bossAttackBps": 53878,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_04_BOSS": {
+          "bossHpBps": 912873,
+          "bossAttackBps": 50795,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_05_BOSS": {
+          "bossHpBps": 1035826,
+          "bossAttackBps": 51305,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_06_BOSS": {
+          "bossHpBps": 970440,
+          "bossAttackBps": 51233,
+          "bossDefBps": 1
+        },
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_07_BOSS": {
+          "bossHpBps": 931952,
+          "bossAttackBps": 69262,
+          "bossDefBps": 1
+        },
+        "ENC_EC_DEPTH_9_SHADOW_KEEPER": {
+          "bossHpBps": 1045693,
+          "bossAttackBps": 57854,
+          "bossDefBps": 1
         }
       }
     }

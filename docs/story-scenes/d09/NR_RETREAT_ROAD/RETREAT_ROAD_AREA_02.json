@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_02",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_02_MAIN",
+      "revision": 1,
+      "order": 4020,
+      "title": "逆さになった標",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR02_OLD_DIRECTION"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……この先に、細い橋があったはずだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「道標は反対を向いてる。それでも行ってみるか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_02_QUEST",
+      "revision": 1,
+      "order": 4021,
+      "title": "道標の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「道標の鎧は片づいた。でも、向きまで直ったわけじゃないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

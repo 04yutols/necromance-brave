@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_04",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_04_MAIN",
+      "revision": 1,
+      "order": 4040,
+      "title": "一人で歩いた坂",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗を抱く亡霊を退けた。坂を吹き上がる風が、裂けた布を鳴らす。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……魔王の所へ向かってた時、あの岩の陰で少し休んだんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「魔王まであとどのくらいか、全然分からなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「怖くなかったのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「怖かったに決まってるだろ。剣を持つ手まで震えてたよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そんなに怖くても、一人で先に進んだのか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "二人の間を、しばらく風の音だけが通り過ぎる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今なら、隣で休めるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ふっ。そうだな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_04_QUEST",
+      "revision": 1,
+      "order": 4041,
+      "title": "坂の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「坂の亡霊を退けた。風の音がよく聞こえる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

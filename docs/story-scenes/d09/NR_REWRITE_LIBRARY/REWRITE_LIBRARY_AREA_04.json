@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_04",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_04_MAIN",
+      "revision": 1,
+      "order": 4240,
+      "title": "上に書かれた文字",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "頁に宿る亡霊を退けた。綴じ台の上に、削り直された頁が一枚残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの字は……『街道を進む』。その上に『敗走』って書かれてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺は、やっぱりあの道を上っていったんだよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。これが元の字なら、お前の記憶と合うな。誰が書き換えたかまでは分からないけど。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺のことなら、ずぶ濡れで靴の中まで冷たかったことも書いてくれればいいのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ふっ。……覚えてるよ。お前が自分で話してくれたから。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_04_QUEST",
+      "revision": 1,
+      "order": 4241,
+      "title": "頁の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「頁の亡霊は倒した。書き直されたところだけが妙に白く見える。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

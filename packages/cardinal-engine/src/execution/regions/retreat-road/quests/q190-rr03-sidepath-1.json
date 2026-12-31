@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RR03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "轍の残留物",
+  "areaId": "RETREAT_ROAD_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_03-1.0.0",
+  "recommendedLevel": 186,
+  "requires": {
+    "afterAreaClear": "RETREAT_ROAD_AREA_02"
+  },
+  "entryFrom": "retreat_road_area_03_stop_03",
+  "tileId": "retreat_road_area_03_request",
+  "tile": {
+    "label": "轍に残る雨水の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "retreat_road_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "retreat_road_area_03_request_cache",
+  "treasureTile": {
+    "label": "轍の残留物",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "retreat_road_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "轍に残る雨水の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "轍の残留物を回収した。"
+  },
+  "rewardXp": 1116,
+  "brief": "轍の残留物を回収する。",
+  "objectiveText": "轍に残る雨水の裏手で轍の残留物を回収する。",
+  "completionText": "轍の残留物を回収した。"
+}

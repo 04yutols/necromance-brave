@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_HS05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "柵の隠し場",
+  "areaId": "HERO_STATUE_PLAZA_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_05-1.0.0",
+  "recommendedLevel": 194,
+  "requires": {
+    "afterAreaClear": "HERO_STATUE_PLAZA_AREA_04"
+  },
+  "entryFrom": "hero_statue_plaza_area_05_stop_03",
+  "tileId": "hero_statue_plaza_area_05_request",
+  "tile": {
+    "label": "石像を囲む柵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "hero_statue_plaza_area_05_request_cache",
+  "treasureTile": {
+    "label": "柵の隠し場",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "石像を囲む柵の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "柵の隠し場を回収した。"
+  },
+  "rewardXp": 1164,
+  "brief": "柵の隠し場を回収する。",
+  "objectiveText": "石像を囲む柵の裏手で柵の隠し場を回収する。",
+  "completionText": "柵の隠し場を回収した。"
+}

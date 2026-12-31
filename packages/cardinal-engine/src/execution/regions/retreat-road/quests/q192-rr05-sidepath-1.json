@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RR05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "橋脚の裏手",
+  "areaId": "RETREAT_ROAD_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_05-1.0.0",
+  "recommendedLevel": 188,
+  "requires": {
+    "afterAreaClear": "RETREAT_ROAD_AREA_04"
+  },
+  "entryFrom": "retreat_road_area_05_stop_03",
+  "tileId": "retreat_road_area_05_request",
+  "tile": {
+    "label": "崩れた石橋の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "retreat_road_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "retreat_road_area_05_request_cache",
+  "treasureTile": {
+    "label": "橋脚の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "retreat_road_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "崩れた石橋の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "橋脚の裏手を回収した。"
+  },
+  "rewardXp": 1128,
+  "brief": "橋脚の裏手を回収する。",
+  "objectiveText": "崩れた石橋の裏手で橋脚の裏手を回収する。",
+  "completionText": "橋脚の裏手を回収した。"
+}
