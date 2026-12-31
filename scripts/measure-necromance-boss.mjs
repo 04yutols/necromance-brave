@@ -587,6 +587,32 @@ export function standardJob(value, version) {
   return { id: value.id, stars: value.stars, demon: value.demon };
 }
 
+export function standardUndeadSpecies(value, standard) {
+  if (value === undefined || value === null) return undefined;
+  if (!standard) {
+    throw new Error('overrides.undeadSpecies requires route.mode "standard".');
+  }
+  if (!Array.isArray(value)) {
+    throw new Error('overrides.undeadSpecies must be an array of species IDs.');
+  }
+  if (value.length !== standard.undeadSpecies.length) {
+    throw new Error(
+      `overrides.undeadSpecies length (${value.length}) must match standard party slot count (${standard.undeadSpecies.length}).`,
+    );
+  }
+  const normalized = [];
+  for (let i = 0; i < value.length; i++) {
+    const speciesId = value[i];
+    if (typeof speciesId !== 'string' || !SPECIES_ABILITY_BY_ID.has(speciesId)) {
+      throw new Error(
+        `Invalid species ID ${JSON.stringify(speciesId)} in overrides.undeadSpecies[${i}]. Supported: ${[...SPECIES_ABILITY_BY_ID.keys()].join(', ')}.`,
+      );
+    }
+    normalized.push(speciesId);
+  }
+  return normalized;
+}
+
 export function standardStateFor(bossSpec, rulesetVersion) {
   const { region, skeleton } = getRegisteredRegionArea(bossSpec.areaId);
   const level = Math.min(region.levelBand.levelCap, skeleton.targetLevel + 1);
@@ -928,8 +954,11 @@ export function normalizeCondition(raw, cliOptions = {}) {
   const job = standardJob(rawOverrides.job, bindings.rulesetVersion);
   if (job && !standard) throw new Error('overrides.job requires standard mode');
   if (job) standard.job = job;
+  const undeadSpecies = standardUndeadSpecies(rawOverrides.undeadSpecies, standard);
+  if (undeadSpecies) standard.undeadSpecies = [...undeadSpecies];
   const allowedOverrideKeys = new Set([
     'job',
+    'undeadSpecies',
     'bossHpBps', 'bossAttackBps', 'bossDefBps',
     'guardReductionBps', 'guardDurationCounts', 'guardIntervalActions', 'guardWait',
     'breakThresholdMaxHpBps', 'breakBindGaugeRatioBps', 'breakBindGaugeDexScaleBps',
@@ -945,6 +974,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
   }
   const overrides = {
     ...(job ? { job } : {}),
+    ...(undeadSpecies ? { undeadSpecies } : {}),
     bossHpBps: parseOptionalBps(rawOverrides.bossHpBps, 'overrides.bossHpBps'),
     bossAttackBps: parseOptionalBps(rawOverrides.bossAttackBps, 'overrides.bossAttackBps'),
     bossDefBps: parseOptionalBps(rawOverrides.bossDefBps, 'overrides.bossDefBps'),
@@ -1146,7 +1176,7 @@ export function normalizeCondition(raw, cliOptions = {}) {
       ...(passiveRef ? { passiveRef } : {}),
     },
     tuning: {
-      usesOverrides: Boolean(job) || overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides || hasBreakFOverrides,
+      usesOverrides: Boolean(job) || Boolean(undeadSpecies) || overrides.bossHpBps !== null || overrides.bossAttackBps !== null || overrides.bossDefBps !== null || hasGuardOverrides || hasBreakOverrides || hasWeakPointOverrides || hasBreakFOverrides,
       productionBps,
       overrides,
       effectiveBps,
@@ -2400,16 +2430,22 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const battleEvents = end.events.outbox.filter(e => e.seq >= bossStart.events.nextSeq);
       const enemyGuards = battleEvents.filter(e => e.kind === 'ACTION_RESOLVED' && e.payload.abilityId === 'ENEMY_GUARD').length;
       const enemyGuardExpired = battleEvents.filter(e => e.kind === 'ENEMY_GUARD_EXPIRED').length;
+      const orderUses = battleEvents.filter(
+        e => e.kind === 'ACTION_RESOLVED' && typeof e.payload?.abilityId === 'string' && e.payload.abilityId.endsWith('_ORDER'),
+      ).length;
       const totalPrevented = end.combat?.control?.metrics.prevented ?? 0;
       const enemyGuardPrevented = end.combat?.control?.metrics.enemyGuardPrevented ?? 0;
       const allyGuardPrevented = totalPrevented - enemyGuardPrevented;
       const heroTurns = end.combat?.control?.metrics.heroOpportunities ?? 0;
       const totalActions = end.combat?.actionCount ?? 0;
+      const expiredDirectives = end.combat?.control?.metrics.expiredDirectives ?? 0;
+      const heroSpEnd = end.inventory.resourcesByOwner[heroId]?.sp ?? null;
       const weakPointTriggers = end.combat?.control?.metrics.weakPointTriggers ?? 0;
       const weakPointBonusDamage = end.combat?.control?.metrics.weakPointBonusDamage ?? 0;
       const directAttacks = end.combat?.control?.metrics.directAttacks ?? 0;
       const frenzyMaxStage = end.combat?.control?.metrics.frenzyMaxStage ?? 0;
       const frenzyActivatedAtHeroTurn = end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null;
+      const frenzyActivated = frenzyMaxStage > 0 || frenzyActivatedAtHeroTurn != null;
       const frenzyTickDamage = end.combat?.control?.metrics.frenzyTickDamage ?? 0;
       byPolicy[policy] = {
         outcome,
@@ -2422,13 +2458,17 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         heroDamageDealt: metrics.heroDamageDealt,
         undeadDamageDealt: metrics.undeadDamageDealt,
         sp: metrics.sp,
+        heroSpEnd,
         breaks: metrics.breaks,
         interrupts: metrics.interrupts,
+        expiredDirectives,
+        orderUses,
         telegraphs: metrics.telegraphs,
         telegraphHits: metrics.telegraphHits,
         weakPointTriggers,
         weakPointBonusDamage,
         ...(directAttacks > 0 || end.combat?.control?.metrics.directAttacks !== undefined ? { directAttacks } : {}),
+        frenzyActivated,
         ...(frenzyMaxStage > 0 ? { frenzyMaxStage, frenzyActivatedAtHeroTurn } : {}),
         ...(frenzyTickDamage > 0 || end.combat?.control?.metrics.frenzyTickDamage !== undefined ? { frenzyTickDamage } : {}),
         enemyGuards,
