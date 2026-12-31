@@ -1,3 +1,4 @@
+import { accent, stroke, swordPhase } from './MotionAccent.js';
 import type {
   CardinalCharacterPresentation,
   NecromanceCue,
@@ -161,6 +162,43 @@ export class HeroSwordPlayback {
   private flashTarget?: HTMLElement;
   private flashTimer?: ReturnType<typeof setTimeout>;
   private flashMask?: HTMLCanvasElement;
+
+  private tremor?: Animation;
+  private reaction?: number;
+  private offsets = new Map<HTMLElement, number>();
+  private age = Infinity;
+
+  private shake(force: number) {
+    this.tremor?.cancel();
+    this.tremor = this.canvas?.animate?.(
+      [1, -.66, .36, -.16, 0].map(k => ({
+        transform: `translate(${Math.round(k * force)}px,${Math.round(-k * force * .45)}px)`,
+      })), { duration: 124, easing: 'ease-out' });
+  }
+
+  // Non-sword cues already commit sound and numbers immediately. Keep that
+  // boundary and show the follow-through in the existing presentation window.
+  react(actor: HTMLElement, target: HTMLElement, direction: number) {
+    const table = this.tableau;
+    if (!table?.contains(actor) || !table.contains(target) || document.hidden || this.raf !== undefined) return;
+    if (this.reaction !== undefined) cancelAnimationFrame(this.reaction);
+    this.offsets.clear();
+    this.shake(direction * 5);
+    const start = performance.now();
+    const frame = (now: number) => {
+      this.reaction = undefined;
+      this.offsets.clear();
+      if (!table.isConnected || table !== this.tableau || this.raf !== undefined) return;
+      const p = document.hidden ? 1 : Math.min(1, Math.max(0, now - start) / 198);
+      if (p < 1) {
+        this.offsets.set(actor, direction * (actor.dataset.artRole === 'UNDEAD' ? 12 : 8) * (1 - p) ** 2);
+        this.offsets.set(target, direction * 5 * Math.sin(Math.PI * Math.sqrt(p)));
+        this.reaction = requestAnimationFrame(frame);
+      }
+      if (this.motion && this.canvas) this.draw(this.motion.poses[0], null, 0, false);
+    };
+    frame(start);
+  }
 
   flash(target: HTMLElement) {
     const duration = 72;
@@ -505,7 +543,7 @@ export class HeroSwordPlayback {
         const sil = unit.querySelector('.nb-silhouette') as HTMLElement | null;
         if (!sil) continue;
         const uRect = sil.getBoundingClientRect();
-        const destX = uRect.left - area.left;
+        const destX = uRect.left - area.left + (this.offsets.get(unit) ?? 0);
         const destY = uRect.top - area.top;
         const destW = uRect.width;
         const destH = uRect.height;
@@ -517,7 +555,7 @@ export class HeroSwordPlayback {
         const renderW = sw * fitScale;
         const renderH = sh * fitScale;
         const isTargetHit = unit === targetUnit && contacted;
-        const knockX = isTargetHit ? (role === 'UNDEAD' ? -3 : 3) : 0;
+        const knockX = isTargetHit ? (role === 'UNDEAD' ? -3 : 3) * Math.max(0, 1 - this.age / 125) : 0;
         const renderX = destX + (destW - renderW) / 2 + knockX;
         const renderY = destY + (destH - renderH);
         const sprite = unit === this.flashTarget ? this.whiteFlashImage(adoptedCanvas) : adoptedCanvas;
@@ -687,7 +725,7 @@ export class HeroSwordPlayback {
       const sil = unit.querySelector('.nb-silhouette') as HTMLElement | null;
       if (!sil) continue;
       const uRect = sil.getBoundingClientRect();
-      const destX = uRect.left - area.left;
+      const destX = uRect.left - area.left + (this.offsets.get(unit) ?? 0);
       const destY = uRect.top - area.top;
       const destW = uRect.width;
       const destH = uRect.height;
@@ -761,8 +799,11 @@ export class HeroSwordPlayback {
     const ground = resting.bottom - area.top - (useBounds ? 0 : 4);
     const anchorY = useBounds ? bounds.bottom : Math.max(idle.rearFoot[1], idle.frontFoot[1]);
     const impact = motion.impact.time / motion.nativeDuration;
-    const approach = progress <= impact ? smooth(progress / impact) : smooth(1 - (progress - impact) / (1 - impact));
-    const x = origin + (contact - origin) * approach;
+    const advance = progress / impact;
+    const approach = progress <= impact
+      ? advance ** 2 - .075 * Math.sin(Math.PI * advance)
+      : smooth(1 - (progress - impact) / (1 - impact));
+    const x = (this.offsets.get(hero) ?? 0) + origin + (contact - origin) * approach;
     const y = ground - anchorY * scale;
 
     ctx.clearRect(0, 0, width, height);
@@ -795,7 +836,7 @@ export class HeroSwordPlayback {
         const fitScale = Math.min(destW / sw, destH / sh);
         const renderW = sw * fitScale;
         const renderH = sh * fitScale;
-        const originX = destX + (destW - renderW) / 2;
+        const originX = (this.offsets.get(hero) ?? 0) + destX + (destW - renderW) / 2;
         const originY = destY + (destH - renderH);
         let contactX = originX;
         let contactY = originY;
@@ -837,6 +878,10 @@ export class HeroSwordPlayback {
       ctx.drawImage(sprite, Math.round(x), Math.round(y), frameWidth * scale, frameHeight * scale);
     }
 
+    if (targetArt) {
+      stroke(ctx, targetArt.left - area.left + targetArt.width * .40,
+        targetArt.top - area.top + targetArt.height * .5, tableau.dataset.heroSkill ?? '', this.age);
+    }
     if (target && pose.time === motion.impact.time) {
       if (motion.isDemon) {
         ctx.fillStyle = '#6f1d28';
@@ -892,12 +937,16 @@ export class HeroSwordPlayback {
           this.stop();
           return;
         }
-        const progress = Math.max(0, Math.min(1, (now - start) / HERO_SWORD_DURATION_MS));
+        const raw = Math.max(0, Math.min(1, (now - start) / HERO_SWORD_DURATION_MS));
+        const impact = motion.impact.time / motion.nativeDuration;
+        this.age = (raw - impact) * HERO_SWORD_DURATION_MS;
+        const progress = swordPhase(raw, impact);
         const time = progress * motion.nativeDuration;
         const impactNow = !hit && time >= motion.impact.time;
         if (impactNow) {
           hit = true;
           tableau.dataset.swordFrame = 'impact';
+          this.shake(accent(skillAbility).force);
           target.querySelector('svg')?.animate?.(
             [{ transform: 'translateX(0)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }],
             { duration: 145, easing: 'ease-out' },
@@ -905,11 +954,11 @@ export class HeroSwordPlayback {
           contact();
         }
         const nextPose = motion.poses.findIndex(candidate => candidate.time > time);
-        const pose = impactNow
+        const pose = impactNow || (hit && progress === impact)
           ? motion.impact
           : motion.poses[nextPose < 0 ? motion.poses.length - 1 : nextPose - 1];
         this.draw(pose, target, impactNow ? motion.impact.time / motion.nativeDuration : progress, hit);
-        if (progress < 1) {
+        if (raw < 1) {
           this.raf = requestAnimationFrame(frame);
         } else {
           this.stop();
@@ -942,6 +991,11 @@ export class HeroSwordPlayback {
   }
 
   stop() {
+    this.tremor?.cancel();
+    if (this.reaction !== undefined) cancelAnimationFrame(this.reaction);
+    this.reaction = undefined;
+    this.offsets.clear();
+    this.age = Infinity;
     const playing = this.raf !== undefined;
     if (playing) cancelAnimationFrame(this.raf!);
     this.raf = undefined;
