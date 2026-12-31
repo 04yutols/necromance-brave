@@ -14,6 +14,7 @@ import {
 import type {
   NecromanceBattleResult,
   NecromanceJourneyResult,
+  NecromanceLastDamageKind,
   NecromanceResults,
   NecromanceSave,
   OpeningRequestView,
@@ -21,8 +22,10 @@ import type {
 import {
   equippedHeroAbilities,
   firstDepthBossVictory,
+  formatRemainingHpPercent,
   getNecromanceOpeningRequests,
   hasNecromanceOpeningFlow,
+  isCloseDefeat,
   jobInheritedBps,
   jobStars,
   necromanceJobs,
@@ -460,6 +463,61 @@ function masteryGain(b: NecromanceBattleResult) {
   return b.mastery ? `　熟練 +${b.mastery.points} pt（★${b.mastery.stars}）` : '';
 }
 
+export function lastDamageHintText(kind: NecromanceLastDamageKind | undefined): string | null {
+  switch (kind) {
+    case 'OMEN':
+      return '予兆大技 — ブレイクの手段や護りの使い方も見直しの候補になります。';
+    case 'DIRECT':
+      return '直撃 — 護り・HP・火力の配分もあわせて確認してみてください。';
+    case 'FRENZY':
+      return '狂暴化の継続ダメージ — 手数やSPの配分も見直しの候補になります。';
+    case 'RESCUE_LOST':
+      return '救援対象の喪失 — 対象への護りの組み立て方も確認してみてください。';
+    default:
+      return null;
+  }
+}
+
+export function defeatSummaryView(b: NecromanceBattleResult): string {
+  if (b.outcome !== 'DEFEAT') return '';
+  const summary = b.summary;
+  const close = isCloseDefeat(b);
+  const badgeHtml = close
+    ? '<p class="nc-defeat-close-badge" data-close-defeat="true">勝利まであと少し</p>'
+    : '';
+  const hasAnyDetail = Boolean(
+    summary && (
+      (summary.enemies && summary.enemies.length > 0) ||
+      summary.omenCount !== undefined ||
+      summary.breakCount !== undefined ||
+      summary.heroActions !== undefined ||
+      summary.lastDamageKind !== undefined
+    ),
+  );
+  if (!summary || !hasAnyDetail) {
+    return `<section class="nc-defeat-summary" data-defeat-summary aria-label="敗北時の戦況記録">${badgeHtml}<p class="nc-defeat-no-detail" data-defeat-no-detail="true">詳細記録なし</p></section>`;
+  }
+
+  const enemiesHtml = summary.enemies && summary.enemies.length > 0
+    ? `<ul class="nc-defeat-enemies" aria-label="敵の最終HP">${summary.enemies.map(enemy => {
+      const pct = formatRemainingHpPercent(enemy.hp, enemy.maxHp);
+      const label = enemy.name || '敵';
+      return `<li data-defeat-enemy-hp="${enemy.hp}" data-defeat-enemy-max-hp="${enemy.maxHp}" data-defeat-enemy-pct="${esc(pct ?? '')}"><strong>${esc(label)}</strong> <span>残HP ${enemy.hp} / ${enemy.maxHp}${pct ? `（${esc(pct)}）` : ''}</span></li>`;
+    }).join('')}</ul>`
+    : '<p class="nc-defeat-no-detail" data-defeat-enemy-missing="true">最終敵HP：詳細記録なし</p>';
+
+  const metricsHtml = `<dl class="nc-defeat-metrics" aria-label="戦闘の記録">
+    <div><dt>予兆発生</dt><dd data-defeat-metric="omen">${summary.omenCount !== undefined ? `${summary.omenCount}回` : '詳細記録なし'}</dd></div>
+    <div><dt>ブレイク成功</dt><dd data-defeat-metric="break">${summary.breakCount !== undefined ? `${summary.breakCount}回` : '詳細記録なし'}</dd></div>
+    <div><dt>主人公行動</dt><dd data-defeat-metric="hero-actions">${summary.heroActions !== undefined ? `${summary.heroActions}回` : '詳細記録なし'}</dd></div>
+  </dl>`;
+
+  const hint = lastDamageHintText(summary.lastDamageKind);
+  const lastDamageHtml = `<p class="nc-defeat-last-damage" data-defeat-last-damage="${esc(summary.lastDamageKind ?? 'UNKNOWN')}"><strong>最後の被害</strong>：${esc(hint ?? '詳細記録なし')}</p>`;
+
+  return `<section class="nc-defeat-summary" data-defeat-summary aria-label="敗北時の戦況記録">${badgeHtml}${enemiesHtml}${metricsHtml}${lastDamageHtml}</section>`;
+}
+
 export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave) {
   const acquired = acquiredDropItems(b.drops);
   const dismantledCount = b.drops.length - acquired.length;
@@ -469,6 +527,7 @@ export function battleResultView(b: NecromanceBattleResult, save: NecromanceSave
       ? ` / 自動分解 ${dismantledCount}点`
       : '';
   return `<details class="nc-battle-result" data-battle-result="${esc(b.id)}"><summary>直前の戦闘：${esc(battleResultText(b))}${masteryGain(b)}${esc(lootBadge)}</summary>
+    ${b.outcome === 'DEFEAT' ? defeatSummaryView(b) : ''}
     ${growth([b], save)}<p>戦闘のSP支出 ${b.spSpent} / 解決行動 ${b.actions}回。</p>
     ${bodies([b], save)}${drops([b], save)}${b.outcome === 'VICTORY' ? '<p>戦利品と成長は受け取り済みです。</p>' : ''}</details>`;
 }
@@ -654,6 +713,7 @@ export function battleSettlementView(
       </div>
     </header>
     <div class="nc-settlement-body">
+      ${b.outcome === 'DEFEAT' ? defeatSummaryView(b) : ''}
       ${bossHeroHtml}
       ${compactUnlockHtml}
       ${uniqueHeroHtml}
@@ -874,6 +934,7 @@ export function resultHistoryView(save: NecromanceSave, results: NecromanceResul
         ${xp ? s2GrowthGauge(xp) : '<span>EXP 記録なし</span>'}
         ${jobs.length ? s2GrowthGauge(jobs[0]) : unknown ? `<span>職の熟練 +${unknown} pt（職の記録なし）</span>` : ''}
       </article>
+      ${journey.status === 'DEFEAT' && last?.outcome === 'DEFEAT' ? defeatSummaryView(last) : ''}
       <div class="nc-result-totals">
         <div>${rows.map(r => `<span>${r.name} <b>+${r.found}</b>${r.used ? ' / −' + r.used : ''}</span>`).join('')}</div>
         <p>装備 ${acquired.length}件　${[...counts].map(([label,n]) => label + n).join(' ')}${allDrops.length > acquired.length ? '　自動分解 ' + (allDrops.length - acquired.length) + '件' : ''}</p>

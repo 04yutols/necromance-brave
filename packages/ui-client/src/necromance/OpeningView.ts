@@ -16,7 +16,7 @@ import { necromanceDeploymentLimit, necromanceEffectiveLevelCap, actorStats, equ
   projectNecromanceResults } from '@necromance/core-runtime';
 import type { LegacyLoadout, Loadout, NecromanceSave, Operation, NecromanceResults, OpeningRequestView } from '@necromance/core-runtime';
 import { executionTuning } from '@necromance/cardinal-engine';
-import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,classifyBattleOutcome,journeyResultCard,resultHistoryView,type BattleFirstClearInfo} from './ResultsView.js';
+import {battleResultView,battleSettlementView,bindingResultView,bodyChoiceLabels,classifyBattleOutcome,defeatSummaryView,journeyResultCard,resultHistoryView,type BattleFirstClearInfo} from './ResultsView.js';
 import {openingHeroPortrait,openingScene,sceneryBanner} from './OpeningScenery.js';
 import { availableMaps, depthDoorLabel, campaignMapRegion, definitionRegionUnlockText, departureRegions, lockedMapRegions, openingRegionId } from './OpeningTerrainMap.js';
 import { hasNecromanceEquipmentStage2, hasNecromanceEquipmentSystem } from '@necromance/cardinal-engine';
@@ -1793,6 +1793,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
           <button type="button" data-map-preparation="roster">編成を変更</button>
           ${canOpenTactics(save) ? '<button type="button" data-tab="tactics">作戦</button>' : ''}
           <button type="button" data-map-preparation="growth">成長</button>
+          ${reason ? '<button type="button" data-recovery-go="recovery">回復・再構成</button>' : ''}
         </div>
       </div>
       ${reason ? `<p role="status">${esc(reason)}</p>` : ''}
@@ -2006,15 +2007,81 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
   }
 
   const failed=save.combat?.phase==='SETTLED'&&['DEFEAT','RETREAT'].includes(save.combat.outcome??'');
+  const failedBattle = failed && results.lastBattle && results.lastBattle.encounterId === save.combat!.encounterId
+    ? results.lastBattle
+    : undefined;
+  const reviewPrepCategory = hasNecromanceEquipmentSystem(save.rules.rulesetVersion) && Boolean(save.inventory.equipment)
+    ? 'equipment'
+    : 'training';
+  const dispersedDeployedCount = save.ownership.deployedIds.filter(
+    id => save.actors.undeadById[id]?.dispersedExpeditionId !== null,
+  ).length;
+  const retryTarget = (() => {
+    if (!failed || !atDepartureHub(save)) return undefined;
+    const lastJourney = results.journeys.at(-1);
+    const areaId = lastJourney?.areaId;
+    if (!areaId) return undefined;
+    const choices = explorationChoices(save, allowLegacyCampaign).filter(isDepartureDestination);
+    const targetId = areaId === 'COLLAPSED_ROAD'
+      ? (choices.some(c => c.id === 'D1_ENTRY') ? 'D1_ENTRY' : 'begin')
+      : areaId;
+    const choice = choices.find(c => c.id === targetId);
+    if (!choice) return undefined;
+    return {
+      choice,
+      areaLabel: lastJourney.areaLabel ?? choice.title,
+      reason: unavailable(save, choice.operation, allowLegacyCampaign),
+    };
+  })();
+  const defeatSummaryHtml = failed && save.combat!.outcome === 'DEFEAT'
+    ? (failedBattle
+      ? defeatSummaryView(failedBattle)
+      : '<section class="nc-defeat-summary" data-defeat-summary aria-label="敗北時の戦況記録"><p class="nc-defeat-no-detail" data-defeat-no-detail="true">詳細記録なし</p></section>')
+    : '';
+  const recoveryActionsHtml = (() => {
+    if (!failed) return '';
+    if (save.expedition.location === 'FIELD') {
+      const returnOp: Operation = { kind: save.campaign?.active ? 'CAMPAIGN_RETURN' : 'RETURN' };
+      const returnReason = unavailable(save, returnOp, allowLegacyCampaign);
+      return `<div class="nc-recovery-primary-actions" role="group" aria-label="帰還と再挑戦の選択">
+        ${button('recovery-return', '帰還する', returnOp, returnReason)}
+        <div class="no-action"><button type="button" class="nc-s2-btn-primary" data-recovery-return-retry="true"${returnReason ? ` disabled aria-description="${esc(returnReason)}"` : ''}>帰還して再挑戦</button>${returnReason ? `<small>${esc(returnReason)}</small>` : '<small>帰還・精算後に同エリアの再挑戦へ進みます</small>'}</div>
+      </div>
+      <div class="no-controls nc-recovery-secondary-actions">
+        <button type="button" data-recovery-go="${reviewPrepCategory}">支度を見直す</button>
+      </div>`;
+    }
+    if (atDepartureHub(save)) {
+      const retryBtn = retryTarget
+        ? `<div class="no-action"><button type="button" class="nc-s2-btn-primary" data-recovery-retry="${esc(retryTarget.choice.id)}"${retryTarget.reason ? ` disabled aria-description="${esc(retryTarget.reason)}"` : ''}>帰還して再挑戦</button>${retryTarget.reason ? `<small>${esc(retryTarget.reason)}</small>` : `<small>同じエリア（${esc(retryTarget.areaLabel)}）の出撃確認へ</small>`}</div>`
+        : '<div class="no-action"><button type="button" class="nc-s2-btn-primary" data-recovery-retry="" disabled aria-description="再挑戦先のエリアを特定できません。マップから選んでください。">帰還して再挑戦</button><small>マップから行き先を選んでください。</small></div>';
+      return `<div class="nc-recovery-primary-actions" role="group" aria-label="帰還と再挑戦の選択">
+        <div class="no-action"><button type="button" class="nc-s2-btn-secondary" data-recovery-return-hub="home">帰還する</button></div>
+        ${retryBtn}
+      </div>
+      <div class="no-controls nc-recovery-secondary-actions">
+        <button type="button" data-recovery-go="recovery">回復・再構成を確認</button>
+        <button type="button" data-recovery-go="${reviewPrepCategory}">支度を見直す</button>
+      </div>`;
+    }
+    const returnOp: Operation = { kind: save.campaign?.active ? 'CAMPAIGN_RETURN' : 'RETURN' };
+    const returnReason = unavailable(save, returnOp, allowLegacyCampaign);
+    return `<div class="nc-recovery-primary-actions" role="group" aria-label="帰還と再挑戦の選択">
+      ${button('recovery-return', '帰還する', returnOp, returnReason)}
+      <div class="no-action"><button type="button" class="nc-s2-btn-primary" data-recovery-return-retry="true"${returnReason ? ` disabled aria-description="${esc(returnReason)}"` : ''}>帰還して再挑戦</button>${returnReason ? `<small>${esc(returnReason)}</small>` : '<small>帰還・精算・再構成の確認後に同エリアの再挑戦へ進みます</small>'}</div>
+    </div>
+    <div class="no-controls nc-recovery-secondary-actions">
+      <button type="button" data-recovery-go="${reviewPrepCategory}">支度を見直す</button>
+    </div>`;
+  })();
   const recovery=failed&&['home','explore'].includes(tab)?`<section class="nc-recovery" aria-label="再挑戦の準備">
     <h2>${save.combat!.outcome==='DEFEAT'?'敗北後の立て直し':'撤退後の立て直し'}</h2>
+    ${defeatSummaryHtml}
     <p>現在地：${esc(site)} / ${save.expedition.location==='SAFE'?'安全点':'遠征中'}。${hasNecromanceCycleRewards(save.rules.rulesetVersion) ? '拠点に着くとHPとSPが回復します。' : '帰還・再読込だけでは回復しません。'}</p>
-    <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。</p>
+    <p>所持死霊 ${save.ownership.ownedIds.length}体 / ${save.inventory.wallet.col} Col。個体と育成は保存されています。${dispersedDeployedCount > 0 ? `離散中の出撃死霊 ${dispersedDeployedCount}体（再構成または編成見直し後に再挑戦できます）。` : ''}</p>
     ${stats(save,save.identity.protagonistId)}
-    <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、探索から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
-    ${controls(save.expedition.location==='FIELD'?button('recovery-return','帰還して準備する',{kind:save.campaign?.active?'CAMPAIGN_RETURN':'RETURN'}):
-      '<button type="button" data-recovery-go="recovery">回復・再構成を確認</button>',
-      '<button type="button" data-recovery-go="training">技と準備を見直す</button>')}
+    <p>${save.expedition.location==='SAFE'?'回復・必要な再構成と準備を済ませ、同エリアの出撃確認から再挑戦できます。':'戦闘から退いただけで、まだ遠征中です。安全点への帰還を選んでください。'}</p>
+    ${recoveryActionsHtml}
     </section>`:'';
   const bindingResult = tab === 'explore' && results.lastBattle ? bindingResultView(results.lastBattle, save) : '';
 
@@ -2227,7 +2294,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       </header>`}
       <div role="status" class="no-notice" ${visibleNotice && !fixedDistrict ? '' : 'hidden'}>${esc(visibleNotice)}</div>
       ${fixedDistrict ? '' : bindingResult}
-      ${tab === 'explore' && !fixedDistrict ? recovery : ''}
+      ${tab === 'explore' && !fixedDistrict && !values.mapConfirm ? recovery : ''}
       ${group}
       ${content}
     </main>`,

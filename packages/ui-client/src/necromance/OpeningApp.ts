@@ -2574,9 +2574,59 @@ root.addEventListener('click', event => {
     }
     render(true);if(go==='individual')focusRosterDetail();return;
   }
+  if (target.dataset.recoveryReturnHub && atDepartureHub(save) && !battleActive()) {
+    tab = 'home';
+    delete values.mapConfirm;
+    delete values.returnToMap;
+    delete values.prepReturnToResult;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.recoveryRetry && atDepartureHub(save) && !battleActive()) {
+    const destId = target.dataset.recoveryRetry;
+    const destination = explorationChoices(save, allowLegacyCampaign).find(
+      choice => choice.id === destId && isDepartureDestination(choice),
+    );
+    if (!destination) return;
+    const blocked = unavailable(save, destination.operation, allowLegacyCampaign);
+    if (blocked) {
+      notice = blocked;
+      render(true);
+      return;
+    }
+    tab = 'explore';
+    values.mapDepth = String(getRegisteredRegionArea(destination.id)?.region.depth ?? 1);
+    values.mapRegion = getRegisteredRegionArea(destination.id)?.region.regionId ?? openingRegionId;
+    values.mapAreas = '1';
+    values.mapDestination = destination.id;
+    values.mapConfirm = '1';
+    delete values.returnToMap;
+    delete values.prepReturnToResult;
+    notice = '';
+    render(true);
+    return;
+  }
+  if (target.dataset.recoveryReturnRetry && !battleActive() && !atDepartureHub(save)) {
+    const returnOp: Operation = { kind: save.campaign?.active ? 'CAMPAIGN_RETURN' : 'RETURN' };
+    const blocked = unavailable(save, returnOp, allowLegacyCampaign);
+    if (blocked) {
+      notice = blocked;
+      render(true);
+      return;
+    }
+    void commit(returnOp);
+    return;
+  }
   if (target.dataset.recoveryGo && !battleActive()) {
     delete values.prepReturnToResult;
     tab='prep';values.prepCategory=target.dataset.recoveryGo;
+    if (values.prepCategory === 'equipment') {
+      values.gearMode = 'equip';
+      values.gearView = 'overview';
+      delete values.gearSelectedItem;
+      lastUpgradeReport = undefined;
+    }
     render(true);
     return;
   }
