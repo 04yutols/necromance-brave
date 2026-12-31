@@ -96,7 +96,7 @@
         "nameless_grave_hill_area_02_stop_06",
         "nameless_grave_hill_area_02_stop_10"
       ],
-      "grantsClue": "DA02_RATION_LEDGER",
+      "grantsClue": "NG02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
@@ -218,7 +218,7 @@
         "nameless_grave_hill_area_02_boss",
         "nameless_grave_hill_area_02_exit"
       ],
-      "grantsClue": "DA02_STOREROOM_SEAL",
+      "grantsClue": "NG02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"

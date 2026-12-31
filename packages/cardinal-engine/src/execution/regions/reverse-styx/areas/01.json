@@ -96,7 +96,7 @@
         "reverse_styx_area_01_stop_06",
         "reverse_styx_area_01_stop_09"
       ],
-      "grantsClue": "AG01_BANNER_ORDER",
+      "grantsClue": "RS01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
@@ -193,7 +193,7 @@
         "reverse_styx_area_01_boss",
         "reverse_styx_area_01_exit"
       ],
-      "grantsClue": "AG01_GATE_SIGIL",
+      "grantsClue": "RS01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"

@@ -96,7 +96,7 @@
         "nameless_grave_hill_area_03_stop_06",
         "nameless_grave_hill_area_03_stop_09"
       ],
-      "grantsClue": "DA03_DRILL_BOARD",
+      "grantsClue": "NG03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
@@ -195,7 +195,7 @@
         "nameless_grave_hill_area_03_boss",
         "nameless_grave_hill_area_03_exit"
       ],
-      "grantsClue": "DA03_FORMATION_MARKER",
+      "grantsClue": "NG03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"

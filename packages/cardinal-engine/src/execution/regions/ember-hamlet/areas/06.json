@@ -236,7 +236,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG06_ROLL"
+      "grantsClue": "EH06_ROLL"
     },
     {
       "id": "ember_hamlet_area_06_stop_14",
@@ -253,7 +253,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG06_HINGE"
+      "grantsClue": "EH06_HINGE"
     },
     {
       "id": "ember_hamlet_area_06_boss",

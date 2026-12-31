@@ -198,7 +198,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG05_ORDER"
+      "grantsClue": "EH05_ORDER"
     },
     {
       "id": "ember_hamlet_area_05_stop_12",
@@ -215,7 +215,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG05_ROSTER"
+      "grantsClue": "EH05_ROSTER"
     },
     {
       "id": "ember_hamlet_area_05_stop_13",

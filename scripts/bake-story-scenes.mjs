@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { sha, stable, safePath, GRAPH_DIRECTORY, BUILT_GRAPH_DIRECTORY } from './lib/necromance-provenance.mjs';
 import { getRegisteredRegions, isDefinitionAreaEnabledForVersion, NECROMANCE_LATEST_EXECUTION_VERSION as rules,
-  NecromanceStoryPackage, NecromanceOpeningRules, openingBoardRequests } from '@necromance/cardinal-engine';
+  NecromanceStoryPackage, NecromanceOpeningRules, openingBoardRequests, normalizeDefinitionAreaClueId } from '@necromance/cardinal-engine';
 
 import { necromanceJobEdition } from '@necromance/core-runtime';
 
@@ -43,7 +43,7 @@ function validateGate(row,gate,where) {
     ARRIVAL: !!area && ref===undefined,
     RETURN: !!area && ref===undefined,
     REGION_RETURN: ref===undefined && (clear===row.area || row.area==='EXECUTION_HALL'),
-    CLUE: string(ref) && area?.tiles.some(t=>t.grantsClue===ref),
+    CLUE: string(ref) && area?.tiles.some(t=>t.grantsClue && normalizeDefinitionAreaClueId(row.area,t.grantsClue)===normalizeDefinitionAreaClueId(row.area,ref)),
     DISCOVER: string(ref) && area?.tiles.some(t=>t.id===ref),
     VICTORY: string(ref) && (area?.encounters ?? (onRoad?NecromanceOpeningRules.snapshot().encounters:[])).some(e=>e.id===ref),
     QUEST: string(ref) && quests.some(q=>q.id===ref && q.areaId===row.area),

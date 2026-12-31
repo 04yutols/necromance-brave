@@ -236,7 +236,7 @@
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
       },
-      "grantsClue": "AG06_ROLL"
+      "grantsClue": "AP06_ROLL"
     },
     {
       "id": "ash_pilgrim_road_area_06_stop_14",
@@ -253,7 +253,7 @@
         "kind": "RECORD",
         "label": "奥から「残り火を消すな」と聞こえた。"
       },
-      "grantsClue": "AG06_HINGE"
+      "grantsClue": "AP06_HINGE"
     },
     {
       "id": "ash_pilgrim_road_area_06_boss",

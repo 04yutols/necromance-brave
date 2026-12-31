@@ -101,7 +101,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG04_BALLISTA_MARK"
+      "grantsClue": "EH04_BALLISTA_MARK"
     },
     {
       "id": "ember_hamlet_area_04_stop_06",
@@ -163,7 +163,7 @@
       "next": [
         "ember_hamlet_area_04_stop_14"
       ],
-      "grantsClue": "AG04_CATAPULT_PLATE",
+      "grantsClue": "EH04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
@@ -246,7 +246,7 @@
         "ember_hamlet_area_04_boss",
         "ember_hamlet_area_04_exit"
       ],
-      "grantsClue": "AG04_SAPPER_TAG",
+      "grantsClue": "EH04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"

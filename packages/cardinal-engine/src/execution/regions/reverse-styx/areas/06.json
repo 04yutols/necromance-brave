@@ -236,7 +236,7 @@
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
       },
-      "grantsClue": "AG06_ROLL"
+      "grantsClue": "RS06_ROLL"
     },
     {
       "id": "reverse_styx_area_06_stop_14",
@@ -253,7 +253,7 @@
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
       },
-      "grantsClue": "AG06_HINGE"
+      "grantsClue": "RS06_HINGE"
     },
     {
       "id": "reverse_styx_area_06_boss",

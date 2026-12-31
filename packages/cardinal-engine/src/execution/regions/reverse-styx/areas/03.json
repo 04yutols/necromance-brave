@@ -96,7 +96,7 @@
         "reverse_styx_area_03_stop_06",
         "reverse_styx_area_03_stop_09"
       ],
-      "grantsClue": "AG03_DRILL_BOARD",
+      "grantsClue": "RS03_DRILL_BOARD",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"
@@ -195,7 +195,7 @@
         "reverse_styx_area_03_boss",
         "reverse_styx_area_03_exit"
       ],
-      "grantsClue": "AG03_FORMATION_MARKER",
+      "grantsClue": "RS03_FORMATION_MARKER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「流れに逆らうな」と聞こえた。"

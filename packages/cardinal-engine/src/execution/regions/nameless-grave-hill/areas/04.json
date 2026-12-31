@@ -101,7 +101,7 @@
         "kind": "RECORD",
         "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
       },
-      "grantsClue": "DA04_BALLISTA_MARK"
+      "grantsClue": "NG04_BALLISTA_MARK"
     },
     {
       "id": "nameless_grave_hill_area_04_stop_06",
@@ -163,7 +163,7 @@
       "next": [
         "nameless_grave_hill_area_04_stop_14"
       ],
-      "grantsClue": "DA04_CATAPULT_PLATE",
+      "grantsClue": "NG04_CATAPULT_PLATE",
       "event": {
         "kind": "RECORD",
         "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"
@@ -246,7 +246,7 @@
         "nameless_grave_hill_area_04_boss",
         "nameless_grave_hill_area_04_exit"
       ],
-      "grantsClue": "DA04_SAPPER_TAG",
+      "grantsClue": "NG04_SAPPER_TAG",
       "event": {
         "kind": "RECORD",
         "label": "碑文に「この先に、まだ継がれぬ上位の職がある」と刻まれている。"

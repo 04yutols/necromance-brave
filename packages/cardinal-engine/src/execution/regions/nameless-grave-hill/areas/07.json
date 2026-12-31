@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "頂の碑に「灰の巡礼者を越えた先に、新たな職の道が拓ける」とある。"
       },
-      "grantsClue": "DA07_INSCRIPTION"
+      "grantsClue": "NG07_INSCRIPTION"
     },
     {
       "id": "nameless_grave_hill_area_07_stop_06",
@@ -152,7 +152,7 @@
         "kind": "RECORD",
         "label": "頂の碑に「灰の巡礼者を越えた先に、新たな職の道が拓ける」とある。"
       },
-      "grantsClue": "DA07_BANNER"
+      "grantsClue": "NG07_BANNER"
     },
     {
       "id": "nameless_grave_hill_area_07_stop_09",

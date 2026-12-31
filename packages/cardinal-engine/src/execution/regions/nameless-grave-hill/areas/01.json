@@ -96,7 +96,7 @@
         "nameless_grave_hill_area_01_stop_06",
         "nameless_grave_hill_area_01_stop_09"
       ],
-      "grantsClue": "DA01_BANNER_ORDER",
+      "grantsClue": "NG01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"
@@ -193,7 +193,7 @@
         "nameless_grave_hill_area_01_boss",
         "nameless_grave_hill_area_01_exit"
       ],
-      "grantsClue": "DA01_GATE_SIGIL",
+      "grantsClue": "NG01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「名を継ぐ者だけが先へ進め」と聞こえた。"

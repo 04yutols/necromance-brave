@@ -96,7 +96,7 @@
         "ember_hamlet_area_01_stop_06",
         "ember_hamlet_area_01_stop_09"
       ],
-      "grantsClue": "AG01_BANNER_ORDER",
+      "grantsClue": "EH01_BANNER_ORDER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
@@ -193,7 +193,7 @@
         "ember_hamlet_area_01_boss",
         "ember_hamlet_area_01_exit"
       ],
-      "grantsClue": "AG01_GATE_SIGIL",
+      "grantsClue": "EH01_GATE_SIGIL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"

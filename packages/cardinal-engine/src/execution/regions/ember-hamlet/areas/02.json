@@ -96,7 +96,7 @@
         "ember_hamlet_area_02_stop_06",
         "ember_hamlet_area_02_stop_10"
       ],
-      "grantsClue": "AG02_RATION_LEDGER",
+      "grantsClue": "EH02_RATION_LEDGER",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
@@ -218,7 +218,7 @@
         "ember_hamlet_area_02_boss",
         "ember_hamlet_area_02_exit"
       ],
-      "grantsClue": "AG02_STOREROOM_SEAL",
+      "grantsClue": "EH02_STOREROOM_SEAL",
       "event": {
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"

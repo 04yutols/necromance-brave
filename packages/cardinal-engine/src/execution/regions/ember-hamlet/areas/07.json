@@ -102,7 +102,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG07_INSCRIPTION"
+      "grantsClue": "EH07_INSCRIPTION"
     },
     {
       "id": "ember_hamlet_area_07_stop_06",
@@ -152,7 +152,7 @@
         "kind": "RECORD",
         "label": "奥から「火種を絶やすな」と聞こえた。"
       },
-      "grantsClue": "AG07_BANNER"
+      "grantsClue": "EH07_BANNER"
     },
     {
       "id": "ember_hamlet_area_07_stop_09",

@@ -304,6 +304,37 @@ const skillRefreshForDigest = {
   },
 };
 
+// Published depth-4 editions hashed the donor AG/DA grantsClue prefixes in rulesDigest.
+// Preserve their pinned rulesDigests bit-identically while runtime area definitions carry the region-specific clue IDs.
+const LEGACY_DEPTH4_DIGEST_CLUE_PREFIX: Readonly<Record<string, readonly [string, string]>> = {
+  NR_ASH_PILGRIM_ROAD: ['AP', 'AG'],
+  NR_EMBER_HAMLET: ['EH', 'AG'],
+  NR_REVERSE_STYX: ['RS', 'AG'],
+  NR_NAMELESS_GRAVE_HILL: ['NG', 'DA'],
+};
+const regionsSnapshotForDigest = (
+  snapshot: ReturnType<typeof getRegisteredDefinitionRegionsSnapshot>,
+): ReturnType<typeof getRegisteredDefinitionRegionsSnapshot> => Object.fromEntries(
+  Object.entries(snapshot).map(([regionId, entry]) => {
+    const prefixPair = Object.hasOwn(LEGACY_DEPTH4_DIGEST_CLUE_PREFIX, regionId)
+      ? LEGACY_DEPTH4_DIGEST_CLUE_PREFIX[regionId]
+      : undefined;
+    if (!prefixPair) return [regionId, entry];
+    const [currentPrefix, legacyPrefix] = prefixPair;
+    return [regionId, {
+      ...entry,
+      areas: entry.areas.map(area => ({
+        ...area,
+        tiles: area.tiles.map(tile => (
+          typeof tile.grantsClue === 'string' && tile.grantsClue.startsWith(currentPrefix)
+            ? { ...tile, grantsClue: `${legacyPrefix}${tile.grantsClue.slice(currentPrefix.length)}` }
+            : tile
+        )),
+      })),
+    }];
+  }),
+);
+
 export class NecromanceExecutionRules {
   // Bindings are pure per version; edition bindings recurse through their
   // parent chain and hash the enabled region snapshot, so memoize them.
@@ -366,8 +397,8 @@ export class NecromanceExecutionRules {
           ...(foundrySkills ? { foundrySkills } : {}),
           balance: openingBalanceForRegionEdition(version),
           ...(hasNecromanceOpeningPreparation(version) ? { openingPreparation: necromanceOpeningPreparationRules } : {}),
-          regions: getRegisteredDefinitionRegionsSnapshot(
-            enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version)),
+          regions: regionsSnapshotForDigest(getRegisteredDefinitionRegionsSnapshot(
+            enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version))),
         })),
       };
     }
@@ -378,7 +409,7 @@ export class NecromanceExecutionRules {
       rulesDigest: sha256(canonicalJson({ version, executionTuning, foundation: foundationSnapshotForVersion(version),
         ...(hasNecromanceOpeningBalance(version) ? { openingBalance: hasNecromanceBossBreak(version) ? openingBalanceBossBreakDefinition : hasNecromanceRtrQuestsFull(version) ? openingBalanceRtrQuestsFullDefinition : hasNecromanceRtrQuests(version) ? openingBalanceRtrQuestsDefinition : hasNecromanceRustedTriumphalRoadAreas0204(version) ? openingBalanceRustedTriumphalRoadFullRegionDefinition : hasNecromanceRustedTriumphalRoadArea01Tuning(version) ? openingBalanceRustedTriumphalRoadArea01TuningDefinition : hasNecromanceRustedTriumphalRoadStage1(version) ? openingBalanceRustedTriumphalRoadStage1Definition : hasNecromanceBattleRedesignStage2(version) ? openingBalanceBattleRedesignStage2Definition : hasNecromanceBattleRedesignStage1(version) ? openingBalanceBattleRedesignStage1Definition : hasNecromanceEquipmentStage2(version) ? openingBalanceEquipmentStage2Definition : hasNecromanceEquipmentStage1(version) ? openingBalanceEquipmentStage1Definition : hasNecromanceRegionG(version) ? openingBalanceRegionGDefinition : hasNecromanceRegionEf(version) ? openingBalanceRegionEfDefinition : hasNecromanceGuardianGate(version) ? openingBalanceGuardianGateDefinition : openingBalanceDefinition } : {}),
         ...(hasNecromanceOpeningGrowth(version) ? { openingGrowth: hasNecromanceRegionG(version) ? openingGrowthRegionGDefinition : hasNecromanceRegionEf(version) ? openingGrowthRegionEfDefinition : openingGrowthDefinition } : {}),
-        ...(hasNecromanceRustedTriumphalRoadStage1(version) ? { regions: getRegisteredDefinitionRegionsSnapshot(enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version)) } : {}),
+        ...(hasNecromanceRustedTriumphalRoadStage1(version) ? { regions: regionsSnapshotForDigest(getRegisteredDefinitionRegionsSnapshot(enabledDefinitionAreaIdsForVersion(version), enabledDefinitionQuestIdsForVersion(version))) } : {}),
         ...(version === 'NB-ACQUISITION-1.0.0' ? {} : { combatTuning: necromanceCombatTuning }),
         ...(hasNecromanceBattleRedesignStage2(version) ? { undeadTactics: undeadTacticsForDigest, skillRefresh: { ...skillRefreshForDigest, learnSchedule: necromanceSkillLearnSchedule(version) }, guardMembraneRefresh: necromanceGuardMembraneRefreshRules } : {}),
         ...(hasNecromanceBattleRedesignStage1(version) ? { battleRedesignStage1: necromanceBattleRedesignStage1Rules } : {}),
