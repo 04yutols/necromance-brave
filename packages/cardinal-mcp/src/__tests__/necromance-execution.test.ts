@@ -73,7 +73,7 @@ test('explicit execution declarations and resources preserve older checkpoints a
   assert.equal(capabilities.capabilities.equipmentOverhaulStage1, true);
   assert.equal(capabilities.capabilities.equipmentOverhaulStage2, true);
   assert.equal(capabilities.capabilities.monsterVarietyPhase1, true);
-  const depthTwoVersions = Array.from({ length: 83 }, (_, i) => [
+  const depthTwoVersions = Array.from({ length: 87 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${42 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${46 + i}.0`, `NB-EQUIPMENT-1.${35 + i}.0`,
   ]);
   const versionsFromSupply = (startMinor: number, endMinor: number) =>
@@ -84,18 +84,18 @@ test('explicit execution declarations and resources preserve older checkpoints a
     ]).flat();
   assert.equal(capabilities.published.length, 398);
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('FIRST_ENCOUNTER_BREAK')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(68, 124));
+    versionsFromSupply(68, 128));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('OPENING_INTRO_PROLOGUE')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(69, 124));
+    versionsFromSupply(69, 128));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('COLLAPSED_ROAD_GATE_PASS_THROUGH')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(69, 124));
+    versionsFromSupply(69, 128));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_INTERRUPT_TRIAL')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(70, 124));
+    versionsFromSupply(70, 128));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('WEDGE_BREAK_REDESIGN_V1')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(71, 124));
+    versionsFromSupply(71, 128));
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('DEMON_FORM_ALL_JOBS_TRIAL')).map(e => e.binding.rulesetVersion),
-    versionsFromSupply(83, 124));
-  const depthThreeVersions = Array.from({ length: 70 }, (_, i) => [
+    versionsFromSupply(83, 128));
+  const depthThreeVersions = Array.from({ length: 74 }, (_, i) => [
     `NB-SUPPLY-CONTACT-1.${55 + i}.0`, `NB-CAMPAIGN-ENTRY-1.${59 + i}.0`, `NB-EQUIPMENT-1.${48 + i}.0`,
   ]).flat();
   assert.deepEqual(capabilities.published.filter(e => e.capabilities.includes('BOSS_BREAK_WEAK_POINT')).map(e => e.binding.rulesetVersion),
