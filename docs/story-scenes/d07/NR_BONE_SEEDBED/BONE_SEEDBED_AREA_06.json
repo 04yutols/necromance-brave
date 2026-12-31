@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_06",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_06_MAIN",
+      "revision": 1,
+      "order": 2760,
+      "title": "芽を喰うもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BS06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あそこに芽を食ってる魔狼がいる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「育ってるだけじゃない。早速、喰われてるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_06_QUEST",
+      "revision": 1,
+      "order": 2761,
+      "title": "苗床の芽喰い",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「芽を喰うやつもここで生き延びようとしてるのかもしれないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_COCOON_NEST",
+  "area": "COCOON_NEST_AREA_02",
+  "scenes": [
+    {
+      "id": "D7_NEST_02_MAIN",
+      "revision": 1,
+      "order": 3020,
+      "title": "並んだ繭",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "CN02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「大きさが全然違うな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一度にできたものじゃなさそうだ。いつから育ってるんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NEST_02_QUEST",
+      "revision": 1,
+      "order": 3021,
+      "title": "繭の回廊の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_CN02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「繭の間に立つ鎧は倒した。奥はまだ何か動いてるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

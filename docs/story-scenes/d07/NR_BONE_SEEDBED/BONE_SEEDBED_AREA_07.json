@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_07",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_07_MAIN",
+      "revision": 1,
+      "order": 2770,
+      "title": "芽の先",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての芽を預かる苗床主との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "足元では、小さな芽が風もないのに揺れている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつを倒したのに、芽はまだ動いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにある骨も芽も、全部があいつ一体から生まれたってわけじゃないのかもしれないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「向こうに骨のない地面がある。……足跡が続いてるぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「その先を見てみよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

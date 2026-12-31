@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_02",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_02_MAIN",
+      "revision": 1,
+      "order": 2720,
+      "title": "揃った畝",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BS02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「骨が畝みたいに並んでるぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが植えたのか？ ……いや、根が骨を引き寄せてるようにも見えるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_02_QUEST",
+      "revision": 1,
+      "order": 2721,
+      "title": "畝の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの鎧を倒しても、骨の畝がなくなるわけじゃないんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_07",
+  "scenes": [
+    {
+      "id": "D7_HERD_07_MAIN",
+      "revision": 1,
+      "order": 2870,
+      "title": "群れの行方",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての群れを預かる群れ主との戦いが終わった。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつを退けても、向こうにはまだ影がいる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「足跡が集まってる先に水辺が見えるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「群れを追っていけば、次に何が起きてるか分かるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「足元だけじゃなく、周りも見て行こうな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

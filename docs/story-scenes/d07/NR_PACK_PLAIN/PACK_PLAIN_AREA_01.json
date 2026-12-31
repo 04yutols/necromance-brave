@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_01",
+  "scenes": [
+    {
+      "id": "D7_HERD_01_MAIN",
+      "revision": 1,
+      "order": 2810,
+      "title": "足跡の多さ",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "PP01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "乾いた地面に、大小の足跡が重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こんなにいるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが数えてるわけじゃない。通った跡だけが残ってるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_HERD_01_QUEST",
+      "revision": 1,
+      "order": 2811,
+      "title": "残された足跡",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_PP01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「同じ方にいくつも足跡が続いてる。群れがここを通ったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

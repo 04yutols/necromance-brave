@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_03",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_03_MAIN",
+      "revision": 1,
+      "order": 2730,
+      "title": "根の中の札",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BS03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "根に絡まった骨の間に、欠けた古い札が見える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「これ、あの関門で見たような札だ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「番号は読めないな。……少なくとも、札がこんな所まで来てるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_03_QUEST",
+      "revision": 1,
+      "order": 2731,
+      "title": "根の張った骸",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「根が骨の奥まで入り込んでる。簡単には離れそうにないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

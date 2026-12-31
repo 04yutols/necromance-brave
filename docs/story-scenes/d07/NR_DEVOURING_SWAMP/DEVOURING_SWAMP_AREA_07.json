@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_DEVOURING_SWAMP",
+  "area": "DEVOURING_SWAMP_AREA_07",
+  "scenes": [
+    {
+      "id": "D7_MARSH_07_MAIN",
+      "revision": 1,
+      "order": 2970,
+      "title": "沼の向こう",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "すべての顎を預かる沼主との戦いが終わった。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "沼の先の岩肌に、淡い色の繭がいくつも貼り付いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……今度は何だ？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれ、動いてないか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな場所にも、何かを育ててるものがいるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「行ってみよう。芽だけじゃないみたいだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

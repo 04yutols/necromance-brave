@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_05",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_05_MAIN",
+      "revision": 1,
+      "order": 2750,
+      "title": "伸びる裂け目",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BS05_ROSTER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「岩の隙間まで根が伸びてる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「放っておけば、あの墓原まで広がるんじゃないか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_05_QUEST",
+      "revision": 1,
+      "order": 2751,
+      "title": "裂け目の骨",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「骨が詰まってる所にも、隙間を探して芽が伸びてたな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

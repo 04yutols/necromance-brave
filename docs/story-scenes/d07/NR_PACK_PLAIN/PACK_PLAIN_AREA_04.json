@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_04",
+  "scenes": [
+    {
+      "id": "D7_HERD_04_MAIN",
+      "revision": 1,
+      "order": 2840,
+      "title": "群れを離れない理由",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "群れを離れない亡霊との戦いが終わった。窪地の向こうでは、複数の影が身を寄せ合っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一体ずつはあんなに小さいのに、集まるとずいぶん大きく見えるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あれなら、追われた時も少しは守り合えるのかもな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……一緒にいれば、自分一人ではできないこともできるか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちもそれは知ってるだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ふっ。そうだったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ただ、あの群れが俺たちを仲間にしてくれるわけじゃない。近づく時は気をつけろよ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_HERD_04_QUEST",
+      "revision": 1,
+      "order": 2841,
+      "title": "影を離れない亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_PP04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊も、群れに居場所があったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

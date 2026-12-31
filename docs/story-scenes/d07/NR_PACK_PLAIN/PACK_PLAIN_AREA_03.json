@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_03",
+  "scenes": [
+    {
+      "id": "D7_HERD_03_MAIN",
+      "revision": 1,
+      "order": 2830,
+      "title": "水辺に集まる",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "PP03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「水場に足跡が集中してる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここが集まる場所だったのかな。……死んだやつまで水を求めるのか？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_HERD_03_QUEST",
+      "revision": 1,
+      "order": 2831,
+      "title": "水飲み場の跡",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_PP03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「水際まで足跡が残ってる。誰かが来て、また離れていったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

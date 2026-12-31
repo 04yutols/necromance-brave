@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_01",
+  "scenes": [
+    {
+      "id": "D7_ARRIVAL_NURSERY",
+      "revision": 1,
+      "order": 2700,
+      "title": "深度7：管理を漏れた死",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度7。墓原に続いていた根は、岩の裂け目を越えて白い骨を覆っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの名簿の外に、こんな場所があったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もう誰も調べないって書いてあったのに、何かが増えてるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの受領番号が、ここにいる誰かの記録だったかは分からないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。まずは俺たちの目で、ここに何があるか確かめよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_01_MAIN",
+      "revision": 1,
+      "order": 2710,
+      "title": "骨から生えた芽",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BS01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "白い骨の割れ目から、まだ柔らかそうな芽が伸びている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの墓原で見たのと同じだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一つだけじゃなかったんだな。ここ一面に広がってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_01_QUEST",
+      "revision": 1,
+      "order": 2711,
+      "title": "芽のついた骨",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「枯れた骨に芽がついてる。死んだものの上で何かが育ってるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
