@@ -450,7 +450,7 @@
     "packages/cardinal-engine/src/execution/regions/discard-valley/quests/q186-dv05-sidepath-1.json": "b1e8b0a1d15fea50f5f86ad3bc25c95b7023b299de6dd6340fbf06ad32a90663",
     "packages/cardinal-engine/src/execution/regions/discard-valley/quests/q187-dv06-elite-hunt-1.json": "d884281be9ff6db5f1bcc93e62fa9310783292e8e6f6ef840edb041b2749dcb6",
     "packages/cardinal-engine/src/execution/regions/discard-valley/region.json": "37b778035e76d7745261cfc6d6b1b8911badefa3b7dbca7cc7c92a72a0e1570c",
-    "packages/cardinal-engine/src/execution/regions/editions.json": "48cf29f89a2a6daa0d52d585399112ea09157bb89b34a3bf77b08e7223dd3fb7",
+    "packages/cardinal-engine/src/execution/regions/editions.json": "1e8f28fe05cc8cb40a109855c2e4bf4162c28ab95b20221b1ab61a3719540c1e",
     "packages/cardinal-engine/src/execution/regions/editions.ts": "519a33245df534b760bb33ba0ff9c1d22484dfbfd8ac4744387aef7601d0a6b0",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/01.json": "28331b06fa594fb697daa9d75403a4b12d6849d2b97e73632cd9ad98ac098cd9",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/02.json": "e15324659c3779fa475994d48d1155aaa7217a80385ea59cc7d433189ad24544",
@@ -976,7 +976,7 @@
     "packages/ui-client/src/necromance/ResultsView.ts": "b281780570bf29534f48210d26945a27f41034b14bbac97b936c9f219134cc40",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "6513e7fc078056b60f58670fc4376cf7400416207f8ef495e6cf717a0901cbe3",
     "packages/ui-client/src/necromance/Stage2UiKit.ts": "0076c3283afbefed9d4f4809fe3d67d77460e359f305f9c96fe6984fa936ac89",
-    "packages/ui-client/src/necromance/StoryCatalog.json": "acc4cda63640e98aad26e289b5fce9acee4d943da27d3e28f979e10f3f87a004",
+    "packages/ui-client/src/necromance/StoryCatalog.json": "860ecf6f65f6bbc385a67a0d19d1177d7b807222ea75dc6b5d76865761b05c18",
     "packages/ui-client/src/necromance/StoryView.ts": "e190e57800b19feab5f1e5d979dff262163c7e40cb49a0164835a36a14507686",
     "packages/ui-client/src/necromance/TacticalBattle.ts": "4b446b3b7b2775d7bdb9c75648ffa0ada872d0452a98bcc4bca8c59650c784a6",
     "packages/ui-client/src/necromance/TacticalStudy.ts": "b0047405c1c03fde51b43e56d610be88e0ee78ac65f6f731d0f99217f8c9ec0a",
@@ -1222,7 +1222,7 @@
     }
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
-  "productionSourceDigest": "3d10b2d8edac5aa3b0a999db3a18f859ff249965c7f6cbb8d238f7872890e4e3",
-  "buildInputDigest": "a9e15f4f84a800ec8ab17f39c4d8e8c117e069a7482dea8fb92309244c778800",
-  "digest": "5d87d4e9309faa524ebe02045175bef1a319884d4e4cdff253cf372a93ab235f"
+  "productionSourceDigest": "323bd9766574bb6f3bab350902a1d0e9c33c02ab1e2e9a65ff0e6c3c33d25133",
+  "buildInputDigest": "c4b06cc661824a29e6d9fb26f00bc8818bc1bf0a2268fecb34d5ec4f46fc7875",
+  "digest": "55ddf65753e724e1cd780a5ae85cd84bb364509d31ff50b8f0c0ae8e9e17d92b"
 }

@@ -1,5 +1,5 @@
 {
-  "latest": "NB-SUPPLY-CONTACT-1.124.0",
+  "latest": "NB-SUPPLY-CONTACT-1.128.0",
   "editions": [
     {
       "regionId": "NR_UNCOOLING_FOUNDRY",
@@ -5921,6 +5921,170 @@
           "bossHpBps": 870633,
           "bossAttackBps": 51051,
           "bossDefBps": 1
+        }
+      }
+    },
+    {
+      "regionId": "NR_LEVY_SQUARE",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.92.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.125.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.129.0",
+        "equipment": "NB-EQUIPMENT-1.118.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.124.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.128.0",
+        "equipment": "NB-EQUIPMENT-1.117.0"
+      },
+      "bossBalance": {
+        "ENC_LEVY_SQUARE_AREA_02_BOSS": {
+          "bossHpBps": 753086,
+          "bossAttackBps": 35795
+        },
+        "ENC_LEVY_SQUARE_AREA_03_BOSS": {
+          "bossHpBps": 394837,
+          "bossAttackBps": 36130
+        },
+        "ENC_LEVY_SQUARE_AREA_04_BOSS": {
+          "bossHpBps": 791993,
+          "bossAttackBps": 46213
+        },
+        "ENC_LEVY_SQUARE_AREA_06_BOSS": {
+          "bossHpBps": 652081,
+          "bossAttackBps": 36077
+        },
+        "ENC_LEVY_SQUARE_AREA_07_BOSS": {
+          "bossHpBps": 453622,
+          "bossAttackBps": 35420
+        }
+      }
+    },
+    {
+      "regionId": "NR_DEAD_WORKSHOP",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.93.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.126.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.130.0",
+        "equipment": "NB-EQUIPMENT-1.119.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.125.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.129.0",
+        "equipment": "NB-EQUIPMENT-1.118.0"
+      },
+      "bossBalance": {
+        "ENC_DEAD_WORKSHOP_AREA_02_BOSS": {
+          "bossHpBps": 959652,
+          "bossAttackBps": 45827
+        },
+        "ENC_DEAD_WORKSHOP_AREA_03_BOSS": {
+          "bossHpBps": 502722,
+          "bossAttackBps": 46228
+        },
+        "ENC_DEAD_WORKSHOP_AREA_04_BOSS": {
+          "bossHpBps": 761466,
+          "bossAttackBps": 44890
+        },
+        "ENC_DEAD_WORKSHOP_AREA_06_BOSS": {
+          "bossHpBps": 635215,
+          "bossAttackBps": 35289
+        },
+        "ENC_DEAD_WORKSHOP_AREA_07_BOSS": {
+          "bossHpBps": 571265,
+          "bossAttackBps": 44668
+        }
+      }
+    },
+    {
+      "regionId": "NR_WORN_MINE",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.94.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.127.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.131.0",
+        "equipment": "NB-EQUIPMENT-1.120.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.126.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.130.0",
+        "equipment": "NB-EQUIPMENT-1.119.0"
+      },
+      "bossBalance": {
+        "ENC_WORN_MINE_AREA_01_BOSS": {
+          "bossHpBps": 682291,
+          "bossAttackBps": 56782
+        },
+        "ENC_WORN_MINE_AREA_02_BOSS": {
+          "bossHpBps": 956059,
+          "bossAttackBps": 45873
+        },
+        "ENC_WORN_MINE_AREA_03_BOSS": {
+          "bossHpBps": 499420,
+          "bossAttackBps": 46072
+        },
+        "ENC_WORN_MINE_AREA_05_BOSS": {
+          "bossHpBps": 856488,
+          "bossAttackBps": 44850
+        },
+        "ENC_WORN_MINE_AREA_06_BOSS": {
+          "bossHpBps": 629544,
+          "bossAttackBps": 35083
+        },
+        "ENC_WORN_MINE_AREA_07_BOSS": {
+          "bossHpBps": 726978,
+          "bossAttackBps": 57060
+        }
+      }
+    },
+    {
+      "regionId": "NR_DISCARD_VALLEY",
+      "areaIds": [],
+      "balanceVersion": "NB-OPENING-BALANCE-1.95.0",
+      "versions": {
+        "supply": "NB-SUPPLY-CONTACT-1.128.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.132.0",
+        "equipment": "NB-EQUIPMENT-1.121.0"
+      },
+      "parents": {
+        "supply": "NB-SUPPLY-CONTACT-1.127.0",
+        "campaign": "NB-CAMPAIGN-ENTRY-1.131.0",
+        "equipment": "NB-EQUIPMENT-1.120.0"
+      },
+      "bossBalance": {
+        "ENC_DISCARD_VALLEY_AREA_01_BOSS": {
+          "bossHpBps": 677090,
+          "bossAttackBps": 56602
+        },
+        "ENC_DISCARD_VALLEY_AREA_02_BOSS": {
+          "bossHpBps": 955321,
+          "bossAttackBps": 45963
+        },
+        "ENC_DISCARD_VALLEY_AREA_03_BOSS": {
+          "bossHpBps": 491101,
+          "bossAttackBps": 45487
+        },
+        "ENC_DISCARD_VALLEY_AREA_04_BOSS": {
+          "bossHpBps": 774425,
+          "bossAttackBps": 45979
+        },
+        "ENC_DISCARD_VALLEY_AREA_05_BOSS": {
+          "bossHpBps": 868743,
+          "bossAttackBps": 45605
+        },
+        "ENC_DISCARD_VALLEY_AREA_06_BOSS": {
+          "bossHpBps": 624779,
+          "bossAttackBps": 34971
+        },
+        "ENC_DISCARD_VALLEY_AREA_07_BOSS": {
+          "bossHpBps": 713583,
+          "bossAttackBps": 56279
+        },
+        "ENC_DV_DEPTH_8_REQUISITION_OFFICER": {
+          "bossHpBps": 783570,
+          "bossAttackBps": 45946
         }
       }
     }
