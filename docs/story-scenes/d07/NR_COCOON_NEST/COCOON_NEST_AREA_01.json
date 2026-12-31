@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_COCOON_NEST",
+  "area": "COCOON_NEST_AREA_01",
+  "scenes": [
+    {
+      "id": "D7_NEST_01_MAIN",
+      "revision": 1,
+      "order": 3010,
+      "title": "繭の膜",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "CN01_GATE_SIGIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "巣の入口に、薄い膜に包まれた繭が並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっき沼の奥にあったのと同じだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中で何か動いてる。……あんまり顔を近づけるなよ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NEST_01_QUEST",
+      "revision": 1,
+      "order": 3011,
+      "title": "巣の卵殻",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_CN01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「卵殻か。これを割って出てきたものがいるんだろうか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

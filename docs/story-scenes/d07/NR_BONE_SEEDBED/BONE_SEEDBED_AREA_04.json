@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_BONE_SEEDBED",
+  "area": "BONE_SEEDBED_AREA_04",
+  "scenes": [
+    {
+      "id": "D7_NURSERY_04_MAIN",
+      "revision": 1,
+      "order": 2740,
+      "title": "知らない芽吹き",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "窪地を離れない亡霊を退けた。根に囲まれた骨から、小さな芽がまた伸びてくる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なあ、これもネクロマンスなのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……分からない。俺が知ってる魂の結び方とは違う。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが呼んでる様子もないのにな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「死んだはずの骨から、こんなものが生えてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名簿には名前も残ってなかったのに、ここではこんなに育ってるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちが追ってきた受領番号の先も……まだ分からないってことだな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NURSERY_04_QUEST",
+      "revision": 1,
+      "order": 2741,
+      "title": "窪地の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BS04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊は、伸び続ける根から離れられなかったのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

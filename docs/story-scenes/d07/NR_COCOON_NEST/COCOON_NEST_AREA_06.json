@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_COCOON_NEST",
+  "area": "COCOON_NEST_AREA_06",
+  "scenes": [
+    {
+      "id": "D7_NEST_06_MAIN",
+      "revision": 1,
+      "order": 3060,
+      "title": "巣の外から",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "CN06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「卵を喰う魔狼か。巣の中まで追ってくるんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここじゃ巣の中にいれば安全ってわけでもないのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NEST_06_QUEST",
+      "revision": 1,
+      "order": 3061,
+      "title": "卵喰いの魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_CN06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「卵を狙うやつは倒した。巣の中は、それだけで静かになるわけじゃなさそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

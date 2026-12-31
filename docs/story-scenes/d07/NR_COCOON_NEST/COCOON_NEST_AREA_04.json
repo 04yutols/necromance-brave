@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_COCOON_NEST",
+  "area": "COCOON_NEST_AREA_04",
+  "scenes": [
+    {
+      "id": "D7_NEST_04_MAIN",
+      "revision": 1,
+      "order": 3040,
+      "title": "何の名前もない",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "間を離れない亡霊との戦いが終わった。開いた繭のそばで、まだ形の定まらない小さな影が動いている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あれも、昔は誰かだったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……もし俺があんな姿になってたら、お前は俺だって分かったかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分からないかもしれない。でも、声が聞こえたら名前を呼ぶよ。お前だって分かるまで、何度でも。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ふっ。そうだったな。前にもそう言ってくれたもんな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの影が何者なのかは分からない。でも、今ここで見たものは忘れないよ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NEST_04_QUEST",
+      "revision": 1,
+      "order": 3041,
+      "title": "繭の間の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_CN04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの亡霊も、何かが出てくるのを待ってたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_DEVOURING_SWAMP",
+  "area": "DEVOURING_SWAMP_AREA_02",
+  "scenes": [
+    {
+      "id": "D7_MARSH_02_MAIN",
+      "revision": 1,
+      "order": 2920,
+      "title": "沈んだ鎧",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DS02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎧が浅瀬に沈んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あれ、周りの小さな顎が噛みついてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「鉄も骨も、ここじゃ喰われる側なんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_MARSH_02_QUEST",
+      "revision": 1,
+      "order": 2921,
+      "title": "浅瀬の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DS02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの鎧を倒した途端、沼の中がざわついた気がしたな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

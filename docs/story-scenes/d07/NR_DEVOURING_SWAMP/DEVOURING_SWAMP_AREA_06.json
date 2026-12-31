@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_DEVOURING_SWAMP",
+  "area": "DEVOURING_SWAMP_AREA_06",
+  "scenes": [
+    {
+      "id": "D7_MARSH_06_MAIN",
+      "revision": 1,
+      "order": 2960,
+      "title": "食い尽くすもの",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DS06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「沼を喰う魔狼までいるのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここじゃ、食べる側が今度は食べられることだってありそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_MARSH_06_QUEST",
+      "revision": 1,
+      "order": 2961,
+      "title": "沼の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DS06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あいつを倒したって、この沼で喰い合いがなくなるわけじゃないんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

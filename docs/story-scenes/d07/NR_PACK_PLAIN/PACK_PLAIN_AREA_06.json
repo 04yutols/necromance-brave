@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_06",
+  "scenes": [
+    {
+      "id": "D7_HERD_06_MAIN",
+      "revision": 1,
+      "order": 2860,
+      "title": "追われる影",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "PP06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あっちから魔狼が走ってる。小さい足跡が急に広がったぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「追う側も、逃げる側もいるってことか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_HERD_06_QUEST",
+      "revision": 1,
+      "order": 2861,
+      "title": "群れを追う魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_PP06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「群れの影が散った跡が残ってる。ずっと守られてるわけでもないんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

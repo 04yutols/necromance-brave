@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_PACK_PLAIN",
+  "area": "PACK_PLAIN_AREA_02",
+  "scenes": [
+    {
+      "id": "D7_HERD_02_MAIN",
+      "revision": 1,
+      "order": 2820,
+      "title": "同じ方角",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "PP02_STOREROOM_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「見ろ。小さい影が、大きい影の後ろをついていってる。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「逃げてるんじゃなくて、同じ方へ向かってるみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_HERD_02_QUEST",
+      "revision": 1,
+      "order": 2821,
+      "title": "丘の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_PP02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「丘の鎧は片づいた。ここなら遠くの動きがよく見えるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

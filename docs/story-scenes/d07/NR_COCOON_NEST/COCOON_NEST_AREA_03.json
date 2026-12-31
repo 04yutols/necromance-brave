@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_COCOON_NEST",
+  "area": "COCOON_NEST_AREA_03",
+  "scenes": [
+    {
+      "id": "D7_NEST_03_MAIN",
+      "revision": 1,
+      "order": 3030,
+      "title": "孵化の跡",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "CN03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "溜まりの縁に、内側から裂けたような殻が落ちている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「中から出てきたやつがいるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今度はどんな形をしてるんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_NEST_03_QUEST",
+      "revision": 1,
+      "order": 3031,
+      "title": "孵化した殻",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_CN03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「空になった殻が残ってる。ここで何かが出てきたのは確かみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

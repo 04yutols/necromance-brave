@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_DEVOURING_SWAMP",
+  "area": "DEVOURING_SWAMP_AREA_04",
+  "scenes": [
+    {
+      "id": "D7_MARSH_04_MAIN",
+      "revision": 1,
+      "order": 2940,
+      "title": "誰にも決められない沼",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深みを離れない亡霊を退けた。沼の奥で、小さな顎が骨片を噛み砕く音がする。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿の外なら、あんな札も番号もなくて自由だと思ってたのにな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「逃げてきたかどうかもまだ分からないけど、ここでも追うやつと追われるやつがいるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「だからって、あいつらをまたあの墓原に送り返せばいいのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「名簿に載れば助かるって証拠もないだろ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……そうだったな。まずこの沼の奥を見てみよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。足を止めてると、俺たちも喰われそうだしな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_MARSH_04_QUEST",
+      "revision": 1,
+      "order": 2941,
+      "title": "顎の深みの亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DS04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何から逃げていたのか、それとも何かを待っていたのか……。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

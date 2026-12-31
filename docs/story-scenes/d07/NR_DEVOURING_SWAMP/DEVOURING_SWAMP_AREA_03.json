@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 7,
+  "region": "NR_DEVOURING_SWAMP",
+  "area": "DEVOURING_SWAMP_AREA_03",
+  "scenes": [
+    {
+      "id": "D7_MARSH_03_MAIN",
+      "revision": 1,
+      "order": 2930,
+      "title": "濁る澱み",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DS03_FORMATION_MARKER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何かが水の下で動いた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あいつら、腐ってるだけじゃない。次に喰うものを探してるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D7_MARSH_03_QUEST",
+      "revision": 1,
+      "order": 2931,
+      "title": "喰い残された澱み",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DS03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「何かの欠片がいくつも混じってる。ここまで来ると元の形が分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
