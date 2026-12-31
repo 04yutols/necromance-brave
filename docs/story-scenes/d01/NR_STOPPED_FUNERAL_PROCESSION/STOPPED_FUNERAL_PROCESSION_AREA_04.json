@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_04",
+  "scenes": [
+    {
+      "id": "D1_FP04",
+      "revision": 1,
+      "order": 204,
+      "title": "輿を置く",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "担ぎ手長が退くと、輿がゆっくり地面に置かれた。中には底へ送るはずだった古い武具が眠っていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ずっと担いでたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「生きてた時の仕事が残ってるんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今は、下ろせるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP04",
+      "revision": 1,
+      "order": 205,
+      "title": "参道の番兵",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「輿の下にいた番兵は退けた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「通る者の邪魔はしばらくされないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

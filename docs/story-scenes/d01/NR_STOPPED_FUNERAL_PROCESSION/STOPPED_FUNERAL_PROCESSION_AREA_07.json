@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_07",
+  "scenes": [
+    {
+      "id": "D1_FP07",
+      "revision": 1,
+      "order": 210,
+      "title": "軍には戻さない",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "大葬儀官の動きが止まり、広間に白い布のはためく音が戻った。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "誓文には率いる者は行く先を告げよ、とある。削られたのは死者を軍に戻す命を出した者の名だった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死んでまで軍へ帰る必要はないって、あの人は思ってたのかな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "大葬儀官は、底への階段へ杖の先を向けた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "「軍には戻さない。底へ送る。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……行っていいってことか。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "棺の列が、初めて歩み出した。白い旗が一斉に階段の方を指した。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_DEPTH_END",
+      "revision": 1,
+      "order": 212,
+      "title": "底へ向かう二人",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_FP_DEPTH_1_GATEKEEPER"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "底への門番を退けると、重い扉の奥から、わずかな灯が見えた。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "先に歩き出した葬列の足音が、階段の向こうへ遠ざかっていく。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あいつら、行けたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「どこへ行くのかもわからないけどな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちも遅れないように行こうか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。魔王に会わずに終わる気はないぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「じゃあ、俺も一緒に行く。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は灯を持ち直した。深い階段へ、二人分の声を抱いて足を踏み出した。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

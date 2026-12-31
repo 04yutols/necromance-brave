@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_02",
+  "scenes": [
+    {
+      "id": "D1_UF02",
+      "revision": 1,
+      "order": 186,
+      "title": "使える金属",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF02_RATION_LEDGER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "選別台帳に、金属の色と音で仕分ける方法が書き込まれていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「昔、あの壊れた留め具も直してくれたよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「新品は買えなかったからな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こういう工夫、どこの工房にもあったんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF02",
+      "revision": 1,
+      "order": 187,
+      "title": "排滓口を塞ぐ粘体",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「排滓口の粘体は倒した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「溜まった滓を逃がす場所だったのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

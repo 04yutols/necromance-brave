@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_06",
+  "scenes": [
+    {
+      "id": "D1_UF06",
+      "revision": 1,
+      "order": 194,
+      "title": "煙の向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "通風口の脇には、鋳型室へ向かう細い保守路が続いていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここに来るまで、ずっと煙が上がってたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火を起こす人も、刃を研ぐ人も、みんな別の仕事をしてたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……最後のところを見ていこう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF06",
+      "revision": 1,
+      "order": 195,
+      "title": "煙抜きを占める灰の怨霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「煙抜きが通るようになった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「働いてた人たちも、こうして煙を逃がしてたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

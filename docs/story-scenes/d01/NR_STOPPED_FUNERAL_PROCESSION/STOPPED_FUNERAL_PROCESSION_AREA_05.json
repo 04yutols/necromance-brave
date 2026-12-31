@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_05",
+  "scenes": [
+    {
+      "id": "D1_FP05",
+      "revision": 1,
+      "order": 206,
+      "title": "最後の旗",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP05_ROSTER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗の名簿には、最後の旗に記すはずの名がない。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんなの名前を集めようとしてたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前が分からなくても、送ってやることはできるだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……うん。忘れたわけじゃないもんな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP05",
+      "revision": 1,
+      "order": 207,
+      "title": "縫い残した紋",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "縫いかけの紋の脇には、短い糸が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「作る人が途中で離れたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……誰かのための旗だったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

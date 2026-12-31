@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_UNCOOLING_FOUNDRY",
+  "area": "UNCOOLING_FOUNDRY_AREA_01",
+  "scenes": [
+    {
+      "id": "D1_UF01",
+      "revision": 1,
+      "order": 184,
+      "title": "火を絶やすな",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "UF01_BANNER_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "凱旋門を越えると、道の脇に煤けた炭俵が積まれていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ暖かいな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷札も炉へ続いてる。軍は戻らなかったのに、炭は運び続けられたんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「何のために、だろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QUF01",
+      "revision": 1,
+      "order": 185,
+      "title": "煤けた送り状",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_UF01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "煤を払うと、炭を届ける場所と荷数が読めた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「荷を送る人も、受け取る人もいたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

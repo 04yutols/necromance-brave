@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_TRIUMPHAL_GATE_FORECOURT",
+  "scenes": [
+    {
+      "id": "D1_RTR06",
+      "revision": 1,
+      "order": 180,
+      "title": "門の向こう",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "点呼札に刻まれた名前は、何度も指でなぞったように薄くなっていた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「外から返事があれば、門を開ける手順らしい。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「返事を待つ側も、ずっとここにいたのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「返事がなくても、開けるしかない時はあるだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR06",
+      "revision": 1,
+      "order": 181,
+      "title": "門前の重殻群",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「門前を塞いでた重殻も退けたな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「余分な遠回りはしなくて済みそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

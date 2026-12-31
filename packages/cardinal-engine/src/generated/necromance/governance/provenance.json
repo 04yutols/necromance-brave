@@ -908,7 +908,7 @@
     "packages/ui-client/src/necromance/JobPilotApp.ts": "413f90e7c8dc67969a7d9f6cb13c6ecd1e8c65310239971d4625dbabd3026052",
     "packages/ui-client/src/necromance/JobProgressionTrialApp.ts": "397158d68a6835ddc4273511f31df9602919bfe7c01ee355b596595bbeafabf8",
     "packages/ui-client/src/necromance/JobProgressionView.ts": "aa05d219355b97fc386a201f78d9a680977f990ebb8da85632e6b4b9c65eb1c9",
-    "packages/ui-client/src/necromance/MapArtCatalog.ts": "04a02055b69dcc7b0be561d46aaf40c23fe8834104a174e8a06a230aff0f7c4b",
+    "packages/ui-client/src/necromance/MapArtCatalog.ts": "9a59faebf8c46a8edda3c808385a3559fcbd61117f9e0e21ef73a5ea8d924e5d",
     "packages/ui-client/src/necromance/OpeningApp.ts": "0a2ee1f1358644e9da1d7610fe50deaaa2aa48ad2683b010cc6c99a9373804b5",
     "packages/ui-client/src/necromance/OpeningChoices.ts": "98eb5203ae8aa4cbd7647405bba93749b3ddf77e82081641a0a8680768595234",
     "packages/ui-client/src/necromance/OpeningScenery.ts": "2606348cb4e9fedb62bace2f6ef5d045ad0be88bad7fb0686d7baa7830b4fd44",
@@ -919,7 +919,7 @@
     "packages/ui-client/src/necromance/ResultsView.ts": "b281780570bf29534f48210d26945a27f41034b14bbac97b936c9f219134cc40",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "6513e7fc078056b60f58670fc4376cf7400416207f8ef495e6cf717a0901cbe3",
     "packages/ui-client/src/necromance/Stage2UiKit.ts": "0076c3283afbefed9d4f4809fe3d67d77460e359f305f9c96fe6984fa936ac89",
-    "packages/ui-client/src/necromance/StoryCatalog.json": "4ebabd3eda146428da9f1f4654d8b629daf586fd287df98006b6cef2275e76a0",
+    "packages/ui-client/src/necromance/StoryCatalog.json": "2f0be3e605c4632731f1b323b30bfe1aab4f99a2d2d4762d29b5791bae72a128",
     "packages/ui-client/src/necromance/StoryView.ts": "e190e57800b19feab5f1e5d979dff262163c7e40cb49a0164835a36a14507686",
     "packages/ui-client/src/necromance/TacticalBattle.ts": "4b446b3b7b2775d7bdb9c75648ffa0ada872d0452a98bcc4bca8c59650c784a6",
     "packages/ui-client/src/necromance/TacticalStudy.ts": "b0047405c1c03fde51b43e56d610be88e0ee78ac65f6f731d0f99217f8c9ec0a",
@@ -1035,7 +1035,7 @@
     "scripts/audit-necromance-world.mjs": "9bef5973729886815af31205cd0d2b506b41520800e67695718e5c19a1647223",
     "scripts/bake-necromance-authoring.mjs": "65d8f39a168b1b9b079cd0333e70376711d54fe4243a8e447b0163aa72d8f330",
     "scripts/bake-necromance-story.mjs": "da5baad52df768c15e112c93419247ac745825a8f43365df6ac57b563533b314",
-    "scripts/bake-story-scenes.mjs": "3b5cc4ddacd6bb1fcdac69b74ba1dd096ec5c29a6fdfdb2d75d9c2aa78008fa1",
+    "scripts/bake-story-scenes.mjs": "604c0469737f4d9d5770e7e89ab74128c6c4a175b77ad6d824104b0fe2a3f252",
     "scripts/build-service-worker.mjs": "9d1f0d300fe1994a1d04e9ba709454f6e8987851269fc86b2dda13bd3e9d2e20",
     "scripts/check-necromance-bake-export.mjs": "9ba8df222d02f4b031be4fcdd1feaeb1fca5654dd29427e48ca61ee871dd3eab",
     "scripts/check-reproducible-build.mjs": "1886434f29b64f3bf13ad8ca7e1f0e396bc22ba844582354125645736167efff",
@@ -1162,6 +1162,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "21b369fa462565f50027ab65ef06b0e295bafaf6621f509a042f79282fa5e6f8",
-  "buildInputDigest": "b4844b0979ad11ab5d3d232c8dc77290e500640a3576c19d88b1a6cba83493dd",
-  "digest": "571b4d33379aa0bda78f89d630fd90045d9468a14ee344a3c07261dff8feb884"
+  "buildInputDigest": "d78cf18f9afc3a76413e06c9593b8e7d8114ec74734888b3ad79c07b74e5cdb2",
+  "digest": "fb8d55d543d48c3d17868d31e72ea2ca85cd270933753498aea97f73179a6ec6"
 }

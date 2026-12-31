@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_STOPPED_FUNERAL_PROCESSION",
+  "area": "STOPPED_FUNERAL_PROCESSION_AREA_06",
+  "scenes": [
+    {
+      "id": "D1_FP06",
+      "revision": 1,
+      "order": 208,
+      "title": "下から吹く風",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "FP06_HINGE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "鎖の傷の先で、階段を上るように冷たい風が吹いた。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「まだ下がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「王都の納骨路も、葬列も、底へ向かってたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、あっちで何があるのか見てみよう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QFP06",
+      "revision": 1,
+      "order": 209,
+      "title": "鎖に絡む怨霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_FP06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「鎖に絡んでた怨霊を退けた。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「階段へ向かう道も静かになったな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

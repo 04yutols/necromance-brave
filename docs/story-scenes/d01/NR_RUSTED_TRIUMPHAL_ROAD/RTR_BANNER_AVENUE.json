@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "chapter": 1,
+  "depth": 1,
+  "region": "NR_RUSTED_TRIUMPHAL_ROAD",
+  "area": "RTR_BANNER_AVENUE",
+  "scenes": [
+    {
+      "id": "D1_RTR05",
+      "revision": 1,
+      "order": 178,
+      "title": "旗を下ろす日",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RTR05_ROSTER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "指図書には、帰る軍が門をくぐる時、先頭の旗を下げるよう記されていた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「みんな揃って戻るための合図だったんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名簿の兵、最後まで揃わなかったんだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それでも……旗は残ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D1_QRTR05",
+      "revision": 1,
+      "order": 179,
+      "title": "翻らない軍旗の並木",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RTR05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "旗の下の埋蔵箱から、携行薬が見つかった。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「誰かが帰れるように取っておいたのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……無駄にはしないよ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
