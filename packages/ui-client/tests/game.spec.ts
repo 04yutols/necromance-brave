@@ -27,6 +27,11 @@ async function finishCombat(page: Page) {
 }
 
 test('registration, scout, exploration, combat, return and IndexedDB reload', async ({ page }) => {
+  // Stateful end-to-end flow (registration -> combat -> two reloads) that
+  // cannot be split without losing the reload-continuity check. It measured
+  // 16.4s on Verify #403 but crossed the default 30s budget on the slow
+  // Verify #411 runner; give it the same 90s budget sibling flow tests use.
+  test.setTimeout(90_000);
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/'); await expect(page.getByRole('heading', { name: '冥府へ、名を刻め。' })).toBeVisible();
   await page.getByRole('button', { name: 'この名前で登録する' }).click();
