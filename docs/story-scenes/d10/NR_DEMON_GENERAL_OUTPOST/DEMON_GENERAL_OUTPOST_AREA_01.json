@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_01",
+  "scenes": [
+    {
+      "id": "D10_ARRIVAL_OUTPOST",
+      "revision": 1,
+      "order": 5000,
+      "title": "深度10：魔将の前哨線",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度10。地下礼拝堂の先で石段は広い地下の道へと変わる。遠くに、前の深度では見なかった形の軍旗が立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……あれ、見えるか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。随分奥まで来たんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今まで見てきたものが、あそこにつながってるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「行ってみようぜ。どんな場所でも、今度は一緒に行くんだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_01_MAIN",
+      "revision": 1,
+      "order": 5010,
+      "title": "旗の立つ場所",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO01_WATCH_POST"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "石段の先に、黒鉄の胸壁が続く。重い軍旗が見張り台から下がっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今までとは違うな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。こういう所は、魔王に向かってた時にも遠くから見た。正面から入るのは初めてだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_01_QUEST",
+      "revision": 1,
+      "order": 5011,
+      "title": "斥候の旗布",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「旗布にも金具の印が残ってた。あの軍旗の小さな印と似てるぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

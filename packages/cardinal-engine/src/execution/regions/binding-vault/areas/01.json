@@ -1,0 +1,417 @@
+{
+  "areaId": "BINDING_VAULT_AREA_01",
+  "label": "術庫の入口",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-BINDING_VAULT_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "binding_vault_area_01_entry",
+  "exitTileId": "binding_vault_area_01_exit",
+  "bossTileId": "binding_vault_area_01_boss",
+  "tiles": [
+    {
+      "id": "binding_vault_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "binding_vault_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "binding_vault_area_01_stop_01",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "binding_vault_area_01_stop_02",
+        "binding_vault_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_02",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "binding_vault_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_03",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "binding_vault_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_04",
+      "label": "術庫を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "binding_vault_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BV01_WOLF",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_05",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "binding_vault_area_01_stop_06",
+        "binding_vault_area_01_stop_09"
+      ],
+      "grantsClue": "BV01_SEAL_FIXTURE",
+      "event": {
+        "kind": "RECORD",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_06",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "binding_vault_area_01_stop_07",
+        "binding_vault_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_07",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "binding_vault_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_08",
+      "label": "術庫を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "binding_vault_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BV01_SKELETON",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_09",
+      "label": "術庫を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "binding_vault_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BV01_ARMOR",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_10",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "binding_vault_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_stop_11",
+      "label": "術庫の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "binding_vault_area_01_boss",
+        "binding_vault_area_01_exit"
+      ],
+      "grantsClue": "BV01_VAULT_DOOR",
+      "event": {
+        "kind": "RECORD",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_boss",
+      "label": "術具を運ぶ骸兵",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "binding_vault_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_BINDING_VAULT_AREA_01_BOSS",
+        "label": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+      }
+    },
+    {
+      "id": "binding_vault_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_BV01_WOLF",
+      "label": "術庫を守る魔狼",
+      "level": 215,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BV01_SKELETON",
+      "label": "術庫を守る骸骨",
+      "level": 215,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BV01_ARMOR",
+      "label": "術庫を守る鎧",
+      "level": 215,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_BINDING_VAULT_AREA_01_BOSS",
+      "label": "術具を運ぶ骸兵",
+      "level": 216,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "結縛の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 695635,
+        "attackBps": 65428
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_BINDING_VAULT_AREA_01_BOSS",
+    "name": "術具を運ぶ骸兵",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "結縛の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "術庫の入口に、結縛の気配が満ちている。",
+    "bossCleared": "術具を運ぶ骸兵が退き、道が開いた。",
+    "tileEvents": {
+      "binding_vault_area_01_stop_01": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。",
+      "binding_vault_area_01_stop_02": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。",
+      "binding_vault_area_01_stop_03": "包みから物資を回収した。",
+      "binding_vault_area_01_stop_05": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。",
+      "binding_vault_area_01_stop_06": "包みから物資を回収した。",
+      "binding_vault_area_01_stop_07": "物陰で傷を手当てした。",
+      "binding_vault_area_01_stop_10": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。",
+      "binding_vault_area_01_stop_11": "石の術式台と二つの別の灯、黒い糸と空の固定具が炭と古金の静けさの中に並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_BINDING_VAULT_AREA_01",
+    "rewards": {
+      "ENC_BV01_WOLF": {
+        "kind": "ROUTE",
+        "first": 1954,
+        "repeat": 1954
+      },
+      "ENC_BV01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1954,
+        "repeat": 1954
+      },
+      "ENC_BV01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1954,
+        "repeat": 1954
+      },
+      "ENC_BINDING_VAULT_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 3914,
+        "repeat": 1954
+      }
+    },
+    "runs": [
+      [
+        "ENC_BV01_WOLF"
+      ],
+      [
+        "ENC_BV01_WOLF",
+        "ENC_BV01_SKELETON"
+      ],
+      [
+        "ENC_BV01_WOLF",
+        "ENC_BV01_ARMOR"
+      ],
+      [
+        "ENC_BV01_WOLF",
+        "ENC_BV01_SKELETON"
+      ],
+      [
+        "ENC_BV01_WOLF",
+        "ENC_BV01_SKELETON",
+        "ENC_BINDING_VAULT_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "BV01_SEAL_FIXTURE": "王命封印の固定具",
+    "BV01_VAULT_DOOR": "術庫入口の刻み"
+  },
+  "supplies": [
+    {
+      "tileId": "binding_vault_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "binding_vault_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

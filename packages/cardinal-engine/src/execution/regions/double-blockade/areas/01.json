@@ -1,0 +1,417 @@
+{
+  "areaId": "DOUBLE_BLOCKADE_AREA_01",
+  "label": "第一の封鎖柵",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-DOUBLE_BLOCKADE_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "double_blockade_area_01_entry",
+  "exitTileId": "double_blockade_area_01_exit",
+  "bossTileId": "double_blockade_area_01_boss",
+  "tiles": [
+    {
+      "id": "double_blockade_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "double_blockade_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "double_blockade_area_01_stop_01",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "double_blockade_area_01_stop_02",
+        "double_blockade_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_02",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "double_blockade_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_03",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "double_blockade_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_04",
+      "label": "封鎖線を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "double_blockade_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DB01_WOLF",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_05",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "double_blockade_area_01_stop_06",
+        "double_blockade_area_01_stop_09"
+      ],
+      "grantsClue": "DB01_FIRST_FENCE",
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_06",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "double_blockade_area_01_stop_07",
+        "double_blockade_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_07",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "double_blockade_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_08",
+      "label": "封鎖線を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "double_blockade_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DB01_SKELETON",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_09",
+      "label": "封鎖線を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "double_blockade_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DB01_ARMOR",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_10",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "double_blockade_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_stop_11",
+      "label": "第一の封鎖柵",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "double_blockade_area_01_boss",
+        "double_blockade_area_01_exit"
+      ],
+      "grantsClue": "DB01_CROSSED_SPEARS",
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_boss",
+      "label": "槍を揃える骸兵",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "double_blockade_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DOUBLE_BLOCKADE_AREA_01_BOSS",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DB01_WOLF",
+      "label": "封鎖線を守る魔狼",
+      "level": 220,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DB01_SKELETON",
+      "label": "封鎖線を守る骸骨",
+      "level": 220,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DB01_ARMOR",
+      "label": "封鎖線を守る鎧",
+      "level": 220,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DOUBLE_BLOCKADE_AREA_01_BOSS",
+      "label": "槍を揃える骸兵",
+      "level": 221,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "封鎖の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 872471,
+        "attackBps": 68618
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DOUBLE_BLOCKADE_AREA_01_BOSS",
+    "name": "槍を揃える骸兵",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "封鎖の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "第一の封鎖柵に、封鎖の気配が満ちている。",
+    "bossCleared": "槍を揃える骸兵が退き、道が開いた。",
+    "tileEvents": {
+      "double_blockade_area_01_stop_01": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_01_stop_02": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_01_stop_03": "包みから物資を回収した。",
+      "double_blockade_area_01_stop_05": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_01_stop_06": "包みから物資を回収した。",
+      "double_blockade_area_01_stop_07": "物陰で傷を手当てした。",
+      "double_blockade_area_01_stop_10": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_01_stop_11": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_DOUBLE_BLOCKADE_AREA_01",
+    "rewards": {
+      "ENC_DB01_WOLF": {
+        "kind": "ROUTE",
+        "first": 2000,
+        "repeat": 2000
+      },
+      "ENC_DB01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 2000,
+        "repeat": 2000
+      },
+      "ENC_DB01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 2000,
+        "repeat": 2000
+      },
+      "ENC_DOUBLE_BLOCKADE_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 4000,
+        "repeat": 2000
+      }
+    },
+    "runs": [
+      [
+        "ENC_DB01_WOLF"
+      ],
+      [
+        "ENC_DB01_WOLF",
+        "ENC_DB01_SKELETON"
+      ],
+      [
+        "ENC_DB01_WOLF",
+        "ENC_DB01_ARMOR"
+      ],
+      [
+        "ENC_DB01_WOLF",
+        "ENC_DB01_SKELETON"
+      ],
+      [
+        "ENC_DB01_WOLF",
+        "ENC_DB01_SKELETON",
+        "ENC_DOUBLE_BLOCKADE_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DB01_FIRST_FENCE": "第一の封鎖柵",
+    "DB01_CROSSED_SPEARS": "交差する槍列"
+  },
+  "supplies": [
+    {
+      "tileId": "double_blockade_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "double_blockade_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

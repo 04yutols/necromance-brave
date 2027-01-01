@@ -1,3 +1,59 @@
+import regionCli_double_blockade_0 from './double-blockade/region.json' with { type: 'json' };
+import regionCli_double_blockade_1 from './double-blockade/areas/01.json' with { type: 'json' };
+import regionCli_double_blockade_2 from './double-blockade/areas/02.json' with { type: 'json' };
+import regionCli_double_blockade_3 from './double-blockade/areas/03.json' with { type: 'json' };
+import regionCli_double_blockade_4 from './double-blockade/areas/04.json' with { type: 'json' };
+import regionCli_double_blockade_5 from './double-blockade/areas/05.json' with { type: 'json' };
+import regionCli_double_blockade_6 from './double-blockade/areas/06.json' with { type: 'json' };
+import regionCli_double_blockade_7 from './double-blockade/areas/07.json' with { type: 'json' };
+import regionCli_double_blockade_8 from './double-blockade/quests/q230-db01-sidepath-1.json' with { type: 'json' };
+import regionCli_double_blockade_9 from './double-blockade/quests/q231-db02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_double_blockade_10 from './double-blockade/quests/q232-db03-sidepath-1.json' with { type: 'json' };
+import regionCli_double_blockade_11 from './double-blockade/quests/q233-db04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_double_blockade_12 from './double-blockade/quests/q234-db05-sidepath-1.json' with { type: 'json' };
+import regionCli_double_blockade_13 from './double-blockade/quests/q235-db06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_binding_vault_0 from './binding-vault/region.json' with { type: 'json' };
+import regionCli_binding_vault_1 from './binding-vault/areas/01.json' with { type: 'json' };
+import regionCli_binding_vault_2 from './binding-vault/areas/02.json' with { type: 'json' };
+import regionCli_binding_vault_3 from './binding-vault/areas/03.json' with { type: 'json' };
+import regionCli_binding_vault_4 from './binding-vault/areas/04.json' with { type: 'json' };
+import regionCli_binding_vault_5 from './binding-vault/areas/05.json' with { type: 'json' };
+import regionCli_binding_vault_6 from './binding-vault/areas/06.json' with { type: 'json' };
+import regionCli_binding_vault_7 from './binding-vault/areas/07.json' with { type: 'json' };
+import regionCli_binding_vault_8 from './binding-vault/quests/q224-bv01-sidepath-1.json' with { type: 'json' };
+import regionCli_binding_vault_9 from './binding-vault/quests/q225-bv02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_binding_vault_10 from './binding-vault/quests/q226-bv03-sidepath-1.json' with { type: 'json' };
+import regionCli_binding_vault_11 from './binding-vault/quests/q227-bv04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_binding_vault_12 from './binding-vault/quests/q228-bv05-sidepath-1.json' with { type: 'json' };
+import regionCli_binding_vault_13 from './binding-vault/quests/q229-bv06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_supply_route_0 from './supply-route/region.json' with { type: 'json' };
+import regionCli_supply_route_1 from './supply-route/areas/01.json' with { type: 'json' };
+import regionCli_supply_route_2 from './supply-route/areas/02.json' with { type: 'json' };
+import regionCli_supply_route_3 from './supply-route/areas/03.json' with { type: 'json' };
+import regionCli_supply_route_4 from './supply-route/areas/04.json' with { type: 'json' };
+import regionCli_supply_route_5 from './supply-route/areas/05.json' with { type: 'json' };
+import regionCli_supply_route_6 from './supply-route/areas/06.json' with { type: 'json' };
+import regionCli_supply_route_7 from './supply-route/areas/07.json' with { type: 'json' };
+import regionCli_supply_route_8 from './supply-route/quests/q218-sr01-sidepath-1.json' with { type: 'json' };
+import regionCli_supply_route_9 from './supply-route/quests/q219-sr02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_supply_route_10 from './supply-route/quests/q220-sr03-sidepath-1.json' with { type: 'json' };
+import regionCli_supply_route_11 from './supply-route/quests/q221-sr04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_supply_route_12 from './supply-route/quests/q222-sr05-sidepath-1.json' with { type: 'json' };
+import regionCli_supply_route_13 from './supply-route/quests/q223-sr06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_0 from './demon-general-outpost/region.json' with { type: 'json' };
+import regionCli_demon_general_outpost_1 from './demon-general-outpost/areas/01.json' with { type: 'json' };
+import regionCli_demon_general_outpost_2 from './demon-general-outpost/areas/02.json' with { type: 'json' };
+import regionCli_demon_general_outpost_3 from './demon-general-outpost/areas/03.json' with { type: 'json' };
+import regionCli_demon_general_outpost_4 from './demon-general-outpost/areas/04.json' with { type: 'json' };
+import regionCli_demon_general_outpost_5 from './demon-general-outpost/areas/05.json' with { type: 'json' };
+import regionCli_demon_general_outpost_6 from './demon-general-outpost/areas/06.json' with { type: 'json' };
+import regionCli_demon_general_outpost_7 from './demon-general-outpost/areas/07.json' with { type: 'json' };
+import regionCli_demon_general_outpost_8 from './demon-general-outpost/quests/q212-do01-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_9 from './demon-general-outpost/quests/q213-do02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_10 from './demon-general-outpost/quests/q214-do03-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_11 from './demon-general-outpost/quests/q215-do04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_12 from './demon-general-outpost/quests/q216-do05-sidepath-1.json' with { type: 'json' };
+import regionCli_demon_general_outpost_13 from './demon-general-outpost/quests/q217-do06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_empty_coffin_chapel_0 from './empty-coffin-chapel/region.json' with { type: 'json' };
 import regionCli_empty_coffin_chapel_1 from './empty-coffin-chapel/areas/01.json' with { type: 'json' };
 import regionCli_empty_coffin_chapel_2 from './empty-coffin-chapel/areas/02.json' with { type: 'json' };
@@ -1232,6 +1288,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_double_blockade_0.regionId]: buildRegisteredRegionEntry(regionCli_double_blockade_0, [regionCli_double_blockade_1, regionCli_double_blockade_2, regionCli_double_blockade_3, regionCli_double_blockade_4, regionCli_double_blockade_5, regionCli_double_blockade_6, regionCli_double_blockade_7], [regionCli_double_blockade_8, regionCli_double_blockade_9, regionCli_double_blockade_10, regionCli_double_blockade_11, regionCli_double_blockade_12, regionCli_double_blockade_13]),
+  [regionCli_binding_vault_0.regionId]: buildRegisteredRegionEntry(regionCli_binding_vault_0, [regionCli_binding_vault_1, regionCli_binding_vault_2, regionCli_binding_vault_3, regionCli_binding_vault_4, regionCli_binding_vault_5, regionCli_binding_vault_6, regionCli_binding_vault_7], [regionCli_binding_vault_8, regionCli_binding_vault_9, regionCli_binding_vault_10, regionCli_binding_vault_11, regionCli_binding_vault_12, regionCli_binding_vault_13]),
+  [regionCli_supply_route_0.regionId]: buildRegisteredRegionEntry(regionCli_supply_route_0, [regionCli_supply_route_1, regionCli_supply_route_2, regionCli_supply_route_3, regionCli_supply_route_4, regionCli_supply_route_5, regionCli_supply_route_6, regionCli_supply_route_7], [regionCli_supply_route_8, regionCli_supply_route_9, regionCli_supply_route_10, regionCli_supply_route_11, regionCli_supply_route_12, regionCli_supply_route_13]),
+  [regionCli_demon_general_outpost_0.regionId]: buildRegisteredRegionEntry(regionCli_demon_general_outpost_0, [regionCli_demon_general_outpost_1, regionCli_demon_general_outpost_2, regionCli_demon_general_outpost_3, regionCli_demon_general_outpost_4, regionCli_demon_general_outpost_5, regionCli_demon_general_outpost_6, regionCli_demon_general_outpost_7], [regionCli_demon_general_outpost_8, regionCli_demon_general_outpost_9, regionCli_demon_general_outpost_10, regionCli_demon_general_outpost_11, regionCli_demon_general_outpost_12, regionCli_demon_general_outpost_13]),
   [regionCli_empty_coffin_chapel_0.regionId]: buildRegisteredRegionEntry(regionCli_empty_coffin_chapel_0, [regionCli_empty_coffin_chapel_1, regionCli_empty_coffin_chapel_2, regionCli_empty_coffin_chapel_3, regionCli_empty_coffin_chapel_4, regionCli_empty_coffin_chapel_5, regionCli_empty_coffin_chapel_6, regionCli_empty_coffin_chapel_7], [regionCli_empty_coffin_chapel_8, regionCli_empty_coffin_chapel_9, regionCli_empty_coffin_chapel_10, regionCli_empty_coffin_chapel_11, regionCli_empty_coffin_chapel_12, regionCli_empty_coffin_chapel_13]),
   [regionCli_rewrite_library_0.regionId]: buildRegisteredRegionEntry(regionCli_rewrite_library_0, [regionCli_rewrite_library_1, regionCli_rewrite_library_2, regionCli_rewrite_library_3, regionCli_rewrite_library_4, regionCli_rewrite_library_5, regionCli_rewrite_library_6, regionCli_rewrite_library_7], [regionCli_rewrite_library_8, regionCli_rewrite_library_9, regionCli_rewrite_library_10, regionCli_rewrite_library_11, regionCli_rewrite_library_12, regionCli_rewrite_library_13]),
   [regionCli_hero_statue_plaza_0.regionId]: buildRegisteredRegionEntry(regionCli_hero_statue_plaza_0, [regionCli_hero_statue_plaza_1, regionCli_hero_statue_plaza_2, regionCli_hero_statue_plaza_3, regionCli_hero_statue_plaza_4, regionCli_hero_statue_plaza_5, regionCli_hero_statue_plaza_6, regionCli_hero_statue_plaza_7], [regionCli_hero_statue_plaza_8, regionCli_hero_statue_plaza_9, regionCli_hero_statue_plaza_10, regionCli_hero_statue_plaza_11, regionCli_hero_statue_plaza_12, regionCli_hero_statue_plaza_13]),

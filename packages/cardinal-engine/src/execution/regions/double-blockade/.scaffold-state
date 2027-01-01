@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/double-blockade/region.json": "2147f4cc8255d90f47ea774354a1697e2228d4caad914970016dc400c2c41c97",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/01.draft": "d2ec2814796f9d9ea5ec6480d45212f1e0306b53f34647c3eaa17b8f9e32ef06",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/02.draft": "e0ee25dfee503aaf8bf185b8e73dbb5d69be53956b61200c94794a0303edffb0",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/03.draft": "1eada0a6c53f202c6246e3de0fa2c5b6523556526500566e54bd23aae3967b26",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/04.draft": "061c66274afe410f52b8ed59788f363f29aa5d66f7bf2db0291ef81376f36eaa",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/05.draft": "25f42d851cdab3a903158c108506c05964ac6c63493a354d1cf05e288263fd50",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/06.draft": "47cfccfc94df17b7d5e7b920b1dfc7dbd4af7b367d744fd72e3e7c580cbabeec",
+  "packages/cardinal-engine/src/execution/regions/double-blockade/areas/07.draft": "07b29ba6ae40d0a076897add10fc584d55ba4573f024937f4ac96e0eac05d516"
+}

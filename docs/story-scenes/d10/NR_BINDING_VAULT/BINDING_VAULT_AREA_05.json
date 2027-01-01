@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_05",
+  "scenes": [
+    {
+      "id": "D10_VAULT_05_MAIN",
+      "revision": 1,
+      "order": 5250,
+      "title": "王命の封",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV05_SEALED_SHELF"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "封印棚には、同じ印を押したいくつもの控えが収められている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここには、王命って書いてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この術に魔王の命令が関わってたのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_05_QUEST",
+      "revision": 1,
+      "order": 5251,
+      "title": "棚の脇道",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棚の封印は随分厚かったな。誰でも見ていい記録じゃないんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

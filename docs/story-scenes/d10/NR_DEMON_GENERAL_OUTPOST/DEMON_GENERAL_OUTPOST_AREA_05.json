@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_05",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_05_MAIN",
+      "revision": 1,
+      "order": 5050,
+      "title": "軍旗の下",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO05_SUPPLY_MARK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "補修材の箱に軍旗を留める金具と似た印が刻まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「軍の旗と、荷車の印が同じか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも旗の方がずっと立派だな。何かを従えてる側の印なのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_05_QUEST",
+      "revision": 1,
+      "order": 5051,
+      "title": "補修門の隠し場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「補修門には新しい胸壁の部品が積んであった。いつでも直せるようにしてるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

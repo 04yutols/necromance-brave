@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DOUBLE_BLOCKADE",
+  "area": "DOUBLE_BLOCKADE_AREA_05",
+  "scenes": [
+    {
+      "id": "D10_BLOCKADE_05_MAIN",
+      "revision": 1,
+      "order": 5350,
+      "title": "両側の柵",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB05_STAKE_LINE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "杭の留め具は外側にも内側にも付けられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここ、外から来る奴だけを止める形じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中にあるものも出さない気なのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_BLOCKADE_05_QUEST",
+      "revision": 1,
+      "order": 5351,
+      "title": "封鎖杭の隠し場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封鎖杭の陰にも予備の鎖があった。壊しても直せるようにしてるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

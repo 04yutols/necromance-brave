@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_07",
+  "scenes": [
+    {
+      "id": "D10_VAULT_07_BEFORE",
+      "revision": 1,
+      "order": 5269,
+      "title": "封印の手前",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV07_OBSERVE_NOTE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "保管室の手前に、細い封印帯が幾重にも張られている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ただの術具にしては、厳重だな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中にあるのは使った後の記録かもしれない。見つけたら読んでみよう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_07_MAIN",
+      "revision": 1,
+      "order": 5270,
+      "title": "共鳴を観測せよ",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術具を封じる術庫の番人との戦いが終わった。封印棚の奥に、短い王命の控えがある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『勇者の魂と、魔族の死霊術師の魂を結縛せよ』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それ、俺たちのことなんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「続きがある。『結縛を維持せよ。共鳴時の変化を観測せよ』。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "文末には施術済と記され、観測結果を記す欄は空白のままだ。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……結び付けて終わりじゃなかったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「結び付けた後に何が起こるか、調べようとしてたみたいだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「てことは、魔神化するってことまで、知ってたのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分からない。どう変わったかは、ここに書いてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、俺が生きてた時にはなかった力だ。結び付けられた後のことを調べたかったんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちがこうなることを、あいつはどこまで考えてたんだ……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……理由まで、ここじゃ分からないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。俺たちが魔王に聞くことが、また増えたな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

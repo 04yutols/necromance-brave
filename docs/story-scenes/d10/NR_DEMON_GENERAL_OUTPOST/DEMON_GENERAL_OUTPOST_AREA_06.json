@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_06",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_06_MAIN",
+      "revision": 1,
+      "order": 5060,
+      "title": "連絡の道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO06_HEAVY_CRATE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「砦の奥へまた荷車が入っていくぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの見張り台の下から続く道、随分広いな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_06_QUEST",
+      "revision": 1,
+      "order": 5061,
+      "title": "巡回道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「巡回道の魔狼を退けた。ここは足跡が何度も重なってるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

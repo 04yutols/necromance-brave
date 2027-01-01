@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DOUBLE_BLOCKADE",
+  "label": "二重の封鎖線",
+  "depth": 10,
+  "definitionVersion": "NB-REGION-DOUBLE_BLOCKADE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_BINDING_VAULT"
+  },
+  "clearAreaId": "DOUBLE_BLOCKADE_AREA_07",
+  "levelBand": {
+    "entryLevel": 220,
+    "levelCap": 225
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_01",
+      "label": "第一の封鎖柵",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 220,
+      "targetLevel": 221,
+      "xpBudget": 22000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_02",
+      "label": "鎖の渡し場",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_01",
+      "entryLevel": 221,
+      "targetLevel": 222,
+      "xpBudget": 22100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_03",
+      "label": "油の防塞",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_02",
+      "entryLevel": 222,
+      "targetLevel": 223,
+      "xpBudget": 22200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_04",
+      "label": "二つの見張り台",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_03",
+      "entryLevel": 223,
+      "targetLevel": 224,
+      "xpBudget": 22300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_05",
+      "label": "第二の封鎖柵",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_04",
+      "entryLevel": 224,
+      "targetLevel": 225,
+      "xpBudget": 22400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_06",
+      "label": "柵裏の巡回道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_05",
+      "entryLevel": 225,
+      "targetLevel": 225,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DOUBLE_BLOCKADE_AREA_07",
+      "label": "封鎖線の終端",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DOUBLE_BLOCKADE_AREA_06",
+      "entryLevel": 225,
+      "targetLevel": 225,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "DOUBLE_BLOCKADE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DOUBLE_BLOCKADE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DOUBLE_BLOCKADE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DOUBLE_BLOCKADE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DOUBLE_BLOCKADE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DOUBLE_BLOCKADE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DOUBLE_BLOCKADE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_01",
+        "to": "DOUBLE_BLOCKADE_AREA_02"
+      },
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_02",
+        "to": "DOUBLE_BLOCKADE_AREA_03"
+      },
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_03",
+        "to": "DOUBLE_BLOCKADE_AREA_04"
+      },
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_04",
+        "to": "DOUBLE_BLOCKADE_AREA_05"
+      },
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_05",
+        "to": "DOUBLE_BLOCKADE_AREA_06"
+      },
+      {
+        "from": "DOUBLE_BLOCKADE_AREA_06",
+        "to": "DOUBLE_BLOCKADE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "封鎖隊長を退けた先に、魔将直属の封鎖守が待ち構えている。二人の意思で挑む。"
+}

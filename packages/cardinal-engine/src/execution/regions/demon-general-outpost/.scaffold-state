@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/region.json": "22f961506b59e809aebcff635f061c456bc368d54fd25e8c8f7255ac44accf3b",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/01.draft": "8ff7a1150622993324874cb1b1d43ea91b883c65b17d0e3b4756ba9ff1265956",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/02.draft": "299b2b6255678075363647ac0ab692e16ba8c6d18774a370a2301ac8d7fd0cc2",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/03.draft": "4db1efcb6e69d9034f9261f62d8954c088253d25086774672eb0b4382eb4cdd1",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/04.draft": "dbbdb7e2b3b346caeab38d0fe8f4ab9a8cb2fc68613f6e4e9e1e79281e904888",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/05.draft": "4459b1ae076bc32f89812a7edca86b5d47b00dd31928b67cee8359ab3c0ae8a9",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/06.draft": "ebd6aaf45458826a941641e2e06aa1e9a5d8de56d9e75fa84e9f1a83ef446f95",
+  "packages/cardinal-engine/src/execution/regions/demon-general-outpost/areas/07.draft": "aa5d4969ce4db806f1be5d6e4eb3a49948b88e57fb24c73ff11947e771d8a9e5"
+}

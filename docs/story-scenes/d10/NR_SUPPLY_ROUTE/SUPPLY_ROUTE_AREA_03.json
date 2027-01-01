@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_03",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_03_MAIN",
+      "revision": 1,
+      "order": 5130,
+      "title": "繭と同じ膜",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR03_ROPE_SEAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷締め場に、薄い膜のついた縄が落ちている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これ、あの巣の繭に付いてたのと似てるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具の印もある。……中身がどこへ行ったのか、まだ追えるかもしれない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_SUPPLY_03_QUEST",
+      "revision": 1,
+      "order": 5131,
+      "title": "縄束の小箱",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「縄束に膜が絡んでる。荷の中身が何だったかは分からないけどな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

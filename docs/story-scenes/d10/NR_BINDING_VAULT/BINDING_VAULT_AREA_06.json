@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_06",
+  "scenes": [
+    {
+      "id": "D10_VAULT_06_MAIN",
+      "revision": 1,
+      "order": 5260,
+      "title": "施術済の箱",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV06_REAR_TRAIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術具の箱に『施術済』と記した札があり、奥の保管室へ細い線が引かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……もう使われたものなのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの図のことも、ここに何か残ってるかもしれないぞ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_06_QUEST",
+      "revision": 1,
+      "order": 5261,
+      "title": "獣道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封じ布を裂いてた魔狼は退けた。布の下には箱の跡が残ってた。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

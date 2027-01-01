@@ -1,0 +1,421 @@
+{
+  "areaId": "SUPPLY_ROUTE_AREA_03",
+  "label": "荷締めの溜まり",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "supply_route_area_03_entry",
+  "exitTileId": "supply_route_area_03_exit",
+  "bossTileId": "supply_route_area_03_boss",
+  "tiles": [
+    {
+      "id": "supply_route_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "supply_route_area_03_stop_01",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_02",
+        "supply_route_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_02",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "supply_route_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_03",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "supply_route_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_04",
+      "label": "兵站を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR03_SKELETON",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_05",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_06",
+        "supply_route_area_03_stop_09"
+      ],
+      "grantsClue": "SR03_WRAPPED_BUNDLE",
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_06",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "supply_route_area_03_stop_07",
+        "supply_route_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_07",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "supply_route_area_03_exit",
+        "supply_route_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_08",
+      "label": "兵站を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "supply_route_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR03_WOLF",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_09",
+      "label": "兵站を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_10",
+        "supply_route_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR03_ARMOR",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_10",
+      "label": "兵站を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR03_SKELETON",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_stop_11",
+      "label": "荷締めの溜まり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "supply_route_area_03_boss",
+        "supply_route_area_03_exit"
+      ],
+      "grantsClue": "SR03_ROPE_SEAL",
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_boss",
+      "label": "縄に絡んだ粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "supply_route_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SUPPLY_ROUTE_AREA_03_BOSS",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_SR03_SKELETON",
+      "label": "兵站を守る骸骨",
+      "level": 212,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SR03_ARMOR",
+      "label": "兵站を守る鎧",
+      "level": 212,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SR03_WOLF",
+      "label": "兵站を守る魔狼",
+      "level": 212,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SUPPLY_ROUTE_AREA_03_BOSS",
+      "label": "縄に絡んだ粘体",
+      "level": 213,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "連送の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 678024,
+        "attackBps": 58347
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_SUPPLY_ROUTE_AREA_03_BOSS",
+    "name": "縄に絡んだ粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "連送の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "荷締めの溜まりに、連送の気配が満ちている。",
+    "bossCleared": "縄に絡んだ粘体が退き、道が開いた。",
+    "tileEvents": {
+      "supply_route_area_03_stop_01": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_03_stop_02": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_03_stop_03": "包みから物資を回収した。",
+      "supply_route_area_03_stop_05": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_03_stop_06": "包みから物資を回収した。",
+      "supply_route_area_03_stop_07": "物陰で傷を手当てした。",
+      "supply_route_area_03_stop_11": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_SUPPLY_ROUTE_AREA_03",
+    "rewards": {
+      "ENC_SR03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1927,
+        "repeat": 1927
+      },
+      "ENC_SR03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1927,
+        "repeat": 1927
+      },
+      "ENC_SR03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1927,
+        "repeat": 1927
+      },
+      "ENC_SUPPLY_ROUTE_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 3857,
+        "repeat": 1927
+      }
+    },
+    "runs": [
+      [
+        "ENC_SR03_SKELETON"
+      ],
+      [
+        "ENC_SR03_SKELETON",
+        "ENC_SR03_ARMOR"
+      ],
+      [
+        "ENC_SR03_SKELETON",
+        "ENC_SR03_WOLF"
+      ],
+      [
+        "ENC_SR03_SKELETON",
+        "ENC_SR03_ARMOR"
+      ],
+      [
+        "ENC_SR03_SKELETON",
+        "ENC_SR03_WOLF",
+        "ENC_SUPPLY_ROUTE_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "SR03_WRAPPED_BUNDLE": "繭に似た包み",
+    "SR03_ROPE_SEAL": "荷締め縄の印"
+  },
+  "supplies": [
+    {
+      "tileId": "supply_route_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "supply_route_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

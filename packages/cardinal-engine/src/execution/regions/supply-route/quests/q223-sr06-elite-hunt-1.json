@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_SR06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "軌道の魔狼",
+  "areaId": "SUPPLY_ROUTE_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_06-1.0.0",
+  "recommendedLevel": 215,
+  "requires": {
+    "afterAreaClear": "SUPPLY_ROUTE_AREA_05"
+  },
+  "entryFrom": "supply_route_area_06_stop_13",
+  "tileId": "supply_route_area_06_request",
+  "tile": {
+    "label": "荷車脇の獣道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "supply_route_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_SR06_QUEST_ELITE",
+    "label": "軌道の魔狼",
+    "level": 215,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 2140,
+    "repeat": 0
+  },
+  "rewardXp": 1290,
+  "brief": "軌道の魔狼を討伐する。",
+  "objectiveText": "荷車脇の獣道の裏手で軌道の魔狼を討伐する。",
+  "completionText": "軌道の魔狼を討伐した。"
+}

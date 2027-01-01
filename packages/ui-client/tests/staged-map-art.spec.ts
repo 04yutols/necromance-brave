@@ -34,7 +34,7 @@ test('staged art is byte-identical, referenced, and decodes in the browser', asy
   const referenced = new Set(assets.filter(name => name.endsWith('.js')).flatMap(name =>
     readFileSync(dist + 'assets/' + name, 'utf8').match(new RegExp(staged, 'g')) ?? []));
   expect(referenced).toEqual(urls);
-  expect(depthMaps.map(map => map.depth)).toEqual(expect.arrayContaining([1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  expect(depthMaps.map(map => map.depth)).toEqual(expect.arrayContaining([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
   for (const map of depthMaps) expect(urls.has(pathFor(map.base))).toBe(true);
   await page.goto(entry);
   await expect(page.locator('[data-start]')).toBeVisible();

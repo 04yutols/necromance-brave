@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_BINDING_VAULT",
+  "label": "結縛の術庫",
+  "depth": 10,
+  "definitionVersion": "NB-REGION-BINDING_VAULT-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_SUPPLY_ROUTE"
+  },
+  "clearAreaId": "BINDING_VAULT_AREA_07",
+  "levelBand": {
+    "entryLevel": 215,
+    "levelCap": 220
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "BINDING_VAULT_AREA_01",
+      "label": "術庫の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 215,
+      "targetLevel": 216,
+      "xpBudget": 21500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_02",
+      "label": "灯を置く石台",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "BINDING_VAULT_AREA_01",
+      "entryLevel": 216,
+      "targetLevel": 217,
+      "xpBudget": 21600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_03",
+      "label": "滓の採取槽",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "BINDING_VAULT_AREA_02",
+      "entryLevel": 217,
+      "targetLevel": 218,
+      "xpBudget": 21700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_04",
+      "label": "結び目の小間",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "BINDING_VAULT_AREA_03",
+      "entryLevel": 218,
+      "targetLevel": 219,
+      "xpBudget": 21800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_05",
+      "label": "封印棚の回廊",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "BINDING_VAULT_AREA_04",
+      "entryLevel": 219,
+      "targetLevel": 220,
+      "xpBudget": 21900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_06",
+      "label": "術庫裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "BINDING_VAULT_AREA_05",
+      "entryLevel": 220,
+      "targetLevel": 220,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "BINDING_VAULT_AREA_07",
+      "label": "王命の保管室",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "BINDING_VAULT_AREA_06",
+      "entryLevel": 220,
+      "targetLevel": 220,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.28,
+      "y": 0.68
+    },
+    "areaPins": {
+      "BINDING_VAULT_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "BINDING_VAULT_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "BINDING_VAULT_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "BINDING_VAULT_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "BINDING_VAULT_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "BINDING_VAULT_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "BINDING_VAULT_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "BINDING_VAULT_AREA_01",
+        "to": "BINDING_VAULT_AREA_02"
+      },
+      {
+        "from": "BINDING_VAULT_AREA_02",
+        "to": "BINDING_VAULT_AREA_03"
+      },
+      {
+        "from": "BINDING_VAULT_AREA_03",
+        "to": "BINDING_VAULT_AREA_04"
+      },
+      {
+        "from": "BINDING_VAULT_AREA_04",
+        "to": "BINDING_VAULT_AREA_05"
+      },
+      {
+        "from": "BINDING_VAULT_AREA_05",
+        "to": "BINDING_VAULT_AREA_06"
+      },
+      {
+        "from": "BINDING_VAULT_AREA_06",
+        "to": "BINDING_VAULT_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "勇者の魂と魔族の死霊術師の魂の結縛を維持し、共鳴時の変化を観測せよという王命の控えが残っていた。"
+}

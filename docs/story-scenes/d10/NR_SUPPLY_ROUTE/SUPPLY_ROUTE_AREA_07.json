@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_07",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_07_MAIN",
+      "revision": 1,
+      "order": 5170,
+      "title": "同じ兵站の先",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "兵站を束ねる連送主を倒した。分岐台の上に、先ほどと同じ印を持つ移送の控えが残る。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……やっぱり同じ前哨部隊だ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの広場も工房も、書庫も、ここへ荷を送ってたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれだけ離れた土地が、ここの軍の道でつながっていたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、誰の魂がどの荷に入ってたかは分からない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。全部を知ったわけじゃない。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "分岐台の奥に、他の荷とは違う小さな箱の列がある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「術庫行きだ。行ってみるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……封印されているものの方が、気になる。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

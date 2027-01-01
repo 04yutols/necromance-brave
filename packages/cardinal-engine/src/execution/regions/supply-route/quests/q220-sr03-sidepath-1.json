@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_SR03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "縄束の小箱",
+  "areaId": "SUPPLY_ROUTE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_03-1.0.0",
+  "recommendedLevel": 213,
+  "requires": {
+    "afterAreaClear": "SUPPLY_ROUTE_AREA_02"
+  },
+  "entryFrom": "supply_route_area_03_stop_03",
+  "tileId": "supply_route_area_03_request",
+  "tile": {
+    "label": "荷締めの溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "supply_route_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "supply_route_area_03_request_cache",
+  "treasureTile": {
+    "label": "縄束の小箱",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "supply_route_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "荷締めの溜まりの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "縄束の小箱を回収した。"
+  },
+  "rewardXp": 1278,
+  "brief": "縄束の小箱を回収する。",
+  "objectiveText": "荷締めの溜まりの裏手で縄束の小箱を回収する。",
+  "completionText": "縄束の小箱を回収した。"
+}

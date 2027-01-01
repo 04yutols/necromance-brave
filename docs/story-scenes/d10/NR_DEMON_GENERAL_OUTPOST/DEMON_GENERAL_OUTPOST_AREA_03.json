@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_03",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_03_MAIN",
+      "revision": 1,
+      "order": 5030,
+      "title": "運ばれた火壺",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO03_LEVY_CART"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「火壺を積んだ荷車が並んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちまで荷が来てたのか。あの工房からも運んでいたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_03_QUEST",
+      "revision": 1,
+      "order": 5031,
+      "title": "火壺の裏手",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火壺の裏に空の荷箱があった。ここで積み下ろししたみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

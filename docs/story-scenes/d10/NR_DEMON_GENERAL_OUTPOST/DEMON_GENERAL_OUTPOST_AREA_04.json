@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_04",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_04_MAIN",
+      "revision": 1,
+      "order": 5040,
+      "title": "命令を待つ兵",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "号令を待ち続ける亡霊を退けた。胸壁の向こうに、全く同じ向きで並ぶ兵の影が見える。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「合図が来るまで、あのまま立ってるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……徴用の広場でも、鐘の音で同じように動いてたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここじゃ兵まで、同じ合図で動かしてるみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちも、向こうから見れば軍勢みたいなもんか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なら、二人でちゃんと息を合わせていこうぜ。ここからは、こっちの考えも読まれそうだしな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_04_QUEST",
+      "revision": 1,
+      "order": 5041,
+      "title": "待機列の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「号令を待つ亡霊は倒した。誰も合図を出していないのに、まだ奥に兵がいる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

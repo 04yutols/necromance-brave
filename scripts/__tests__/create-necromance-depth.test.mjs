@@ -134,11 +134,16 @@ test('DEPTH_2 definition registers the four linked regions, separate boss and gr
   assert.ok(depth9, 'DEPTH_9 should be registered');
   assert.equal(depth9.depthBoss.encounterId, 'ENC_EC_DEPTH_9_SHADOW_KEEPER');
   assert.equal(depth9.depthBoss.targetWinRate, 0.15);
-  assert.equal(engine.getEditionLevelCap(latest), 204);
+  const depth10 = engine.getRegisteredDepth(10);
+  assert.ok(depth10, 'DEPTH_10 should be registered');
+  assert.equal(depth10.depthBoss.encounterId, 'ENC_DB_DEPTH_10_BLOCKADE_WARDEN');
+  assert.equal(depth10.depthBoss.targetWinRate, 0.12);
+  assert.equal(engine.getEditionLevelCap(latest), 225);
   assert.equal(engine.equipmentSetForDepth(latest, 6), 'NRE_DEPTH_6');
   assert.equal(engine.equipmentSetForDepth(latest, 7), 'NRE_DEPTH_7');
   assert.equal(engine.equipmentSetForDepth(latest, 8), 'NRE_DEPTH_8');
   assert.equal(engine.equipmentSetForDepth(latest, 9), 'NRE_DEPTH_9');
+  assert.equal(engine.equipmentSetForDepth(latest, 10), 'NRE_DEPTH_10');
   const trial = 'NB-SUPPLY-CONTACT-1.92.0';
   assert.equal(engine.getEditionLevelCap(trial), 120);
   assert.equal(engine.equipmentSetForDepth(latest, 1), 'NRE_DEPTH_1');

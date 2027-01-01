@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BV05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "棚の脇道",
+  "areaId": "BINDING_VAULT_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-BINDING_VAULT_AREA_05-1.0.0",
+  "recommendedLevel": 220,
+  "requires": {
+    "afterAreaClear": "BINDING_VAULT_AREA_04"
+  },
+  "entryFrom": "binding_vault_area_05_stop_03",
+  "tileId": "binding_vault_area_05_request",
+  "tile": {
+    "label": "封印棚の回廊の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "binding_vault_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "binding_vault_area_05_request_cache",
+  "treasureTile": {
+    "label": "棚の脇道",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "binding_vault_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封印棚の回廊の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "棚の脇道を回収した。"
+  },
+  "rewardXp": 1320,
+  "brief": "棚の脇道を回収する。",
+  "objectiveText": "封印棚の回廊の裏手で棚の脇道を回収する。",
+  "completionText": "棚の脇道を回収した。"
+}

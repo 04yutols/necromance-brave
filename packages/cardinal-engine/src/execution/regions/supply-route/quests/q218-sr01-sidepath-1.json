@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_SR01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "荷箱の留め具",
+  "areaId": "SUPPLY_ROUTE_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_01-1.0.0",
+  "recommendedLevel": 211,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "supply_route_area_01_stop_03",
+  "tileId": "supply_route_area_01_request",
+  "tile": {
+    "label": "兵站の入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "supply_route_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "supply_route_area_01_request_cache",
+  "treasureTile": {
+    "label": "荷箱の留め具",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "supply_route_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "兵站の入口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "荷箱の留め具を回収した。"
+  },
+  "rewardXp": 1266,
+  "brief": "荷箱の留め具を回収する。",
+  "objectiveText": "兵站の入口の裏手で荷箱の留め具を回収する。",
+  "completionText": "荷箱の留め具を回収した。"
+}

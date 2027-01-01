@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_BV04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "小間の亡霊",
+  "areaId": "BINDING_VAULT_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-BINDING_VAULT_AREA_04-1.0.0",
+  "recommendedLevel": 219,
+  "requires": {
+    "afterAreaClear": "BINDING_VAULT_AREA_03"
+  },
+  "entryFrom": "binding_vault_area_04_stop_09",
+  "tileId": "binding_vault_area_04_request",
+  "tile": {
+    "label": "結び目の小間の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "binding_vault_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_BV04_QUEST_ELITE",
+    "label": "小間の亡霊",
+    "level": 219,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 2180,
+    "repeat": 0
+  },
+  "rewardXp": 1314,
+  "brief": "小間の亡霊を討伐する。",
+  "objectiveText": "結び目の小間の裏手で小間の亡霊を討伐する。",
+  "completionText": "小間の亡霊を討伐した。"
+}

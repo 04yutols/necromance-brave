@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_SR05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "滑車の脇道",
+  "areaId": "SUPPLY_ROUTE_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_05-1.0.0",
+  "recommendedLevel": 215,
+  "requires": {
+    "afterAreaClear": "SUPPLY_ROUTE_AREA_04"
+  },
+  "entryFrom": "supply_route_area_05_stop_03",
+  "tileId": "supply_route_area_05_request",
+  "tile": {
+    "label": "滑車の関の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "supply_route_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "supply_route_area_05_request_cache",
+  "treasureTile": {
+    "label": "滑車の脇道",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "supply_route_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "滑車の関の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "滑車の脇道を回収した。"
+  },
+  "rewardXp": 1290,
+  "brief": "滑車の脇道を回収する。",
+  "objectiveText": "滑車の関の裏手で滑車の脇道を回収する。",
+  "completionText": "滑車の脇道を回収した。"
+}

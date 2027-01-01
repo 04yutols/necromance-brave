@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BV03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "槽の小片",
+  "areaId": "BINDING_VAULT_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-BINDING_VAULT_AREA_03-1.0.0",
+  "recommendedLevel": 218,
+  "requires": {
+    "afterAreaClear": "BINDING_VAULT_AREA_02"
+  },
+  "entryFrom": "binding_vault_area_03_stop_03",
+  "tileId": "binding_vault_area_03_request",
+  "tile": {
+    "label": "滓の採取槽の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "binding_vault_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "binding_vault_area_03_request_cache",
+  "treasureTile": {
+    "label": "槽の小片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "binding_vault_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "滓の採取槽の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "槽の小片を回収した。"
+  },
+  "rewardXp": 1308,
+  "brief": "槽の小片を回収する。",
+  "objectiveText": "滓の採取槽の裏手で槽の小片を回収する。",
+  "completionText": "槽の小片を回収した。"
+}

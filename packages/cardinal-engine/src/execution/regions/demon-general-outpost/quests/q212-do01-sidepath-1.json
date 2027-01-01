@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DO01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "斥候の旗布",
+  "areaId": "DEMON_GENERAL_OUTPOST_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_GENERAL_OUTPOST_AREA_01-1.0.0",
+  "recommendedLevel": 205,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "demon_general_outpost_area_01_stop_03",
+  "tileId": "demon_general_outpost_area_01_request",
+  "tile": {
+    "label": "前哨の見張り道の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_general_outpost_area_01_request_cache",
+  "treasureTile": {
+    "label": "斥候の旗布",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "前哨の見張り道の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "斥候の旗布を回収した。"
+  },
+  "rewardXp": 1230,
+  "brief": "斥候の旗布を回収する。",
+  "objectiveText": "前哨の見張り道の裏手で斥候の旗布を回収する。",
+  "completionText": "斥候の旗布を回収した。"
+}

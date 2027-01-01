@@ -143,6 +143,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'DOUBLE_BLOCKADE_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_DB_DEPTH_10_BLOCKADE_WARDEN') ? '魔将直属の封鎖守に再戦' : '魔将直属の封鎖守に挑む';
+  }
   if (areaId === 'EMPTY_COFFIN_CHAPEL_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_EC_DEPTH_9_SHADOW_KEEPER') ? '勇者の影を預かる者に再戦' : '勇者の影を預かる者に挑む';
   }

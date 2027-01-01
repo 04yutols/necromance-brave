@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_03",
+  "scenes": [
+    {
+      "id": "D10_VAULT_03_MAIN",
+      "revision": 1,
+      "order": 5230,
+      "title": "空になった槽",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV03_RESIDUE_TANK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "槽には何も浮かんでいない。壁の内側に、焼け焦げとは違う滲みだけが残る。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……普通の火でできた跡じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死霊術の痕か？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだと思う。ここにいたものが誰だったかは分からない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_03_QUEST",
+      "revision": 1,
+      "order": 5231,
+      "title": "槽の小片",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「槽の小片にも、火で焦げたのとは違う滲みがあった。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

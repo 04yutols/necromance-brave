@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_02",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_02_MAIN",
+      "revision": 1,
+      "order": 5020,
+      "title": "小さな印",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO02_SMALL_MARK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "黒い軍旗を留める金具に、小さな印が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……この印、見覚えがあるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの巣から荷を運び出してた鎖の留め具に似てる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_OUTPOST_02_QUEST",
+      "revision": 1,
+      "order": 5021,
+      "title": "胸壁の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「盾壁の鎧は退けた。胸壁はまだ向こうへ続いてる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
