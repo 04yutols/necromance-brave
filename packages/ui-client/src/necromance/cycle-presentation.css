@@ -8199,3 +8199,230 @@ dialog.nb-film {box-sizing:border-box;width:min(100vw,480px);height:100dvh;max-h
   #nb-opening .nu-flash {animation:nu-seal .56s ease-out}
   @keyframes nu-seal {from{box-shadow:inset 0 0 28px #f3d693}to{box-shadow:none}}
 }
+
+/* ==================== IMPROVE A: PREPARATION COMPARISON & SKILL VALIDITY ==================== */
+#nb-opening .nc-prep-compare {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+#nb-opening .nc-prep-compare-opponent {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(112, 95, 67, 0.4);
+}
+#nb-opening .nc-prep-compare-eyebrow {
+  font-size: 0.68rem;
+  color: var(--s2-gold);
+  letter-spacing: 0.04em;
+}
+#nb-opening .nc-prep-compare-opponent p,
+#nb-opening .nc-prep-compare-job-line,
+#nb-opening .nc-prep-compare-sub,
+#nb-opening .nc-prep-compare-intent p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-prep-compare-sub {
+  color: var(--s2-muted);
+  font-size: 0.74rem;
+}
+#nb-opening .nc-prep-compare-block {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(112, 95, 67, 0.3);
+  min-width: 0;
+}
+#nb-opening .nc-prep-compare-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#nb-opening .nc-prep-compare-row-head h3,
+#nb-opening .nc-prep-compare-intent h3 {
+  margin: 0;
+  font-family: var(--s2-mincho);
+  font-size: 0.84rem;
+  color: var(--s2-gold-bright);
+}
+#nb-opening .nc-prep-compare-jump {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+}
+#nb-opening .nc-prep-compare-undead-list,
+#nb-opening .nc-prep-compare-gear-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+#nb-opening .nc-prep-compare-undead-list li {
+  display: grid;
+  gap: 3px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(112, 95, 67, 0.4);
+  background: rgba(16, 23, 25, 0.72);
+  min-width: 0;
+}
+#nb-opening .nc-prep-compare-undead-list li.is-muted {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--s2-muted);
+  font-size: 0.74rem;
+}
+#nb-opening .nc-prep-compare-undead-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+#nb-opening .nc-prep-compare-slot-tag {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--s2-soul-soft);
+}
+#nb-opening .nc-prep-compare-undead-awake {
+  display: grid;
+  gap: 2px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-prep-compare-undead-awake.is-active .nc-prep-awake-tag {
+  color: #f4d68c;
+  font-weight: 700;
+}
+#nb-opening .nc-prep-compare-undead-awake.is-unactive {
+  color: var(--s2-muted);
+  border-left: 2px dashed rgba(184, 199, 205, 0.45);
+  padding-left: 6px;
+}
+#nb-opening .nc-prep-compare-undead-awake.is-unactive .nc-prep-awake-tag {
+  color: #c9d1d4;
+  font-weight: 600;
+}
+#nb-opening .nc-prep-compare-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+#nb-opening .nc-prep-compare-totals > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(15, 22, 26, 0.75);
+  border: 1px solid rgba(112, 95, 67, 0.3);
+  font-size: 0.72rem;
+}
+#nb-opening .nc-prep-compare-totals dt {
+  color: var(--s2-muted);
+}
+#nb-opening .nc-prep-compare-totals dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--s2-text);
+}
+#nb-opening .nc-prep-compare-gear-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+}
+#nb-opening .nc-prep-compare-gear-name {
+  color: var(--s2-text);
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-prep-compare-gear-list small {
+  margin-left: auto;
+  color: var(--s2-muted);
+  font-size: 0.7rem;
+}
+#nb-opening .nc-prep-compare-intent {
+  display: grid;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: rgba(34, 44, 40, 0.65);
+  border: 1px solid rgba(214, 182, 126, 0.45);
+}
+#nb-opening .nu-awake-unactive {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px dashed rgba(217, 199, 170, 0.6);
+  color: #d9c7aa;
+  margin-right: 4px;
+}
+#nb-opening .nc-gear-hero-compare {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(112, 95, 67, 0.4);
+  display: grid;
+  gap: 4px;
+}
+#nb-opening .nc-gear-hero-compare-title {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--s2-gold-bright);
+}
+#nb-opening .nc-gear-hero-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+#nb-opening .nc-gear-hero-compare-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  flex-wrap: wrap;
+}
+#nb-opening .nc-gear-hero-compare-list strong.is-pos {
+  color: #9de2b0;
+}
+#nb-opening .nc-gear-hero-compare-list strong.is-neg {
+  color: #f3a89a;
+}
+#nb-opening .nc-skill-validity-note {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: #f2d28b;
+  overflow-wrap: anywhere;
+}
+#nb-opening .nc-skill-detail-box .nc-skill-validity-note {
+  margin-top: 4px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  #nb-opening .nc-prep-compare,
+  #nb-opening .nc-prep-compare *,
+  #nb-opening .nc-gear-hero-compare,
+  #nb-opening .nc-skill-validity-note {
+    animation: none;
+    transition: none;
+  }
+}

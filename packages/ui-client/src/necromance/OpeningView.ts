@@ -2132,6 +2132,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       }).join('');
       const retry = failed ? `<div aria-label="再挑戦の準備" role="region">
         <button type="button" data-recovery-go="recovery">${save.combat?.outcome === 'DEFEAT' ? '敗北後' : '撤退後'}の立て直し</button>
+        <button type="button" data-tab="roster" data-recovery-roster>編成・支度を見直す</button>
         <button type="button" data-recovery-go="training">技を見直す</button></div>` : '';
       const alerts = [
         retry,
