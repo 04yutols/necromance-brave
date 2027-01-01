@@ -20,7 +20,7 @@ for (const minor of [62, 69]) test('return and resume v50 from 1.' + minor, asyn
     await page.reload();
     await expect(page.locator('nav [data-tab="home"]')).toBeVisible();
     const stored = await record(page);
-    expect(decodeNecromanceSave(stored.current!).rules.rulesetVersion).toBe('NB-SUPPLY-CONTACT-1.150.0');
+    expect(decodeNecromanceSave(stored.current!).rules.rulesetVersion).toBe('NB-SUPPLY-CONTACT-1.154.0');
     expect(stored.generation).toBe(6);
     expect(stored.backups).toEqual([current]);
   }
@@ -51,6 +51,6 @@ test('v50 projects the home screen before writing and after a cold reload', asyn
   await retry.load();
   await retry.migrateAtBase(next, renderHome);
   const loaded = (await new NecromanceSaveStore(adapter).load())!;
-  expect(loaded.rules.rulesetVersion).toBe('NB-SUPPLY-CONTACT-1.150.0');
+  expect(loaded.rules.rulesetVersion).toBe('NB-SUPPLY-CONTACT-1.154.0');
   expect(openingView(loaded, 'home', {}, '').html).toContain('data-screen="home"');
 });
