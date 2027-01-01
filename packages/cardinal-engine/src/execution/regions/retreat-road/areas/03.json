@@ -1,0 +1,421 @@
+{
+  "areaId": "RETREAT_ROAD_AREA_03",
+  "label": "轍に残る雨水",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "retreat_road_area_03_entry",
+  "exitTileId": "retreat_road_area_03_exit",
+  "bossTileId": "retreat_road_area_03_boss",
+  "tiles": [
+    {
+      "id": "retreat_road_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "retreat_road_area_03_stop_01",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_02",
+        "retreat_road_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_02",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "retreat_road_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_03",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "retreat_road_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_04",
+      "label": "街道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR03_SKELETON",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_05",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_06",
+        "retreat_road_area_03_stop_09"
+      ],
+      "grantsClue": "RR03_RAIN_RUT",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_06",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "retreat_road_area_03_stop_07",
+        "retreat_road_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_07",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "retreat_road_area_03_exit",
+        "retreat_road_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_08",
+      "label": "街道を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "retreat_road_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR03_WOLF",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_09",
+      "label": "街道を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_10",
+        "retreat_road_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR03_ARMOR",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_10",
+      "label": "街道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR03_SKELETON",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_stop_11",
+      "label": "轍に残る雨水",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "retreat_road_area_03_boss",
+        "retreat_road_area_03_exit"
+      ],
+      "grantsClue": "RR03_OLD_FOOTPRINT",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_boss",
+      "label": "泥をまとった粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "retreat_road_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RETREAT_ROAD_AREA_03_BOSS",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RR03_SKELETON",
+      "label": "街道を守る骸骨",
+      "level": 185,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR03_ARMOR",
+      "label": "街道を守る鎧",
+      "level": 185,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR03_WOLF",
+      "label": "街道を守る魔狼",
+      "level": 185,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RETREAT_ROAD_AREA_03_BOSS",
+      "label": "泥をまとった粘体",
+      "level": 186,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "足取りの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 126793,
+        "attackBps": 123852
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RETREAT_ROAD_AREA_03_BOSS",
+    "name": "泥をまとった粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "足取りの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "轍に残る雨水に、足取りの気配が満ちている。",
+    "bossCleared": "泥をまとった粘体が退き、道が開いた。",
+    "tileEvents": {
+      "retreat_road_area_03_stop_01": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_03_stop_02": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_03_stop_03": "包みから物資を回収した。",
+      "retreat_road_area_03_stop_05": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_03_stop_06": "包みから物資を回収した。",
+      "retreat_road_area_03_stop_07": "物陰で傷を手当てした。",
+      "retreat_road_area_03_stop_11": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_RETREAT_ROAD_AREA_03",
+    "rewards": {
+      "ENC_RR03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1681,
+        "repeat": 1681
+      },
+      "ENC_RR03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1681,
+        "repeat": 1681
+      },
+      "ENC_RR03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1681,
+        "repeat": 1681
+      },
+      "ENC_RETREAT_ROAD_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 3371,
+        "repeat": 1681
+      }
+    },
+    "runs": [
+      [
+        "ENC_RR03_SKELETON"
+      ],
+      [
+        "ENC_RR03_SKELETON",
+        "ENC_RR03_ARMOR"
+      ],
+      [
+        "ENC_RR03_SKELETON",
+        "ENC_RR03_WOLF"
+      ],
+      [
+        "ENC_RR03_SKELETON",
+        "ENC_RR03_ARMOR"
+      ],
+      [
+        "ENC_RR03_SKELETON",
+        "ENC_RR03_WOLF",
+        "ENC_RETREAT_ROAD_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RR03_RAIN_RUT": "雨水の轍",
+    "RR03_OLD_FOOTPRINT": "古い足跡"
+  },
+  "supplies": [
+    {
+      "tileId": "retreat_road_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "retreat_road_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

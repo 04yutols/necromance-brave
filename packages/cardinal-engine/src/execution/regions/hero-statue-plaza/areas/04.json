@@ -1,0 +1,481 @@
+{
+  "areaId": "HERO_STATUE_PLAZA_AREA_04",
+  "label": "見物席の跡",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "hero_statue_plaza_area_04_entry",
+  "exitTileId": "hero_statue_plaza_area_04_exit",
+  "bossTileId": "hero_statue_plaza_area_04_boss",
+  "tiles": [
+    {
+      "id": "hero_statue_plaza_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "hero_statue_plaza_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_01",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "hero_statue_plaza_area_04_stop_02",
+        "hero_statue_plaza_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_02",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "hero_statue_plaza_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_03",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "hero_statue_plaza_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_04",
+      "label": "広場を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS04_ARMOR",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_05",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_04_stop_06",
+        "hero_statue_plaza_area_04_stop_10",
+        "hero_statue_plaza_area_04_exit"
+      ],
+      "grantsClue": "HS04_GALLERY_BENCH",
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_06",
+      "label": "広場を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "hero_statue_plaza_area_04_stop_07",
+        "hero_statue_plaza_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS04_SKELETON",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_07",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "hero_statue_plaza_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_08",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "hero_statue_plaza_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_09",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "hero_statue_plaza_area_04_stop_14"
+      ],
+      "grantsClue": "HS04_DISTORTED_FACE",
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_10",
+      "label": "広場を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "hero_statue_plaza_area_04_stop_12",
+        "hero_statue_plaza_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS04_SHELL",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_11",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "hero_statue_plaza_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_12",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "hero_statue_plaza_area_04_stop_13",
+        "hero_statue_plaza_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_13",
+      "label": "広場を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "hero_statue_plaza_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS04_ARMOR",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_stop_14",
+      "label": "見物席の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "hero_statue_plaza_area_04_boss",
+        "hero_statue_plaza_area_04_exit"
+      ],
+      "grantsClue": "HS04_VIEWING_LINE",
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_boss",
+      "label": "像を見上げる亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "hero_statue_plaza_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_04_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_HS04_ARMOR",
+      "label": "広場を守る鎧",
+      "level": 192,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_HS04_SKELETON",
+      "label": "広場を守る骸骨",
+      "level": 192,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_HS04_SHELL",
+      "label": "広場を守る甲殻",
+      "level": 192,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS",
+      "label": "像を見上げる亡霊",
+      "level": 193,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "見せしめの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 97943,
+        "attackBps": 93112
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS",
+    "name": "像を見上げる亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "見せしめの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "見物席の跡に、見せしめの気配が満ちている。",
+    "bossCleared": "像を見上げる亡霊が退き、道が開いた。",
+    "tileEvents": {
+      "hero_statue_plaza_area_04_stop_01": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_04_stop_02": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_04_stop_03": "包みから物資を回収した。",
+      "hero_statue_plaza_area_04_stop_05": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_04_stop_07": "包みから物資を回収した。",
+      "hero_statue_plaza_area_04_stop_08": "物陰で傷を手当てした。",
+      "hero_statue_plaza_area_04_stop_09": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_04_stop_11": "包みから物資を回収した。",
+      "hero_statue_plaza_area_04_stop_12": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_04_stop_14": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_HERO_STATUE_PLAZA_AREA_04",
+    "rewards": {
+      "ENC_HS04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1745,
+        "repeat": 1745
+      },
+      "ENC_HS04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1745,
+        "repeat": 1745
+      },
+      "ENC_HS04_SHELL": {
+        "kind": "ROUTE",
+        "first": 1745,
+        "repeat": 1745
+      },
+      "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 3495,
+        "repeat": 1745
+      }
+    },
+    "runs": [
+      [
+        "ENC_HS04_ARMOR"
+      ],
+      [
+        "ENC_HS04_ARMOR",
+        "ENC_HS04_SKELETON"
+      ],
+      [
+        "ENC_HS04_ARMOR",
+        "ENC_HS04_SHELL"
+      ],
+      [
+        "ENC_HS04_ARMOR",
+        "ENC_HS04_SKELETON"
+      ],
+      [
+        "ENC_HS04_ARMOR",
+        "ENC_HS04_SHELL",
+        "ENC_HERO_STATUE_PLAZA_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "HS04_GALLERY_BENCH": "見物席の石段",
+    "HS04_DISTORTED_FACE": "欠けた像の顔",
+    "HS04_VIEWING_LINE": "見物の視線"
+  },
+  "supplies": [
+    {
+      "tileId": "hero_statue_plaza_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "hero_statue_plaza_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "hero_statue_plaza_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

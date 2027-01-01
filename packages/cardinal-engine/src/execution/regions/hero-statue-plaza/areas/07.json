@@ -1,0 +1,363 @@
+{
+  "areaId": "HERO_STATUE_PLAZA_AREA_07",
+  "label": "勇者像の中央広場",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "hero_statue_plaza_area_07_entry",
+  "exitTileId": "hero_statue_plaza_area_07_exit",
+  "bossTileId": "hero_statue_plaza_area_07_boss",
+  "tiles": [
+    {
+      "id": "hero_statue_plaza_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "hero_statue_plaza_area_07_stop_03",
+        "hero_statue_plaza_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_01",
+      "label": "広場の入口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "hero_statue_plaza_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_02",
+      "label": "広場の脇道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "hero_statue_plaza_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_03",
+      "label": "石像の台座脇",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_04",
+      "label": "広場を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_stop_05",
+        "hero_statue_plaza_area_07_exit"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS07_ARMOR",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_05",
+      "label": "碑文の跡",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_stop_06",
+        "hero_statue_plaza_area_07_stop_08",
+        "hero_statue_plaza_area_07_stop_07"
+      ],
+      "grantsClue": "HS07_STATUE_INSCRIPTION",
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_06",
+      "label": "広場を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "hero_statue_plaza_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HS07_WISP",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_07",
+      "label": "幔幕の影",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "hero_statue_plaza_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_08",
+      "label": "広場の奥",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_stop_09"
+      ],
+      "grantsClue": "HS07_LIBRARY_DOOR",
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_stop_09",
+      "label": "中央広場の通路",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_boss",
+        "hero_statue_plaza_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_boss",
+      "label": "敗者の姿を掲げる像守",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "hero_statue_plaza_area_07_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS",
+        "label": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+      }
+    },
+    {
+      "id": "hero_statue_plaza_area_07_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_HS07_ARMOR",
+      "label": "広場を守る鎧",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_HS07_WISP",
+      "label": "広場を守る怨霊",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS",
+      "label": "敗者の姿を掲げる像守",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_HERO_STATUE_PLAZA_LORD",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "見せしめの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 128410,
+        "attackBps": 165150
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS",
+    "name": "敗者の姿を掲げる像守",
+    "speciesId": "NRS_HERO_STATUE_PLAZA_LORD",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "見せしめの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "勇者像の中央広場に、見せしめの気配が満ちている。",
+    "bossCleared": "敗者の姿を掲げる像守が退き、道が開いた。",
+    "tileEvents": {
+      "hero_statue_plaza_area_07_stop_01": "包みから物資を回収した。",
+      "hero_statue_plaza_area_07_stop_02": "物陰で傷を手当てした。",
+      "hero_statue_plaza_area_07_stop_03": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_07_stop_05": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_07_stop_07": "包みから物資を回収した。",
+      "hero_statue_plaza_area_07_stop_08": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。",
+      "hero_statue_plaza_area_07_stop_09": "欠けた顔の石像と白い石段が、暗い幔幕の下に並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_HERO_STATUE_PLAZA_AREA_07",
+    "rewards": {
+      "ENC_HS07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_HS07_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_HS07_ARMOR"
+      ],
+      [
+        "ENC_HS07_ARMOR",
+        "ENC_HS07_WISP"
+      ],
+      [
+        "ENC_HS07_ARMOR",
+        "ENC_HS07_WISP"
+      ],
+      [
+        "ENC_HS07_ARMOR",
+        "ENC_HS07_WISP"
+      ],
+      [
+        "ENC_HS07_ARMOR",
+        "ENC_HS07_WISP",
+        "ENC_HERO_STATUE_PLAZA_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "HS07_STATUE_INSCRIPTION": "食い違う碑文",
+    "HS07_LIBRARY_DOOR": "書庫への扉"
+  },
+  "supplies": [
+    {
+      "tileId": "hero_statue_plaza_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "hero_statue_plaza_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

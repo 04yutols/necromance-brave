@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_HS03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "碑の欠片",
+  "areaId": "HERO_STATUE_PLAZA_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_03-1.0.0",
+  "recommendedLevel": 192,
+  "requires": {
+    "afterAreaClear": "HERO_STATUE_PLAZA_AREA_02"
+  },
+  "entryFrom": "hero_statue_plaza_area_03_stop_03",
+  "tileId": "hero_statue_plaza_area_03_request",
+  "tile": {
+    "label": "雨に削られた碑の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "hero_statue_plaza_area_03_request_cache",
+  "treasureTile": {
+    "label": "碑の欠片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "雨に削られた碑の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "碑の欠片を回収した。"
+  },
+  "rewardXp": 1152,
+  "brief": "碑の欠片を回収する。",
+  "objectiveText": "雨に削られた碑の裏手で碑の欠片を回収する。",
+  "completionText": "碑の欠片を回収した。"
+}

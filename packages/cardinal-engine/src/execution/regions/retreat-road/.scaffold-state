@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/retreat-road/region.json": "96b18d8b4c091f8e5e08d2e625ad2fc92d4fae0e195d048d12e191c0bb223e31",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/01.draft": "8be2b29b284b260a3b5bdb82d2d30e1bb5807f11c17851a31d965bd0fbeacfa4",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/02.draft": "c098fd6da237f53cd961a37cb0a9a119777523cc708a521e3e3264269fdc4338",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/03.draft": "f00e38f1e716cefd6d6e31c9668b24e3fe5fe88ebad538ee6e6c2f3dea4ce185",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/04.draft": "82415f1a2ff842d9b3b6e85ee554eb324a139c1dd7951f274c43faf5ea4bc667",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/05.draft": "7eb8c1179ba551b48429f9c5dab902109f670aa9c456ea03123e33241780dea1",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/06.draft": "f76f3f1f450594598e687bc9736ef4bfbc0f819c976057d53addf6fa420fb7b9",
+  "packages/cardinal-engine/src/execution/regions/retreat-road/areas/07.draft": "dbbf7ab1e06633e649b41691e73fea27e3d11c385b1b899b0f44a5d1ecf0077a"
+}

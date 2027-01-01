@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_HERO_STATUE_PLAZA",
+  "area": "HERO_STATUE_PLAZA_AREA_03",
+  "scenes": [
+    {
+      "id": "D9_STATUE_03_MAIN",
+      "revision": 1,
+      "order": 4130,
+      "title": "削られた碑",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS03_CHISEL_SCAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "碑の表面には新しい削り跡があり、一部の文字がなくなっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者って書いてあるところだけ残ってる。名前は見当たらないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺を知ってた奴が作ったのかも分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_STATUE_03_QUEST",
+      "revision": 1,
+      "order": 4131,
+      "title": "碑の欠片",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「碑の欠片にも新しい削り跡があった。元は何て書いてあったんだろう。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

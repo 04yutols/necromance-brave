@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_HS06_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "小路の魔狼",
+  "areaId": "HERO_STATUE_PLAZA_AREA_06",
+  "areaBoardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_06-1.0.0",
+  "recommendedLevel": 194,
+  "requires": {
+    "afterAreaClear": "HERO_STATUE_PLAZA_AREA_05"
+  },
+  "entryFrom": "hero_statue_plaza_area_06_stop_13",
+  "tileId": "hero_statue_plaza_area_06_request",
+  "tile": {
+    "label": "台座裏の小路の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 26,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_06_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_HS06_QUEST_ELITE",
+    "label": "小路の魔狼",
+    "level": 194,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WOLF",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1930,
+    "repeat": 0
+  },
+  "rewardXp": 1164,
+  "brief": "小路の魔狼を討伐する。",
+  "objectiveText": "台座裏の小路の裏手で小路の魔狼を討伐する。",
+  "completionText": "小路の魔狼を討伐した。"
+}

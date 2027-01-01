@@ -184,9 +184,17 @@ const depthEightBossEncounters: Record<string, string> = {
   NRS_REQUISITION_OFFICER: 'ENC_DV_DEPTH_8_REQUISITION_OFFICER',
 };
 
+const depthNineBossEncounters: Record<string, string> = {
+  NRS_RETREAT_ROAD_LORD: 'ENC_RETREAT_ROAD_AREA_07_BOSS',
+  NRS_HERO_STATUE_PLAZA_LORD: 'ENC_HERO_STATUE_PLAZA_AREA_07_BOSS',
+  NRS_REWRITE_LIBRARY_LORD: 'ENC_REWRITE_LIBRARY_AREA_07_BOSS',
+  NRS_EMPTY_COFFIN_CHAPEL_LORD: 'ENC_EMPTY_COFFIN_CHAPEL_AREA_07_BOSS',
+  NRS_SHADOW_KEEPER: 'ENC_EC_DEPTH_9_SHADOW_KEEPER',
+};
+
 export function resolveAdoptedArtForSpecies(speciesId?: string | null): AdoptedEnemyArtAsset | undefined {
   if (!speciesId) return undefined;
-  const boss = depthEightBossEncounters[speciesId] ?? depthSevenBossEncounters[speciesId] ?? depthSixBossEncounters[speciesId] ?? depthFiveBossEncounters[speciesId];
+  const boss = depthNineBossEncounters[speciesId] ?? depthEightBossEncounters[speciesId] ?? depthSevenBossEncounters[speciesId] ?? depthSixBossEncounters[speciesId] ?? depthFiveBossEncounters[speciesId];
   if (boss) return registeredBossArt(boss);
   const resolvedSpeciesId = DEPTH4_BOSS_SPECIES_FALLBACKS[speciesId]?.fallbackSpeciesId ?? speciesId;
   const key = NORMAL_ENEMY_ART_BY_SPECIES_ID[resolvedSpeciesId];

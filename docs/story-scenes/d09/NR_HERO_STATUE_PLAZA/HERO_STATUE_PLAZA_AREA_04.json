@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_HERO_STATUE_PLAZA",
+  "area": "HERO_STATUE_PLAZA_AREA_04",
+  "scenes": [
+    {
+      "id": "D9_STATUE_04_MAIN",
+      "revision": 1,
+      "order": 4140,
+      "title": "似ていない像",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "像を見上げる亡霊を退けた。見物席の中央から石像を見上げると、冷たい顔がこちらを見下ろしている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こうして見ると全然似てないな。お前、そんな怖い顔して立ってなかったぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい、俺だって真面目な顔くらいするぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「知ってるよ。真面目な時ほど眉間にしわ寄せてたろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ふっ。そんなところまで見てたんだな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_STATUE_04_QUEST",
+      "revision": 1,
+      "order": 4141,
+      "title": "見物席の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの亡霊も、ずっと像を見上げていたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

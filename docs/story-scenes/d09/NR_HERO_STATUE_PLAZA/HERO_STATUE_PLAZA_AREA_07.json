@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_HERO_STATUE_PLAZA",
+  "area": "HERO_STATUE_PLAZA_AREA_07",
+  "scenes": [
+    {
+      "id": "D9_STATUE_07_MAIN",
+      "revision": 1,
+      "order": 4170,
+      "title": "掲げられた敗者",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "敗者の姿を掲げる像守との戦いが終わった。台座の正面には、街道の碑と似た言葉が刻まれている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「勇者の像ってのは、普通、活躍したことを残すもんだよな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「立派な像なのに、台座にはお前が敗れたことばかり書いてあるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……誰に見せたかったんだろうな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "広場の背後に、石像と同じ紋様を刻んだ書庫の門がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「作った奴らが記録を残してるかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。ちょっと読んでみたい。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_07",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_07_MAIN",
+      "revision": 1,
+      "order": 4070,
+      "title": "敗走という名",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "帰路を封じる街道の番人を退けた。門の傍らに、周囲の石より新しい碑が立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『勇者、ここより敗走す』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「敗走？　俺、ここを引き返してないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「だったら、何でそんなことが書いてあるんだ？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からない。俺はここを上って、魔王の方へ向かった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の記憶とは逆のことが書いてあるんだな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "門の先には、巨大な石像の頭が見えている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あれも見てきていいか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「もちろん。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

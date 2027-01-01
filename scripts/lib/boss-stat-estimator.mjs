@@ -117,6 +117,7 @@ export function standardBossJobState(id, stars) {
 
 export function resolveTargetWinRateBand(role, areaOrder = null, depth = 1) {
   const normalizedRole = normalizeBossRole(role);
+  if (depth === 9) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth9Boss : PASS_BAND_PRESETS.depth9Normal;
   if (depth === 8) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth8Boss : PASS_BAND_PRESETS.depth8Normal;
   if (depth === 7) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth7Boss : PASS_BAND_PRESETS.depth7Normal;
   if (depth === 6) return normalizedRole === 'depth' ? PASS_BAND_PRESETS.depth6Boss : PASS_BAND_PRESETS.depth6Normal;
@@ -203,7 +204,8 @@ export function buildEquipmentLoadoutForEstimator({
 
   const snap = NecromanceEquipmentRules.stage2Snapshot();
   const set = equipmentSetForDepth(rulesetVersion, depth);
-  const depthScale = set === 'NRE_DEPTH_8' ? NecromanceRules.depthEight().equipmentBaseBps
+  const depthScale = set === 'NRE_DEPTH_9' ? NecromanceRules.depthNine().equipmentBaseBps
+    : set === 'NRE_DEPTH_8' ? NecromanceRules.depthEight().equipmentBaseBps
     : set === 'NRE_DEPTH_7' ? NecromanceRules.depthSeven().equipmentBaseBps
     : set === 'NRE_DEPTH_6' ? NecromanceRules.depthSix().equipmentBaseBps
     : set === 'NRE_DEPTH_5' ? NecromanceRules.depthFive().equipmentBaseBps
