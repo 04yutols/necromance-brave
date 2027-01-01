@@ -1,8 +1,8 @@
-import { undeadCapacity } from '@necromance/cardinal-engine';
-import { fieldGrowth } from './ResultGrowthPresentation.js';
+import { hasUndeadAwakening, undeadCapacity } from '@necromance/cardinal-engine';
+import { fieldGrowth, journeyGrowth } from './ResultGrowthPresentation.js';
 import { s2GrowthGauge } from './Stage2UiKit.js';
 import { jobProgressionView } from './JobProgressionView.js';
-import { jobStars, necromanceJobs } from '@necromance/core-runtime';
+import { awakeningCost, jobStars, necromanceJobs } from '@necromance/core-runtime';
 import { equipmentNameWithType } from './EquipmentPresentation.js';
 import { hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules } from '@necromance/cardinal-engine';
 import { atOpeningRefuge, openingRefugeRecruit } from '@necromance/core-runtime';
@@ -34,7 +34,7 @@ import { s2Header, s2HeroArtImg, s2Icon, s2LevelText, s2Meter, s2SectionHead, s2
 import { storyConversation, storyTranscript } from './StoryView.js';
 import type { ObservedStory } from './StoryView.js';
 import { worldEntry, worldWaitTicks } from './WorldPanel.js';
-import { openingDistrictBoard, openingDistrictFullMap } from './components/OpeningDistrictBoard.js';
+import { openingDistrictBoard, openingDistrictFullMap, type DistrictExpeditionStakes, type DistrictPendingAwakeningUnit } from './components/OpeningDistrictBoard.js';
 import type { DistrictAutoWalkView, DistrictBoard } from './components/OpeningDistrictAutoWalk.js';
 import { isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
 import {
@@ -1415,8 +1415,62 @@ function expeditionParty(save:NecromanceSave) {
     return {id,name:hero?save.identity.name:individual.name,
       detail:hero?'主人公 / 勇者 Lv.'+save.progression.hero.level+' / 死霊術 Lv.'+save.progression.necromancy.level:
         individual.dispersedExpeditionId!==null?'離散中':(hasNecromanceBattleRedesignStage2(save.rules.rulesetVersion) ? '作戦リスト' : policyNames[individual.policy])+' / Lv.'+individual.growth.level,
-      hp:resource.hp,maxHp:stats.maxHp,sp:resource.sp,maxSp:stats.maxSp};
+      hp:resource.hp,maxHp:stats.maxHp,sp:resource.sp,maxSp:stats.maxSp,
+      dispersed:!hero && individual.dispersedExpeditionId!==null};
   });
+}
+
+export function projectExpeditionStakes(save: NecromanceSave, results: NecromanceResults): DistrictExpeditionStakes {
+  const journey = [...results.journeys].reverse().find(item => item.status === 'IN_PROGRESS');
+  const growth = journey ? journeyGrowth(journey) : undefined;
+  const xp = growth?.xp ? growth.xp.gain : (journey?.battles.reduce((sum, battle) => sum + battle.xp, 0) ?? 0);
+  const allDrops = journey?.battles.flatMap(battle => battle.drops) ?? [];
+  const equipmentCount = allDrops.filter(drop => !drop.autoDismantled).length;
+  const autoDismantledCount = allDrops.length - equipmentCount;
+
+  const awakening = hasUndeadAwakening(save.rules.rulesetVersion) && !save.receipts.initial.purpose
+    ? save.progression.awakening
+    : undefined;
+  const pendingByUnit = new Map<string, number>();
+  if (awakening) {
+    for (const { rewardId, id, points } of awakening.pending) {
+      if (points <= 0) continue;
+      const key = rewardId + '/' + id;
+      if (!save.ownership.ownedIds.includes(id) || awakening.ledger.includes(key)) continue;
+      if (awakening.units[id]?.awakened) continue;
+      if (!save.actors.undeadById[id]) continue;
+      pendingByUnit.set(id, (pendingByUnit.get(id) ?? 0) + points);
+    }
+  }
+  const units: DistrictPendingAwakeningUnit[] = [...pendingByUnit].map(([id, pendingPoints]) => {
+    const currentPoints = awakening!.units[id]?.points ?? 0;
+    const afterReturn = Math.min(awakeningCost, currentPoints + pendingPoints);
+    return {
+      id,
+      name: save.actors.undeadById[id].name,
+      currentPoints,
+      pendingPoints,
+      afterReturn,
+      cost: awakeningCost,
+      readyAfterReturn: afterReturn >= awakeningCost,
+    };
+  });
+
+  return {
+    confirmed: {
+      xp,
+      col: journey?.colGained ?? 0,
+      equipmentCount,
+      autoDismantledCount,
+      remnants: journey?.remnantsGained ?? 0,
+      medicine: journey?.medicineFound ?? 0,
+    },
+    pendingAwakening: {
+      unlocked: Boolean(awakening),
+      totalPoints: units.reduce((sum, unit) => sum + unit.pendingPoints, 0),
+      units,
+    },
+  };
 }
 
 function campaignExploration(save: NecromanceSave, button: Button, resultHtml: string, storyHtml: string, allowLegacyCampaign = false) {
@@ -1863,6 +1917,8 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
   if (board?.current && !progress.pendingAcquisitions.length) {
     const events = board.unitedFlow ? [] : choices.filter(choice => choice.operation.kind === 'OPENING_INVESTIGATE');
     const returnChoice = choices.find(choice => choice.id === 'return');
+    const returnReason = returnChoice ? unavailable(save, returnChoice.operation, allowLegacyCampaign) : '';
+    const stakes = projectExpeditionStakes(save, results);
     const party = expeditionParty(save);
     const medicine = save.world ? projectNecromanceWorld(save).contact?.medicine : undefined;
     const pickupKey = board.pickup ? [board.areaId, board.sortie, board.path.length].join(':') : undefined;
@@ -1907,7 +1963,8 @@ function exploration(save: NecromanceSave, button: Button, results:NecromanceRes
         districtQuestEntrances(save, board), pickupKey === districtUi?.dismissedPickup ? undefined : pickupKey,
         Boolean(returnChoice && !exitOpen), { growth: fieldGrowth(save, lastBattle ?? undefined).map(g => s2GrowthGauge(g, true)).join(''), quickActions: refuge + doorAction + eventActions, details: detailsHtml,
           detailsLabel: fieldContext?.recovery ? '再挑戦の準備' : fieldContext?.bindingResult ? '死霊化・詳細' : '詳細・準備',
-          feedback: fieldContext?.bindingResult ? (lastBattle?.body?.bindingAttempt?.success ? '死霊化成功。詳細から結果を確認できます。' : '死霊化失敗。戦利品は受け取り済みです。') : fieldContext?.notice || undefined })}
+          feedback: fieldContext?.bindingResult ? (lastBattle?.body?.bindingAttempt?.success ? '死霊化成功。詳細から結果を確認できます。' : '死霊化失敗。戦利品は受け取り済みです。') : fieldContext?.notice || undefined },
+        stakes, returnReason)}
     </section>`;
   }
   const arrival = openingArrival(save);

@@ -28,7 +28,8 @@ import type { BattleChoices } from './TacticalBattle.js';
 import { atDepartureHub, diagnostic, explorationChoices, isDepartureDestination, legacyCampaignStorageKey, openingCommand, openingError, openingReturnStops, trialRestrictionReason, unavailable } from './OpeningChoices.js';
 import { capitalAreas } from "./OpeningView.js";
 import { filmScope, newFilmsForCommand, showFilms, observedFilms, filmBookmark, INTRO_PROLOGUE_GUARD_MS, INTRO_PROLOGUE_LINES, renderIntroPrologue, shouldShowIntroPrologue } from './IntroPrologue.js';
-import { nav, navTabs, openingView, tabs } from './OpeningView.js';
+import { nav, navTabs, openingView, projectExpeditionStakes, tabs } from './OpeningView.js';
+import { renderReturnStakesHtml } from './components/OpeningDistrictBoard.js';
 import { canOpenTactics } from './OpeningView.js';
 import type { Tab, Selections, PrimaryAction } from './OpeningView.js';
 import { autoWalkStopNotice, checkAutoWalkPostStep, checkAutoWalkPreStep, districtMedicineCount, isVisitedBoardTile, planDistrictAutoWalk } from './components/OpeningDistrictAutoWalk.js';
@@ -2008,22 +2009,15 @@ function travelDetail(current: NecromanceSave, id: string) {
   const stops = choice.operation.kind === 'RETURN' && !board?.unitedFlow ? openingReturnStops(current) : [];
   const label = choice.operation.kind === 'OPENING_MOVE' ? 'ここへ進む' : choice.label;
   if (board?.current && board.unitedFlow && choice.operation.kind === 'RETURN') {
-    const inventory = results.read(current).journeys.find(journey =>
-      journey.status === 'IN_PROGRESS' && journey.areaId === board.areaId)?.inventory;
-    const loot = inventory ? [
-      { label: '研究残滓', amount: inventory.remnants.after - inventory.remnants.before },
-      { label: 'Col', amount: inventory.col.after - inventory.col.before },
-      { label: '携行薬', amount: inventory.medicine.after - inventory.medicine.before },
-    ].filter(item => item.amount > 0) : [];
+    const stakes = projectExpeditionStakes(current, results.read(current));
     return { title: '拠点に帰還しますか？', html: `
       <p class="nc-return-area">${esc(board.areaLabel)}</p>
-      ${loot.length ? `<h3>持ち帰るもの</h3><ul class="nc-hex-return-loot">${loot.map(item =>
-        `<li>${esc(item.label)} ×${item.amount}</li>`).join('')}</ul>` : ''}
+      ${renderReturnStakesHtml(stakes)}
       <h3>帰還後の探索</h3>
       <p>獲得したアイテム、踏破した区画、手掛かり、ボスの状態、受注中の依頼は引き継がれます。次の出撃は入口から始まり、入場時に出撃回数が増えます。</p>
       <p>${esc(choice.description)}</p>`,
       footer: `<button type="button" class="nc-s2-btn-secondary" data-return-cancel>探索を続ける</button>
-        ${reason ? `<p>${esc(reason)}</p>` : `<button type="button" class="nb-primary-btn" data-confirm-route="${esc(choice.id)}">${esc(label)}</button>`}` };
+        ${reason ? `<p class="nc-return-blocked" role="status">${esc(reason)}</p>` : `<button type="button" class="nb-primary-btn" data-confirm-route="${esc(choice.id)}">帰還して立て直す</button>`}` };
   }
   return { title: choice.title, html: `
     <dl>
@@ -2516,13 +2510,19 @@ root.addEventListener('click', event => {
       return;
     }
   }
-  if (target.dataset.routeDetail && tab === 'explore' && !battleActive()) {
+  const detailRouteId = target.dataset.routeDetail ?? target.dataset.returnDecision;
+  if (detailRouteId && tab === 'explore' && !battleActive()) {
     cancelDistrictAutoWalk('left-board');
-    const route = travelDetail(save, target.dataset.routeDetail);
+    const route = travelDetail(save, detailRouteId);
     if (route) {
       const sheet = openDetail(target, route.title, route.html, true, route.footer);
       if (route.footer) sheet.getElement().classList.add('nc-hex-return');
     }
+    return;
+  }
+  if (target.dataset.districtSelectExit && tab === 'explore' && !battleActive()) {
+    cancelDistrictAutoWalk('left-board');
+    showDistrictSelection(target.dataset.districtSelectExit, target.dataset.districtSelectExit);
     return;
   }
   if(target.dataset.resultOpen){
