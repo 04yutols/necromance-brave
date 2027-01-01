@@ -14,6 +14,13 @@
     "@area/ASH_PILGRIM_ROAD_AREA_05": "aeaaa37f26aebaecb6ad4fea2a99eb5e30192c1f7dbe79e49a980847c1dbe99e",
     "@area/ASH_PILGRIM_ROAD_AREA_06": "e46273c046435746d2b6fefd103e9788378a56c0cb99a1ef123c27f61943f54e",
     "@area/ASH_PILGRIM_ROAD_AREA_07": "29210dda925c16d337f59242dd1b750ff627673d11ac49f991b771ee34af2ba4",
+    "@area/BINDING_VAULT_AREA_01": "96dfad5493b4b5a5f4d15d62ad5dacfaa51d6134fcd498121931d630d67ee206",
+    "@area/BINDING_VAULT_AREA_02": "d8c971cb227c88aac1cc3e5e3bd0c9ee60e928cbe6a71908b0d266183a6f4435",
+    "@area/BINDING_VAULT_AREA_03": "db3c76bfbe266d67ee0cb5febc05a3ceef880ad16adf2bb1677e3532b82f3d1f",
+    "@area/BINDING_VAULT_AREA_04": "19fb4efec59d2d48be5a0b3ae426f3eb3bcce78fe60b76c3ad2f79555a747bc9",
+    "@area/BINDING_VAULT_AREA_05": "12e8c634cfde530d7f90567a75cf25b4de1dba030dc1b7d40672b0f9837918e9",
+    "@area/BINDING_VAULT_AREA_06": "2fcfe2639931fd3e357ae9e50d2b304b46160b7b5c700b6b179e3ced701789b3",
+    "@area/BINDING_VAULT_AREA_07": "2487fb4903120c0e4529cd95dac654aa34f4ff413ea05f7a878a1884d6306e58",
     "@area/BONE_SEEDBED_AREA_01": "e200b07a832a59b558bc9387a94ab496b241749496895db9a87735b64c99c34b",
     "@area/BONE_SEEDBED_AREA_02": "7ef8410ba5b517b36e496e1a9d8df894d93322ed52defdf7b38ea302ca1e142b",
     "@area/BONE_SEEDBED_AREA_03": "18b82989d03037b9c5ab7092b7561b20122dad0bcef5d82df3d15575a20b0fc5",
@@ -56,6 +63,13 @@
     "@area/DEMON_ALTAR_AREA_05": "f3fc28217636602320016b57a6981bcd86ae414123f023971ed11a44de308168",
     "@area/DEMON_ALTAR_AREA_06": "b03ae222f4f29c0794fba40d302a3101018afeaea680d6eb27269dedd520eec3",
     "@area/DEMON_ALTAR_AREA_07": "5974307e582897952547f27d1dab44d2acf19269d79b5e94e7a3d1695fe59dae",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_01": "27b59b3a4c68a12f842c099f78119fcd96afd1bba07107f03c5eb6ab723e4d3d",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_02": "5a634ddc3a0dd6fb1bdd6e3a7e27681255fd4c3a95de4e630738b45ca40777b0",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_03": "65f97a9e84f75c64c56267d6ade7f5192e0850d5085e018ea8e91900aba13739",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_04": "6fa70d8fcdd7617abf8c61c3b13e2fff8576e6f905a69a21e6bb47eda018a56b",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_05": "8c0ccd84b13c7b0b590813d6804d05b0a4fe3d85fc9c9102ca5b51cb15f6bb7e",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_06": "2543ae62d427ce3d034b2181f04aba3ca1ea2392e9c51fa89e9535be5fc95804",
+    "@area/DEMON_GENERAL_OUTPOST_AREA_07": "c5674c771add6bac13c5ef23528041cbbd651a77dd951f7e8b3f32d86a8373fb",
     "@area/DEVOURING_SWAMP_AREA_01": "e83478d469ee815eb5c37b3be124fbe66320e07e971bcee29d6ea878a5f2d4ea",
     "@area/DEVOURING_SWAMP_AREA_02": "5ae9512338a6e0fbaf558527fa436e4c2e9587f12eb89848db4fa0b3b13328ae",
     "@area/DEVOURING_SWAMP_AREA_03": "a750521cad2367d4d43f2d5ca5216aaf66edd8c6a8eb273c81a270d26fb02eae",
@@ -77,6 +91,13 @@
     "@area/DISCARD_VALLEY_AREA_05": "66b615ee26af065d59f7279b1a6753ff627f1e1c515449c6aa178ce9d57e6f37",
     "@area/DISCARD_VALLEY_AREA_06": "91f42449e0327a605a63b1516da27728c6cbb2681b6305cebf3fdb6860147c3d",
     "@area/DISCARD_VALLEY_AREA_07": "8c8db7304f1f6fe4c4999a3429190749e0a090c27e0a26dddad9ad9da15ff249",
+    "@area/DOUBLE_BLOCKADE_AREA_01": "969e7a66abcb015f31cb420f9d95b3fcc76829b58765285a6a11ef079b31fc2b",
+    "@area/DOUBLE_BLOCKADE_AREA_02": "8cabb430a4850dcdfe93f1b537e5bbc9f343d2b0f5ec7206d5ec1d45318f50b2",
+    "@area/DOUBLE_BLOCKADE_AREA_03": "eebb3b854981ebb50662d38898748725fe639607d778e08c4767c317e1369b76",
+    "@area/DOUBLE_BLOCKADE_AREA_04": "35ed303abdfe4182540e79c7f586478045af59be1d33f41bd3f70efba3739649",
+    "@area/DOUBLE_BLOCKADE_AREA_05": "9445f728af8973e38a3307799f2ffc0ae63213de1560ba8216c1afef6f22b482",
+    "@area/DOUBLE_BLOCKADE_AREA_06": "08ef6e9946d8e37407fc9ede60ffa4bd4aa58f4c21e7b3741e405acdbcab4759",
+    "@area/DOUBLE_BLOCKADE_AREA_07": "4fdefa19ee7c900813b2dd82cd21582bdc60c80695b32d45af1f6728a1fec35c",
     "@area/EMBER_HAMLET_AREA_01": "e8676e10b685b6f933a5987fcdbbb4e2386e5535444cb199c3d451512026c673",
     "@area/EMBER_HAMLET_AREA_02": "6167f2d885fbb1c9643306a59876a810040f345469e7b5904a88f0ab4b63fdb6",
     "@area/EMBER_HAMLET_AREA_03": "d46d930f5e5e7627da1733486cef59cb61777acea72a32acbb8ba2e300388c3f",
@@ -217,6 +238,13 @@
     "@area/STOPPED_FUNERAL_PROCESSION_AREA_05": "a68f329d5fb3ab9c988782368d3653e932d0da831f0547e4fc292375d0dad474",
     "@area/STOPPED_FUNERAL_PROCESSION_AREA_06": "471336ca95f5f5e3e4433559af4400ff5cd100e57851e8ccc214c7bf47cf1b97",
     "@area/STOPPED_FUNERAL_PROCESSION_AREA_07": "ca29ee97dd25895fbc522c3b7bebc75c7c9afed04340984015172f46bf85522c",
+    "@area/SUPPLY_ROUTE_AREA_01": "058ece546722d2af3951eda1144f84c34f63a5733a0d9da25b5faeb09bb3f90d",
+    "@area/SUPPLY_ROUTE_AREA_02": "375f9f21d61476bdea6e361efa253aa35e398ff9b5082ba9fbe2934f282e148b",
+    "@area/SUPPLY_ROUTE_AREA_03": "209cd1f853040d335f6559596c0d23ad0c3eaeafd8d241a2a7f64ed15d9a980b",
+    "@area/SUPPLY_ROUTE_AREA_04": "9785e3eb5891696d3b4775098aeaf487895362fd6de0a621a01dee2867d78f79",
+    "@area/SUPPLY_ROUTE_AREA_05": "7cdee4fb4394eb690cc1bb72c912cfd34e53aeb400ab990dbea166c407b02346",
+    "@area/SUPPLY_ROUTE_AREA_06": "9a7e0dab76e18a7f216a888bc0bc1fb08c3208c3ccbca8eea3b017f7841f9c2a",
+    "@area/SUPPLY_ROUTE_AREA_07": "183a098161d39d79aa8764cc9733ca8f4a8cb8d87f561f83e3821b3be380436e",
     "@area/TRIAL_CORRIDOR_AREA_01": "6f93fa4a785e2909895585fdf4cc8c9fad6d403d5b3bd338a4e774cdac2ad54b",
     "@area/TRIAL_CORRIDOR_AREA_02": "1217de721779c27133b7edf51e3f050f095bbf90ac60b5f6452a4eb7f69358cc",
     "@area/TRIAL_CORRIDOR_AREA_03": "083f0fa377edc49a78eefc46614e9a902d4d600dc13631563ca2b3af1dd656ba",
@@ -282,8 +310,8 @@
       "魔王": null
     }
   },
-  "latest": "b1b25290f117844f8a6bf780a7af40131c090e91bdfd48e3bdf674a6f1020a11",
-  "rules": "NB-SUPPLY-CONTACT-1.141.0",
+  "latest": "2980ba15f58ced452dadd903b911d0da37bb86c5b70e5e0dbb924b1e3815d102",
+  "rules": "NB-SUPPLY-CONTACT-1.150.0",
   "scenes": [
     {
       "area": "COLLAPSED_ROAD",
@@ -16446,6 +16474,2009 @@
       "skip": true,
       "template": "cut",
       "title": "影ではなく、親友と"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "id": "D10_ARRIVAL_OUTPOST",
+      "order": 5000,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度10。地下礼拝堂の先で石段は広い地下の道へと変わる。遠くに、前の深度では見なかった形の軍旗が立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……あれ、見えるか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。随分奥まで来たんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今まで見てきたものが、あそこにつながってるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「行ってみようぜ。どんな場所でも、今度は一緒に行くんだ。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "深度10：魔将の前哨線"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO01_WATCH_POST"
+      },
+      "id": "D10_OUTPOST_01_MAIN",
+      "order": 5010,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "石段の先に、黒鉄の胸壁が続く。重い軍旗が見張り台から下がっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今までとは違うな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。こういう所は、魔王に向かってた時にも遠くから見た。正面から入るのは初めてだ。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "旗の立つ場所"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO01_SIDEPATH_1"
+      },
+      "id": "D10_OUTPOST_01_QUEST",
+      "order": 5011,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「旗布にも金具の印が残ってた。あの軍旗の小さな印と似てるぞ。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "斥候の旗布"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO02_SMALL_MARK"
+      },
+      "id": "D10_OUTPOST_02_MAIN",
+      "order": 5020,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "黒い軍旗を留める金具に、小さな印が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……この印、見覚えがあるな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの巣から荷を運び出してた鎖の留め具に似てる。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "小さな印"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO02_ELITE_HUNT_1"
+      },
+      "id": "D10_OUTPOST_02_QUEST",
+      "order": 5021,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「盾壁の鎧は退けた。胸壁はまだ向こうへ続いてる。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "胸壁の鎧"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO03_LEVY_CART"
+      },
+      "id": "D10_OUTPOST_03_MAIN",
+      "order": 5030,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「火壺を積んだ荷車が並んでる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちまで荷が来てたのか。あの工房からも運んでいたのかな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "運ばれた火壺"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO03_SIDEPATH_1"
+      },
+      "id": "D10_OUTPOST_03_QUEST",
+      "order": 5031,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「火壺の裏に空の荷箱があった。ここで積み下ろししたみたいだな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "火壺の裏手"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_OUTPOST_04_MAIN",
+      "order": 5040,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "号令を待ち続ける亡霊を退けた。胸壁の向こうに、全く同じ向きで並ぶ兵の影が見える。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「合図が来るまで、あのまま立ってるのかな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……徴用の広場でも、鐘の音で同じように動いてたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここじゃ兵まで、同じ合図で動かしてるみたいだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちも、向こうから見れば軍勢みたいなもんか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なら、二人でちゃんと息を合わせていこうぜ。ここからは、こっちの考えも読まれそうだしな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "命令を待つ兵"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO04_ELITE_HUNT_1"
+      },
+      "id": "D10_OUTPOST_04_QUEST",
+      "order": 5041,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「号令を待つ亡霊は倒した。誰も合図を出していないのに、まだ奥に兵がいる。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "待機列の亡霊"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO05_SUPPLY_MARK"
+      },
+      "id": "D10_OUTPOST_05_MAIN",
+      "order": 5050,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "補修材の箱に軍旗を留める金具と似た印が刻まれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「軍の旗と、荷車の印が同じか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも旗の方がずっと立派だな。何かを従えてる側の印なのかな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "軍旗の下"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO05_SIDEPATH_1"
+      },
+      "id": "D10_OUTPOST_05_QUEST",
+      "order": 5051,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「補修門には新しい胸壁の部品が積んであった。いつでも直せるようにしてるのか。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "補修門の隠し場"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DO06_HEAVY_CRATE"
+      },
+      "id": "D10_OUTPOST_06_MAIN",
+      "order": 5060,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「砦の奥へまた荷車が入っていくぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの見張り台の下から続く道、随分広いな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "連絡の道"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DO06_ELITE_HUNT_1"
+      },
+      "id": "D10_OUTPOST_06_QUEST",
+      "order": 5061,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「巡回道の魔狼を退けた。ここは足跡が何度も重なってるな。」"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "巡回道の魔狼"
+    },
+    {
+      "area": "DEMON_GENERAL_OUTPOST_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_OUTPOST_07_MAIN",
+      "order": 5070,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "黒鉄の前哨隊長との戦いが終わった。指揮台には、砦の設備と軍旗の配置を示す板が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『魔将直属・前哨部隊』。……こんなところにまで魔将の部隊がいるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前哨ってことは、ここは本隊のいる所じゃないんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれだけの相手が、ほんの入口にいたってわけか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺が魔王を目指した時は、こういう部隊を避けるので精一杯だった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今回は、隠れて通るだけじゃ分からないことがある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう魔王の前まで一人で飛び込む気はないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。向こうの荷の道を見てみよう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "指揮台の先には、高い軌道が幾つもつながっている。"
+        }
+      ],
+      "region": "NR_DEMON_GENERAL_OUTPOST",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "魔将の前哨"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR01_CLASP_ROW"
+      },
+      "id": "D10_SUPPLY_01_MAIN",
+      "order": 5110,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷箱の留め具には、廃棄の谷で見た鎖と同じ印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「間違いないな。あそこで見た荷車も、ここへ来てたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷の道が何本もつながってる。全部があの谷から来てるわけじゃなさそうだな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "荷締めの形"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR01_SIDEPATH_1"
+      },
+      "id": "D10_SUPPLY_01_QUEST",
+      "order": 5111,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具はあの谷でも見た。荷箱に何度も使われてるんだな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "荷箱の留め具"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR02_CARGO_TALLY"
+      },
+      "id": "D10_SUPPLY_02_MAIN",
+      "order": 5120,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「空の荷台が戻ってくる方と、積んでいく方が別れてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな高い所にも軌道を作ってまで、荷を集めてるんだな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二つの軌道"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR02_ELITE_HUNT_1"
+      },
+      "id": "D10_SUPPLY_02_QUEST",
+      "order": 5121,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軌道を押さえる鎧は退けた。荷車を落とさないように支えてたのかもな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "宙吊り軌道の鎧"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR03_ROPE_SEAL"
+      },
+      "id": "D10_SUPPLY_03_MAIN",
+      "order": 5130,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷締め場に、薄い膜のついた縄が落ちている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「これ、あの巣の繭に付いてたのと似てるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具の印もある。……中身がどこへ行ったのか、まだ追えるかもしれない。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "繭と同じ膜"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR03_SIDEPATH_1"
+      },
+      "id": "D10_SUPPLY_03_QUEST",
+      "order": 5131,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「縄束に膜が絡んでる。荷の中身が何だったかは分からないけどな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "縄束の小箱"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_SUPPLY_04_MAIN",
+      "order": 5140,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷を受け継ぐ亡霊を退けた。高架の下に、荷の移送先を示す控えが落ちている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……関門、徴用、書庫。見てきた場所の名前がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「並んでる荷の送り先、同じ印が付いてるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門の奥で預かったものも、働かされた奴らの荷も、書庫から運ばれた記録も……一部はあの砦の部隊に渡ってたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この控えに載ってないもののことまでは分からないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。あの受領番号が誰のものだったかは、まだ出てこない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それでも、今までばらばらに見えた場所がつながってきたな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "重なる送り先"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR04_ELITE_HUNT_1"
+      },
+      "id": "D10_SUPPLY_04_QUEST",
+      "order": 5141,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「高架の亡霊を退けた。下にもまだ同じ荷が積んである。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "高架の亡霊"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR05_BLANK_DEST"
+      },
+      "id": "D10_SUPPLY_05_MAIN",
+      "order": 5150,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この小さい箱、宛先だけ別だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「術庫……。一部の荷はそこへ行くみたいだ。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "術庫行き"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR05_SIDEPATH_1"
+      },
+      "id": "D10_SUPPLY_05_QUEST",
+      "order": 5151,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「滑車の脇道は暗かった。あんな所まで荷が通ってたんだな。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "滑車の脇道"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR06_WHEEL_TRAIL"
+      },
+      "id": "D10_SUPPLY_06_MAIN",
+      "order": 5160,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "他の荷と分けられた箱には、いくつもの封印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この封印、今までの荷箱より重そうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身を見せないまま運んでるのか。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封じられた箱"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR06_ELITE_HUNT_1"
+      },
+      "id": "D10_SUPPLY_06_QUEST",
+      "order": 5161,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷箱を噛む魔狼を退けた。この辺には箱が随分散らばってる。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "軌道の魔狼"
+    },
+    {
+      "area": "SUPPLY_ROUTE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_SUPPLY_07_MAIN",
+      "order": 5170,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "兵站を束ねる連送主を倒した。分岐台の上に、先ほどと同じ印を持つ移送の控えが残る。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……やっぱり同じ前哨部隊だ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの広場も工房も、書庫も、ここへ荷を送ってたんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれだけ離れた土地が、ここの軍の道でつながっていたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、誰の魂がどの荷に入ってたかは分からない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだな。全部を知ったわけじゃない。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "分岐台の奥に、他の荷とは違う小さな箱の列がある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「術庫行きだ。行ってみるか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。……封印されているものの方が、気になる。」"
+        }
+      ],
+      "region": "NR_SUPPLY_ROUTE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "同じ兵站の先"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV01_VAULT_DOOR"
+      },
+      "id": "D10_VAULT_01_MAIN",
+      "order": 5210,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術庫の入口には、兵站で見た箱の封印と似た印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ただの道具置き場じゃなさそうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軍のやつらも、ここだけは中を見ないようにしてたんじゃないか。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封印の違い"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV01_SIDEPATH_1"
+      },
+      "id": "D10_VAULT_01_QUEST",
+      "order": 5211,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「術具の欠片には妙な痕が残ってる。何の道具だったんだろうな。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "術具の欠片"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV02_STONE_PEDESTAL"
+      },
+      "id": "D10_VAULT_02_MAIN",
+      "order": 5220,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "一枚の石台に、二つの灯を離して置くような窪みがある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灯を一つずつ置くのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの窪みには、何かを繋いだ跡があるな。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "二つの灯"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV02_ELITE_HUNT_1"
+      },
+      "id": "D10_VAULT_02_QUEST",
+      "order": 5221,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石台の鎧は退けた。灯を置く窪みはそのままだ。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "石台の鎧"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV03_RESIDUE_TANK"
+      },
+      "id": "D10_VAULT_03_MAIN",
+      "order": 5230,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "槽には何も浮かんでいない。壁の内側に、焼け焦げとは違う滲みだけが残る。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……普通の火でできた跡じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「死霊術の痕か？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「そうだと思う。ここにいたものが誰だったかは分からない。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "空になった槽"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV03_SIDEPATH_1"
+      },
+      "id": "D10_VAULT_03_QUEST",
+      "order": 5231,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「槽の小片にも、火で焦げたのとは違う滲みがあった。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "槽の小片"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_VAULT_04_MAIN",
+      "order": 5240,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "結び目に留まる亡霊を退けた。石板には、離れた二つの灯が結ばれ、重なった先で異なる輪郭を作る図が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……これ、どこか見覚えがないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「二つの光が重なってる。あの魔神化みたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者の力って、元々こういう使い方があったのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「いや。俺の勇者の力には、こんな力はなかったぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……なかった？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。生きてた頃は、魔神化なんて一度も使えなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「じゃあ、お前が俺の魂に結び付けられてから生まれた力ってことか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「少なくとも、俺一人の力じゃない。お前の力と重なるから、あんな形になるのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王にやられたことが、原因なのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうしてこんな図がここにあるんだろうな。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "知らなかった力"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV04_ELITE_HUNT_1"
+      },
+      "id": "D10_VAULT_04_QUEST",
+      "order": 5241,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「小間の亡霊を倒した。石板の図はまだ残ってる。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "小間の亡霊"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV05_SEALED_SHELF"
+      },
+      "id": "D10_VAULT_05_MAIN",
+      "order": 5250,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "封印棚には、同じ印を押したいくつもの控えが収められている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここには、王命って書いてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この術に魔王の命令が関わってたのか。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "王命の封"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV05_SIDEPATH_1"
+      },
+      "id": "D10_VAULT_05_QUEST",
+      "order": 5251,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棚の封印は随分厚かったな。誰でも見ていい記録じゃないんだろう。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "棚の脇道"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV06_REAR_TRAIL"
+      },
+      "id": "D10_VAULT_06_MAIN",
+      "order": 5260,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術具の箱に『施術済』と記した札があり、奥の保管室へ細い線が引かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……もう使われたものなのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの図のことも、ここに何か残ってるかもしれないぞ。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "施術済の箱"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV06_ELITE_HUNT_1"
+      },
+      "id": "D10_VAULT_06_QUEST",
+      "order": 5261,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封じ布を裂いてた魔狼は退けた。布の下には箱の跡が残ってた。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "獣道の魔狼"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV07_OBSERVE_NOTE"
+      },
+      "id": "D10_VAULT_07_BEFORE",
+      "order": 5269,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "保管室の手前に、細い封印帯が幾重にも張られている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……ただの術具にしては、厳重だな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中にあるのは使った後の記録かもしれない。見つけたら読んでみよう。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封印の手前"
+    },
+    {
+      "area": "BINDING_VAULT_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_VAULT_07_MAIN",
+      "order": 5270,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術具を封じる術庫の番人との戦いが終わった。封印棚の奥に、短い王命の控えがある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……『勇者の魂と、魔族の死霊術師の魂を結縛せよ』。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それ、俺たちのことなんじゃないか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「続きがある。『結縛を維持せよ。共鳴時の変化を観測せよ』。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "文末には施術済と記され、観測結果を記す欄は空白のままだ。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……結び付けて終わりじゃなかったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「結び付けた後に何が起こるか、調べようとしてたみたいだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「てことは、魔神化するってことまで、知ってたのか？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「分からない。どう変わったかは、ここに書いてない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「でも、俺が生きてた時にはなかった力だ。結び付けられた後のことを調べたかったんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺たちがこうなることを、あいつはどこまで考えてたんだ……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……理由まで、ここじゃ分からないか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。俺たちが魔王に聞くことが、また増えたな。」"
+        }
+      ],
+      "region": "NR_BINDING_VAULT",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "共鳴を観測せよ"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_01",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB01_CROSSED_SPEARS"
+      },
+      "id": "D10_BLOCKADE_01_MAIN",
+      "order": 5310,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術庫の裏から延びる道に、槍が何列も並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「これ以上進ませる気はないんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの控えを見た後だ。ここで引き返すわけにもいかないだろ。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "先を塞ぐ柵"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_01",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB01_SIDEPATH_1"
+      },
+      "id": "D10_BLOCKADE_01_QUEST",
+      "order": 5311,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「柵の予備槍はまだ使われてなかった。何度でも張り直せるようにしてるんだな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "柵の予備槍"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_02",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB02_INWARD_CARGO"
+      },
+      "id": "D10_BLOCKADE_02_MAIN",
+      "order": 5320,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「柵越しに荷車だけが通ってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺たちが進もうとしてる方には、まだ何かを運び続けてるみたいだな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "内と外の荷"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_02",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB02_ELITE_HUNT_1"
+      },
+      "id": "D10_BLOCKADE_02_QUEST",
+      "order": 5321,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「渡し場の重鎧は退けた。荷車の通る方向は変わらないな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "渡し場の鎧"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_03",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB03_SERVED_GEAR"
+      },
+      "id": "D10_BLOCKADE_03_MAIN",
+      "order": 5330,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "燃料の槽のそばに壊れた工具が重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「工房で作って、坑道で使って……こういう柵にも部品が回ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちも、使い終えた物まで働かせてるみたいだな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "油の防塞"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_03",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB03_SIDEPATH_1"
+      },
+      "id": "D10_BLOCKADE_03_QUEST",
+      "order": 5331,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「油槽の隅に欠けた部品が残ってた。ここにも工房の物が来てるんだろうな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "油槽の隅"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_04",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_BLOCKADE_04_MAIN",
+      "order": 5340,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "命令に留まる亡霊を退けた。見張り台の間で、風が一度途切れる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔神化まで、魔王が作ったものだったらどうする？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……考えると、嫌になるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺が強くなればなるほど、あいつの思い通りになってるのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からないだろ。あの控えには、何が目的か書いてなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、俺がこの力を使うたび、お前をまた何かに巻き込んでるんじゃないかって……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい。俺をお前に縛ったのは魔王だよ。でも俺が今、お前と進みたいと思ってるのは俺だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この力をどう使うかも、あいつに決めさせたくない。お前はどうしたい？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前と魔王のところまで行く。どうしてこんなことをしたのか聞く。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺も同じだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、使う時は二人で決めよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうしようぜ。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "自分たちの意思"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_04",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB04_ELITE_HUNT_1"
+      },
+      "id": "D10_BLOCKADE_04_QUEST",
+      "order": 5341,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「見張り台の亡霊は退けた。あそこから俺たちの動きも見てたのかな。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "見張り台の亡霊"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_05",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB05_STAKE_LINE"
+      },
+      "id": "D10_BLOCKADE_05_MAIN",
+      "order": 5350,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "杭の留め具は外側にも内側にも付けられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ここ、外から来る奴だけを止める形じゃないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中にあるものも出さない気なのか。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "両側の柵"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_05",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB05_SIDEPATH_1"
+      },
+      "id": "D10_BLOCKADE_05_QUEST",
+      "order": 5351,
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封鎖杭の陰にも予備の鎖があった。壊しても直せるようにしてるのか。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "封鎖杭の隠し場"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_06",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB06_DISTANT_ORDER"
+      },
+      "id": "D10_BLOCKADE_06_MAIN",
+      "order": 5360,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "柵の向こうから一度だけ、重い金属の音が響く。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あれが最後の部隊か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今までの合図とは違うな。随分重い音だ。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "向こうの号令"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_06",
+      "auto": false,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB06_ELITE_HUNT_1"
+      },
+      "id": "D10_BLOCKADE_06_QUEST",
+      "order": 5361,
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封鎖を巡ってた魔狼は退けた。向こうの軍旗はまだ動いてる。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "巡回道の魔狼"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB07_WARDEN_POST"
+      },
+      "id": "D10_BLOCKADE_07_BEFORE",
+      "order": 5369,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "柵越しに、巨大な盾を抱える異形が見える。背後には前哨の指揮台で見たものと同じ軍旗がある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あれを越えないと、向こうには行けなさそうだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……まず、この柵の隊長を倒そう。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3,
+      "skip": true,
+      "template": "dialogue",
+      "title": "向こうの軍旗"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "id": "D10_BLOCKADE_07_MAIN",
+      "order": 5370,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "重鎖の封鎖隊長との戦いが終わった。向こうには巨大な黒鉄の軍旗と、幾重にも張られた鎖が見える。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あれ、今までのやつとは格が違うぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔将直属の守り手か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前に魔王へ向かった時のことを思い出すな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「怖いか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。今だって、怖いさ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺もだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……でも、今回は一緒だな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。無理だと思ったら一度戻ろう。二人で行くって決めたんだから、二人で準備する。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ふっ。そういうの、悪くないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「準備ができたら行こう。あの線を越えるぞ。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 3.5,
+      "skip": true,
+      "template": "dialogue",
+      "title": "決戦の前"
+    },
+    {
+      "area": "DOUBLE_BLOCKADE_AREA_07",
+      "auto": true,
+      "background": "@area",
+      "chapter": 2,
+      "depth": 10,
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_DB_DEPTH_10_BLOCKADE_WARDEN"
+      },
+      "id": "D10_DEPTH_BOSS_BLOCKADE_KEEPER_END",
+      "order": 5390,
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "魔将直属の封鎖守との長い戦いが終わった。巨大な盾が地面に落ち、張り詰めていた鎖がゆっくりと緩む。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "重い軍旗が一枚、音を立てて倒れる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……越えたな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。……終わったのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「大丈夫か？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それはこっちの台詞だろ。よくやったな。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "しばらくの間、二人はその場を離れずにいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの街道で、お前が一人で魔王のところへ向かった話を聞いた時さ……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺も、あの時のお前が見てた景色を、少しは見られた気がする。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ひとりだった頃より、ずっと遠くまで行けそうだよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔神化のこと、まだ頭から離れないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺の力にあんなものはなかった。お前と結び付けられてから使えるようになった。そこだけは確かだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「王命の控えに書いてあったのは、結び付けた後もそのままにして、力が重なる時を見ろってことだった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「なぜかは書いてなかったな。俺たちがこうなるって、どこまで分かってたのかも。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……なら、聞く相手は一人しかいない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「魔王か。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。お前を殺して俺に結び付けた奴だ。何のために結び付け、その後も力を調べようとしてたのか。俺たちで聞く。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "封鎖線の向こうに、前哨軍の印が途切れた下降路が続いている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺も聞きたいことがある。……この力がどうなろうと、俺は俺でいたい。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺もだ。俺たちが一緒に行くのは、魔王に結び付けられたからじゃない。俺たちがそう決めたからだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は軍旗の先へ、一歩を踏み出す。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン、先へ行くぞ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「行こうぜ。二人で。」"
+        }
+      ],
+      "region": "NR_DOUBLE_BLOCKADE",
+      "replay": true,
+      "revision": 1,
+      "seconds": 2.5,
+      "skip": true,
+      "template": "cut",
+      "title": "二人で、次へ"
     }
   ],
   "schema": 1,
@@ -16465,6 +18496,13 @@
     "ASH_PILGRIM_ROAD_AREA_06": "42b3bc9e80ad164c26249988621288778068222738aedb1ff156acb667189119",
     "ASH_PILGRIM_ROAD_AREA_07": "f7b223a518c68983b4f2d2cb53de8ebbd8361abbaacb0e54a70921f787f2bf53",
     "BELL_TOWER_RUINS": "a61c0dc4b0ab114876dd32ee79e94c70bb9ed1183cff91172c19afa26a348b08",
+    "BINDING_VAULT_AREA_01": "41c705968be0c62bfa96f0bbf21e5df6671360755569c008894a6e474aef4fc0",
+    "BINDING_VAULT_AREA_02": "e58a8439213b1f9fc9b36dcb8abb30ead9eb67a067e308cb4619a939d68548b2",
+    "BINDING_VAULT_AREA_03": "1d1983f735a90c8eac359e33b7bf692ad747e4333a313fd83b89741cf6f2ecee",
+    "BINDING_VAULT_AREA_04": "f0bc4fb11178680ef8dfc3fdd40d8d1768f7319b6b8f7d6170261a31d5e91b51",
+    "BINDING_VAULT_AREA_05": "92b705d52a115aeb42997c1b375840271924151f3466904cde67734f1a44e3c6",
+    "BINDING_VAULT_AREA_06": "f8468c7d71e54f2eb7920c8ea7cee7e40f771bac8252ad7a002ef9b4a75d128f",
+    "BINDING_VAULT_AREA_07": "286b4ece57856b2386bc4db5ab4672f8c6f8b74f17a8e92a710df3e8c6a55e57",
     "BONE_SEEDBED_AREA_01": "5d6bb4dabb3615805bc0637743a10176342179c3cd96677d91b726ad153f4c6f",
     "BONE_SEEDBED_AREA_02": "cfa256838825a85d35076217c628f39f44157b565515437585be4f4f9f219c1f",
     "BONE_SEEDBED_AREA_03": "fa63325c4bbdee82707ea2e6cf7e12c3ef6121a62e279c83bc3add074abc8336",
@@ -16509,6 +18547,13 @@
     "DEMON_ALTAR_AREA_05": "b22ee34d92a7c7ee170028222aa9b5add5bac64fbc3cc91145a05a2b5572eb05",
     "DEMON_ALTAR_AREA_06": "7e46330ce7f29420955ab395fcde2594fb216e1dcc3f6e27e348855cfd0f06c6",
     "DEMON_ALTAR_AREA_07": "eebe9f75bb76973d291409d6ec47ceef898da27f025d58e08b996d8680523eb3",
+    "DEMON_GENERAL_OUTPOST_AREA_01": "8a7e3efbf9b1a97838fac3f1d7fdd05006cb120d584a903a1eac43e06eb898d8",
+    "DEMON_GENERAL_OUTPOST_AREA_02": "706513616bdfe12234c7f9ef5e33be46f150b5484e490f648bbffb568e9da0c2",
+    "DEMON_GENERAL_OUTPOST_AREA_03": "249c6878da55e516e920128b76b242c6d259d09db65473304b060fce76e2779c",
+    "DEMON_GENERAL_OUTPOST_AREA_04": "5ff9516eb5d285bc9b0c06a8a4305b223e4b938d604b04acce7f513a4a2b3e2a",
+    "DEMON_GENERAL_OUTPOST_AREA_05": "d2a706b483d8b3238c2e6b17cc3fd6c1435731d189850983ac8374f58ed3bb1d",
+    "DEMON_GENERAL_OUTPOST_AREA_06": "c11cf9975d624e68e0bbcbbc8089d36135456b1233bb8de92494e3d993b63189",
+    "DEMON_GENERAL_OUTPOST_AREA_07": "6c53324a77170fb6c31c28d992724f9e53898ce5a39842f671de05f74f84a108",
     "DEVOURING_SWAMP_AREA_01": "49c14b922584a564261e381e8daa890241301099de8d444ee342cfcd647fa9d3",
     "DEVOURING_SWAMP_AREA_02": "bbf1278df2ff99733fc6301b9f6f81b669b88d1aa7c22d47aa9b2d6336ea3259",
     "DEVOURING_SWAMP_AREA_03": "a0d6dd7b822a8fd9275cff60d74707facd9cdd6eac02921fc28062c663954825",
@@ -16530,6 +18575,13 @@
     "DISCARD_VALLEY_AREA_05": "8e921f280041344f21f304538676b0123a8a30c0afad1a2f6c4b00d01971fd3e",
     "DISCARD_VALLEY_AREA_06": "a6c62f652c67aa82bf33729221966f9fc714ff76662a59e99dc321cab1354244",
     "DISCARD_VALLEY_AREA_07": "6d1998e5aaf3bf0c4da83f687a54c22ebe237a85ed1c0a27b28018f4d5cf6baa",
+    "DOUBLE_BLOCKADE_AREA_01": "225f8f5e4ad7b470f8006d76a4365429a2761ae9c0aedd6487ade55c2e4e6136",
+    "DOUBLE_BLOCKADE_AREA_02": "485c872afa9120aa26cf1de61f981dc44ba7f9708d62f4b9b4329a95aecdff15",
+    "DOUBLE_BLOCKADE_AREA_03": "2931338b3275ddbba2a796eb63350d853bb783e9526ea93f6ec4633feae04b32",
+    "DOUBLE_BLOCKADE_AREA_04": "c317a373ea6faf7aa69caa6faa295ca9aa1030a6b68312d7a14d80b112f36254",
+    "DOUBLE_BLOCKADE_AREA_05": "c9fc5be81d5400e65ff4107ffc381307c398ee26c74466840d90df417e7f80fe",
+    "DOUBLE_BLOCKADE_AREA_06": "dcf9d4b777b81479550b624d80040e3a05473168a5d391c6cc0f584a06ecbf4f",
+    "DOUBLE_BLOCKADE_AREA_07": "2c333823147378a0737c208a11443e6bd7be8bcaa16772a813147e3729c1729f",
     "EMBER_HAMLET_AREA_01": "ca19fa712695cacf52c590f66ecf09824f7c072545d780eb29cc80b1bd3bf617",
     "EMBER_HAMLET_AREA_02": "eb3c1211bbfa2d3926041e220418750021d99c48e998233ad94121f7c2b78f59",
     "EMBER_HAMLET_AREA_03": "13b53a7339fab04cacedb93b84f8b6c7a8c45fd531c197f1bfeb164a26a2de14",
@@ -16674,6 +18726,13 @@
     "STOPPED_FUNERAL_PROCESSION_AREA_05": "2cf74cb84502edb758d2e7a900709dadbb75368745121122fc440a649b9563d5",
     "STOPPED_FUNERAL_PROCESSION_AREA_06": "737435290e7f44b509abbf908ad59c9b648b9c3cc49a4bb7ed972374dc268e70",
     "STOPPED_FUNERAL_PROCESSION_AREA_07": "686cc46905a5ac4d782327e783431fd4155a6ac45bf3b4088cd2e1d01356526f",
+    "SUPPLY_ROUTE_AREA_01": "388e8cc33eedd366cc3b6d429903ad318f7cc97370416639250755d6b200b1f3",
+    "SUPPLY_ROUTE_AREA_02": "232fb08dd544779912ee287e76262269a91898a1297ad64aaba66cc7b13563e8",
+    "SUPPLY_ROUTE_AREA_03": "b3911e2339d37c39213d1440c9034f5a4fb3d0bbb696a712e1721fa1fa1d33db",
+    "SUPPLY_ROUTE_AREA_04": "6492baaea6e91452f13d5996851403fcacd14c736e9278fb85c42b8bbdb7958f",
+    "SUPPLY_ROUTE_AREA_05": "6c6e10cb05614330ccd9443a84f5c7fd2c2ab5e425412943bff7931d3859945d",
+    "SUPPLY_ROUTE_AREA_06": "44e6177378d4aa6761520ff9708d68329099d052187d79967545158946be59d8",
+    "SUPPLY_ROUTE_AREA_07": "7cf3bd56f3ad7e19155bc716397c38c4461186edcf383fee3c969d8c03b4c93c",
     "TRIAL_CORRIDOR_AREA_01": "d1383ebbfd6261c94d854152333fb7f1b263e6b9255bf6af17a50368f01f4c16",
     "TRIAL_CORRIDOR_AREA_02": "47a09bdc3bbe4dfeab42aea031dba024d4ad9e24b1b31f661e55e7e23964b595",
     "TRIAL_CORRIDOR_AREA_03": "b1ddc5e2cc7b9285a0fbe99082a0be02a43a6a89486c35abc116e14e85e8eef6",
