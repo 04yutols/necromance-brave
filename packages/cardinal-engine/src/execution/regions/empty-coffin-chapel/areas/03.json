@@ -1,0 +1,421 @@
+{
+  "areaId": "EMPTY_COFFIN_CHAPEL_AREA_03",
+  "label": "棺布のたまり",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-EMPTY_COFFIN_CHAPEL_AREA_03-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "empty_coffin_chapel_area_03_entry",
+  "exitTileId": "empty_coffin_chapel_area_03_exit",
+  "bossTileId": "empty_coffin_chapel_area_03_boss",
+  "tiles": [
+    {
+      "id": "empty_coffin_chapel_area_03_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_01"
+      ]
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_01",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_02",
+        "empty_coffin_chapel_area_03_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_02",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 24,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_03",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 24,
+      "next": [
+        "empty_coffin_chapel_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_04",
+      "label": "聖堂を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EC03_SKELETON",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_05",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_06",
+        "empty_coffin_chapel_area_03_stop_09"
+      ],
+      "grantsClue": "EC03_OLD_COFFIN",
+      "event": {
+        "kind": "RECORD",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_06",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 75,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_07",
+        "empty_coffin_chapel_area_03_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_07",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 75,
+      "next": [
+        "empty_coffin_chapel_area_03_exit",
+        "empty_coffin_chapel_area_03_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_08",
+      "label": "聖堂を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 75,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EC03_WOLF",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_09",
+      "label": "聖堂を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_10",
+        "empty_coffin_chapel_area_03_exit"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EC03_ARMOR",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_10",
+      "label": "聖堂を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EC03_SKELETON",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_stop_11",
+      "label": "棺布のたまり",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "empty_coffin_chapel_area_03_boss",
+        "empty_coffin_chapel_area_03_exit"
+      ],
+      "grantsClue": "EC03_NEW_SHROUD",
+      "event": {
+        "kind": "RECORD",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_boss",
+      "label": "蝋に溶けた粘体",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 52,
+      "next": [
+        "empty_coffin_chapel_area_03_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS",
+        "label": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+      }
+    },
+    {
+      "id": "empty_coffin_chapel_area_03_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_EC03_SKELETON",
+      "label": "聖堂を守る骸骨",
+      "level": 201,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EC03_ARMOR",
+      "label": "聖堂を守る鎧",
+      "level": 201,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EC03_WOLF",
+      "label": "聖堂を守る魔狼",
+      "level": 201,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS",
+      "label": "蝋に溶けた粘体",
+      "level": 202,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SLIME",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "空席の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 114532,
+        "attackBps": 101705
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS",
+    "name": "蝋に溶けた粘体",
+    "speciesId": "NRS_SLIME",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "空席の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "棺布のたまりに、空席の気配が満ちている。",
+    "bossCleared": "蝋に溶けた粘体が退き、道が開いた。",
+    "tileEvents": {
+      "empty_coffin_chapel_area_03_stop_01": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。",
+      "empty_coffin_chapel_area_03_stop_02": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。",
+      "empty_coffin_chapel_area_03_stop_03": "包みから物資を回収した。",
+      "empty_coffin_chapel_area_03_stop_05": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。",
+      "empty_coffin_chapel_area_03_stop_06": "包みから物資を回収した。",
+      "empty_coffin_chapel_area_03_stop_07": "物陰で傷を手当てした。",
+      "empty_coffin_chapel_area_03_stop_11": "低い蝋燭と剥がれた弔布が、空の石棺を囲む回廊を照らしている。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_EMPTY_COFFIN_CHAPEL_AREA_03",
+    "rewards": {
+      "ENC_EC03_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1827,
+        "repeat": 1827
+      },
+      "ENC_EC03_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1827,
+        "repeat": 1827
+      },
+      "ENC_EC03_WOLF": {
+        "kind": "ROUTE",
+        "first": 1827,
+        "repeat": 1827
+      },
+      "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS": {
+        "kind": "BOSS",
+        "first": 3657,
+        "repeat": 1827
+      }
+    },
+    "runs": [
+      [
+        "ENC_EC03_SKELETON"
+      ],
+      [
+        "ENC_EC03_SKELETON",
+        "ENC_EC03_ARMOR"
+      ],
+      [
+        "ENC_EC03_SKELETON",
+        "ENC_EC03_WOLF"
+      ],
+      [
+        "ENC_EC03_SKELETON",
+        "ENC_EC03_ARMOR"
+      ],
+      [
+        "ENC_EC03_SKELETON",
+        "ENC_EC03_WOLF",
+        "ENC_EMPTY_COFFIN_CHAPEL_AREA_03_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "EC03_OLD_COFFIN": "古い石棺の縁",
+    "EC03_NEW_SHROUD": "新しい弔布"
+  },
+  "supplies": [
+    {
+      "tileId": "empty_coffin_chapel_area_03_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "empty_coffin_chapel_area_03_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

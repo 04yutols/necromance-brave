@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_01",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_01_MAIN",
+      "revision": 1,
+      "order": 4310,
+      "title": "聖堂の印",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC01_MOURNING_CLOTH"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「書庫で見た印と同じだ。……ここだったんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……死者を弔う場所か。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_01_QUEST",
+      "revision": 1,
+      "order": 4311,
+      "title": "黒い弔布",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「弔布の端が風に動いてた。ずいぶん長くここに掛けてたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

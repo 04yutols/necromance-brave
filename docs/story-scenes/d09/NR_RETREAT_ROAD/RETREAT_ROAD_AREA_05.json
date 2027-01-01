@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_05",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_05_MAIN",
+      "revision": 1,
+      "order": 4050,
+      "title": "崩れた橋",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR05_KNOWN_SCAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ほら、橋だ。端が崩れてて、前に来た時も渡りにくかったんだよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「お前の記憶通りか。標のほうが違ってるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_05_QUEST",
+      "revision": 1,
+      "order": 4051,
+      "title": "橋脚の裏手",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「橋脚にあんな隙間があったのか。昔は気づかなかったな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

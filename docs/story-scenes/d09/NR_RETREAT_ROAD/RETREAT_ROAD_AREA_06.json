@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_06",
+  "scenes": [
+    {
+      "id": "D9_RETREAT_06_MAIN",
+      "revision": 1,
+      "order": 4060,
+      "title": "新しい旗",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR06_SIDE_TRAIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "風化した石柱に、古い旗とは異なる新しい旗が掛けられている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの布は、まだ色が残ってる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺が歩いた時は、こんな旗はなかったと思う。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_06_QUEST",
+      "revision": 1,
+      "order": 4061,
+      "title": "獣道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「獣道の魔狼を退けた。旗の切れ端がここまで飛んでたんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

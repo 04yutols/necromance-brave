@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RR01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "旗布の切れ端",
+  "areaId": "RETREAT_ROAD_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_01-1.0.0",
+  "recommendedLevel": 184,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "retreat_road_area_01_stop_03",
+  "tileId": "retreat_road_area_01_request",
+  "tile": {
+    "label": "街道の入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "retreat_road_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "retreat_road_area_01_request_cache",
+  "treasureTile": {
+    "label": "旗布の切れ端",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "retreat_road_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "街道の入口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "旗布の切れ端を回収した。"
+  },
+  "rewardXp": 1104,
+  "brief": "旗布の切れ端を回収する。",
+  "objectiveText": "街道の入口の裏手で旗布の切れ端を回収する。",
+  "completionText": "旗布の切れ端を回収した。"
+}

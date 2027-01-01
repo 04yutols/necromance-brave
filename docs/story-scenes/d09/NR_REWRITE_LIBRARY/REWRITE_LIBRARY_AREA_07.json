@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_07",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_07_MAIN",
+      "revision": 1,
+      "order": 4270,
+      "title": "記録の終わり",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "記録を綴じ替える司書との戦いが終わった。閲覧室の奥には原本ではなく、綴じ直された冊子が並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「全部読めば何か分かるかと思ったけど……元の記録はここにはないみたいだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきの頁の行き先、まだ確かめてないな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「聖堂か。行ってみよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
