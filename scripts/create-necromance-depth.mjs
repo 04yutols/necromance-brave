@@ -567,7 +567,7 @@ function inspectGrowth(def, engine) {
     ? readJson(previousPath) : engine.getRegisteredDepth(depth - 1);
   const priorCap = previous?.growth.levelCap ?? 0;
   if (growth.levelCap !== null && growth.levelCap < priorCap) errors.push('growth.levelCap below previous depth');
-  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities, ...engine.NecromanceRules.depthThree().abilities, ...engine.NecromanceRules.depthFour().abilities, ...engine.NecromanceRules.depthFive().abilities, ...engine.NecromanceRules.depthSix().abilities, ...engine.NecromanceRules.depthSeven().abilities, ...engine.NecromanceRules.depthEight().abilities, ...engine.NecromanceRules.depthNine().abilities];
+  const known = [...engine.NecromanceRules.snapshot(true, true, true).abilities, ...engine.NecromanceRules.depthTwo().abilities, ...engine.NecromanceRules.depthThree().abilities, ...engine.NecromanceRules.depthFour().abilities, ...engine.NecromanceRules.depthFive().abilities, ...engine.NecromanceRules.depthSix().abilities, ...engine.NecromanceRules.depthSeven().abilities, ...engine.NecromanceRules.depthEight().abilities, ...engine.NecromanceRules.depthNine().abilities, ...engine.NecromanceRules.depthTen().abilities];
   const priorSkills = new Set(engine.getRegisteredDepths().filter(d => d.depth < depth)
     .flatMap(d => d.growth.skills.map(s => s.abilityId)));
   for (const skill of growth.skills) {
@@ -860,8 +860,8 @@ function measure(dir, depth, engine, values) {
       !engine.isDefinitionAreaEnabledForVersion(boss.areaId, ruleset)) {
     throw new Error(`Invalid or unavailable depthBoss area (${boss.areaId}) under ruleset ${ruleset}`);
   }
-  const band = depth === 9 ? PASS_BAND_PRESETS.depth9Boss : depth === 8 ? PASS_BAND_PRESETS.depth8Boss : depth === 7 ? PASS_BAND_PRESETS.depth7Boss : depth === 6 ? PASS_BAND_PRESETS.depth6Boss : depth === 5 ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth;
-  if (boss.targetWinRate !== (depth === 5 ? 0.10 : depth === 6 || depth === 7 || depth === 8 || depth === 9 ? 0.15 : (band.min + band.max) / 2)) throw new Error('targetWinRate does not match depth band');
+  const band = depth === 10 ? PASS_BAND_PRESETS.depth10Boss : depth === 9 ? PASS_BAND_PRESETS.depth9Boss : depth === 8 ? PASS_BAND_PRESETS.depth8Boss : depth === 7 ? PASS_BAND_PRESETS.depth7Boss : depth === 6 ? PASS_BAND_PRESETS.depth6Boss : depth === 5 ? PASS_BAND_PRESETS.depth5Boss : PASS_BAND_PRESETS.depth;
+  if (boss.targetWinRate !== (depth === 10 ? 0.12 : depth === 5 ? 0.10 : depth === 6 || depth === 7 || depth === 8 || depth === 9 ? 0.15 : (band.min + band.max) / 2)) throw new Error('targetWinRate does not match depth band');
   const batch = {
     defaults: {
       ruleset,

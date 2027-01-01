@@ -33,6 +33,10 @@ import NR_RETREAT_ROAD from './NR_RETREAT_ROAD.json' with { type: 'json' };
 import NR_HERO_STATUE_PLAZA from './NR_HERO_STATUE_PLAZA.json' with { type: 'json' };
 import NR_REWRITE_LIBRARY from './NR_REWRITE_LIBRARY.json' with { type: 'json' };
 import NR_EMPTY_COFFIN_CHAPEL from './NR_EMPTY_COFFIN_CHAPEL.json' with { type: 'json' };
+import NR_DEMON_GENERAL_OUTPOST from './NR_DEMON_GENERAL_OUTPOST.json' with { type: 'json' };
+import NR_SUPPLY_ROUTE from './NR_SUPPLY_ROUTE.json' with { type: 'json' };
+import NR_BINDING_VAULT from './NR_BINDING_VAULT.json' with { type: 'json' };
+import NR_DOUBLE_BLOCKADE from './NR_DOUBLE_BLOCKADE.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -69,4 +73,8 @@ export default {
   NR_HERO_STATUE_PLAZA,
   NR_REWRITE_LIBRARY,
   NR_EMPTY_COFFIN_CHAPEL,
+  NR_DEMON_GENERAL_OUTPOST,
+  NR_SUPPLY_ROUTE,
+  NR_BINDING_VAULT,
+  NR_DOUBLE_BLOCKADE,
 };
