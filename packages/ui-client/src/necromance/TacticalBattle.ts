@@ -54,6 +54,45 @@ const reasons: Record<string, string> = {
 
 type Option = readonly [string, string];
 export type BattleChoices = Record<string, string>;
+
+export interface BattleSkillValidityNote {
+  readonly kind: 'omen-disruption-used' | 'weak-point-consume' | 'direct-no-break';
+  readonly text: string;
+}
+
+export function resolveBattleSkillValidityNote(
+  save: NecromanceSave,
+  abilityId: string,
+  reasonCode?: string | null,
+): BattleSkillValidityNote | undefined {
+  const battle = save.combat;
+  const ctrl = battle?.control;
+  if (!battle || !ctrl || battle.phase === 'SETTLED') return undefined;
+  const ability = resolveNecromanceAbility(abilityId, save.rules.rulesetVersion);
+  const intent = ctrl.enemyIntent;
+  const omenDisrupted = Boolean(
+    intent && !intent.broken && (
+      intent.disruptionUsed ||
+      (intent.omenId && (ctrl.form?.omenDelayCounts?.[intent.omenId] ?? 0) >= 1)
+    ),
+  );
+  if ((ability.effect === 'BIND' || ability.effect === 'INTERRUPT') && (omenDisrupted || reasonCode === 'OMEN_DISRUPTION_USED')) {
+    return { kind: 'omen-disruption-used', text: 'この予兆の妨害枠は使用済み' };
+  }
+  if (ctrl.breakWeakPoint) {
+    return { kind: 'weak-point-consume', text: '弱点は次の味方行動1回で消費' };
+  }
+  const hasBossBreakUi = hasNecromanceBossBreak(save.rules.rulesetVersion);
+  const jobSkillSpec = necromanceDemonFormJobSkillSpec(save.rules.rulesetVersion, abilityId);
+  const isBreakSkill = abilityId === 'NRA_HERO_BREAK'
+    || abilityId === 'NRA_DEMON_STRIKE'
+    || Boolean(jobSkillSpec && (jobSkillSpec.breakBonusBps ?? 0) > 0)
+    || ((ability.effect === 'BIND' || ability.effect === 'INTERRUPT') && (ability.gaugePowerBps ?? 0) > 0);
+  if (hasBossBreakUi && !intent && isBreakSkill) {
+    return { kind: 'direct-no-break', text: '直撃はブレイク不可' };
+  }
+  return undefined;
+}
 export function selectField(key: string, label: string, options: readonly Option[], value: string) {
   return `<select data-select="${esc(key)}" aria-label="${esc(label)}">${options.map(([id, title]) =>
     `<option value="${esc(id)}" ${id === value ? 'selected' : ''}>${esc(title)}</option>`).join('')}</select>`;
@@ -500,6 +539,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const directSkills = new Set<string>();
   let instantTarget = false;
   const skillForecasts = new Map<string, string>();
+  const skillValidityNotes = new Map<string, BattleSkillValidityNote>();
   const deckCards: ActionCardItem[] = skillIds.map(id => {
     const a = resolveNecromanceAbility(id, save.rules.rulesetVersion);
     const jobSkillSpec = hasInterrupt ? necromanceDemonFormJobSkillSpec(save.rules.rulesetVersion, id) : undefined;
@@ -523,6 +563,8 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
           : '';
     const reasonCode = abilityUnavailable(save, hero, id, targetId || possible[0]?.[0] || fallbackReasonTarget, true, demon) ?? formActionUnavailable(save, mode, id);
     const reason = reasonCode ? reasons[reasonCode] ?? '現在は使用不可' : receiver && !directive ? '指示の対象なし' : '';
+    const validityNote = resolveBattleSkillValidityNote(save, id, reasonCode);
+    if (validityNote) skillValidityNotes.set(id, validityNote);
     const actionForTarget = (targetId: string): NecromanceTacticalAction => ctrl.form
       ? {kind:'ACT_FORM',abilityId:id,targetId,mode,directive,policyChanges,
           strikeBinding:isRelease&&id==='NRA_DEMON_STRIKE'&&targetId===bindingTarget?'RELEASE':'KEEP'}
@@ -576,6 +618,7 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
       skillPanel = skillTargetStep ? `${targetCards}
         <div class="nc-skill-detail-box" data-skill-detail-box="${esc(id)}">
           <p>${esc(skillDesc || effectNames[a.effect])}${tierLabel ? `（${esc(tierLabel)}）` : ''}</p>
+          ${validityNote ? `<p class="nc-skill-validity-note" data-skill-validity-note="${validityNote.kind}">${esc(validityNote.text)}</p>` : ''}
           ${reason ? `<p class="nc-skill-detail-reason">${esc(reason)}</p>` : ''}
         </div>` : '';
       skillConfirmLabel = selectedTargetName ? `${selectedTargetName}に使う` : `${abilityName(id)}を使う`;
@@ -708,12 +751,13 @@ export function tacticalBattle(save: NecromanceSave, choice: BattleChoices, resu
   const skillListHtml = field === 'skills' && !skillTargetStep ? `<div class="nc-skill-sheet-list" data-skill-sheet-list role="group" aria-label="戦闘スキル一覧">${skillSheetCards.map(card => {
     const selected = card.id === skillId && choice.battleSkill === card.id;
     const forecast = skillForecasts.get(card.id);
+    const validity = skillValidityNotes.get(card.id);
     const isJobDemon = jobDemonIds.includes(card.id);
     const directExecute = directSkills.has(card.id);
     const spText = card.disabled && card.reason === 'SP不足' ? `SP ${card.spCost ?? 0} · 不足` : `SP ${card.spCost ?? 0}`;
     return `<button type="button" class="nc-skill-sheet-row nc-ink-frame" data-battle-select-skill="${esc(card.id)}"${directExecute ? ` data-command="${esc(card.id)}" data-battle-direct-skill="${esc(card.id)}"` : ''} data-skill-kind="${card.kind}"${isJobDemon ? ' data-demon-job-skill="true"' : ''} aria-pressed="${selected}"${card.disabled ? ' disabled data-skill-unavailable="true"' : ''}>
       ${adoptedSkillIconImg(card.id)}
-      <span class="nc-skill-sheet-main"><strong>${isJobDemon ? '<em class="nc-demon-job-pill">専用</em> ' : ''}${esc(card.title)}${card.tierLabel ? ` <em class="nc-skill-tier-pill">${esc(card.tierLabel)}</em>` : ''}</strong><small${forecast ? ' data-omen-option' : ''}>${esc(card.disabled && card.reason && card.reason !== 'SP不足' ? card.reason : (forecast ?? card.shortDescription ?? card.description ?? ''))}</small></span>
+      <span class="nc-skill-sheet-main"><strong>${isJobDemon ? '<em class="nc-demon-job-pill">専用</em> ' : ''}${esc(card.title)}${card.tierLabel ? ` <em class="nc-skill-tier-pill">${esc(card.tierLabel)}</em>` : ''}</strong><small${forecast ? ' data-omen-option' : ''}>${esc(card.disabled && card.reason && card.reason !== 'SP不足' ? card.reason : (forecast ?? card.shortDescription ?? card.description ?? ''))}</small>${validity ? `<span class="nc-skill-validity-note" data-skill-validity-note="${validity.kind}">${esc(validity.text)}</span>` : ''}</span>
       <b class="nc-skill-sheet-cost">${esc(spText)}</b>
     </button>`;
   }).join('')}</div>` : '';
