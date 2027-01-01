@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_RW04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "頁の亡霊",
+  "areaId": "REWRITE_LIBRARY_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-REWRITE_LIBRARY_AREA_04-1.0.0",
+  "recommendedLevel": 198,
+  "requires": {
+    "afterAreaClear": "REWRITE_LIBRARY_AREA_03"
+  },
+  "entryFrom": "rewrite_library_area_04_stop_09",
+  "tileId": "rewrite_library_area_04_request",
+  "tile": {
+    "label": "書き直された一頁の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "rewrite_library_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_RW04_QUEST_ELITE",
+    "label": "頁の亡霊",
+    "level": 198,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 1970,
+    "repeat": 0
+  },
+  "rewardXp": 1188,
+  "brief": "頁の亡霊を討伐する。",
+  "objectiveText": "書き直された一頁の裏手で頁の亡霊を討伐する。",
+  "completionText": "頁の亡霊を討伐した。"
+}
