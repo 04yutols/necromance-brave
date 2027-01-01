@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_RETREAT_ROAD",
+  "label": "敗走の街道",
+  "depth": 9,
+  "definitionVersion": "NB-REGION-RETREAT_ROAD-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DISCARD_VALLEY"
+  },
+  "clearAreaId": "RETREAT_ROAD_AREA_07",
+  "levelBand": {
+    "entryLevel": 183,
+    "levelCap": 189
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "RETREAT_ROAD_AREA_01",
+      "label": "街道の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 183,
+      "targetLevel": 184,
+      "xpBudget": 18300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_02",
+      "label": "逆さの道標",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_01",
+      "entryLevel": 184,
+      "targetLevel": 185,
+      "xpBudget": 18400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_03",
+      "label": "轍に残る雨水",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_02",
+      "entryLevel": 185,
+      "targetLevel": 186,
+      "xpBudget": 18500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_04",
+      "label": "折れた旗の坂",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_03",
+      "entryLevel": 186,
+      "targetLevel": 187,
+      "xpBudget": 18600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_05",
+      "label": "崩れた石橋",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_04",
+      "entryLevel": 187,
+      "targetLevel": 188,
+      "xpBudget": 18700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_06",
+      "label": "街道脇の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_05",
+      "entryLevel": 188,
+      "targetLevel": 189,
+      "xpBudget": 18800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "RETREAT_ROAD_AREA_07",
+      "label": "敗走の門",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "RETREAT_ROAD_AREA_06",
+      "entryLevel": 189,
+      "targetLevel": 189,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "RETREAT_ROAD_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "RETREAT_ROAD_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "RETREAT_ROAD_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "RETREAT_ROAD_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "RETREAT_ROAD_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "RETREAT_ROAD_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "RETREAT_ROAD_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "RETREAT_ROAD_AREA_01",
+        "to": "RETREAT_ROAD_AREA_02"
+      },
+      {
+        "from": "RETREAT_ROAD_AREA_02",
+        "to": "RETREAT_ROAD_AREA_03"
+      },
+      {
+        "from": "RETREAT_ROAD_AREA_03",
+        "to": "RETREAT_ROAD_AREA_04"
+      },
+      {
+        "from": "RETREAT_ROAD_AREA_04",
+        "to": "RETREAT_ROAD_AREA_05"
+      },
+      {
+        "from": "RETREAT_ROAD_AREA_05",
+        "to": "RETREAT_ROAD_AREA_06"
+      },
+      {
+        "from": "RETREAT_ROAD_AREA_06",
+        "to": "RETREAT_ROAD_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "『敗走』と刻んだ新しい記念碑。ロリインは自分の通った道と違うと気づく。"
+}

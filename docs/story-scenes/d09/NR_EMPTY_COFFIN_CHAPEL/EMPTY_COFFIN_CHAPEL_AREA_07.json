@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_07",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_07_MAIN",
+      "revision": 1,
+      "order": 4370,
+      "title": "空の棺",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "空の棺を守る堂守との戦いが終わった。奥に置かれた石棺の蓋はずれている。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "覗き込むと、棺の中には何もない。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺がここに運ばれたのかは分からない。殺されてから、お前に結び付けられるまでのことはよく覚えてないんだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。ここが、お前の墓だと決まったわけじゃない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それより、棺の奥に何かいるぞ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "階段の向こうの壁に、幾つもの異なる影が伸びる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……降りよう。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_DEPTH_BOSS_SHADOW_KEEPER_END",
+      "revision": 1,
+      "order": 4390,
+      "title": "影ではなく、親友と",
+      "gate": {
+        "kind": "VICTORY",
+        "ref": "ENC_EC_DEPTH_9_SHADOW_KEEPER"
+      },
+      "template": "cut",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "勇者の影を預かる者との戦いが終わった。掲げられていた石板が落ち、地下の壁に伸びていた影が消える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……これも、お前を模した何かだったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺はあんな姿だった覚えはないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの像も、書庫の記録もそうだったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。俺が歩いた道はここに残ってたのに、知らない俺がこんなにたくさんいた。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、俺は今ここにいるお前を知ってる。……ロリイン。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔王のところで何があったか、俺はまだ知らない。お前が殺されて、俺と結び付けられた理由も。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって、分からないことばかりだよ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "地下礼拝堂のさらに奥、閉ざされていた道が開く。境目を越えて続く石段には新しい足跡がない。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……今度は俺も一緒だ。ここから先も、行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうだな。ひとりで行ったのは、もう前の話だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ロリイン。……行こう。」"
+        }
+      ],
+      "seconds": 2.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

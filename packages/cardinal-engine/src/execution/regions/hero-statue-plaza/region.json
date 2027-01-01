@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_HERO_STATUE_PLAZA",
+  "label": "勇者像の広場",
+  "depth": 9,
+  "definitionVersion": "NB-REGION-HERO_STATUE_PLAZA-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_RETREAT_ROAD"
+  },
+  "clearAreaId": "HERO_STATUE_PLAZA_AREA_07",
+  "levelBand": {
+    "entryLevel": 189,
+    "levelCap": 194
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_01",
+      "label": "石像の門前",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 189,
+      "targetLevel": 190,
+      "xpBudget": 18900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_02",
+      "label": "台座の石段",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_01",
+      "entryLevel": 190,
+      "targetLevel": 191,
+      "xpBudget": 19000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_03",
+      "label": "雨に削られた碑",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_02",
+      "entryLevel": 191,
+      "targetLevel": 192,
+      "xpBudget": 19100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_04",
+      "label": "見物席の跡",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_03",
+      "entryLevel": 192,
+      "targetLevel": 193,
+      "xpBudget": 19200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_05",
+      "label": "石像を囲む柵",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_04",
+      "entryLevel": 193,
+      "targetLevel": 194,
+      "xpBudget": 19300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_06",
+      "label": "台座裏の小路",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_05",
+      "entryLevel": 194,
+      "targetLevel": 194,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "HERO_STATUE_PLAZA_AREA_07",
+      "label": "勇者像の中央広場",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "HERO_STATUE_PLAZA_AREA_06",
+      "entryLevel": 194,
+      "targetLevel": 194,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "HERO_STATUE_PLAZA_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "HERO_STATUE_PLAZA_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "HERO_STATUE_PLAZA_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "HERO_STATUE_PLAZA_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "HERO_STATUE_PLAZA_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "HERO_STATUE_PLAZA_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "HERO_STATUE_PLAZA_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_01",
+        "to": "HERO_STATUE_PLAZA_AREA_02"
+      },
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_02",
+        "to": "HERO_STATUE_PLAZA_AREA_03"
+      },
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_03",
+        "to": "HERO_STATUE_PLAZA_AREA_04"
+      },
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_04",
+        "to": "HERO_STATUE_PLAZA_AREA_05"
+      },
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_05",
+        "to": "HERO_STATUE_PLAZA_AREA_06"
+      },
+      {
+        "from": "HERO_STATUE_PLAZA_AREA_06",
+        "to": "HERO_STATUE_PLAZA_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "像は美しくも本人を歪めており、碑の文と噛み合わない。背後の書庫へ。"
+}

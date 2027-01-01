@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_RETREAT_ROAD",
+  "area": "RETREAT_ROAD_AREA_01",
+  "scenes": [
+    {
+      "id": "D9_ARRIVAL_RETREAT",
+      "revision": 1,
+      "order": 4000,
+      "title": "深度9：勇者の残響",
+      "gate": {
+        "kind": "ARRIVAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "深度9。廃棄の谷から続く荷車の跡は、古い軍旗の立つ街道に合流している。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「さっきの盾の紋章、どこかに残ってるかもしれないな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。……何だろう、この道、どこかで見た気がする。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_01_MAIN",
+      "revision": 1,
+      "order": 4010,
+      "title": "同じ紋",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RR01_TORN_BANNER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "裂けた旗の端に、終業場で見た盾と同じ形の紋が残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ、思い出した。魔界に来る前、何度か見かけた紋だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、どうしてこんな所に掲げてあるんだ？」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_RETREAT_01_QUEST",
+      "revision": 1,
+      "order": 4011,
+      "title": "旗布の切れ端",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RR01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この布、昔見た旗と似た織り方だな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,3 +1,59 @@
+import regionCli_empty_coffin_chapel_0 from './empty-coffin-chapel/region.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_1 from './empty-coffin-chapel/areas/01.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_2 from './empty-coffin-chapel/areas/02.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_3 from './empty-coffin-chapel/areas/03.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_4 from './empty-coffin-chapel/areas/04.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_5 from './empty-coffin-chapel/areas/05.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_6 from './empty-coffin-chapel/areas/06.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_7 from './empty-coffin-chapel/areas/07.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_8 from './empty-coffin-chapel/quests/q206-ec01-sidepath-1.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_9 from './empty-coffin-chapel/quests/q207-ec02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_10 from './empty-coffin-chapel/quests/q208-ec03-sidepath-1.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_11 from './empty-coffin-chapel/quests/q209-ec04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_12 from './empty-coffin-chapel/quests/q210-ec05-sidepath-1.json' with { type: 'json' };
+import regionCli_empty_coffin_chapel_13 from './empty-coffin-chapel/quests/q211-ec06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rewrite_library_0 from './rewrite-library/region.json' with { type: 'json' };
+import regionCli_rewrite_library_1 from './rewrite-library/areas/01.json' with { type: 'json' };
+import regionCli_rewrite_library_2 from './rewrite-library/areas/02.json' with { type: 'json' };
+import regionCli_rewrite_library_3 from './rewrite-library/areas/03.json' with { type: 'json' };
+import regionCli_rewrite_library_4 from './rewrite-library/areas/04.json' with { type: 'json' };
+import regionCli_rewrite_library_5 from './rewrite-library/areas/05.json' with { type: 'json' };
+import regionCli_rewrite_library_6 from './rewrite-library/areas/06.json' with { type: 'json' };
+import regionCli_rewrite_library_7 from './rewrite-library/areas/07.json' with { type: 'json' };
+import regionCli_rewrite_library_8 from './rewrite-library/quests/q200-rw01-sidepath-1.json' with { type: 'json' };
+import regionCli_rewrite_library_9 from './rewrite-library/quests/q201-rw02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rewrite_library_10 from './rewrite-library/quests/q202-rw03-sidepath-1.json' with { type: 'json' };
+import regionCli_rewrite_library_11 from './rewrite-library/quests/q203-rw04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_rewrite_library_12 from './rewrite-library/quests/q204-rw05-sidepath-1.json' with { type: 'json' };
+import regionCli_rewrite_library_13 from './rewrite-library/quests/q205-rw06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_0 from './hero-statue-plaza/region.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_1 from './hero-statue-plaza/areas/01.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_2 from './hero-statue-plaza/areas/02.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_3 from './hero-statue-plaza/areas/03.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_4 from './hero-statue-plaza/areas/04.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_5 from './hero-statue-plaza/areas/05.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_6 from './hero-statue-plaza/areas/06.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_7 from './hero-statue-plaza/areas/07.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_8 from './hero-statue-plaza/quests/q194-hs01-sidepath-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_9 from './hero-statue-plaza/quests/q195-hs02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_10 from './hero-statue-plaza/quests/q196-hs03-sidepath-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_11 from './hero-statue-plaza/quests/q197-hs04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_12 from './hero-statue-plaza/quests/q198-hs05-sidepath-1.json' with { type: 'json' };
+import regionCli_hero_statue_plaza_13 from './hero-statue-plaza/quests/q199-hs06-elite-hunt-1.json' with { type: 'json' };
+import regionCli_retreat_road_0 from './retreat-road/region.json' with { type: 'json' };
+import regionCli_retreat_road_1 from './retreat-road/areas/01.json' with { type: 'json' };
+import regionCli_retreat_road_2 from './retreat-road/areas/02.json' with { type: 'json' };
+import regionCli_retreat_road_3 from './retreat-road/areas/03.json' with { type: 'json' };
+import regionCli_retreat_road_4 from './retreat-road/areas/04.json' with { type: 'json' };
+import regionCli_retreat_road_5 from './retreat-road/areas/05.json' with { type: 'json' };
+import regionCli_retreat_road_6 from './retreat-road/areas/06.json' with { type: 'json' };
+import regionCli_retreat_road_7 from './retreat-road/areas/07.json' with { type: 'json' };
+import regionCli_retreat_road_8 from './retreat-road/quests/q188-rr01-sidepath-1.json' with { type: 'json' };
+import regionCli_retreat_road_9 from './retreat-road/quests/q189-rr02-elite-hunt-1.json' with { type: 'json' };
+import regionCli_retreat_road_10 from './retreat-road/quests/q190-rr03-sidepath-1.json' with { type: 'json' };
+import regionCli_retreat_road_11 from './retreat-road/quests/q191-rr04-elite-hunt-1.json' with { type: 'json' };
+import regionCli_retreat_road_12 from './retreat-road/quests/q192-rr05-sidepath-1.json' with { type: 'json' };
+import regionCli_retreat_road_13 from './retreat-road/quests/q193-rr06-elite-hunt-1.json' with { type: 'json' };
 import regionCli_discard_valley_0 from './discard-valley/region.json' with { type: 'json' };
 import regionCli_discard_valley_1 from './discard-valley/areas/01.json' with { type: 'json' };
 import regionCli_discard_valley_2 from './discard-valley/areas/02.json' with { type: 'json' };
@@ -1176,6 +1232,10 @@ const rustedTriumphalRoadEntry = buildRegisteredRegionEntry(
 
 export const NECROMANCE_REGION_REGISTRY: Readonly<Record<string, RegisteredRegionEntry>> = Object.freeze({
   [rustedTriumphalRoadEntry.region.regionId]: rustedTriumphalRoadEntry,
+  [regionCli_empty_coffin_chapel_0.regionId]: buildRegisteredRegionEntry(regionCli_empty_coffin_chapel_0, [regionCli_empty_coffin_chapel_1, regionCli_empty_coffin_chapel_2, regionCli_empty_coffin_chapel_3, regionCli_empty_coffin_chapel_4, regionCli_empty_coffin_chapel_5, regionCli_empty_coffin_chapel_6, regionCli_empty_coffin_chapel_7], [regionCli_empty_coffin_chapel_8, regionCli_empty_coffin_chapel_9, regionCli_empty_coffin_chapel_10, regionCli_empty_coffin_chapel_11, regionCli_empty_coffin_chapel_12, regionCli_empty_coffin_chapel_13]),
+  [regionCli_rewrite_library_0.regionId]: buildRegisteredRegionEntry(regionCli_rewrite_library_0, [regionCli_rewrite_library_1, regionCli_rewrite_library_2, regionCli_rewrite_library_3, regionCli_rewrite_library_4, regionCli_rewrite_library_5, regionCli_rewrite_library_6, regionCli_rewrite_library_7], [regionCli_rewrite_library_8, regionCli_rewrite_library_9, regionCli_rewrite_library_10, regionCli_rewrite_library_11, regionCli_rewrite_library_12, regionCli_rewrite_library_13]),
+  [regionCli_hero_statue_plaza_0.regionId]: buildRegisteredRegionEntry(regionCli_hero_statue_plaza_0, [regionCli_hero_statue_plaza_1, regionCli_hero_statue_plaza_2, regionCli_hero_statue_plaza_3, regionCli_hero_statue_plaza_4, regionCli_hero_statue_plaza_5, regionCli_hero_statue_plaza_6, regionCli_hero_statue_plaza_7], [regionCli_hero_statue_plaza_8, regionCli_hero_statue_plaza_9, regionCli_hero_statue_plaza_10, regionCli_hero_statue_plaza_11, regionCli_hero_statue_plaza_12, regionCli_hero_statue_plaza_13]),
+  [regionCli_retreat_road_0.regionId]: buildRegisteredRegionEntry(regionCli_retreat_road_0, [regionCli_retreat_road_1, regionCli_retreat_road_2, regionCli_retreat_road_3, regionCli_retreat_road_4, regionCli_retreat_road_5, regionCli_retreat_road_6, regionCli_retreat_road_7], [regionCli_retreat_road_8, regionCli_retreat_road_9, regionCli_retreat_road_10, regionCli_retreat_road_11, regionCli_retreat_road_12, regionCli_retreat_road_13]),
   [regionCli_discard_valley_0.regionId]: buildRegisteredRegionEntry(regionCli_discard_valley_0, [regionCli_discard_valley_1, regionCli_discard_valley_2, regionCli_discard_valley_3, regionCli_discard_valley_4, regionCli_discard_valley_5, regionCli_discard_valley_6, regionCli_discard_valley_7], [regionCli_discard_valley_8, regionCli_discard_valley_9, regionCli_discard_valley_10, regionCli_discard_valley_11, regionCli_discard_valley_12, regionCli_discard_valley_13]),
   [regionCli_worn_mine_0.regionId]: buildRegisteredRegionEntry(regionCli_worn_mine_0, [regionCli_worn_mine_1, regionCli_worn_mine_2, regionCli_worn_mine_3, regionCli_worn_mine_4, regionCli_worn_mine_5, regionCli_worn_mine_6, regionCli_worn_mine_7], [regionCli_worn_mine_8, regionCli_worn_mine_9, regionCli_worn_mine_10, regionCli_worn_mine_11, regionCli_worn_mine_12, regionCli_worn_mine_13]),
   [regionCli_dead_workshop_0.regionId]: buildRegisteredRegionEntry(regionCli_dead_workshop_0, [regionCli_dead_workshop_1, regionCli_dead_workshop_2, regionCli_dead_workshop_3, regionCli_dead_workshop_4, regionCli_dead_workshop_5, regionCli_dead_workshop_6, regionCli_dead_workshop_7], [regionCli_dead_workshop_8, regionCli_dead_workshop_9, regionCli_dead_workshop_10, regionCli_dead_workshop_11, regionCli_dead_workshop_12, regionCli_dead_workshop_13]),

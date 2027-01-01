@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_EC05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "石柵の隠し場",
+  "areaId": "EMPTY_COFFIN_CHAPEL_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-EMPTY_COFFIN_CHAPEL_AREA_05-1.0.0",
+  "recommendedLevel": 204,
+  "requires": {
+    "afterAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_04"
+  },
+  "entryFrom": "empty_coffin_chapel_area_05_stop_03",
+  "tileId": "empty_coffin_chapel_area_05_request",
+  "tile": {
+    "label": "棺を囲む石柵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "empty_coffin_chapel_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "empty_coffin_chapel_area_05_request_cache",
+  "treasureTile": {
+    "label": "石柵の隠し場",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "empty_coffin_chapel_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "棺を囲む石柵の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "石柵の隠し場を回収した。"
+  },
+  "rewardXp": 1224,
+  "brief": "石柵の隠し場を回収する。",
+  "objectiveText": "棺を囲む石柵の裏手で石柵の隠し場を回収する。",
+  "completionText": "石柵の隠し場を回収した。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RW05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "封印棚の隙間",
+  "areaId": "REWRITE_LIBRARY_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-REWRITE_LIBRARY_AREA_05-1.0.0",
+  "recommendedLevel": 199,
+  "requires": {
+    "afterAreaClear": "REWRITE_LIBRARY_AREA_04"
+  },
+  "entryFrom": "rewrite_library_area_05_stop_03",
+  "tileId": "rewrite_library_area_05_request",
+  "tile": {
+    "label": "封印棚の門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "rewrite_library_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "rewrite_library_area_05_request_cache",
+  "treasureTile": {
+    "label": "封印棚の隙間",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "rewrite_library_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "封印棚の門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "封印棚の隙間を回収した。"
+  },
+  "rewardXp": 1194,
+  "brief": "封印棚の隙間を回収する。",
+  "objectiveText": "封印棚の門の裏手で封印棚の隙間を回収する。",
+  "completionText": "封印棚の隙間を回収した。"
+}

@@ -1,0 +1,454 @@
+{
+  "areaId": "RETREAT_ROAD_AREA_05",
+  "label": "崩れた石橋",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "retreat_road_area_05_entry",
+  "exitTileId": "retreat_road_area_05_exit",
+  "bossTileId": "retreat_road_area_05_boss",
+  "tiles": [
+    {
+      "id": "retreat_road_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "retreat_road_area_05_stop_04",
+        "retreat_road_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "retreat_road_area_05_stop_01",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "retreat_road_area_05_stop_02",
+        "retreat_road_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_02",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "retreat_road_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_03",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "retreat_road_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_04",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "retreat_road_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_05",
+      "label": "街道を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "retreat_road_area_05_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR05_WISP",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_06",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "retreat_road_area_05_stop_07",
+        "retreat_road_area_05_stop_08",
+        "retreat_road_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_07",
+      "label": "街道を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "retreat_road_area_05_stop_11",
+        "retreat_road_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR05_WOLF",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_08",
+      "label": "街道を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "retreat_road_area_05_stop_11",
+        "retreat_road_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR05_SKELETON",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_09",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "retreat_road_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_10",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "retreat_road_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_11",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "retreat_road_area_05_stop_12"
+      ],
+      "grantsClue": "RR05_CRACKED_PIER",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_12",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "retreat_road_area_05_boss",
+        "retreat_road_area_05_exit"
+      ],
+      "grantsClue": "RR05_KNOWN_SCAR",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_stop_13",
+      "label": "崩れた石橋",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "retreat_road_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_boss",
+      "label": "橋を支える甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "retreat_road_area_05_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RETREAT_ROAD_AREA_05_BOSS",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RR05_WISP",
+      "label": "街道を守る怨霊",
+      "level": 187,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR05_WOLF",
+      "label": "街道を守る怨霊",
+      "level": 187,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR05_SKELETON",
+      "label": "街道を守る骸骨",
+      "level": 187,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RETREAT_ROAD_AREA_05_BOSS",
+      "label": "橋を支える甲殻",
+      "level": 188,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "足取りの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 67964,
+        "attackBps": 106027
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RETREAT_ROAD_AREA_05_BOSS",
+    "name": "橋を支える甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "足取りの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "崩れた石橋に、足取りの気配が満ちている。",
+    "bossCleared": "橋を支える甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "retreat_road_area_05_stop_01": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_02": "包みから物資を回収した。",
+      "retreat_road_area_05_stop_03": "物陰で傷を手当てした。",
+      "retreat_road_area_05_stop_04": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_06": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_09": "包みから物資を回収した。",
+      "retreat_road_area_05_stop_10": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_11": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_12": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_05_stop_13": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_RETREAT_ROAD_AREA_05",
+    "rewards": {
+      "ENC_RR05_WISP": {
+        "kind": "ROUTE",
+        "first": 1700,
+        "repeat": 1700
+      },
+      "ENC_RR05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1700,
+        "repeat": 1700
+      },
+      "ENC_RR05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1700,
+        "repeat": 1700
+      },
+      "ENC_RETREAT_ROAD_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 3400,
+        "repeat": 1700
+      }
+    },
+    "runs": [
+      [
+        "ENC_RR05_WISP"
+      ],
+      [
+        "ENC_RR05_WISP",
+        "ENC_RR05_WOLF"
+      ],
+      [
+        "ENC_RR05_WISP",
+        "ENC_RR05_SKELETON"
+      ],
+      [
+        "ENC_RR05_WISP",
+        "ENC_RR05_WOLF"
+      ],
+      [
+        "ENC_RR05_WISP",
+        "ENC_RR05_SKELETON",
+        "ENC_RETREAT_ROAD_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RR05_CRACKED_PIER": "崩れた橋脚",
+    "RR05_KNOWN_SCAR": "見覚えの破損"
+  },
+  "supplies": [
+    {
+      "tileId": "retreat_road_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "retreat_road_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

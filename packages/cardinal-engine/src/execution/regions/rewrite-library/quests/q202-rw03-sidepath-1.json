@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_RW03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "削り屑の束",
+  "areaId": "REWRITE_LIBRARY_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-REWRITE_LIBRARY_AREA_03-1.0.0",
+  "recommendedLevel": 197,
+  "requires": {
+    "afterAreaClear": "REWRITE_LIBRARY_AREA_02"
+  },
+  "entryFrom": "rewrite_library_area_03_stop_03",
+  "tileId": "rewrite_library_area_03_request",
+  "tile": {
+    "label": "削り屑の溜まりの裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "rewrite_library_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "rewrite_library_area_03_request_cache",
+  "treasureTile": {
+    "label": "削り屑の束",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "rewrite_library_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "削り屑の溜まりの裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "削り屑の束を回収した。"
+  },
+  "rewardXp": 1182,
+  "brief": "削り屑の束を回収する。",
+  "objectiveText": "削り屑の溜まりの裏手で削り屑の束を回収する。",
+  "completionText": "削り屑の束を回収した。"
+}

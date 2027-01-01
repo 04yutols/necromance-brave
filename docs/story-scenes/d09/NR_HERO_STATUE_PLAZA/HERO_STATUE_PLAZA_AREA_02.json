@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_HERO_STATUE_PLAZA",
+  "area": "HERO_STATUE_PLAZA_AREA_02",
+  "scenes": [
+    {
+      "id": "D9_STATUE_02_MAIN",
+      "revision": 1,
+      "order": 4120,
+      "title": "台座の剣",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS02_WHITE_STEPS"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「剣の握り方が違うな。あれじゃ刃を返しにくい。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「先にそこを見るのか。……お前らしいな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_STATUE_02_QUEST",
+      "revision": 1,
+      "order": 4121,
+      "title": "石段の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石段の鎧は退けた。こっちからなら台座がよく見える。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

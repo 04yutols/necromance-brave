@@ -1,0 +1,417 @@
+{
+  "areaId": "REWRITE_LIBRARY_AREA_01",
+  "label": "閉ざされた閲覧口",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-REWRITE_LIBRARY_AREA_01-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "rewrite_library_area_01_entry",
+  "exitTileId": "rewrite_library_area_01_exit",
+  "bossTileId": "rewrite_library_area_01_boss",
+  "tiles": [
+    {
+      "id": "rewrite_library_area_01_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "rewrite_library_area_01_stop_01"
+      ]
+    },
+    {
+      "id": "rewrite_library_area_01_stop_01",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "rewrite_library_area_01_stop_02",
+        "rewrite_library_area_01_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_02",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 20,
+      "next": [
+        "rewrite_library_area_01_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_03",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 20,
+      "next": [
+        "rewrite_library_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_04",
+      "label": "書庫を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 65,
+      "next": [
+        "rewrite_library_area_01_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RW01_WOLF",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_05",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 65,
+      "next": [
+        "rewrite_library_area_01_stop_06",
+        "rewrite_library_area_01_stop_09"
+      ],
+      "grantsClue": "RW01_STATUE_PLATE",
+      "event": {
+        "kind": "RECORD",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_06",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 30,
+      "next": [
+        "rewrite_library_area_01_stop_07",
+        "rewrite_library_area_01_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_07",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 30,
+      "next": [
+        "rewrite_library_area_01_stop_08"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_08",
+      "label": "書庫を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 30,
+      "next": [
+        "rewrite_library_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RW01_SKELETON",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_09",
+      "label": "書庫を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 80,
+      "next": [
+        "rewrite_library_area_01_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RW01_ARMOR",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_10",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 80,
+      "next": [
+        "rewrite_library_area_01_stop_11"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_stop_11",
+      "label": "閉ざされた閲覧口",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "rewrite_library_area_01_boss",
+        "rewrite_library_area_01_exit"
+      ],
+      "grantsClue": "RW01_SEALED_COUNTER",
+      "event": {
+        "kind": "RECORD",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_boss",
+      "label": "頁を拾う骸骨",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "rewrite_library_area_01_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_REWRITE_LIBRARY_AREA_01_BOSS",
+        "label": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+      }
+    },
+    {
+      "id": "rewrite_library_area_01_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RW01_WOLF",
+      "label": "書庫を守る魔狼",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RW01_SKELETON",
+      "label": "書庫を守る骸骨",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RW01_ARMOR",
+      "label": "書庫を守る鎧",
+      "level": 194,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_REWRITE_LIBRARY_AREA_01_BOSS",
+      "label": "頁を拾う骸骨",
+      "level": 195,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "上書きの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 98425,
+        "attackBps": 58364
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_REWRITE_LIBRARY_AREA_01_BOSS",
+    "name": "頁を拾う骸骨",
+    "speciesId": "NRS_SKELETON",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "上書きの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "閉ざされた閲覧口に、上書きの気配が満ちている。",
+    "bossCleared": "頁を拾う骸骨が退き、道が開いた。",
+    "tileEvents": {
+      "rewrite_library_area_01_stop_01": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。",
+      "rewrite_library_area_01_stop_02": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。",
+      "rewrite_library_area_01_stop_03": "包みから物資を回収した。",
+      "rewrite_library_area_01_stop_05": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。",
+      "rewrite_library_area_01_stop_06": "包みから物資を回収した。",
+      "rewrite_library_area_01_stop_07": "物陰で傷を手当てした。",
+      "rewrite_library_area_01_stop_10": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。",
+      "rewrite_library_area_01_stop_11": "削られた羊皮紙と黒い墨の匂いが、綴じ直し台の並ぶ書庫に漂う。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_REWRITE_LIBRARY_AREA_01",
+    "rewards": {
+      "ENC_RW01_WOLF": {
+        "kind": "ROUTE",
+        "first": 1763,
+        "repeat": 1763
+      },
+      "ENC_RW01_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1763,
+        "repeat": 1763
+      },
+      "ENC_RW01_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1763,
+        "repeat": 1763
+      },
+      "ENC_REWRITE_LIBRARY_AREA_01_BOSS": {
+        "kind": "BOSS",
+        "first": 3533,
+        "repeat": 1763
+      }
+    },
+    "runs": [
+      [
+        "ENC_RW01_WOLF"
+      ],
+      [
+        "ENC_RW01_WOLF",
+        "ENC_RW01_SKELETON"
+      ],
+      [
+        "ENC_RW01_WOLF",
+        "ENC_RW01_ARMOR"
+      ],
+      [
+        "ENC_RW01_WOLF",
+        "ENC_RW01_SKELETON"
+      ],
+      [
+        "ENC_RW01_WOLF",
+        "ENC_RW01_SKELETON",
+        "ENC_REWRITE_LIBRARY_AREA_01_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RW01_STATUE_PLATE": "同じ像の図柄",
+    "RW01_SEALED_COUNTER": "閉ざされた閲覧口"
+  },
+  "supplies": [
+    {
+      "tileId": "rewrite_library_area_01_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "rewrite_library_area_01_stop_06",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

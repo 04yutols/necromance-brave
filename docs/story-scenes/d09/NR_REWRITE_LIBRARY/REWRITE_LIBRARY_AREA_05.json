@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_05",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_05_MAIN",
+      "revision": 1,
+      "order": 4250,
+      "title": "無くなった原本",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW05_SEALED_SHELF"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "封印棚の隙間に、抜き取られた冊子の跡だけが残っている。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ここにあったのなら、元の頁も読めたんだろうな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「他の記録まで同じように変わってるかは、まだ分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_05_QUEST",
+      "revision": 1,
+      "order": 4251,
+      "title": "封印棚の隙間",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「封印棚の隙間は空だった。中身はもう持っていかれたのかもな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

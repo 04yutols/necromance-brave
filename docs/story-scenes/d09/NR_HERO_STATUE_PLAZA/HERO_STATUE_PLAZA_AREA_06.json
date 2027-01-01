@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_HERO_STATUE_PLAZA",
+  "area": "HERO_STATUE_PLAZA_AREA_06",
+  "scenes": [
+    {
+      "id": "D9_STATUE_06_MAIN",
+      "revision": 1,
+      "order": 4160,
+      "title": "石工の跡",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "HS06_RECARVED_MARK"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石が新しく削られてる所がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「さっきの碑と同じだ。何度か作り直したみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_STATUE_06_QUEST",
+      "revision": 1,
+      "order": 4161,
+      "title": "小路の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_HS06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「月桂冠を噛んでた魔狼は倒した。石像の飾りも長くは保たないみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

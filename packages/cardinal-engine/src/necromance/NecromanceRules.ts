@@ -189,6 +189,25 @@ const depthEightSkills = [
   action('NRA_VALLEY_ORDER', 'NECROMANCY', 'SUPPORT', 19, 15, 31000, 'DEPLOYED_UNDEAD'),
 ];
 
+const depthNineSpecies = [
+  { ...species[5], id: 'NRS_RETREAT_ROAD_LORD' },
+  { ...species[2], id: 'NRS_HERO_STATUE_PLAZA_LORD' },
+  { ...species[4], id: 'NRS_REWRITE_LIBRARY_LORD' },
+  { ...species[5], id: 'NRS_EMPTY_COFFIN_CHAPEL_LORD' },
+  { ...species[1], id: 'NRS_SHADOW_KEEPER' },
+];
+// Depth 9 skills vary SP, wait and potency within existing wedge/order caps.
+const depthNineSkills = [
+  action('NRA_SIGNPOST_WEDGE', 'NECROMANCY', 'BIND', 11, 13, 26000),
+  action('NRA_RETREAT_ROAD_ORDER', 'NECROMANCY', 'SUPPORT', 13, 13, 22000, 'DEPLOYED_UNDEAD'),
+  action('NRA_STATUE_PEDESTAL_WEDGE', 'NECROMANCY', 'BIND', 22, 25, 53000),
+  action('NRA_PLAZA_ORDER', 'NECROMANCY', 'SUPPORT', 22, 25, 38000, 'DEPLOYED_UNDEAD'),
+  action('NRA_REWRITE_WEDGE', 'NECROMANCY', 'BIND', 15, 19, 39500),
+  action('NRA_PAGE_ORDER', 'NECROMANCY', 'SUPPORT', 15, 22, 28000, 'DEPLOYED_UNDEAD'),
+  action('NRA_COFFIN_SEAL_WEDGE', 'NECROMANCY', 'BIND', 21, 17, 45000),
+  action('NRA_MOURNING_ORDER', 'NECROMANCY', 'SUPPORT', 21, 15, 33000, 'DEPLOYED_UNDEAD'),
+];
+
 const funeralSkills = [
   action('NRA_FUNERAL_ORDER', 'NECROMANCY', 'SUPPORT', 20, 18, 16000, 'DEPLOYED_UNDEAD'),
   action('NRA_EMBER_WEDGE', 'NECROMANCY', 'BIND', 19, 18, 15500),
@@ -220,6 +239,9 @@ const derive = (level: number, gains: GrowthStats): NecromanceStats => {
 };
 
 export class NecromanceRules {
+  static depthNine() {
+    return structuredClone({ species: depthNineSpecies, abilities: depthNineSkills, equipmentBaseBps: 59606 });
+  }
   static depthEight() {
     return structuredClone({ species: depthEightSpecies, abilities: depthEightSkills, equipmentBaseBps: 47685 });
   }
@@ -253,13 +275,13 @@ export class NecromanceRules {
     });
   }
   static species(id: string) {
-    const found = species.find(s => s.id === id) ?? depthEightSpecies.find(s => s.id === id) ?? depthSevenSpecies.find(s => s.id === id) ?? depthSixSpecies.find(s => s.id === id) ?? depthFiveSpecies.find(s => s.id === id) ?? depthFourSpecies.find(s => s.id === id) ?? depthThreeSpecies.find(s => s.id === id) ?? depthTwoSpecies.find(s => s.id === id);
+    const found = species.find(s => s.id === id) ?? depthNineSpecies.find(s => s.id === id) ?? depthEightSpecies.find(s => s.id === id) ?? depthSevenSpecies.find(s => s.id === id) ?? depthSixSpecies.find(s => s.id === id) ?? depthFiveSpecies.find(s => s.id === id) ?? depthFourSpecies.find(s => s.id === id) ?? depthThreeSpecies.find(s => s.id === id) ?? depthTwoSpecies.find(s => s.id === id);
     if (!found) necromanceFail('UNKNOWN_SPECIES', 'speciesId', 'HERO-04', 'Species has no explicit ecological eligibility');
     const skeleton = config.monsterAndSoulGenerator.speciesSkeletons.find(s => s.code === found.skeleton)!;
     return { ...structuredClone(found), skeletonDefinition: structuredClone(skeleton) };
   }
   static ability(id: string): NecromanceAbility {
-    const found = depthEightSkills.find(a => a.id === id) ?? depthSevenSkills.find(a => a.id === id) ?? depthSixSkills.find(a => a.id === id) ?? depthFiveSkills.find(a => a.id === id) ?? depthFourSkills.find(a => a.id === id) ?? depthThreeSkills.find(a => a.id === id) ?? depthTwoSkills.find(a => a.id === id) ?? abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
+    const found = depthNineSkills.find(a => a.id === id) ?? depthEightSkills.find(a => a.id === id) ?? depthSevenSkills.find(a => a.id === id) ?? depthSixSkills.find(a => a.id === id) ?? depthFiveSkills.find(a => a.id === id) ?? depthFourSkills.find(a => a.id === id) ?? depthThreeSkills.find(a => a.id === id) ?? depthTwoSkills.find(a => a.id === id) ?? abilities.find(a => a.id === id) ?? heroSkillsLv10To13.find(a => a.id === id) ?? funeralSkills.find(a => a.id === id) ?? heroSkillsLv17To20.find(a => a.id === id);
     if (!found) necromanceFail('UNKNOWN_ABILITY', 'abilityId', 'SKILL-03', 'Unknown foundation ability');
     return structuredClone(found);
   }

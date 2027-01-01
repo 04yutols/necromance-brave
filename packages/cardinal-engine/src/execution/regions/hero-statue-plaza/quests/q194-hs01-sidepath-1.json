@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_HS01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "供花の残り",
+  "areaId": "HERO_STATUE_PLAZA_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-HERO_STATUE_PLAZA_AREA_01-1.0.0",
+  "recommendedLevel": 190,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "hero_statue_plaza_area_01_stop_03",
+  "tileId": "hero_statue_plaza_area_01_request",
+  "tile": {
+    "label": "石像の門前の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "hero_statue_plaza_area_01_request_cache",
+  "treasureTile": {
+    "label": "供花の残り",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "hero_statue_plaza_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "石像の門前の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "供花の残りを回収した。"
+  },
+  "rewardXp": 1140,
+  "brief": "供花の残りを回収する。",
+  "objectiveText": "石像の門前の裏手で供花の残りを回収する。",
+  "completionText": "供花の残りを回収した。"
+}

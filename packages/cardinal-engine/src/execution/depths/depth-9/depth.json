@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_9",
+  "depth": 9,
+  "label": "勇者の残響",
+  "definitionVersion": "NB-DEPTH-9-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度8から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_RETREAT_ROAD",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_8",
+          "regionId": "NR_DISCARD_VALLEY",
+          "areaId": "DISCARD_VALLEY_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_HERO_STATUE_PLAZA",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_RETREAT_ROAD"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_RETREAT_ROAD"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_REWRITE_LIBRARY",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_HERO_STATUE_PLAZA"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_HERO_STATUE_PLAZA"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_REWRITE_LIBRARY"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_REWRITE_LIBRARY"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_8",
+    "regionId": "NR_DISCARD_VALLEY",
+    "areaId": "DISCARD_VALLEY_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+    "areaId": "EMPTY_COFFIN_CHAPEL_AREA_07",
+    "encounterId": "ENC_EC_DEPTH_9_SHADOW_KEEPER",
+    "targetWinRate": 0.15,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "勇者の影を預かる者を退けた。空の棺の奥に、さらに深い道が続いている。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 204,
+    "equipmentSet": "NRE_DEPTH_9",
+    "skills": [
+      {
+        "level": 185,
+        "abilityId": "NRA_SIGNPOST_WEDGE"
+      },
+      {
+        "level": 187,
+        "abilityId": "NRA_RETREAT_ROAD_ORDER"
+      },
+      {
+        "level": 191,
+        "abilityId": "NRA_STATUE_PEDESTAL_WEDGE"
+      },
+      {
+        "level": 193,
+        "abilityId": "NRA_PLAZA_ORDER"
+      },
+      {
+        "level": 196,
+        "abilityId": "NRA_REWRITE_WEDGE"
+      },
+      {
+        "level": 198,
+        "abilityId": "NRA_PAGE_ORDER"
+      },
+      {
+        "level": 201,
+        "abilityId": "NRA_COFFIN_SEAL_WEDGE"
+      },
+      {
+        "level": 203,
+        "abilityId": "NRA_MOURNING_ORDER"
+      }
+    ]
+  }
+}
