@@ -219,7 +219,7 @@ test('(b) verifyStagedUpdatePlan rejects latest mismatch and legacy digest drift
     },
     latest: {
       before: engine.NECROMANCE_LATEST_EXECUTION_VERSION,
-      after: 'NB-SUPPLY-CONTACT-1.125.0',
+      after: 'NB-SUPPLY-CONTACT-1.134.0',
     },
     editions: [],
     publishTargets: { equipmentSets: [], measurementTargets: [] },
@@ -260,7 +260,7 @@ test('(c) old save version IDs remain resolvable with unchanged visibility along
 
   const manifest = parseEditionsManifest(readFileSync(resolve(EDITIONS_REL), 'utf8'));
   assert.equal(manifest.latest, engine.NECROMANCE_LATEST_EXECUTION_VERSION);
-  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.128.0');
+  assert.equal(engine.NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.141.0');
 
   const legacyVersions = [
     'NB-ACQUISITION-1.0.0',
