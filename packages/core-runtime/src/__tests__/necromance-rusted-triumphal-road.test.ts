@@ -248,7 +248,7 @@ function refillTestPartyResources(save: NecromanceSave) {
 test('latest save flow and equipment unlock preserve the older Rusted Triumphal Road upgrade chains', () => {
   assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.137.0');
   const r = clearCollapsedRoadAndReturn(NECROMANCE_LATEST_EXECUTION_VERSION, 'RTR_NEW_SAVE_FLOW');
-  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.137.0');
+  assert.equal(r.s.rules.rulesetVersion, 'NB-CAMPAIGN-ENTRY-1.141.0');
   // Same edition equipment unlock as the UI.
   r.send({ kind: 'UPGRADE_EXECUTION', rulesetVersion: 'NB-EQUIPMENT-1.126.0' });
   assert.equal(r.s.rules.rulesetVersion, 'NB-EQUIPMENT-1.126.0');
