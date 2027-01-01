@@ -29,6 +29,10 @@ import NR_LEVY_SQUARE from './NR_LEVY_SQUARE.json' with { type: 'json' };
 import NR_DEAD_WORKSHOP from './NR_DEAD_WORKSHOP.json' with { type: 'json' };
 import NR_WORN_MINE from './NR_WORN_MINE.json' with { type: 'json' };
 import NR_DISCARD_VALLEY from './NR_DISCARD_VALLEY.json' with { type: 'json' };
+import NR_RETREAT_ROAD from './NR_RETREAT_ROAD.json' with { type: 'json' };
+import NR_HERO_STATUE_PLAZA from './NR_HERO_STATUE_PLAZA.json' with { type: 'json' };
+import NR_REWRITE_LIBRARY from './NR_REWRITE_LIBRARY.json' with { type: 'json' };
+import NR_EMPTY_COFFIN_CHAPEL from './NR_EMPTY_COFFIN_CHAPEL.json' with { type: 'json' };
 
 export default {
   NR_UNCOOLING_FOUNDRY,
@@ -61,4 +65,8 @@ export default {
   NR_DEAD_WORKSHOP,
   NR_WORN_MINE,
   NR_DISCARD_VALLEY,
+  NR_RETREAT_ROAD,
+  NR_HERO_STATUE_PLAZA,
+  NR_REWRITE_LIBRARY,
+  NR_EMPTY_COFFIN_CHAPEL,
 };
