@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/region.json": "ddede59857bb67572fc6041a780e6d830fd3d0d0280a0367e23cb3ccee56127d",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/01.draft": "3be076b339ae41d337855c3a541e7be7aa79daf9b7b51a5dbecc0ebdf31688b0",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/02.draft": "44616ad60e2dd81c3d7be790f8bbdbb9ecc4e3e998ffe9151b6e1813d5a5e1aa",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/03.draft": "cf8223699e6ec2ee49e9853e1ee828e6434f2b408e36857a569b34b3c06eb4c1",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/04.draft": "671547ed3d2c1b1e3cd8b39e42e574b32c5787c671918997d9cd77bc03e93783",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/05.draft": "e90fdc30d3f23c2ad25e4816761a55ed8e0e1a3f9c3f14cdc85cb4e9a7065fae",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/06.draft": "2d5d3714e2fae3dd575eb4cc0cb40448a8f17ca32372087d20a1fc60805d4f5c",
+  "packages/cardinal-engine/src/execution/regions/rewrite-library/areas/07.draft": "22eb991aa62c8e9759ad67d8d63a0818c1b2c9972856c7e6112f0fdd38194fac"
+}

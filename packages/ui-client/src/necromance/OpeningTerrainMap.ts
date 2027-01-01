@@ -143,6 +143,9 @@ export function departureRegions(save: NecromanceSave, allowLegacyCampaign = fal
 }
 
 export function depthDoorLabel(save: NecromanceSave, areaId: string) {
+  if (areaId === 'EMPTY_COFFIN_CHAPEL_AREA_07') {
+    return firstDepthBossVictory(save, 'ENC_EC_DEPTH_9_SHADOW_KEEPER') ? '勇者の影を預かる者に再戦' : '勇者の影を預かる者に挑む';
+  }
   if (areaId === 'DISCARD_VALLEY_AREA_07') {
     return firstDepthBossVictory(save, 'ENC_DV_DEPTH_8_REQUISITION_OFFICER') ? '直轄深域の徴用官に再戦' : '直轄深域の徴用官に挑む';
   }
