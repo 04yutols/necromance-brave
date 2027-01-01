@@ -1643,7 +1643,7 @@ function departureMap(save: NecromanceSave, values: Selections, allowLegacyCampa
   const section = (level: string, html: string) => `<section class="nc-s4 nc-departure-map" aria-label="マップ" data-map-level="${level}">${html}</section>`;
   const pinArt = (regionId: string, state: 'currentPin' | 'unlockedPin' | 'lockedPin' | 'clearedPin') => {
     const art = registeredRegionArt(regionId);
-    const gate = (map.depth === 5 || map.depth === 6 || map.depth === 7 || map.depth === 8) && art?.depthBoss && state === 'clearedPin'
+    const gate = (map.depth === 5 || map.depth === 6 || map.depth === 7 || map.depth === 8 || map.depth === 9) && art?.depthBoss && state === 'clearedPin'
       ? depthBossPinArt(map.depth) : undefined;
     return `<img class="nc-s4-pin-art" src="${gate ?? art?.pinIcons[state] ?? mapLayerArt(state)}" alt="" decoding="async">`;
   };
@@ -2199,6 +2199,7 @@ export function openingView(save: NecromanceSave, tab: Tab, values: Selections, 
       }).join('');
       const retry = failed ? `<div aria-label="再挑戦の準備" role="region">
         <button type="button" data-recovery-go="recovery">${save.combat?.outcome === 'DEFEAT' ? '敗北後' : '撤退後'}の立て直し</button>
+        <button type="button" data-tab="roster" data-recovery-roster>編成・支度を見直す</button>
         <button type="button" data-recovery-go="training">技を見直す</button></div>` : '';
       const alerts = [
         retry,
