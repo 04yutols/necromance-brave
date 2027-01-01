@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_03",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_03_MAIN",
+      "revision": 1,
+      "order": 4330,
+      "title": "新しい棺布",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC03_NEW_SHROUD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "折り重なる黒い布の下に、古い石棺の角が見える。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「布がまだ新しい。何度か掛け直したんだろうか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身が見えないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_03_QUEST",
+      "revision": 1,
+      "order": 4331,
+      "title": "棺布の端",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「棺布の端には、たくさんの手で触れたような跡があるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

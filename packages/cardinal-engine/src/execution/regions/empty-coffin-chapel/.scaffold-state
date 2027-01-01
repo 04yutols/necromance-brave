@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/region.json": "849708a1067c5a10d108a9aaf0a8a8af3678d0447b3fd3acd2614fc5c5788ee7",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/01.draft": "9a0a01ec0d5954708c83db440e0f7af3c90fd2b781ca2ad0dc2c164c792bf8ef",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/02.draft": "34ffbbbe8e033c634442f166341f355dcd6bd3f66fdba4b1af33c96598e03ef0",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/03.draft": "1b0a8a4a9a9acdcfa01651b8afe919a0cc6cef32d95d1257f82bae20f013723a",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/04.draft": "156ca7f0073a6890a77f3cdee3e83603712867b0dc0742a65a3b4756de28b658",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/05.draft": "18274caf97c6b668e852a5dab61c9532b24eaeab5a7cfa4d7e10de9a4c392c6c",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/06.draft": "66e3ea796b8d080c8ecfbbe2747a3b70ddcef313a6ebf2d9ad0a10517bf6084f",
+  "packages/cardinal-engine/src/execution/regions/empty-coffin-chapel/areas/07.draft": "60412ff98d9138ffd1495f03c5dc29ac3334807275304b04747f8f7d19bd8fa0"
+}

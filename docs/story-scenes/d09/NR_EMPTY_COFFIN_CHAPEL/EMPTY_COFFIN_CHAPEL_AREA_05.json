@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_05",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_05_MAIN",
+      "revision": 1,
+      "order": 4350,
+      "title": "外された石板",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC05_STONE_RAIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "石の柵の前に、何かの板を外したような四角い跡が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「名前を刻んだ板でもあったのかな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「何が書いてあったか、確かめられないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_05_QUEST",
+      "revision": 1,
+      "order": 4351,
+      "title": "石柵の隠し場",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC05_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「石柵の下にも板を外した跡が残ってる。元の字は見当たらない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

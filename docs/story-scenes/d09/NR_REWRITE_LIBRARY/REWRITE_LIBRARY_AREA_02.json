@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_02",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_02_MAIN",
+      "revision": 1,
+      "order": 4220,
+      "title": "綴じ直す台",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW02_STITCH_CORD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "作業台に、糸を抜かれた冊子と新しい表紙が並んでいる。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「綴じ直しの跡が随分あるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「古い頁を外して、別の頁を入れたみたいだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_02_QUEST",
+      "revision": 1,
+      "order": 4221,
+      "title": "綴じ台の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「綴じ台の鎧は退けた。ほどいた糸が山になってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

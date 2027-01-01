@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_06",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_06_MAIN",
+      "revision": 1,
+      "order": 4360,
+      "title": "棺の背後",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "EC06_TORN_SHROUD"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「広い棺が見えてる。奥にも階段が続いてるぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あの頁にあったのはここだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_06_QUEST",
+      "revision": 1,
+      "order": 4361,
+      "title": "獣道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「弔布を裂いてた魔狼は退けた。奥へ続く道はまだあるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

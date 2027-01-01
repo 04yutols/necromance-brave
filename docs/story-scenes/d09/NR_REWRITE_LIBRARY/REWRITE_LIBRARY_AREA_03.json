@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_03",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_03_MAIN",
+      "revision": 1,
+      "order": 4230,
+      "title": "残った字",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW03_OVERWRITTEN_LINE"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "削られた紙片の端に、古い文字の一部が残っている。新しく書かれた文字と重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「一度消した上から、何か書いてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうか。……碑も同じように削られてたよな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_03_QUEST",
+      "revision": 1,
+      "order": 4231,
+      "title": "削り屑の束",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「削り屑に文字の形が少し残ってる。元の文章を読むのは無理そうだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

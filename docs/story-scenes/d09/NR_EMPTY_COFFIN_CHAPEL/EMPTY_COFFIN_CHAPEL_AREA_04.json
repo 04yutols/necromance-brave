@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_EMPTY_COFFIN_CHAPEL",
+  "area": "EMPTY_COFFIN_CHAPEL_AREA_04",
+  "scenes": [
+    {
+      "id": "D9_CHAPEL_04_MAIN",
+      "revision": 1,
+      "order": 4340,
+      "title": "言えなかった言葉",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "祈りを続ける亡霊を退けた。回廊の先には、火の灯っていない蝋燭が一本立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前が死んだって分かった時のこと、思い出した。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……ああ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺はあの場にいなかった。いきなりお前の声が聞こえて……。信じたくなかったけど、お前が死んだんだって分かった。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は少し言葉を止めた。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「あの時、俺も何て言えばいいか分からなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……悲しむ暇もなかったな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺だって、お前を置いて死にたかったわけじゃないさ。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "主人公は火の灯っていない蝋燭を見つめる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……いなくなったと思ってた。お前がここにいて、本当によかった。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺もだ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_CHAPEL_04_QUEST",
+      "revision": 1,
+      "order": 4341,
+      "title": "祈り場の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_EC04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「祈り場の亡霊を退けた。誰を弔ってたのかは分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_EC01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "黒い弔布",
+  "areaId": "EMPTY_COFFIN_CHAPEL_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-EMPTY_COFFIN_CHAPEL_AREA_01-1.0.0",
+  "recommendedLevel": 200,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "empty_coffin_chapel_area_01_stop_03",
+  "tileId": "empty_coffin_chapel_area_01_request",
+  "tile": {
+    "label": "弔いの入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "empty_coffin_chapel_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "empty_coffin_chapel_area_01_request_cache",
+  "treasureTile": {
+    "label": "黒い弔布",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "empty_coffin_chapel_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "弔いの入口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "黒い弔布を回収した。"
+  },
+  "rewardXp": 1200,
+  "brief": "黒い弔布を回収する。",
+  "objectiveText": "弔いの入口の裏手で黒い弔布を回収する。",
+  "completionText": "黒い弔布を回収した。"
+}

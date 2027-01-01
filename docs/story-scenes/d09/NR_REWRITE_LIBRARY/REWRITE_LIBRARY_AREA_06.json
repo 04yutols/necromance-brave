@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_06",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_06_MAIN",
+      "revision": 1,
+      "order": 4260,
+      "title": "行き先の記し",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW06_MISSING_PROOF"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "散った頁の一枚に、棺を模した小さな印と聖堂への道が描かれている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この記録、棺をどこかへ運ぶことが書いてある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺のことなら、俺はその後のことを知らないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。中に誰がいたのかも分からない。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_06_QUEST",
+      "revision": 1,
+      "order": 4261,
+      "title": "通路の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「紙片を噛む魔狼は退けた。散った頁を全部拾うのは難しそうだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

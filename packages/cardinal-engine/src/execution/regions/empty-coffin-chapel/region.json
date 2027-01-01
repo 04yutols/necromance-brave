@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+  "label": "空の棺の聖堂",
+  "depth": 9,
+  "definitionVersion": "NB-REGION-EMPTY_COFFIN_CHAPEL-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_REWRITE_LIBRARY"
+  },
+  "clearAreaId": "EMPTY_COFFIN_CHAPEL_AREA_07",
+  "levelBand": {
+    "entryLevel": 199,
+    "levelCap": 204
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_01",
+      "label": "弔いの入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 199,
+      "targetLevel": 200,
+      "xpBudget": 19900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_02",
+      "label": "蝋燭の回廊",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_01",
+      "entryLevel": 200,
+      "targetLevel": 201,
+      "xpBudget": 20000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_03",
+      "label": "棺布のたまり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_02",
+      "entryLevel": 201,
+      "targetLevel": 202,
+      "xpBudget": 20100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_04",
+      "label": "名前のない祈り場",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_03",
+      "entryLevel": 202,
+      "targetLevel": 203,
+      "xpBudget": 20200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_05",
+      "label": "棺を囲む石柵",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_04",
+      "entryLevel": 203,
+      "targetLevel": 204,
+      "xpBudget": 20300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_06",
+      "label": "聖堂裏の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_05",
+      "entryLevel": 204,
+      "targetLevel": 204,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "EMPTY_COFFIN_CHAPEL_AREA_07",
+      "label": "空の棺",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "EMPTY_COFFIN_CHAPEL_AREA_06",
+      "entryLevel": 204,
+      "targetLevel": 204,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.86
+    },
+    "areaPins": {
+      "EMPTY_COFFIN_CHAPEL_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "EMPTY_COFFIN_CHAPEL_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_01",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_02"
+      },
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_02",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_03"
+      },
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_03",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_04"
+      },
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_04",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_05"
+      },
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_05",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_06"
+      },
+      {
+        "from": "EMPTY_COFFIN_CHAPEL_AREA_06",
+        "to": "EMPTY_COFFIN_CHAPEL_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "棺の中には何もない。ロリインは自分がここへ運ばれたかどうかは知らない。"
+}

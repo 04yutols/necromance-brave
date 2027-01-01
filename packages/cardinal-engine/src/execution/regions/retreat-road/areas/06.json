@@ -1,0 +1,488 @@
+{
+  "areaId": "RETREAT_ROAD_AREA_06",
+  "label": "街道脇の獣道",
+  "depth": 9,
+  "boardVersion": "NB-AREA-BOARD-RETREAT_ROAD_AREA_06-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "retreat_road_area_06_entry",
+  "exitTileId": "retreat_road_area_06_exit",
+  "bossTileId": "retreat_road_area_06_boss",
+  "tiles": [
+    {
+      "id": "retreat_road_area_06_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "retreat_road_area_06_stop_01",
+        "retreat_road_area_06_stop_04"
+      ]
+    },
+    {
+      "id": "retreat_road_area_06_stop_01",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 31,
+      "next": [
+        "retreat_road_area_06_stop_02",
+        "retreat_road_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_02",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 24,
+      "next": [
+        "retreat_road_area_06_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_03",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 26,
+      "next": [
+        "retreat_road_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_04",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 51,
+      "next": [
+        "retreat_road_area_06_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_05",
+      "label": "街道を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 51,
+      "next": [
+        "retreat_road_area_06_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR06_SHELL",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_06",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 12,
+      "x": 51,
+      "next": [
+        "retreat_road_area_06_stop_07",
+        "retreat_road_area_06_stop_08",
+        "retreat_road_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_07",
+      "label": "街道を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 36,
+      "next": [
+        "retreat_road_area_06_stop_13",
+        "retreat_road_area_06_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR06_ARMOR",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_08",
+      "label": "街道を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 16,
+      "x": 67,
+      "next": [
+        "retreat_road_area_06_stop_13",
+        "retreat_road_area_06_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RR06_WISP",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_09",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 29,
+      "next": [
+        "retreat_road_area_06_stop_10"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_10",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 29,
+      "next": [
+        "retreat_road_area_06_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_11",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 76,
+      "next": [
+        "retreat_road_area_06_stop_12"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 2
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_12",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 76,
+      "next": [
+        "retreat_road_area_06_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_13",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 20,
+      "x": 51,
+      "next": [
+        "retreat_road_area_06_stop_14"
+      ],
+      "grantsClue": "RR06_FRESH_BANNER",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_stop_14",
+      "label": "街道脇の獣道",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 24,
+      "x": 51,
+      "next": [
+        "retreat_road_area_06_boss",
+        "retreat_road_area_06_exit"
+      ],
+      "grantsClue": "RR06_SIDE_TRAIL",
+      "event": {
+        "kind": "RECORD",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_boss",
+      "label": "旗を喰い裂く魔狼",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 28,
+      "x": 52,
+      "next": [
+        "retreat_road_area_06_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_RETREAT_ROAD_AREA_06_BOSS",
+        "label": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+      }
+    },
+    {
+      "id": "retreat_road_area_06_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 32,
+      "x": 52,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_RR06_SHELL",
+      "label": "街道を守る甲殻",
+      "level": 188,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR06_ARMOR",
+      "label": "街道を守る鎧",
+      "level": 188,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RR06_WISP",
+      "label": "街道を守る怨霊",
+      "level": 188,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_RETREAT_ROAD_AREA_06_BOSS",
+      "label": "旗を喰い裂く魔狼",
+      "level": 189,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "足取りの一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 91601,
+        "attackBps": 91627
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_RETREAT_ROAD_AREA_06_BOSS",
+    "name": "旗を喰い裂く魔狼",
+    "speciesId": "NRS_WOLF",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "足取りの一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "街道脇の獣道に、足取りの気配が満ちている。",
+    "bossCleared": "旗を喰い裂く魔狼が退き、道が開いた。",
+    "tileEvents": {
+      "retreat_road_area_06_stop_01": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_06_stop_02": "包みから物資を回収した。",
+      "retreat_road_area_06_stop_03": "物陰で傷を手当てした。",
+      "retreat_road_area_06_stop_04": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_06_stop_06": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_06_stop_09": "包みから物資を回収した。",
+      "retreat_road_area_06_stop_10": "物陰で傷を手当てした。",
+      "retreat_road_area_06_stop_11": "包みから物資を回収した。",
+      "retreat_road_area_06_stop_12": "包みから物資を回収した。",
+      "retreat_road_area_06_stop_13": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。",
+      "retreat_road_area_06_stop_14": "裂けた軍旗と雨に洗われた轍が、下り坂の街道に続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P9_RETREAT_ROAD_AREA_06",
+    "rewards": {
+      "ENC_RR06_SHELL": {
+        "kind": "ROUTE",
+        "first": 1709,
+        "repeat": 1709
+      },
+      "ENC_RR06_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1709,
+        "repeat": 1709
+      },
+      "ENC_RR06_WISP": {
+        "kind": "ROUTE",
+        "first": 1709,
+        "repeat": 1709
+      },
+      "ENC_RETREAT_ROAD_AREA_06_BOSS": {
+        "kind": "BOSS",
+        "first": 3419,
+        "repeat": 1709
+      }
+    },
+    "runs": [
+      [
+        "ENC_RR06_SHELL"
+      ],
+      [
+        "ENC_RR06_SHELL",
+        "ENC_RR06_ARMOR"
+      ],
+      [
+        "ENC_RR06_SHELL",
+        "ENC_RR06_WISP"
+      ],
+      [
+        "ENC_RR06_SHELL",
+        "ENC_RR06_ARMOR"
+      ],
+      [
+        "ENC_RR06_SHELL",
+        "ENC_RR06_WISP",
+        "ENC_RETREAT_ROAD_AREA_06_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "RR06_FRESH_BANNER": "掛け直された旗",
+    "RR06_SIDE_TRAIL": "街道脇の獣道"
+  },
+  "supplies": [
+    {
+      "tileId": "retreat_road_area_06_stop_02",
+      "item": "REMNANT",
+      "quantity": 2
+    },
+    {
+      "tileId": "retreat_road_area_06_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "retreat_road_area_06_stop_11",
+      "item": "MEDICINE",
+      "quantity": 2
+    },
+    {
+      "tileId": "retreat_road_area_06_stop_12",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 9,
+  "region": "NR_REWRITE_LIBRARY",
+  "area": "REWRITE_LIBRARY_AREA_01",
+  "scenes": [
+    {
+      "id": "D9_LIBRARY_01_MAIN",
+      "revision": 1,
+      "order": 4210,
+      "title": "同じ意匠",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "RW01_SEALED_COUNTER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "閉ざされた閲覧口の脇に、広場の石像を描いた紙片が挟まっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この絵、さっきの像だ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D9_LIBRARY_01_QUEST",
+      "revision": 1,
+      "order": 4211,
+      "title": "抜けた頁",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_RW01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「抜けた頁は見つかった。どの冊子に入ってたのかは分からないな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
