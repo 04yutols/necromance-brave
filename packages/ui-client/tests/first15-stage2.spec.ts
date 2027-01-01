@@ -125,7 +125,11 @@ function buildClearedRoadSave(seed = 42): NecromanceSave {
   return s;
 }
 
-test('Item 5: first-time 13-cut intro prologue appears before home with exact copy, mis-tap guard, step/skip, and never repeats on reload or legacy saves', async ({ page }) => {
+// Split from the legacy-save check below: the combined flow (prologue stepping,
+// reload, legacy injection + migration) measured 22.2-33.3s across Verify
+// #398/#402/#403/#410/#411, repeatedly crossing the default 30s budget on
+// slow runners without any functional failure. Each half keeps its own budget.
+test('Item 5: first-time 13-cut intro prologue appears before home with exact copy, mis-tap guard, step/skip, and never repeats on reload', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/necromance-opening.html');
   await page.locator('[data-start]').click();
@@ -171,6 +175,10 @@ test('Item 5: first-time 13-cut intro prologue appears before home with exact co
   await expect(tab(page, 'home')).toBeVisible();
   await expect(page.locator('[data-intro-prologue]')).toHaveCount(0);
 
+});
+
+test('Item 5 (legacy): legacy-started save never shows the intro prologue and auto-upgrades at base', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   // Legacy-started save (1.68.0, even at revision 0 and auto-upgraded at base) NEVER shows the prologue.
   const legacy = createNecromanceGame({ worldId: 'LEGACY_NO_INTRO', seed: 42, rulesetVersion: 'NB-SUPPLY-CONTACT-1.68.0' });
   await injectSave(page, legacy);
