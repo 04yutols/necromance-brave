@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_DEMON_GENERAL_OUTPOST",
+  "label": "魔将の前哨砦",
+  "depth": 10,
+  "definitionVersion": "NB-REGION-DEMON_GENERAL_OUTPOST-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_EMPTY_COFFIN_CHAPEL"
+  },
+  "clearAreaId": "DEMON_GENERAL_OUTPOST_AREA_07",
+  "levelBand": {
+    "entryLevel": 204,
+    "levelCap": 210
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_01",
+      "label": "前哨の見張り道",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 204,
+      "targetLevel": 205,
+      "xpBudget": 20400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_02",
+      "label": "黒鉄の胸壁",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_01",
+      "entryLevel": 205,
+      "targetLevel": 206,
+      "xpBudget": 20500,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_03",
+      "label": "火壺の貯め場",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_02",
+      "entryLevel": 206,
+      "targetLevel": 207,
+      "xpBudget": 20600,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_04",
+      "label": "兵の待機列",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_03",
+      "entryLevel": 207,
+      "targetLevel": 208,
+      "xpBudget": 20700,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_05",
+      "label": "砦の補修門",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_04",
+      "entryLevel": 208,
+      "targetLevel": 209,
+      "xpBudget": 20800,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_06",
+      "label": "軍犬の巡回道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_05",
+      "entryLevel": 209,
+      "targetLevel": 210,
+      "xpBudget": 20900,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "DEMON_GENERAL_OUTPOST_AREA_07",
+      "label": "前哨の指揮台",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "DEMON_GENERAL_OUTPOST_AREA_06",
+      "entryLevel": 210,
+      "targetLevel": 210,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.34,
+      "y": 0.22
+    },
+    "areaPins": {
+      "DEMON_GENERAL_OUTPOST_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "DEMON_GENERAL_OUTPOST_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_01",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_02"
+      },
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_02",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_03"
+      },
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_03",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_04"
+      },
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_04",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_05"
+      },
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_05",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_06"
+      },
+      {
+        "from": "DEMON_GENERAL_OUTPOST_AREA_06",
+        "to": "DEMON_GENERAL_OUTPOST_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "魔将の指揮下を示す装具と配置図を観測した。本命の軍団長とは別の前哨系統である。"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_01",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_01_MAIN",
+      "revision": 1,
+      "order": 5110,
+      "title": "荷締めの形",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR01_CLASP_ROW"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷箱の留め具には、廃棄の谷で見た鎖と同じ印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「間違いないな。あそこで見た荷車も、ここへ来てたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷の道が何本もつながってる。全部があの谷から来てるわけじゃなさそうだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_SUPPLY_01_QUEST",
+      "revision": 1,
+      "order": 5111,
+      "title": "荷箱の留め具",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「留め具はあの谷でも見た。荷箱に何度も使われてるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

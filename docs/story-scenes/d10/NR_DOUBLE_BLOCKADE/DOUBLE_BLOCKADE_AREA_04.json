@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DOUBLE_BLOCKADE",
+  "area": "DOUBLE_BLOCKADE_AREA_04",
+  "scenes": [
+    {
+      "id": "D10_BLOCKADE_04_MAIN",
+      "revision": 1,
+      "order": 5340,
+      "title": "自分たちの意思",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "命令に留まる亡霊を退けた。見張り台の間で、風が一度途切れる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「魔神化まで、魔王が作ったものだったらどうする？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……考えると、嫌になるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「俺が強くなればなるほど、あいつの思い通りになってるのかもしれない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「分からないだろ。あの控えには、何が目的か書いてなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「でも、俺がこの力を使うたび、お前をまた何かに巻き込んでるんじゃないかって……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「おい。俺をお前に縛ったのは魔王だよ。でも俺が今、お前と進みたいと思ってるのは俺だ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この力をどう使うかも、あいつに決めさせたくない。お前はどうしたい？」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……お前と魔王のところまで行く。どうしてこんなことをしたのか聞く。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。俺も同じだ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「なら、使う時は二人で決めよう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「そうしようぜ。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_BLOCKADE_04_QUEST",
+      "revision": 1,
+      "order": 5341,
+      "title": "見張り台の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「見張り台の亡霊は退けた。あそこから俺たちの動きも見てたのかな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

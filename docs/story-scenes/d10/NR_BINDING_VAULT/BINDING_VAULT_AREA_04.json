@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_04",
+  "scenes": [
+    {
+      "id": "D10_VAULT_04_MAIN",
+      "revision": 1,
+      "order": 5240,
+      "title": "知らなかった力",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "結び目に留まる亡霊を退けた。石板には、離れた二つの灯が結ばれ、重なった先で異なる輪郭を作る図が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……これ、どこか見覚えがないか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「二つの光が重なってる。あの魔神化みたいだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「勇者の力って、元々こういう使い方があったのか？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「いや。俺の勇者の力には、こんな力はなかったぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……なかった？」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「ああ。生きてた頃は、魔神化なんて一度も使えなかった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「じゃあ、お前が俺の魂に結び付けられてから生まれた力ってことか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「少なくとも、俺一人の力じゃない。お前の力と重なるから、あんな形になるのかもしれない。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……魔王にやられたことが、原因なのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「どうしてこんな図がここにあるんだろうな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_04_QUEST",
+      "revision": 1,
+      "order": 5241,
+      "title": "小間の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「小間の亡霊を倒した。石板の図はまだ残ってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

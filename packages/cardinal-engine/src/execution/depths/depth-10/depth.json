@@ -1,0 +1,141 @@
+{
+  "depthId": "DEPTH_10",
+  "depth": 10,
+  "label": "魔将の前哨線",
+  "definitionVersion": "NB-DEPTH-10-1.0.0",
+  "map": {
+    "base": "adoptedBasinArt:base",
+    "fog": "adoptedBasinArt:fog",
+    "unexplored": "adoptedBasinArt:unexplored",
+    "entry": {
+      "label": "降下路（深度9から）",
+      "pin": {
+        "x": 0.5,
+        "y": 0.02
+      },
+      "exitArt": "adoptedBasinArt:entrance",
+      "width": 0.18
+    },
+    "slots": [
+      {
+        "slotIndex": 1,
+        "regionId": "NR_DEMON_GENERAL_OUTPOST",
+        "pin": {
+          "x": 0.34,
+          "y": 0.22
+        },
+        "unlock": {
+          "kind": "DEPTH_BOSS_VICTORY",
+          "depthId": "DEPTH_9",
+          "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+          "areaId": "EMPTY_COFFIN_CHAPEL_AREA_07"
+        },
+        "routeFrom": {
+          "kind": "ENTRANCE"
+        }
+      },
+      {
+        "slotIndex": 2,
+        "regionId": "NR_SUPPLY_ROUTE",
+        "pin": {
+          "x": 0.72,
+          "y": 0.46
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_DEMON_GENERAL_OUTPOST"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_DEMON_GENERAL_OUTPOST"
+        }
+      },
+      {
+        "slotIndex": 3,
+        "regionId": "NR_BINDING_VAULT",
+        "pin": {
+          "x": 0.28,
+          "y": 0.68
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_SUPPLY_ROUTE"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_SUPPLY_ROUTE"
+        }
+      },
+      {
+        "slotIndex": 4,
+        "regionId": "NR_DOUBLE_BLOCKADE",
+        "pin": {
+          "x": 0.72,
+          "y": 0.86
+        },
+        "unlock": {
+          "kind": "REGION_CLEAR",
+          "regionId": "NR_BINDING_VAULT"
+        },
+        "routeFrom": {
+          "kind": "REGION",
+          "regionId": "NR_BINDING_VAULT"
+        }
+      }
+    ]
+  },
+  "unlock": {
+    "kind": "DEPTH_BOSS_VICTORY",
+    "depthId": "DEPTH_9",
+    "regionId": "NR_EMPTY_COFFIN_CHAPEL",
+    "areaId": "EMPTY_COFFIN_CHAPEL_AREA_07"
+  },
+  "depthBoss": {
+    "regionId": "NR_DOUBLE_BLOCKADE",
+    "areaId": "DOUBLE_BLOCKADE_AREA_07",
+    "encounterId": "ENC_DB_DEPTH_10_BLOCKADE_WARDEN",
+    "targetWinRate": 0.12,
+    "rematchable": true,
+    "necromancyRate": 0.1,
+    "notice": "魔将直属の封鎖守を退けた。二重の封鎖線の奥に、さらに深い道が続いている。",
+    "arrival": null
+  },
+  "growth": {
+    "levelCap": 225,
+    "equipmentSet": "NRE_DEPTH_10",
+    "skills": [
+      {
+        "level": 206,
+        "abilityId": "NRA_SHIELD_WALL_WEDGE"
+      },
+      {
+        "level": 208,
+        "abilityId": "NRA_OUTPOST_ORDER"
+      },
+      {
+        "level": 212,
+        "abilityId": "NRA_PULLEY_WEDGE"
+      },
+      {
+        "level": 214,
+        "abilityId": "NRA_SUPPLY_ORDER"
+      },
+      {
+        "level": 217,
+        "abilityId": "NRA_BINDING_KNOT_WEDGE"
+      },
+      {
+        "level": 219,
+        "abilityId": "NRA_VAULT_ORDER"
+      },
+      {
+        "level": 222,
+        "abilityId": "NRA_BLOCKADE_STAKE_WEDGE"
+      },
+      {
+        "level": 224,
+        "abilityId": "NRA_BLOCKADE_ORDER"
+      }
+    ]
+  }
+}

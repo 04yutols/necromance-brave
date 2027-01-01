@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DOUBLE_BLOCKADE",
+  "area": "DOUBLE_BLOCKADE_AREA_03",
+  "scenes": [
+    {
+      "id": "D10_BLOCKADE_03_MAIN",
+      "revision": 1,
+      "order": 5330,
+      "title": "油の防塞",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB03_SERVED_GEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "燃料の槽のそばに壊れた工具が重なっている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「工房で作って、坑道で使って……こういう柵にも部品が回ってたのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こっちも、使い終えた物まで働かせてるみたいだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_BLOCKADE_03_QUEST",
+      "revision": 1,
+      "order": 5331,
+      "title": "油槽の隅",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB03_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「油槽の隅に欠けた部品が残ってた。ここにも工房の物が来てるんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

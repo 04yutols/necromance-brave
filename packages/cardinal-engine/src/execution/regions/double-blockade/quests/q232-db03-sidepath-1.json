@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DB03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "油槽の隅",
+  "areaId": "DOUBLE_BLOCKADE_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-DOUBLE_BLOCKADE_AREA_03-1.0.0",
+  "recommendedLevel": 223,
+  "requires": {
+    "afterAreaClear": "DOUBLE_BLOCKADE_AREA_02"
+  },
+  "entryFrom": "double_blockade_area_03_stop_03",
+  "tileId": "double_blockade_area_03_request",
+  "tile": {
+    "label": "油の防塞の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "double_blockade_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "double_blockade_area_03_request_cache",
+  "treasureTile": {
+    "label": "油槽の隅",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "double_blockade_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "油の防塞の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "油槽の隅を回収した。"
+  },
+  "rewardXp": 1338,
+  "brief": "油槽の隅を回収する。",
+  "objectiveText": "油の防塞の裏手で油槽の隅を回収する。",
+  "completionText": "油槽の隅を回収した。"
+}

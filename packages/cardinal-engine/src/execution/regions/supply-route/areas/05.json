@@ -1,0 +1,454 @@
+{
+  "areaId": "SUPPLY_ROUTE_AREA_05",
+  "label": "滑車の関",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-SUPPLY_ROUTE_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "supply_route_area_05_entry",
+  "exitTileId": "supply_route_area_05_exit",
+  "bossTileId": "supply_route_area_05_boss",
+  "tiles": [
+    {
+      "id": "supply_route_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "supply_route_area_05_stop_04",
+        "supply_route_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "supply_route_area_05_stop_01",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "supply_route_area_05_stop_02",
+        "supply_route_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_02",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "supply_route_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_03",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "supply_route_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_04",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "supply_route_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_05",
+      "label": "兵站を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "supply_route_area_05_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR05_WISP",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_06",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "supply_route_area_05_stop_07",
+        "supply_route_area_05_stop_08",
+        "supply_route_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_07",
+      "label": "兵站を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "supply_route_area_05_stop_11",
+        "supply_route_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR05_WOLF",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_08",
+      "label": "兵站を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "supply_route_area_05_stop_11",
+        "supply_route_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SR05_SKELETON",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_09",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "supply_route_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_10",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "supply_route_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_11",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "supply_route_area_05_stop_12"
+      ],
+      "grantsClue": "SR05_VAULT_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_12",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "supply_route_area_05_boss",
+        "supply_route_area_05_exit"
+      ],
+      "grantsClue": "SR05_BLANK_DEST",
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_stop_13",
+      "label": "滑車の関",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "supply_route_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_boss",
+      "label": "滑車を背負う甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "supply_route_area_05_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_SUPPLY_ROUTE_AREA_05_BOSS",
+        "label": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+      }
+    },
+    {
+      "id": "supply_route_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_SR05_WISP",
+      "label": "兵站を守る怨霊",
+      "level": 214,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SR05_WOLF",
+      "label": "兵站を守る魔狼",
+      "level": 214,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SR05_SKELETON",
+      "label": "兵站を守る骸骨",
+      "level": 214,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_SUPPLY_ROUTE_AREA_05_BOSS",
+      "label": "滑車を背負う甲殻",
+      "level": 215,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "連送の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 858477,
+        "attackBps": 41937
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_SUPPLY_ROUTE_AREA_05_BOSS",
+    "name": "滑車を背負う甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "連送の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "滑車の関に、連送の気配が満ちている。",
+    "bossCleared": "滑車を背負う甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "supply_route_area_05_stop_01": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_02": "包みから物資を回収した。",
+      "supply_route_area_05_stop_03": "物陰で傷を手当てした。",
+      "supply_route_area_05_stop_04": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_06": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_09": "包みから物資を回収した。",
+      "supply_route_area_05_stop_10": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_11": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_12": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。",
+      "supply_route_area_05_stop_13": "高架の荷車軌道と真鍮の滑車、積み上げられた木箱が長い接続路に沿って並んでいる。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_SUPPLY_ROUTE_AREA_05",
+    "rewards": {
+      "ENC_SR05_WISP": {
+        "kind": "ROUTE",
+        "first": 1945,
+        "repeat": 1945
+      },
+      "ENC_SR05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1945,
+        "repeat": 1945
+      },
+      "ENC_SR05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1945,
+        "repeat": 1945
+      },
+      "ENC_SUPPLY_ROUTE_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 3895,
+        "repeat": 1945
+      }
+    },
+    "runs": [
+      [
+        "ENC_SR05_WISP"
+      ],
+      [
+        "ENC_SR05_WISP",
+        "ENC_SR05_WOLF"
+      ],
+      [
+        "ENC_SR05_WISP",
+        "ENC_SR05_SKELETON"
+      ],
+      [
+        "ENC_SR05_WISP",
+        "ENC_SR05_WOLF"
+      ],
+      [
+        "ENC_SR05_WISP",
+        "ENC_SR05_SKELETON",
+        "ENC_SUPPLY_ROUTE_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "SR05_VAULT_TAG": "術庫宛ての荷札",
+    "SR05_BLANK_DEST": "伏せられた宛先"
+  },
+  "supplies": [
+    {
+      "tileId": "supply_route_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "supply_route_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

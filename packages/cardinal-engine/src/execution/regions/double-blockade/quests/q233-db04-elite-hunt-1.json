@@ -1,0 +1,51 @@
+{
+  "id": "NBQ_DB04_ELITE_HUNT_1",
+  "kind": "ELITE_HUNT",
+  "title": "見張り台の亡霊",
+  "areaId": "DOUBLE_BLOCKADE_AREA_04",
+  "areaBoardVersion": "NB-AREA-BOARD-DOUBLE_BLOCKADE_AREA_04-1.0.0",
+  "recommendedLevel": 224,
+  "requires": {
+    "afterAreaClear": "DOUBLE_BLOCKADE_AREA_03"
+  },
+  "entryFrom": "double_blockade_area_04_stop_09",
+  "tileId": "double_blockade_area_04_request",
+  "tile": {
+    "label": "二つの見張り台の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 7,
+    "x": 5,
+    "next": [
+      "double_blockade_area_04_exit"
+    ]
+  },
+  "encounter": {
+    "id": "ENC_DB04_QUEST_ELITE",
+    "label": "見張り台の亡霊",
+    "level": 224,
+    "siteId": "D1_ENTRY",
+    "speciesId": "NRS_WISP",
+    "rank": "ELITE",
+    "origin": "ECOLOGICAL_MONSTER",
+    "eventId": null,
+    "once": false,
+    "requires": [
+      "NBO_FIRST_LOOP_RETURNED"
+    ],
+    "objective": "DEFEAT",
+    "hazard": "NONE",
+    "combat": {
+      "hpBps": 280000,
+      "attackBps": 44000,
+      "firstAttackWindup": true
+    }
+  },
+  "battleReward": {
+    "first": 2230,
+    "repeat": 0
+  },
+  "rewardXp": 1344,
+  "brief": "見張り台の亡霊を討伐する。",
+  "objectiveText": "二つの見張り台の裏手で見張り台の亡霊を討伐する。",
+  "completionText": "見張り台の亡霊を討伐した。"
+}

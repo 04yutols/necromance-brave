@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_01",
+  "scenes": [
+    {
+      "id": "D10_VAULT_01_MAIN",
+      "revision": 1,
+      "order": 5210,
+      "title": "封印の違い",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV01_VAULT_DOOR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術庫の入口には、兵站で見た箱の封印と似た印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ただの道具置き場じゃなさそうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軍のやつらも、ここだけは中を見ないようにしてたんじゃないか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_01_QUEST",
+      "revision": 1,
+      "order": 5211,
+      "title": "術具の欠片",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「術具の欠片には妙な痕が残ってる。何の道具だったんだろうな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

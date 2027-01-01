@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_02",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_02_MAIN",
+      "revision": 1,
+      "order": 5120,
+      "title": "二つの軌道",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR02_CARGO_TALLY"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「空の荷台が戻ってくる方と、積んでいく方が別れてる。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「こんな高い所にも軌道を作ってまで、荷を集めてるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_SUPPLY_02_QUEST",
+      "revision": 1,
+      "order": 5121,
+      "title": "宙吊り軌道の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「軌道を押さえる鎧は退けた。荷車を落とさないように支えてたのかもな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

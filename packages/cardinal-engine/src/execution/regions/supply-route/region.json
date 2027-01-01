@@ -1,0 +1,158 @@
+{
+  "regionId": "NR_SUPPLY_ROUTE",
+  "label": "連なる兵站路",
+  "depth": 10,
+  "definitionVersion": "NB-REGION-SUPPLY_ROUTE-1.0.0",
+  "unlock": {
+    "requiresRegionClear": "NR_DEMON_GENERAL_OUTPOST"
+  },
+  "clearAreaId": "SUPPLY_ROUTE_AREA_07",
+  "levelBand": {
+    "entryLevel": 210,
+    "levelCap": 215
+  },
+  "deploymentUnlocks": [],
+  "areas": [
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_01",
+      "label": "兵站の入口",
+      "kind": "STANDARD",
+      "order": 1,
+      "requiresAreaClear": null,
+      "entryLevel": 210,
+      "targetLevel": 211,
+      "xpBudget": 21000,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_02",
+      "label": "宙吊りの軌道",
+      "kind": "STANDARD",
+      "order": 2,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_01",
+      "entryLevel": 211,
+      "targetLevel": 212,
+      "xpBudget": 21100,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_03",
+      "label": "荷締めの溜まり",
+      "kind": "STANDARD",
+      "order": 3,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_02",
+      "entryLevel": 212,
+      "targetLevel": 213,
+      "xpBudget": 21200,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_04",
+      "label": "振り分けの高架",
+      "kind": "MIDBOSS",
+      "order": 4,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_03",
+      "entryLevel": 213,
+      "targetLevel": 214,
+      "xpBudget": 21300,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_05",
+      "label": "滑車の関",
+      "kind": "STANDARD",
+      "order": 5,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_04",
+      "entryLevel": 214,
+      "targetLevel": 215,
+      "xpBudget": 21400,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_06",
+      "label": "荷車脇の獣道",
+      "kind": "STANDARD",
+      "order": 6,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_05",
+      "entryLevel": 215,
+      "targetLevel": 215,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    },
+    {
+      "areaId": "SUPPLY_ROUTE_AREA_07",
+      "label": "連送の分岐台",
+      "kind": "REGION_BOSS",
+      "order": 7,
+      "requiresAreaClear": "SUPPLY_ROUTE_AREA_06",
+      "entryLevel": 215,
+      "targetLevel": 215,
+      "xpBudget": 0,
+      "equipmentMaxPlusBonus": 18
+    }
+  ],
+  "map": {
+    "regionPin": {
+      "x": 0.72,
+      "y": 0.46
+    },
+    "areaPins": {
+      "SUPPLY_ROUTE_AREA_01": {
+        "x": 0.5,
+        "y": 0.125
+      },
+      "SUPPLY_ROUTE_AREA_02": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "SUPPLY_ROUTE_AREA_03": {
+        "x": 0.5,
+        "y": 0.375
+      },
+      "SUPPLY_ROUTE_AREA_04": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "SUPPLY_ROUTE_AREA_05": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "SUPPLY_ROUTE_AREA_06": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "SUPPLY_ROUTE_AREA_07": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "connections": [
+      {
+        "from": "SUPPLY_ROUTE_AREA_01",
+        "to": "SUPPLY_ROUTE_AREA_02"
+      },
+      {
+        "from": "SUPPLY_ROUTE_AREA_02",
+        "to": "SUPPLY_ROUTE_AREA_03"
+      },
+      {
+        "from": "SUPPLY_ROUTE_AREA_03",
+        "to": "SUPPLY_ROUTE_AREA_04"
+      },
+      {
+        "from": "SUPPLY_ROUTE_AREA_04",
+        "to": "SUPPLY_ROUTE_AREA_05"
+      },
+      {
+        "from": "SUPPLY_ROUTE_AREA_05",
+        "to": "SUPPLY_ROUTE_AREA_06"
+      },
+      {
+        "from": "SUPPLY_ROUTE_AREA_06",
+        "to": "SUPPLY_ROUTE_AREA_07"
+      }
+    ]
+  },
+  "art": {},
+  "clearText": "管理・使役・記録改変の物資の一部が同じ前哨系統に送られていた。すべての死者ではない。"
+}

@@ -1,0 +1,479 @@
+{
+  "areaId": "DEMON_GENERAL_OUTPOST_AREA_04",
+  "label": "兵の待機列",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-DEMON_GENERAL_OUTPOST_AREA_04-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "demon_general_outpost_area_04_entry",
+  "exitTileId": "demon_general_outpost_area_04_exit",
+  "bossTileId": "demon_general_outpost_area_04_boss",
+  "tiles": [
+    {
+      "id": "demon_general_outpost_area_04_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "demon_general_outpost_area_04_stop_01"
+      ]
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_01",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 50,
+      "next": [
+        "demon_general_outpost_area_04_stop_02",
+        "demon_general_outpost_area_04_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_02",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 16,
+      "next": [
+        "demon_general_outpost_area_04_stop_03"
+      ],
+      "event": {
+        "kind": "QUIET",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_03",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 16,
+      "next": [
+        "demon_general_outpost_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_04",
+      "label": "前哨を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "demon_general_outpost_area_04_stop_05"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO04_ARMOR",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_05",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "demon_general_outpost_area_04_stop_06",
+        "demon_general_outpost_area_04_stop_10",
+        "demon_general_outpost_area_04_exit"
+      ],
+      "grantsClue": "DO04_WAIT_LINE",
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_06",
+      "label": "前哨を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 24,
+      "next": [
+        "demon_general_outpost_area_04_stop_07",
+        "demon_general_outpost_area_04_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO04_SKELETON",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_07",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 16,
+      "next": [
+        "demon_general_outpost_area_04_stop_08"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_08",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 16,
+      "next": [
+        "demon_general_outpost_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_09",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 38,
+      "next": [
+        "demon_general_outpost_area_04_stop_14"
+      ],
+      "grantsClue": "DO04_SIGNAL_BELL",
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_10",
+      "label": "前哨を守る甲殻",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 78,
+      "next": [
+        "demon_general_outpost_area_04_stop_12",
+        "demon_general_outpost_area_04_stop_11"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO04_SHELL",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_11",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 86,
+      "next": [
+        "demon_general_outpost_area_04_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_12",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 68,
+      "next": [
+        "demon_general_outpost_area_04_stop_13",
+        "demon_general_outpost_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_13",
+      "label": "前哨を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 68,
+      "next": [
+        "demon_general_outpost_area_04_stop_14"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO04_ARMOR",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_stop_14",
+      "label": "兵の待機列",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 50,
+      "next": [
+        "demon_general_outpost_area_04_boss",
+        "demon_general_outpost_area_04_exit"
+      ],
+      "grantsClue": "DO04_ORDER_TAG",
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_boss",
+      "label": "号令を待ち続ける亡霊",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 8,
+      "x": 50,
+      "next": [
+        "demon_general_outpost_area_04_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 3
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEMON_GENERAL_OUTPOST_AREA_04_BOSS",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_04_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 9,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DO04_ARMOR",
+      "label": "前哨を守る鎧",
+      "level": 207,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DO04_SKELETON",
+      "label": "前哨を守る骸骨",
+      "level": 207,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DO04_SHELL",
+      "label": "前哨を守る甲殻",
+      "level": 207,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEMON_GENERAL_OUTPOST_AREA_04_BOSS",
+      "label": "号令を待ち続ける亡霊",
+      "level": 208,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "軍陣の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 794120,
+        "attackBps": 43163
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEMON_GENERAL_OUTPOST_AREA_04_BOSS",
+    "name": "号令を待ち続ける亡霊",
+    "speciesId": "NRS_WISP",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "軍陣の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "兵の待機列に、軍陣の気配が満ちている。",
+    "bossCleared": "号令を待ち続ける亡霊が退き、道が開いた。",
+    "tileEvents": {
+      "demon_general_outpost_area_04_stop_01": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_04_stop_02": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_04_stop_03": "包みから物資を回収した。",
+      "demon_general_outpost_area_04_stop_05": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_04_stop_07": "包みから物資を回収した。",
+      "demon_general_outpost_area_04_stop_08": "物陰で傷を手当てした。",
+      "demon_general_outpost_area_04_stop_09": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_04_stop_11": "包みから物資を回収した。",
+      "demon_general_outpost_area_04_stop_12": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_04_stop_14": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_DEMON_GENERAL_OUTPOST_AREA_04",
+    "rewards": {
+      "ENC_DO04_ARMOR": {
+        "kind": "ROUTE",
+        "first": 1881,
+        "repeat": 1881
+      },
+      "ENC_DO04_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1881,
+        "repeat": 1881
+      },
+      "ENC_DO04_SHELL": {
+        "kind": "ROUTE",
+        "first": 1881,
+        "repeat": 1881
+      },
+      "ENC_DEMON_GENERAL_OUTPOST_AREA_04_BOSS": {
+        "kind": "BOSS",
+        "first": 3771,
+        "repeat": 1881
+      }
+    },
+    "runs": [
+      [
+        "ENC_DO04_ARMOR"
+      ],
+      [
+        "ENC_DO04_ARMOR",
+        "ENC_DO04_SKELETON"
+      ],
+      [
+        "ENC_DO04_ARMOR",
+        "ENC_DO04_SHELL"
+      ],
+      [
+        "ENC_DO04_ARMOR",
+        "ENC_DO04_SKELETON"
+      ],
+      [
+        "ENC_DO04_ARMOR",
+        "ENC_DO04_SHELL",
+        "ENC_DEMON_GENERAL_OUTPOST_AREA_04_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 3,
+  "clueLabels": {
+    "DO04_WAIT_LINE": "待機列の標",
+    "DO04_SIGNAL_BELL": "合図の鐘跡",
+    "DO04_ORDER_TAG": "前哨の号令札"
+  },
+  "supplies": [
+    {
+      "tileId": "demon_general_outpost_area_04_stop_03",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_general_outpost_area_04_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_general_outpost_area_04_stop_11",
+      "item": "REMNANT",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DB01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "柵の予備槍",
+  "areaId": "DOUBLE_BLOCKADE_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-DOUBLE_BLOCKADE_AREA_01-1.0.0",
+  "recommendedLevel": 221,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "double_blockade_area_01_stop_03",
+  "tileId": "double_blockade_area_01_request",
+  "tile": {
+    "label": "第一の封鎖柵の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "double_blockade_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "double_blockade_area_01_request_cache",
+  "treasureTile": {
+    "label": "柵の予備槍",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "double_blockade_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "第一の封鎖柵の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "柵の予備槍を回収した。"
+  },
+  "rewardXp": 1326,
+  "brief": "柵の予備槍を回収する。",
+  "objectiveText": "第一の封鎖柵の裏手で柵の予備槍を回収する。",
+  "completionText": "柵の予備槍を回収した。"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DO03_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "火壺の裏手",
+  "areaId": "DEMON_GENERAL_OUTPOST_AREA_03",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_GENERAL_OUTPOST_AREA_03-1.0.0",
+  "recommendedLevel": 207,
+  "requires": {
+    "afterAreaClear": "DEMON_GENERAL_OUTPOST_AREA_02"
+  },
+  "entryFrom": "demon_general_outpost_area_03_stop_03",
+  "tileId": "demon_general_outpost_area_03_request",
+  "tile": {
+    "label": "火壺の貯め場の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_03_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_general_outpost_area_03_request_cache",
+  "treasureTile": {
+    "label": "火壺の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_03_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "火壺の貯め場の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "火壺の裏手を回収した。"
+  },
+  "rewardXp": 1242,
+  "brief": "火壺の裏手を回収する。",
+  "objectiveText": "火壺の貯め場の裏手で火壺の裏手を回収する。",
+  "completionText": "火壺の裏手を回収した。"
+}

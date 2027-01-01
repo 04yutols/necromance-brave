@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DEMON_GENERAL_OUTPOST",
+  "area": "DEMON_GENERAL_OUTPOST_AREA_07",
+  "scenes": [
+    {
+      "id": "D10_OUTPOST_07_MAIN",
+      "revision": 1,
+      "order": 5070,
+      "title": "魔将の前哨",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "黒鉄の前哨隊長との戦いが終わった。指揮台には、砦の設備と軍旗の配置を示す板が残っている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「『魔将直属・前哨部隊』。……こんなところにまで魔将の部隊がいるのか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「前哨ってことは、ここは本隊のいる所じゃないんだな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「あれだけの相手が、ほんの入口にいたってわけか。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……俺が魔王を目指した時は、こういう部隊を避けるので精一杯だった。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「今回は、隠れて通るだけじゃ分からないことがある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「もう魔王の前まで一人で飛び込む気はないよ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。向こうの荷の道を見てみよう。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "指揮台の先には、高い軌道が幾つもつながっている。"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

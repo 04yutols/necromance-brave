@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_BV01_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "術具の欠片",
+  "areaId": "BINDING_VAULT_AREA_01",
+  "areaBoardVersion": "NB-AREA-BOARD-BINDING_VAULT_AREA_01-1.0.0",
+  "recommendedLevel": 216,
+  "requires": {
+    "minSortie": 2
+  },
+  "entryFrom": "binding_vault_area_01_stop_03",
+  "tileId": "binding_vault_area_01_request",
+  "tile": {
+    "label": "術庫の入口の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "binding_vault_area_01_request_cache"
+    ]
+  },
+  "treasureTileId": "binding_vault_area_01_request_cache",
+  "treasureTile": {
+    "label": "術具の欠片",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "binding_vault_area_01_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "術庫の入口の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "術具の欠片を回収した。"
+  },
+  "rewardXp": 1296,
+  "brief": "術具の欠片を回収する。",
+  "objectiveText": "術庫の入口の裏手で術具の欠片を回収する。",
+  "completionText": "術具の欠片を回収した。"
+}

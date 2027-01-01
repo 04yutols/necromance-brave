@@ -1,0 +1,48 @@
+{
+  "id": "NBQ_DO05_SIDEPATH_1",
+  "kind": "SIDEPATH",
+  "title": "補修門の隠し場",
+  "areaId": "DEMON_GENERAL_OUTPOST_AREA_05",
+  "areaBoardVersion": "NB-AREA-BOARD-DEMON_GENERAL_OUTPOST_AREA_05-1.0.0",
+  "recommendedLevel": 209,
+  "requires": {
+    "afterAreaClear": "DEMON_GENERAL_OUTPOST_AREA_04"
+  },
+  "entryFrom": "demon_general_outpost_area_05_stop_03",
+  "tileId": "demon_general_outpost_area_05_request",
+  "tile": {
+    "label": "砦の補修門の裏手",
+    "siteId": "D1_ENTRY",
+    "row": 5,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_05_request_cache"
+    ]
+  },
+  "treasureTileId": "demon_general_outpost_area_05_request_cache",
+  "treasureTile": {
+    "label": "補修門の隠し場",
+    "siteId": "D1_ENTRY",
+    "row": 6,
+    "x": 5,
+    "next": [
+      "demon_general_outpost_area_05_exit"
+    ]
+  },
+  "supply": {
+    "item": "REMNANT",
+    "quantity": 1
+  },
+  "sidePathEvent": {
+    "kind": "QUIET",
+    "label": "砦の補修門の裏手に、何かが落ちている。"
+  },
+  "treasureEvent": {
+    "kind": "SUPPLIES",
+    "label": "補修門の隠し場を回収した。"
+  },
+  "rewardXp": 1254,
+  "brief": "補修門の隠し場を回収する。",
+  "objectiveText": "砦の補修門の裏手で補修門の隠し場を回収する。",
+  "completionText": "補修門の隠し場を回収した。"
+}

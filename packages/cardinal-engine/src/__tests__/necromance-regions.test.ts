@@ -132,7 +132,7 @@ test('rusted triumphal road stage 1 version set, capabilities, balance 1.8.0, an
   assert.equal(NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-CAMPAIGN-ENTRY-1.26.0');
   assert.equal(NECROMANCE_EQUIPMENT_RUSTED_TRIUMPHAL_ROAD_STAGE1_VERSION, 'NB-EQUIPMENT-1.15.0');
   assert.equal(openingBalanceRustedTriumphalRoadStage1Definition.version, 'NB-OPENING-BALANCE-1.8.0');
-  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.141.0');
+  assert.equal(NECROMANCE_LATEST_EXECUTION_VERSION, 'NB-SUPPLY-CONTACT-1.150.0');
 
   for (const v of newVersions) {
     assert.equal(hasNecromanceRustedTriumphalRoadStage1(v), true, v);
@@ -1091,6 +1091,51 @@ test('depth 9 all 28 areas grant only clues defined in their own clueLabels', ()
     const entry = getRegisteredRegion(regionId);
     if (!entry) assert.fail(`Missing region ${regionId}`);
     assert.equal(entry.region.depth, 9, regionId);
+    assert.equal(entry.implementedAreaIds.length, 7, regionId);
+
+    let regionGrants = 0;
+    for (const areaId of entry.implementedAreaIds) {
+      areaCount++;
+      const area: AreaDefinition = entry.areasById[areaId];
+      const labels: Readonly<Record<string, string>> = area.clueLabels ?? {};
+      for (const tile of area.tiles) {
+        const clueId: string | undefined = tile.grantsClue;
+        if (!clueId) continue;
+        regionGrants++;
+        grantsCount++;
+        assert.equal(
+          clueId.startsWith(prefix),
+          true,
+          `${areaId}/${tile.id}: expected ${prefix}* clueId, got ${clueId}`,
+        );
+        assert.equal(
+          Object.hasOwn(labels, clueId),
+          true,
+          `${areaId}/${tile.id}: grantsClue ${clueId} missing from clueLabels`,
+        );
+        assert.equal(labels[clueId].length > 0, true, `${areaId}: empty label for ${clueId}`);
+      }
+    }
+    assert.equal(regionGrants, 15, `${regionId} expected 15 grantsClue`);
+  }
+  assert.equal(areaCount, 28);
+  assert.equal(grantsCount, 60);
+});
+
+test('depth 10 all 28 areas grant only clues defined in their own clueLabels', () => {
+  const depth10Regions = [
+    ['NR_DEMON_GENERAL_OUTPOST', 'DO'],
+    ['NR_SUPPLY_ROUTE', 'SR'],
+    ['NR_BINDING_VAULT', 'BV'],
+    ['NR_DOUBLE_BLOCKADE', 'DB'],
+  ] as const;
+
+  let areaCount = 0;
+  let grantsCount = 0;
+  for (const [regionId, prefix] of depth10Regions) {
+    const entry = getRegisteredRegion(regionId);
+    if (!entry) assert.fail(`Missing region ${regionId}`);
+    assert.equal(entry.region.depth, 10, regionId);
     assert.equal(entry.implementedAreaIds.length, 7, regionId);
 
     let regionGrants = 0;

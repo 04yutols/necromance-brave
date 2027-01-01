@@ -1,0 +1,454 @@
+{
+  "areaId": "DEMON_GENERAL_OUTPOST_AREA_05",
+  "label": "砦の補修門",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-DEMON_GENERAL_OUTPOST_AREA_05-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "demon_general_outpost_area_05_entry",
+  "exitTileId": "demon_general_outpost_area_05_exit",
+  "bossTileId": "demon_general_outpost_area_05_boss",
+  "tiles": [
+    {
+      "id": "demon_general_outpost_area_05_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "demon_general_outpost_area_05_stop_04",
+        "demon_general_outpost_area_05_stop_01"
+      ]
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_01",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 9,
+      "next": [
+        "demon_general_outpost_area_05_stop_02",
+        "demon_general_outpost_area_05_stop_13"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_02",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 4,
+      "next": [
+        "demon_general_outpost_area_05_stop_03"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_03",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 4,
+      "next": [
+        "demon_general_outpost_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_04",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 57,
+      "next": [
+        "demon_general_outpost_area_05_stop_05"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_05",
+      "label": "前哨を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 57,
+      "next": [
+        "demon_general_outpost_area_05_stop_06"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO05_WISP",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_06",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 57,
+      "next": [
+        "demon_general_outpost_area_05_stop_07",
+        "demon_general_outpost_area_05_stop_08",
+        "demon_general_outpost_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_07",
+      "label": "前哨を守る魔狼",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 83,
+      "next": [
+        "demon_general_outpost_area_05_stop_11",
+        "demon_general_outpost_area_05_stop_09"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO05_WOLF",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_08",
+      "label": "前哨を守る骸骨",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 35,
+      "next": [
+        "demon_general_outpost_area_05_stop_11",
+        "demon_general_outpost_area_05_stop_10"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DO05_SKELETON",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_09",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 96,
+      "next": [
+        "demon_general_outpost_area_05_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_10",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 17,
+      "next": [
+        "demon_general_outpost_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_11",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 57,
+      "next": [
+        "demon_general_outpost_area_05_stop_12"
+      ],
+      "grantsClue": "DO05_ARMY_CREST",
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_12",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 57,
+      "next": [
+        "demon_general_outpost_area_05_boss",
+        "demon_general_outpost_area_05_exit"
+      ],
+      "grantsClue": "DO05_SUPPLY_MARK",
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_stop_13",
+      "label": "砦の補修門",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 26,
+      "next": [
+        "demon_general_outpost_area_05_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_boss",
+      "label": "胸壁を支える甲殻",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "demon_general_outpost_area_05_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DEMON_GENERAL_OUTPOST_AREA_05_BOSS",
+        "label": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+      }
+    },
+    {
+      "id": "demon_general_outpost_area_05_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 50,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DO05_WISP",
+      "label": "前哨を守る怨霊",
+      "level": 208,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DO05_WOLF",
+      "label": "前哨を守る魔狼",
+      "level": 208,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WOLF",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DO05_SKELETON",
+      "label": "前哨を守る骸骨",
+      "level": 208,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SKELETON",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DEMON_GENERAL_OUTPOST_AREA_05_BOSS",
+      "label": "胸壁を支える甲殻",
+      "level": 209,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_SHELL",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "軍陣の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK",
+          "ATTACK"
+        ],
+        "hpBps": 894412,
+        "attackBps": 43369
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DEMON_GENERAL_OUTPOST_AREA_05_BOSS",
+    "name": "胸壁を支える甲殻",
+    "speciesId": "NRS_SHELL",
+    "pattern": {
+      "hasGuard": false,
+      "firstAttackWindup": true,
+      "intentLabel": "軍陣の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "砦の補修門に、軍陣の気配が満ちている。",
+    "bossCleared": "胸壁を支える甲殻が退き、道が開いた。",
+    "tileEvents": {
+      "demon_general_outpost_area_05_stop_01": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_02": "包みから物資を回収した。",
+      "demon_general_outpost_area_05_stop_03": "物陰で傷を手当てした。",
+      "demon_general_outpost_area_05_stop_04": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_06": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_09": "包みから物資を回収した。",
+      "demon_general_outpost_area_05_stop_10": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_11": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_12": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。",
+      "demon_general_outpost_area_05_stop_13": "黒鉄の胸壁と角のある軍旗、重い鎖と暗赤の焚火が前哨の石壁に沿って続いている。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_DEMON_GENERAL_OUTPOST_AREA_05",
+    "rewards": {
+      "ENC_DO05_WISP": {
+        "kind": "ROUTE",
+        "first": 1890,
+        "repeat": 1890
+      },
+      "ENC_DO05_WOLF": {
+        "kind": "ROUTE",
+        "first": 1890,
+        "repeat": 1890
+      },
+      "ENC_DO05_SKELETON": {
+        "kind": "ROUTE",
+        "first": 1890,
+        "repeat": 1890
+      },
+      "ENC_DEMON_GENERAL_OUTPOST_AREA_05_BOSS": {
+        "kind": "BOSS",
+        "first": 3790,
+        "repeat": 1890
+      }
+    },
+    "runs": [
+      [
+        "ENC_DO05_WISP"
+      ],
+      [
+        "ENC_DO05_WISP",
+        "ENC_DO05_WOLF"
+      ],
+      [
+        "ENC_DO05_WISP",
+        "ENC_DO05_SKELETON"
+      ],
+      [
+        "ENC_DO05_WISP",
+        "ENC_DO05_WOLF"
+      ],
+      [
+        "ENC_DO05_WISP",
+        "ENC_DO05_SKELETON",
+        "ENC_DEMON_GENERAL_OUTPOST_AREA_05_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DO05_ARMY_CREST": "軍勢の紋章",
+    "DO05_SUPPLY_MARK": "徴用荷の刻印"
+  },
+  "supplies": [
+    {
+      "tileId": "demon_general_outpost_area_05_stop_02",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "demon_general_outpost_area_05_stop_09",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ]
+}

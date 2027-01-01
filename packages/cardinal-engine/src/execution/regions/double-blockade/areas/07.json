@@ -1,0 +1,397 @@
+{
+  "areaId": "DOUBLE_BLOCKADE_AREA_07",
+  "label": "封鎖線の終端",
+  "depth": 10,
+  "boardVersion": "NB-AREA-BOARD-DOUBLE_BLOCKADE_AREA_07-1.0.0",
+  "entrySiteId": "D1_ENTRY",
+  "entryTileId": "double_blockade_area_07_entry",
+  "exitTileId": "double_blockade_area_07_exit",
+  "bossTileId": "double_blockade_area_07_boss",
+  "tiles": [
+    {
+      "id": "double_blockade_area_07_entry",
+      "label": "入口",
+      "role": "ENTRY",
+      "siteId": "D1_ENTRY",
+      "row": 0,
+      "x": 50,
+      "next": [
+        "double_blockade_area_07_stop_03",
+        "double_blockade_area_07_stop_01"
+      ]
+    },
+    {
+      "id": "double_blockade_area_07_stop_01",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 21,
+      "next": [
+        "double_blockade_area_07_stop_02"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "REMNANT",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_02",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 21,
+      "next": [
+        "double_blockade_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECOVERY",
+        "label": "物陰で傷を手当てした。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_03",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 1,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_stop_04"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_04",
+      "label": "封鎖線を守る鎧",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 2,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_stop_05",
+        "double_blockade_area_07_exit"
+      ],
+      "requiredBattle": true,
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DB07_ARMOR",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_05",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 3,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_stop_06",
+        "double_blockade_area_07_stop_08",
+        "double_blockade_area_07_stop_07"
+      ],
+      "grantsClue": "DB07_FINAL_CHAIN",
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_06",
+      "label": "封鎖線を守る怨霊",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 38,
+      "next": [
+        "double_blockade_area_07_stop_08"
+      ],
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DB07_WISP",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_07",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 4,
+      "x": 77,
+      "next": [
+        "double_blockade_area_07_exit"
+      ],
+      "event": {
+        "kind": "SUPPLIES",
+        "label": "包みから物資を回収した。",
+        "rewardRef": {
+          "item": "MEDICINE",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_08",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 5,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_stop_09"
+      ],
+      "grantsClue": "DB07_WARDEN_POST",
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_stop_09",
+      "label": "封鎖線の終端",
+      "role": "EXPLORATION",
+      "siteId": "D1_ENTRY",
+      "row": 6,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_boss",
+        "double_blockade_area_07_exit"
+      ],
+      "event": {
+        "kind": "RECORD",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_boss",
+      "label": "重鎖の封鎖隊長",
+      "role": "BOSS",
+      "siteId": "D1_ENTRY",
+      "row": 7,
+      "x": 55,
+      "next": [
+        "double_blockade_area_07_exit"
+      ],
+      "unlockCondition": {
+        "kind": "CLUES",
+        "count": 2
+      },
+      "event": {
+        "kind": "BATTLE",
+        "encounterId": "ENC_DOUBLE_BLOCKADE_AREA_07_BOSS",
+        "label": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+      }
+    },
+    {
+      "id": "double_blockade_area_07_exit",
+      "label": "出口",
+      "role": "EXIT",
+      "siteId": "B0",
+      "row": 8,
+      "x": 55,
+      "next": []
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_DB07_ARMOR",
+      "label": "封鎖線を守る鎧",
+      "level": 225,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_ARMOR",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DB07_WISP",
+      "label": "封鎖線を守る怨霊",
+      "level": 225,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_WISP",
+      "rank": "NORMAL",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 10000,
+        "attackBps": 10000
+      }
+    },
+    {
+      "id": "ENC_DOUBLE_BLOCKADE_AREA_07_BOSS",
+      "label": "重鎖の封鎖隊長",
+      "level": 225,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_DOUBLE_BLOCKADE_LORD",
+      "rank": "ELITE",
+      "origin": "UNKNOWN",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "firstAttackWindup": true,
+        "intentLabel": "封鎖の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ],
+        "hpBps": 922632,
+        "attackBps": 68569
+      }
+    },
+    {
+      "id": "ENC_DB_DEPTH_10_BLOCKADE_WARDEN",
+      "label": "魔将直属の封鎖守",
+      "level": 225,
+      "siteId": "D1_ENTRY",
+      "speciesId": "NRS_BLOCKADE_WARDEN",
+      "rank": "ELITE",
+      "origin": "ECOLOGICAL_MONSTER",
+      "eventId": null,
+      "once": false,
+      "requires": [
+        "NBO_FIRST_LOOP_RETURNED"
+      ],
+      "objective": "DEFEAT",
+      "hazard": "NONE",
+      "combat": {
+        "hpBps": 752899,
+        "attackBps": 41655,
+        "firstAttackWindup": true,
+        "intentLabel": "封鎖の一撃",
+        "actionPattern": [
+          "HEAVY",
+          "ATTACK"
+        ]
+      }
+    }
+  ],
+  "boss": {
+    "encounterId": "ENC_DOUBLE_BLOCKADE_AREA_07_BOSS",
+    "name": "重鎖の封鎖隊長",
+    "speciesId": "NRS_DOUBLE_BLOCKADE_LORD",
+    "pattern": {
+      "hasGuard": true,
+      "firstAttackWindup": true,
+      "intentLabel": "封鎖の一撃",
+      "actionPattern": [
+        "HEAVY",
+        "ATTACK"
+      ]
+    }
+  },
+  "texts": {
+    "description": "封鎖線の終端に、封鎖の気配が満ちている。",
+    "bossCleared": "重鎖の封鎖隊長が退き、道が開いた。",
+    "tileEvents": {
+      "double_blockade_area_07_stop_01": "包みから物資を回収した。",
+      "double_blockade_area_07_stop_02": "物陰で傷を手当てした。",
+      "double_blockade_area_07_stop_03": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_07_stop_05": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_07_stop_07": "包みから物資を回収した。",
+      "double_blockade_area_07_stop_08": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。",
+      "double_blockade_area_07_stop_09": "二列の重い柵と斜めに張られた鎖、交差する槍と低い火の石塀が野戦の封鎖線を形作っている。"
+    }
+  },
+  "growth": {
+    "routeId": "P10_DOUBLE_BLOCKADE_AREA_07",
+    "rewards": {
+      "ENC_DB07_ARMOR": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DB07_WISP": {
+        "kind": "ROUTE",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DOUBLE_BLOCKADE_AREA_07_BOSS": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      },
+      "ENC_DB_DEPTH_10_BLOCKADE_WARDEN": {
+        "kind": "BOSS",
+        "first": 0,
+        "repeat": 0
+      }
+    },
+    "runs": [
+      [
+        "ENC_DB07_ARMOR"
+      ],
+      [
+        "ENC_DB07_ARMOR",
+        "ENC_DB07_WISP"
+      ],
+      [
+        "ENC_DB07_ARMOR",
+        "ENC_DB07_WISP"
+      ],
+      [
+        "ENC_DB07_ARMOR",
+        "ENC_DB07_WISP"
+      ],
+      [
+        "ENC_DB07_ARMOR",
+        "ENC_DB07_WISP",
+        "ENC_DOUBLE_BLOCKADE_AREA_07_BOSS"
+      ]
+    ],
+    "targetRuns": 5
+  },
+  "requiresFact": "NBO_FIRST_LOOP_RETURNED",
+  "requiredClues": 2,
+  "clueLabels": {
+    "DB07_FINAL_CHAIN": "封鎖終端の重鎖",
+    "DB07_WARDEN_POST": "魔将直属の封鎖陣"
+  },
+  "supplies": [
+    {
+      "tileId": "double_blockade_area_07_stop_01",
+      "item": "REMNANT",
+      "quantity": 1
+    },
+    {
+      "tileId": "double_blockade_area_07_stop_07",
+      "item": "MEDICINE",
+      "quantity": 1
+    }
+  ],
+  "depthBoss": {
+    "encounterId": "ENC_DB_DEPTH_10_BLOCKADE_WARDEN",
+    "tileId": "db_depth_gate",
+    "bindingChanceBps": 1000
+  }
+}

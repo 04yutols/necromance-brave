@@ -1,0 +1,10 @@
+{
+  "packages/cardinal-engine/src/execution/regions/binding-vault/region.json": "b30f10a0084ddaa2b67b67a15b28284253e2a83a681d69a720e76b0ad4fb09f4",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/01.draft": "fb5f554a4f0913da60eda1d01958da55c5a7f0aeb7d3867b3422a5b24b4ad6e8",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/02.draft": "6baebf591774939fbd2f06852cecbb7760125ac0ae4f58e8195f767b514afb54",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/03.draft": "491625bbba53b793b8337399e7234435a27963682e41a5543e9f0cdb0c81057a",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/04.draft": "f8541b537ec8b71e353a2bdd46a68c0b823bd97cefded848a6c82a1e1a74cbb0",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/05.draft": "51bf79cc08193396e307ae8399ff0f4eb62b64776a0907a554071ec2ebaf3c2b",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/06.draft": "1febaae9a9d7bb2d329131c83e6a53a5a85cb1f834c0d176d09a86b5c604f0b2",
+  "packages/cardinal-engine/src/execution/regions/binding-vault/areas/07.draft": "8904964954b88df49196f5e4e88fc7c310f45df3aaa2de3bc20c184385ed5201"
+}

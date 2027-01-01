@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DOUBLE_BLOCKADE",
+  "area": "DOUBLE_BLOCKADE_AREA_06",
+  "scenes": [
+    {
+      "id": "D10_BLOCKADE_06_MAIN",
+      "revision": 1,
+      "order": 5360,
+      "title": "向こうの号令",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB06_DISTANT_ORDER"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "柵の向こうから一度だけ、重い金属の音が響く。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……あれが最後の部隊か。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「今までの合図とは違うな。随分重い音だ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_BLOCKADE_06_QUEST",
+      "revision": 1,
+      "order": 5361,
+      "title": "巡回道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「封鎖を巡ってた魔狼は退けた。向こうの軍旗はまだ動いてる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

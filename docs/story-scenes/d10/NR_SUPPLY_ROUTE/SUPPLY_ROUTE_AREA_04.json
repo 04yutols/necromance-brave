@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_04",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_04_MAIN",
+      "revision": 1,
+      "order": 5140,
+      "title": "重なる送り先",
+      "gate": {
+        "kind": "CLEAR"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "荷を受け継ぐ亡霊を退けた。高架の下に、荷の移送先を示す控えが落ちている。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「……関門、徴用、書庫。見てきた場所の名前がある。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「並んでる荷の送り先、同じ印が付いてるな。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「関門の奥で預かったものも、働かされた奴らの荷も、書庫から運ばれた記録も……一部はあの砦の部隊に渡ってたんだ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「この控えに載ってないもののことまでは分からないぞ。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「ああ。あの受領番号が誰のものだったかは、まだ出てこない。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「それでも、今までばらばらに見えた場所がつながってきたな。」"
+        }
+      ],
+      "seconds": 3.5,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_SUPPLY_04_QUEST",
+      "revision": 1,
+      "order": 5141,
+      "title": "高架の亡霊",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR04_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「高架の亡霊を退けた。下にもまだ同じ荷が積んである。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

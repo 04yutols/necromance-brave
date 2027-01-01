@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_DOUBLE_BLOCKADE",
+  "area": "DOUBLE_BLOCKADE_AREA_01",
+  "scenes": [
+    {
+      "id": "D10_BLOCKADE_01_MAIN",
+      "revision": 1,
+      "order": 5310,
+      "title": "先を塞ぐ柵",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "DB01_CROSSED_SPEARS"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "術庫の裏から延びる道に、槍が何列も並んでいる。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「これ以上進ませる気はないんだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「……あの控えを見た後だ。ここで引き返すわけにもいかないだろ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_BLOCKADE_01_QUEST",
+      "revision": 1,
+      "order": 5311,
+      "title": "柵の予備槍",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_DB01_SIDEPATH_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「柵の予備槍はまだ使われてなかった。何度でも張り直せるようにしてるんだな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

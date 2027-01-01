@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_BINDING_VAULT",
+  "area": "BINDING_VAULT_AREA_02",
+  "scenes": [
+    {
+      "id": "D10_VAULT_02_MAIN",
+      "revision": 1,
+      "order": 5220,
+      "title": "二つの灯",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "BV02_STONE_PEDESTAL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "一枚の石台に、二つの灯を離して置くような窪みがある。"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「灯を一つずつ置くのか。」"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「こっちの窪みには、何かを繋いだ跡があるな。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_VAULT_02_QUEST",
+      "revision": 1,
+      "order": 5221,
+      "title": "石台の鎧",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_BV02_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "主人公",
+          "text": "主人公「石台の鎧は退けた。灯を置く窪みはそのままだ。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}

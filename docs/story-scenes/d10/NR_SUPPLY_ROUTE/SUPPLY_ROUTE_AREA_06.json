@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "chapter": 2,
+  "depth": 10,
+  "region": "NR_SUPPLY_ROUTE",
+  "area": "SUPPLY_ROUTE_AREA_06",
+  "scenes": [
+    {
+      "id": "D10_SUPPLY_06_MAIN",
+      "revision": 1,
+      "order": 5160,
+      "title": "封じられた箱",
+      "gate": {
+        "kind": "CLUE",
+        "ref": "SR06_WHEEL_TRAIL"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "narrator",
+          "text": "他の荷と分けられた箱には、いくつもの封印がある。"
+        },
+        {
+          "speaker": "主人公",
+          "text": "主人公「この封印、今までの荷箱より重そうだな。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「中身を見せないまま運んでるのか。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": true,
+      "skip": true,
+      "replay": true
+    },
+    {
+      "id": "D10_SUPPLY_06_QUEST",
+      "revision": 1,
+      "order": 5161,
+      "title": "軌道の魔狼",
+      "gate": {
+        "kind": "QUEST",
+        "ref": "NBQ_SR06_ELITE_HUNT_1"
+      },
+      "template": "dialogue",
+      "background": "@area",
+      "pages": [
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「荷箱を噛む魔狼を退けた。この辺には箱が随分散らばってる。」"
+        }
+      ],
+      "seconds": 3,
+      "auto": false,
+      "skip": true,
+      "replay": true
+    }
+  ]
+}
