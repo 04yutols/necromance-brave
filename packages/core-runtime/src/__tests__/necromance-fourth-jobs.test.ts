@@ -555,6 +555,27 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.equal(spec.delayWindupRatioBps, 3500);
     assert.equal(spec.breakBonusBps, 1200);
     assert.equal(spec.maxDelaysPerOmen, 1);
+    assert.equal(spec.nonOmenDamage, true);
+
+    // Outside an active omen it is a plain magic attack: damage, no delay, no gauge shave.
+    {
+      const rn = reachActiveDemonForm('F4_CHRONO_NONOMEN', 'CHRONO_SEVERER', { undeadCount: 1 });
+      const heroN = rn.heroId();
+      const enemyN = rn.enemyId();
+      rn.s.combat!.control!.enemyIntent = null;
+      const nextAtBefore = rn.s.combat!.participants.find(p => p.id === enemyN)!.nextAt;
+      const spBeforeN = rn.s.inventory.resourcesByOwner[heroN].sp;
+      assert.equal(abilityUnavailable(rn.s, heroN, spec.abilityId, enemyN, true, true), null);
+      rn.act(spec.abilityId, enemyN);
+      const evtN = rn.lastResolved();
+      assert.equal(rn.s.inventory.resourcesByOwner[heroN].sp, spBeforeN - spec.spCost);
+      assert.ok(Number(evtN.payload.damage) > 0, `damage=${evtN.payload.damage}`);
+      assert.equal(evtN.payload.delayApplied, undefined);
+      assert.equal(evtN.payload.gaugeApplied, undefined);
+      assert.equal(evtN.payload.disruptionConsumed, undefined);
+      assert.equal(rn.s.combat!.participants.find(p => p.id === enemyN)!.nextAt, nextAtBefore);
+      assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(rn.s)), rn.s);
+    }
 
     const r = reachActiveDemonForm('F4_CHRONO', 'CHRONO_SEVERER', { undeadCount: 1, wantFreshOmen: true });
     const hero = r.heroId();

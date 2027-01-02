@@ -224,6 +224,9 @@ export interface NecromanceOmenDisruptionInput {
     readonly maxDelayCounts: number;
     readonly gaugeRatioBps: number;
   };
+  // Job BIND that may be cast with no active (unbroken) omen as a plain
+  // magic attack: no enemy delay and no break-gauge shave in that case.
+  readonly nonOmenDamage?: boolean;
   readonly count: number;
   readonly interruptImmuneUntil: number;
   readonly targetNextAt: number;
@@ -260,6 +263,7 @@ export interface NecromanceOmenDisruptionResult {
   readonly gaugeApplied: number;
   readonly consumesOmenDisruption: boolean;
   readonly isNonOmenDelay: boolean;
+  readonly nonOmenDamage: boolean;
   readonly frenzyDelayBlocked: boolean;
   readonly delayPowerBps: number;
   readonly gaugePowerBps: number;
@@ -289,13 +293,31 @@ export function evaluateNecromanceOmenDisruption(
     gaugeApplied: 0,
     consumesOmenDisruption: false,
     isNonOmenDelay: false,
+    nonOmenDamage: false,
+    frenzyDelayBlocked,
+    delayPowerBps: resolvedPower.delayPowerBps,
+    gaugePowerBps: resolvedPower.gaugePowerBps,
+  });
+
+  const nonOmenDamageCast = (): NecromanceOmenDisruptionResult => ({
+    allowed: true,
+    blockedReason: null,
+    delayCandidate: 0,
+    delayApplied: 0,
+    gaugeCandidate: 0,
+    gaugeApplied: 0,
+    consumesOmenDisruption: false,
+    isNonOmenDelay: false,
+    nonOmenDamage: true,
     frenzyDelayBlocked,
     delayPowerBps: resolvedPower.delayPowerBps,
     gaugePowerBps: resolvedPower.gaugePowerBps,
   });
 
   if (intent !== null) {
-    if (intent.broken) return blocked('OMEN_ALREADY_BROKEN');
+    // A broken omen is already resolved, so a non-omen-damage job BIND may
+    // be cast as a plain magic attack instead of being blocked.
+    if (intent.broken) return input.nonOmenDamage ? nonOmenDamageCast() : blocked('OMEN_ALREADY_BROKEN');
     if (intent.disruptionUsed || input.usedOmenDisruptions >= wedgeRedesign.sharedOmenDisruptionCap) {
       return blocked('OMEN_DISRUPTION_USED');
     }
@@ -364,6 +386,7 @@ export function evaluateNecromanceOmenDisruption(
       gaugeApplied,
       consumesOmenDisruption: true,
       isNonOmenDelay: false,
+      nonOmenDamage: false,
       frenzyDelayBlocked,
       delayPowerBps: resolvedPower.delayPowerBps,
       gaugePowerBps: resolvedPower.gaugePowerBps,
@@ -371,7 +394,11 @@ export function evaluateNecromanceOmenDisruption(
   }
 
   // Non-omen case (intent === null):
-  // Job-specific omen binds (Eclipse Wedge / Chrono Chains) and pure INTERRUPT require an active omen.
+  // Job-specific omen binds (Eclipse Wedge / Chrono Chains) and pure INTERRUPT require an active omen,
+  // unless the job BIND is explicitly castable outside an omen as a magic attack.
+  if (isJobOmenBind && input.nonOmenDamage) {
+    return nonOmenDamageCast();
+  }
   if (isJobOmenBind || input.effect === 'INTERRUPT') {
     return blocked('OMEN_REQUIRED');
   }
@@ -401,6 +428,7 @@ export function evaluateNecromanceOmenDisruption(
     gaugeApplied: 0,
     consumesOmenDisruption: false,
     isNonOmenDelay: true,
+    nonOmenDamage: false,
     frenzyDelayBlocked,
     delayPowerBps: resolvedPower.delayPowerBps,
     gaugePowerBps: resolvedPower.gaugePowerBps,

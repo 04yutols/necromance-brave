@@ -140,6 +140,9 @@ export function openingBalancePolicy(
             : 'NRA_DEMON_JOB_ECLIPSE_WEDGE';
         const wedgeRedesign = hasNecromanceWedgeRedesign(s.rules.rulesetVersion);
         if (wedgeRedesign) {
+          // Chrono Severer may cast outside an omen as a fast magic attack,
+          // so activation is not saved only for the disruption window.
+          if (jobId === 'CHRONO_SEVERER' && !unbrokenIntent) return true;
           if (!unbrokenIntent || !intent) return false;
           const bindLegal = !abilityUnavailable(s, hero.id, bindAbilityId, enemy.id, false, true, candidate, true);
           return demonFormMode === 'wedge-spam' ? true : bindLegal;
@@ -291,7 +294,10 @@ export function openingBalancePolicy(
           }
         } else if (jobId === 'TIME_WARDEN' || jobId === 'CHRONO_SEVERER') {
           const bindAbilityId = jobId === 'CHRONO_SEVERER' ? 'NRA_DEMON_JOB_CHRONO_SEVER' : 'NRA_DEMON_JOB_CHRONO_CHAINS';
-          if (unbrokenIntent && intent && !abilityUnavailable(s, hero.id, bindAbilityId, enemy.id, true, true, candidate)) {
+          // Chrono Severer also casts outside an omen (magic attack, no delay/gauge);
+          // Time Warden keeps the omen-only disruption timing.
+          const castable = jobId === 'CHRONO_SEVERER' ? true : Boolean(unbrokenIntent && intent);
+          if (castable && !abilityUnavailable(s, hero.id, bindAbilityId, enemy.id, true, true, candidate)) {
             return actForm(bindAbilityId, enemy.id, 'NONE');
           }
         } else if (jobId === 'SANCTUARY' || jobId === 'SANCTUARY_GUARDIAN') {

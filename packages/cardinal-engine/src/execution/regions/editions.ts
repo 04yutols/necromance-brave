@@ -52,6 +52,9 @@ export interface DemonFormJobSkillEntry {
   readonly noRefreshOnRecast?: boolean;
   readonly delayCounts?: number;
   readonly maxDelaysPerOmen?: number;
+  // BIND job skill that may also be cast outside an active omen as a plain
+  // magic attack (no enemy delay, no break-gauge shave in that case).
+  readonly nonOmenDamage?: boolean;
   readonly healBps?: number;
   readonly oneHitWard?: boolean;
   readonly omenWardReductionBps?: number;

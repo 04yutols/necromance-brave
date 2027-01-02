@@ -7569,8 +7569,8 @@
             "abilityId": "NRA_DEMON_JOB_CHRONO_SEVER",
             "jobId": "CHRONO_SEVERER",
             "name": "時断の鎖",
-            "description": "最速の戻りで予兆中の敵を初期風溜め35%・最大12カウントまで短遅延し、初期閾値の12%だけブレイクゲージを削る。通常楔・時蝕の楔と1予兆1妨害上限と耐性を共有し、狂暴化時は遅延不可（仮数値）。",
-            "shortDescription": "敵単体・最速短遅延（最大12c・1予兆1妨害共有）＋中削り",
+            "description": "最速の戻りで予兆中の敵を初期風溜め35%・最大12カウントまで短遅延し、初期閾値の12%だけブレイクゲージを削る。通常楔・時蝕の楔と1予兆1妨害上限と耐性を共有し、狂暴化時は遅延不可。予兆外では敵を遅らせず、短い戻りを活かす魔法攻撃として使える（ブレイク削りなし、仮数値）。",
+            "shortDescription": "敵単体・予兆中は最速短遅延（最大12c・1予兆1妨害共有）＋中削り、予兆外は魔法攻撃",
             "target": "ENEMY",
             "effect": "BIND",
             "damageKind": "MAGIC",
@@ -7581,6 +7581,7 @@
             "delayWindupRatioBps": 3500,
             "breakBonusBps": 1200,
             "maxDelaysPerOmen": 1,
+            "nonOmenDamage": true,
             "durationOpportunities": 0,
             "maxStacks": 1,
             "provisional": true
