@@ -3,7 +3,7 @@ import { undeadGrowthRules } from '@necromance/cardinal-engine';
 import { undeadCapacity } from '@necromance/cardinal-engine';
 import type { JobTrialEncounterId } from './NecromanceJobProgression.js';
 import { applyJobStats, canChangeNecromanceJob, grantJobVictory, initialJobProgression, jobTrialEncounters, necromanceJobEdition, necromanceJobIds } from './NecromanceJobProgression.js';
-import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceDemonFormAllJobs, hasNecromanceDemonFormInterrupt, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
+import { NECROMANCE_EXECUTION_REGISTRY, hasNecromanceDemonFormAllJobs, hasNecromanceDemonFormInterrupt, hasNecromanceFourthJobs, hasNecromanceOpeningPreparation, necromanceOpeningPreparationRules as openingPreparation, enabledDefinitionAreaIdsForVersion, getEditionLevelCap, getRegisteredRegions, regionEditionForVersion } from '@necromance/cardinal-engine';
 import { NECROMANCE_OPENING_BOSS_BREAK_VERSION, NECROMANCE_CAMPAIGN_BOSS_BREAK_VERSION, hasNecromanceBossBreak, NECROMANCE_OPENING_RTR_QUESTS_FULL_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_FULL_VERSION, hasNecromanceRtrQuestsFull, NECROMANCE_OPENING_RTR_QUESTS_VERSION, NECROMANCE_CAMPAIGN_RTR_QUESTS_VERSION, hasNecromanceRtrQuests,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_FULL_REGION_VERSION,
   NECROMANCE_OPENING_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION, NECROMANCE_CAMPAIGN_RUSTED_TRIUMPHAL_ROAD_AREA01_TUNING_VERSION,
@@ -46,8 +46,9 @@ export function necromanceEffectiveLevelCap(s: NecromanceSave): number {
 }
 export function necromanceDeploymentLimit(s: NecromanceSave) {
   const version = s.rules.rulesetVersion;
-  if (s.receipts.initial.purpose === 'DEMON_FORM_TRIAL' && hasNecromanceDemonFormAllJobs(version)) {
-    return 2;
+  if (s.receipts.initial.purpose === 'DEMON_FORM_TRIAL') {
+    if (hasNecromanceFourthJobs(version)) return 3;
+    if (hasNecromanceDemonFormAllJobs(version)) return 2;
   }
   let limit: number = hasNecromanceOpeningBalance(version)
     ? openingBalanceDefinition.deployment.maxUndead : standardDeploymentLimit;
@@ -212,8 +213,20 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
     if (jobTrial || demonFormTrial) save.progression.training!.loadout = { skills: ['NRA_BIND', 'NRA_HERO_GUARD'] };
     save.progression.formLearning = { sourceResultId: stableId('job_pilot_form', save.worldId), scope: 'AUDIT_NOT_STORY_PROGRESS' };
     if (demonFormTrial) {
+      const fourthJobsTrial = hasNecromanceFourthJobs(input.rulesetVersion);
       const allJobsTrial = hasNecromanceDemonFormAllJobs(input.rulesetVersion);
-      save.progression.jobs = allJobsTrial
+      save.progression.jobs = fourthJobsTrial
+        ? {
+            current: 'BREAKER_KNIGHT',
+            gate: 4,
+            points: {
+              BREAKER_KNIGHT: 68, SOUL_MARSHAL: 68, WEDGE: 68, HEALER: 68,
+              RIFT_KNIGHT: 80, GHOST_GENERAL: 80, TIME_WARDEN: 80, SANCTUARY: 80, OATH_HERO: 80, SOUL_MASTER: 80,
+            },
+            firstGroups: [],
+            recentReplay: {},
+          }
+        : allJobsTrial
         ? {
             current: 'BREAKER_KNIGHT',
             gate: 3,
@@ -268,6 +281,30 @@ export function createNecromanceGame(input: NewNecromanceGame, candidate?: Openi
         save.ownership.ownedIds.push(trialUndeadId2);
         const uStats2 = Foundation.undeadStats('NRS_SKELETON', 8, 8).effective;
         save.inventory.resourcesByOwner[trialUndeadId2] = { hp: uStats2.maxHp, sp: uStats2.maxSp };
+      }
+      if (fourthJobsTrial) {
+        const trialUndeadId3 = stableId('individual', save.worldId, 'DEMON_FORM_TRIAL_ALLY_3');
+        const trialCoreId3 = stableId('core', save.worldId, 'DEMON_FORM_TRIAL_ALLY_3');
+        save.actors.undeadById[trialUndeadId3] = {
+          individualId: trialUndeadId3,
+          coreId: trialCoreId3,
+          name: SyllableNameGenerator.generateCharacterName(new SeededPRNG(parseInt(sha256(trialUndeadId3).slice(0, 8), 16))),
+          origin: {
+            kind: 'ECOLOGICAL_MONSTER',
+            speciesId: 'NRS_ARMOR',
+            encounterId: stableId('trial_encounter_3', save.worldId),
+            bodyId: stableId('trial_body_3', save.worldId),
+            opportunityId: stableId('trial_opportunity_3', save.worldId),
+            victoryResultId: stableId('trial_victory_3', save.worldId),
+          },
+          growth: { level: 8, xp: 0 },
+          policy: 'ASSAULT',
+          favorite: false,
+          dispersedExpeditionId: null,
+        };
+        save.ownership.ownedIds.push(trialUndeadId3);
+        const uStats3 = Foundation.undeadStats('NRS_ARMOR', 8, 8).effective;
+        save.inventory.resourcesByOwner[trialUndeadId3] = { hp: uStats3.maxHp, sp: uStats3.maxSp };
       }
     }
   }
@@ -469,6 +506,9 @@ export function applyNecromanceCommand(state: NecromanceSave, command: Command, 
       s.progression.formLearning = { sourceResultId: stableId('job_gate_form', s.worldId), scope: 'JOB_TIER_UNLOCKED' };
     }
     if (jobs.gate === 2 && cleared(jobEdition.tier3AfterDepth)) openJobGate(s, command, 3);
+    if (jobEdition.tier4AfterDepth !== undefined && jobs.gate === 3 && cleared(jobEdition.tier4AfterDepth)) {
+      openJobGate(s, command, 4);
+    }
   }
   settleAwakening(s,command,atBase(s) && !atBase(state));
   if (hasNarrativeRuntime(s)) captureNecromanceStory(s, command.commandId, s.revision + 1);
@@ -551,7 +591,7 @@ export function undeadCatchUpLevel(s: NecromanceSave) {
     : current;
 }
 
-function openJobGate(s: NecromanceSave, c: Command, tier: 2 | 3) {
+function openJobGate(s: NecromanceSave, c: Command, tier: 2 | 3 | 4) {
   const jobs = s.progression.jobs!;
   if (tier <= jobs.gate) return;
   jobs.gate = tier;

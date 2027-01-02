@@ -187,6 +187,11 @@ export const NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION = 'NB-SUPPLY-CONTACT
 export const NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION = 'NB-CAMPAIGN-ENTRY-1.87.0';
 export const NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION = 'NB-EQUIPMENT-1.76.0';
 
+// Fourth-tier jobs (6 jobs + 7 demon-form exclusive skills) edition.
+export const NECROMANCE_OPENING_FOURTH_JOBS_VERSION = 'NB-SUPPLY-CONTACT-1.155.0';
+export const NECROMANCE_CAMPAIGN_FOURTH_JOBS_VERSION = 'NB-CAMPAIGN-ENTRY-1.159.0';
+export const NECROMANCE_EQUIPMENT_FOURTH_JOBS_VERSION = 'NB-EQUIPMENT-1.148.0';
+
 export const NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS = {
   A: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_A_VERSION,
   B: NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_VERSION,
@@ -214,6 +219,7 @@ type Edition = {
   readonly demonFormStage1?: DemonFormStage1Edition;
   readonly demonFormInterrupt?: DemonFormInterruptEdition;
   readonly demonFormAllJobs?: boolean;
+  readonly fourthJobs?: boolean;
   readonly demonFormJobSkills?: DemonFormJobSkillsEdition;
   readonly demonFormJobSkillOverrides?: DemonFormJobSkillOverridesEdition;
   readonly wedgeRedesign?: WedgeRedesignEdition;
@@ -500,6 +506,13 @@ export function hasNecromanceDemonFormInterrupt(version: string): boolean {
 export function hasNecromanceDemonFormAllJobs(version: string): boolean {
   for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
     if (entry.edition.demonFormAllJobs === true) return true;
+  }
+  return false;
+}
+
+export function hasNecromanceFourthJobs(version: string): boolean {
+  for (let entry = byVersion.get(version); entry; entry = byVersion.get(entry.parent)) {
+    if (entry.edition.fourthJobs === true) return true;
   }
   return false;
 }

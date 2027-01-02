@@ -1202,6 +1202,7 @@
     "packages/ui-client/src/necromance/art/depth4PlaceholderCatalog.ts",
     "packages/ui-client/src/necromance/art/depth34MapArtData.ts",
     "packages/ui-client/src/necromance/art/demonFormVfxCatalog.ts",
+    "packages/ui-client/src/necromance/art/fourthJobSkillIconData.ts",
     "packages/ui-client/src/necromance/art/adoptedSkillIconData.ts",
     "packages/ui-client/src/necromance/art/adoptedMapArtData.ts",
     "packages/ui-client/src/necromance/art/adoptedHexTileData.ts",
