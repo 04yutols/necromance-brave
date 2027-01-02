@@ -109,9 +109,14 @@ export function standardBossJobState(id, stars) {
   const job = necromanceJobs[id];
   // Use the minimum legal parent mastery, including its fixed inherited bonuses.
   const points = { [id]: jobThresholds[job.tier][stars - 1] };
-  for (const [parent, required] of job.prerequisites ?? []) {
-    points[parent] = jobThresholds[necromanceJobs[parent].tier][required - 1];
-  }
+  const addPrereqs = (jobId) => {
+    for (const [parent, required] of necromanceJobs[jobId].prerequisites ?? []) {
+      const needed = jobThresholds[necromanceJobs[parent].tier][required - 1];
+      if ((points[parent] ?? 0) < needed) points[parent] = needed;
+      addPrereqs(parent);
+    }
+  };
+  addPrereqs(id);
   return { ...initialJobProgression(), gate: job.tier, current: id, points };
 }
 

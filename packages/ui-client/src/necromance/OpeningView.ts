@@ -1,4 +1,4 @@
-import { hasUndeadAwakening, undeadCapacity } from '@necromance/cardinal-engine';
+import { hasNecromanceFourthJobs, hasUndeadAwakening, undeadCapacity } from '@necromance/cardinal-engine';
 import { fieldGrowth, journeyGrowth } from './ResultGrowthPresentation.js';
 import { s2GrowthGauge } from './Stage2UiKit.js';
 import { jobProgressionView } from './JobProgressionView.js';
@@ -636,7 +636,9 @@ function preparation(save: NecromanceSave, values: Selections, button: Button, c
     const tier3Preview = save.progression.jobs.gate === 2
       && isDefinitionAreaEnabledForVersion('NAMELESS_GRAVE_HILL_AREA_04', save.rules.rulesetVersion)
       && hasReturnedAfterClearingDefinitionArea(save, 'NAMELESS_GRAVE_HILL_AREA_04');
-    return jobProgressionView(save.progression.jobs, atDepartureHub(save), { tier3Preview, save });
+    const tier4Preview = save.progression.jobs.gate === 3
+      && hasNecromanceFourthJobs(save.rules.rulesetVersion);
+    return jobProgressionView(save.progression.jobs, atDepartureHub(save), { tier3Preview, tier4Preview, save });
   }
   if (category === 'directory') {
     return facilityGrid(save);

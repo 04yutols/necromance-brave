@@ -1,6 +1,7 @@
 import { registeredSkillIcon } from './MapArtCatalog.js';
 import { adoptedSkillIconData } from './art/adoptedSkillIconData.js';
 import { DEPTH4_SKILL_ICON_FALLBACKS } from './art/depth4PlaceholderCatalog.js';
+import { fourthJobSkillIconData } from './art/fourthJobSkillIconData.js';
 
 const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
   ['NRA_NAME_WEDGE', 'bind'],
@@ -29,6 +30,9 @@ const iconByAbilityId = new Map<string, keyof typeof adoptedSkillIconData>([
 ]);
 
 export function resolveAdoptedSkillIcon(abilityId: string): string | undefined {
+  if (Object.hasOwn(fourthJobSkillIconData, abilityId)) {
+    return fourthJobSkillIconData[abilityId as keyof typeof fourthJobSkillIconData];
+  }
   const key = iconByAbilityId.get(abilityId);
   if (key !== undefined) return adoptedSkillIconData[key];
   const registered = registeredSkillIcon(abilityId);

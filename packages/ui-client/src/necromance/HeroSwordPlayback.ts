@@ -80,7 +80,11 @@ export function mapProtagonistSkill(abilityId?: string): 'FIRE_SWEEP' | 'THUNDER
     abilityId === 'NRA_DEMON_JOB_RIFT_CLEAVE' ||
     abilityId === 'NRA_DEMON_JOB_PHANTOM_FORMATION' ||
     abilityId === 'NRA_DEMON_JOB_COMMAND_LANCE' ||
-    abilityId === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE'
+    abilityId === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE' ||
+    abilityId === 'NRA_DEMON_JOB_RIFT_SAINT_CLEAVE' ||
+    abilityId === 'NRA_DEMON_JOB_NETHER_GRAND_FORMATION' ||
+    abilityId === 'NRA_DEMON_JOB_SOUL_ARMY_LANCE' ||
+    abilityId === 'NRA_DEMON_JOB_OATH_CHAIN_STRIKE'
   ) {
     return 'HEAVY_CLEAVE';
   }

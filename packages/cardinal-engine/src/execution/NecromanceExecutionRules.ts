@@ -159,6 +159,7 @@ for (const edition of regionEditions) {
       ...(edition.demonFormStage1 ? ['DEMON_FORM_STAGE1'] : []),
       ...(edition.demonFormInterrupt?.enabled ? ['DEMON_FORM_INTERRUPT_TRIAL'] : []),
       ...(edition.demonFormAllJobs ? ['DEMON_FORM_ALL_JOBS_TRIAL'] : []),
+      ...(edition.fourthJobs ? ['FOURTH_JOBS'] : []),
       ...(edition.wedgeRedesign ? ['WEDGE_BREAK_REDESIGN_V1'] : []),
     ];
   }
@@ -416,6 +417,7 @@ export class NecromanceExecutionRules {
           ...(edition.edition.demonFormStage1 ? { demonFormStage1: edition.edition.demonFormStage1 } : {}),
           ...(edition.edition.demonFormInterrupt ? { demonFormInterrupt: edition.edition.demonFormInterrupt } : {}),
           ...(edition.edition.demonFormAllJobs ? { demonFormAllJobs: edition.edition.demonFormAllJobs } : {}),
+          ...(edition.edition.fourthJobs ? { fourthJobs: edition.edition.fourthJobs } : {}),
           ...(edition.edition.demonFormJobSkills ? { demonFormJobSkills: edition.edition.demonFormJobSkills } : {}),
           ...(edition.edition.demonFormJobSkillOverrides ? { demonFormJobSkillOverrides: edition.edition.demonFormJobSkillOverrides } : {}),
           ...(edition.edition.wedgeRedesign ? { wedgeRedesign: edition.edition.wedgeRedesign } : {}),

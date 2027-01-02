@@ -1455,8 +1455,11 @@ async function commit(operation?: Operation, options?: { readonly source?: 'USER
         leveled: won && (save.progression.hero.level > before.progression.hero.level || jobStarUp),
       });
       if (unlocked) {
-        notice = gate === 3 ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
-          : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
+        notice = gate === 4
+          ? '4次職が解放されました。拠点の「職」で転職条件を確認できます。'
+          : gate === 3
+            ? (availableMaps(save).some(map => map.depth === 5) ? '深度5「直轄深域の外周」と3次職が解放されました。拠点の「職」で転職条件を確認できます。' : '3次職が解放されました。拠点の「職」で確認できます。')
+            : '新しい1次職と2次職が解放され、魔神化を習得しました。拠点の「職」で転職できます。';
       }
       if (operation.kind === 'AWAKEN') {
         const effect = newEvents.find(e=>e.kind==='UNDEAD_AWAKENED');

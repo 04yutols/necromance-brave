@@ -121,6 +121,12 @@ const JOB_NORMAL_ART: Partial<Record<string, string>> = {
   SANCTUARY: sanctuaryNormalUrl,
   SOUL_MASTER: soulMasterNormalUrl,
   OATH_HERO: oathHeroNormalUrl,
+  RIFT_SAINT: riftKnightNormalUrl,
+  NETHER_GRAND_GENERAL: ghostGeneralNormalUrl,
+  CHRONO_SEVERER: timeWardenNormalUrl,
+  SANCTUARY_GUARDIAN: sanctuaryNormalUrl,
+  OATH_CHAMPION: oathHeroNormalUrl,
+  SOUL_ARMY_COMMANDER: soulMasterNormalUrl,
 };
 
 export function campJobArt(job: string) {
@@ -141,6 +147,12 @@ const JOB_FORM_ART: Partial<Record<string, string>> = {
   SANCTUARY: sanctuaryFormUrl,
   SOUL_MASTER: soulMasterFormUrl,
   OATH_HERO: oathHeroFormUrl,
+  RIFT_SAINT: riftKnightFormUrl,
+  NETHER_GRAND_GENERAL: ghostGeneralFormUrl,
+  CHRONO_SEVERER: timeWardenFormUrl,
+  SANCTUARY_GUARDIAN: sanctuaryFormUrl,
+  OATH_CHAMPION: oathHeroFormUrl,
+  SOUL_ARMY_COMMANDER: soulMasterFormUrl,
 };
 
 export function adoptedArtFacePosition(key: string): string {

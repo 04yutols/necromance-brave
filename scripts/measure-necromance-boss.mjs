@@ -1392,7 +1392,7 @@ export function normalizeStandardArrival(before, condition) {
     const tier = necromanceJobs[id].tier;
     s.progression.jobs = depthGrowthForVersion(s.rules.rulesetVersion).some(g => g.depth === 5)
       ? standardBossJobState(id, stars)
-      : { ...initialJobProgression(), gate: tier === 3 ? 3 : 2, current: id, points: { [id]: jobThresholds[tier][stars - 1] } };
+      : { ...initialJobProgression(), gate: Math.max(2, tier), current: id, points: { [id]: jobThresholds[tier][stars - 1] } };
     s.progression.formLearning = demon ? { sourceResultId: 'STANDARD_JOB_FORM', scope: 'AUDIT_NOT_STORY_PROGRESS' } : null;
   }
   s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };
@@ -2433,6 +2433,13 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const orderUses = battleEvents.filter(
         e => e.kind === 'ACTION_RESOLVED' && typeof e.payload?.abilityId === 'string' && e.payload.abilityId.endsWith('_ORDER'),
       ).length;
+      const jobSkillEvents = battleEvents.filter(
+        e => e.kind === 'ACTION_RESOLVED' && typeof e.payload?.abilityId === 'string' && e.payload.abilityId.startsWith('NRA_DEMON_JOB_'),
+      );
+      const jobSkillUses = jobSkillEvents.length;
+      const jobSkillDisruptionUses = jobSkillEvents.filter(e => e.payload.disruptionConsumed === true).length;
+      const jobSkillDamage = jobSkillEvents.reduce((sum, e) => sum + (typeof e.payload.damage === 'number' ? e.payload.damage : 0), 0);
+      const jobSkillSp = jobSkillEvents.reduce((sum, e) => sum + (typeof e.payload.spCost === 'number' ? e.payload.spCost : 0), 0);
       const totalPrevented = end.combat?.control?.metrics.prevented ?? 0;
       const enemyGuardPrevented = end.combat?.control?.metrics.enemyGuardPrevented ?? 0;
       const allyGuardPrevented = totalPrevented - enemyGuardPrevented;
@@ -2463,6 +2470,10 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         interrupts: metrics.interrupts,
         expiredDirectives,
         orderUses,
+        jobSkillUses,
+        jobSkillDisruptionUses,
+        jobSkillDamage,
+        jobSkillSp,
         telegraphs: metrics.telegraphs,
         telegraphHits: metrics.telegraphHits,
         weakPointTriggers,

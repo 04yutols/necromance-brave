@@ -1,10 +1,12 @@
 import {
   NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION,
   NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION,
+  NECROMANCE_OPENING_FOURTH_JOBS_VERSION,
   NECROMANCE_OPENING_WEDGE_REDESIGN_CANDIDATE_B_FIX_VERSION,
   NECROMANCE_WEDGE_REDESIGN_CANDIDATE_VERSIONS,
   NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS,
   hasNecromanceDemonFormAllJobs,
+  hasNecromanceFourthJobs,
   necromanceDemonFormJobSkillsForJob,
 } from '@necromance/cardinal-engine';
 import {
@@ -36,6 +38,7 @@ import './final-vfx.css';
 const TIER1_JOBS: readonly NecromanceJobId[] = ['WARRIOR', 'MAGE', 'WARDEN'];
 const TIER2_JOBS: readonly NecromanceJobId[] = ['BREAKER_KNIGHT', 'SOUL_MARSHAL', 'WEDGE', 'HEALER'];
 const TIER3_JOBS: readonly NecromanceJobId[] = ['RIFT_KNIGHT', 'GHOST_GENERAL', 'TIME_WARDEN', 'SANCTUARY', 'SOUL_MASTER', 'OATH_HERO'];
+const TIER4_JOBS: readonly NecromanceJobId[] = ['RIFT_SAINT', 'NETHER_GRAND_GENERAL', 'CHRONO_SEVERER', 'SANCTUARY_GUARDIAN', 'OATH_CHAMPION', 'SOUL_ARMY_COMMANDER'];
 const STORAGE_KEY = 'necromance-demon-form-trial-v1';
 const PRODUCER_ID = 'DEMON_TRIAL_UI';
 const AUTO_TURN_DELAY_MS = 280;
@@ -82,6 +85,9 @@ function selectedTrialRulesetVersion(): string {
   if (upper === 'ALL13' || upper === 'PR_C' || raw === NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION) {
     return NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION;
   }
+  if (upper === 'ALL19' || upper === 'FOURTH' || upper === 'FOURTH_JOBS' || raw === NECROMANCE_OPENING_FOURTH_JOBS_VERSION) {
+    return NECROMANCE_OPENING_FOURTH_JOBS_VERSION;
+  }
   const lower = raw?.toLowerCase();
   if (lower && Object.hasOwn(NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS, lower)) {
     return NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS[lower as keyof typeof NECROMANCE_WEDGE_REDESIGN_STAGE2_VERSIONS];
@@ -90,7 +96,10 @@ function selectedTrialRulesetVersion(): string {
 }
 
 function allowedJobsForVersion(rulesetVersion: string): readonly NecromanceJobId[] {
-  return hasNecromanceDemonFormAllJobs(rulesetVersion) ? necromanceJobIds : TIER2_JOBS;
+  if (hasNecromanceFourthJobs(rulesetVersion)) return necromanceJobIds;
+  return hasNecromanceDemonFormAllJobs(rulesetVersion)
+    ? [...TIER1_JOBS, ...TIER2_JOBS, ...TIER3_JOBS]
+    : TIER2_JOBS;
 }
 
 function createFreshTrial(jobId?: NecromanceJobId, deployUndeadCount = 1): NecromanceSave {
@@ -185,6 +194,7 @@ function renderBase(): string {
   const jobs = save.progression.jobs!;
   const currentJob = jobs.current;
   const allJobsEnabled = hasNecromanceDemonFormAllJobs(save.rules.rulesetVersion);
+  const fourthJobsEnabled = hasNecromanceFourthJobs(save.rules.rulesetVersion);
   const stats = actorStats18(save, save.identity.protagonistId);
   const heroRes = save.inventory.resourcesByOwner[save.identity.protagonistId];
   const deployedCount = save.ownership.deployedIds.length;
@@ -207,14 +217,18 @@ function renderBase(): string {
         <p style="margin:6px 0 4px; font-size:0.74rem; color:#bfb39a;">3次職（6職）</p>
         <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:5px;" role="group" aria-label="3次職の切替">
           ${TIER3_JOBS.map(jobButton).join('')}
-        </div>`
+        </div>
+        ${fourthJobsEnabled ? `<p style="margin:6px 0 4px; font-size:0.74rem; color:#bfb39a;">4次職（6職）</p>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:5px;" role="group" aria-label="4次職の切替">
+          ${TIER4_JOBS.map(jobButton).join('')}
+        </div>` : ''}`
     : `<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px;" role="group" aria-label="2次職の切替">
           ${TIER2_JOBS.map(jobButton).join('')}
         </div>`;
   return `<header class="nb-frame-header nc-battle-header">
     <div class="nc-battle-header-title">
-      <small>${allJobsEnabled ? 'PR C 仮数値試遊版' : 'P0 試遊版'} (${esc(save.rules.rulesetVersion)})</small>
-      <h1 tabindex="-1">${allJobsEnabled ? '魔神化・全13職専用技 試遊' : '魔神化・4職専用技 試遊'}</h1>
+      <small>${fourthJobsEnabled ? '4次職 仮数値試遊版' : allJobsEnabled ? 'PR C 仮数値試遊版' : 'P0 試遊版'} (${esc(save.rules.rulesetVersion)})</small>
+      <h1 tabindex="-1">${fourthJobsEnabled ? '魔神化・全19職専用技 試遊' : allJobsEnabled ? '魔神化・全13職専用技 試遊' : '魔神化・4職専用技 試遊'}</h1>
     </div>
     <button type="button" class="nc-session-button" data-trial-reset>初期化</button>
   </header>
@@ -225,7 +239,7 @@ function renderBase(): string {
         <button type="button" class="nc-battle-btn nc-battle-btn-main nc-ink-frame" data-trial-return style="width:100%;">拠点へ戻る</button>
       </section>` : ''}
       <section class="nc-ink-frame" style="padding:10px; background:#1b1e22; border:1px solid #6a5a44;">
-        <h2 style="margin:0 0 6px; font-size:0.95rem;">1. 職業を選ぶ（${allJobsEnabled ? '全13職' : '2次職 4職'}）</h2>
+        <h2 style="margin:0 0 6px; font-size:0.95rem;">1. 職業を選ぶ（${fourthJobsEnabled ? '全19職' : allJobsEnabled ? '全13職' : '2次職 4職'}）</h2>
         ${jobSelectorHtml}
         <p style="margin:8px 0 4px; font-size:0.8rem; color:#d8cbb0;">Lv.${save.progression.hero.level} · HP ${heroRes.hp}/${stats.maxHp} · SP ${heroRes.sp}/${stats.maxSp} · 物攻 ${stats.patk} / 魔攻 ${stats.matk} / 器用 ${stats.dex}</p>
         <ul style="margin:4px 0 0; padding-left:1.1rem; font-size:0.78rem; color:#e6d5f7;" data-trial-job-skills>
@@ -237,6 +251,7 @@ function renderBase(): string {
         <div style="display:flex; gap:6px;" role="group" aria-label="死霊の同行切替">
           <button type="button" class="nc-battle-btn ${deployedCount === 1 ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="1" aria-pressed="${deployedCount === 1}"${battle ? ' disabled' : ''}>死霊1体</button>
           ${maxOwnedUndead >= 2 ? `<button type="button" class="nc-battle-btn ${deployedCount === 2 ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="2" aria-pressed="${deployedCount === 2}"${battle ? ' disabled' : ''}>死霊2体</button>` : ''}
+          ${maxOwnedUndead >= 3 ? `<button type="button" class="nc-battle-btn ${deployedCount === 3 ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="3" aria-pressed="${deployedCount === 3}"${battle ? ' disabled' : ''}>死霊3体</button>` : ''}
           <button type="button" class="nc-battle-btn ${deployedCount === 0 ? 'nc-battle-btn-main' : 'nc-battle-btn-soft'} nc-ink-frame" data-trial-undead="0" aria-pressed="${deployedCount === 0}"${battle ? ' disabled' : ''}>主人公単独</button>
         </div>
       </section>
@@ -259,6 +274,7 @@ function render() {
     commands = view.commands;
     const jobLabel = necromanceJobs[save.progression.jobs!.current].label;
     const allJobsEnabled = hasNecromanceDemonFormAllJobs(save.rules.rulesetVersion);
+  const fourthJobsEnabled = hasNecromanceFourthJobs(save.rules.rulesetVersion);
     root.innerHTML = `<header class="nb-frame-header nc-battle-header">
       <div class="nc-battle-header-title">
         <small>${esc(jobLabel)} · ${allJobsEnabled ? 'PR C試遊' : 'P0試遊'}</small>

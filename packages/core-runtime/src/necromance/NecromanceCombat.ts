@@ -398,6 +398,7 @@ export function evaluateNecromanceCombatDisruption(
     gaugePowerBps: ability.gaugePowerBps,
     isEclipseWedge,
     ...(jobBindOverride ? { jobBindOverride } : {}),
+    ...(jobSkillSpec?.nonOmenDamage ? { nonOmenDamage: true } : {}),
     count: b.count,
     interruptImmuneUntil: ctrl.interruptImmuneUntil,
     targetNextAt: target.nextAt,
@@ -513,7 +514,9 @@ export function estimateNecromanceAbilityExpectedDamage(
     ? calculateNecromanceAbilityForVersion(abilityId, s.progression, s.inventory.weapon.depth, s.rules.rulesetVersion)
     : rules.calculateAbility(abilityId, s.progression, s.inventory.weapon.depth,
         u ? { speciesId: u.origin.speciesId, level: u.growth.level } : undefined);
-  if (a.effect !== 'DAMAGE') return 0;
+  const nonOmenDamageCast = a.effect === 'BIND' && Boolean(jobSkillSpec?.nonOmenDamage) &&
+    !(ctrl.enemyIntent && !ctrl.enemyIntent.broken);
+  if (a.effect !== 'DAMAGE' && !nonOmenDamageCast) return 0;
   const isMagic = isNecromanceAbilityMagic(abilityId, s.rules.rulesetVersion);
   const equipActive = hasEquipmentStats(s) && Boolean(actor.stats18);
   const oneUseSupport = ctrl.effects.find(e => e.kind === 'SUPPORT' && e.consumable && e.targetId === actor.id);
@@ -1007,7 +1010,18 @@ function executeFriendly(s: NecromanceSave, c: Command, actor: Participant, abil
     const disruption = evaluateNecromanceCombatDisruption(s, actor.id, abilityId, targetId);
     if (disruption) {
       frenzyDelayBlocked = disruption.frenzyDelayBlocked;
-      if (disruption.allowed) {
+      if (disruption.allowed && disruption.nonOmenDamage) {
+        // Outside an active omen this job BIND is a plain magic attack:
+        // no enemy delay and no break-gauge shave.
+        const support = ctrl.effects.filter(e => e.kind === 'SUPPORT' && !e.consumable && !e.consumeOnAttack && e.targetId === actor.id).reduce((best, e) => Math.max(best, e.power), 0);
+        const basePower = equipActive
+          ? Math.floor((isMagic ? actor.stats18!.matk : actor.stats18!.patk) * a.potencyBps / 10000)
+          : a.rawPower;
+        const weakPointBonusBps = pendingWeakPoint && pendingWeakPoint.targetId === targetId ? pendingWeakPoint.damageBonusBps : 0;
+        damage = hit(s, c, actor, target, basePower + support + supportBonus, false, isMagic ? 'MAGIC' : 'PHYSICAL', abilityId, weakPointBonusBps);
+        if (weakPointBonusBps > 0 && damage > 0) weakPointTriggeredBps = weakPointBonusBps;
+        effective = damage > 0;
+      } else if (disruption.allowed) {
         const intent = ctrl.enemyIntent;
         if (intent && disruption.consumesOmenDisruption) {
           if (disruption.delayApplied > 0) {

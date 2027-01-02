@@ -31,6 +31,7 @@ import {
   isNecromanceAbilityMagic,
   isNecromanceOathLinkActive,
   necromanceJobIds,
+  necromanceJobs,
   previewNecromanceTacticalAction,
   type Command,
   type NecromanceJobId,
@@ -42,6 +43,8 @@ const LEGACY_LATEST = 'NB-SUPPLY-CONTACT-1.69.0';
 const P0_VERSION = NECROMANCE_OPENING_DEMON_FORM_INTERRUPT_TRIAL_VERSION;
 const STAGE2_BASE = NECROMANCE_OPENING_WEDGE_REDESIGN_STAGE2_BASE_VERSION;
 const ALL_JOBS_VERSION = NECROMANCE_OPENING_DEMON_FORM_ALL_JOBS_VERSION;
+
+const LEGACY_13_JOBS: readonly NecromanceJobId[] = necromanceJobIds.filter(id => necromanceJobs[id].tier <= 3);
 
 const NINE_NEW_JOBS: readonly NecromanceJobId[] = [
   'WARRIOR', 'MAGE', 'WARDEN',
@@ -169,7 +172,7 @@ function reachActiveDemonForm(
 }
 
 test('PR C all-13-jobs edition (1.83.0) registers unique digests, provisional metadata, and preserves legacy editions', () => {
-  assert.equal(latestRegionEditionVersion, 'NB-SUPPLY-CONTACT-1.154.0');
+  assert.equal(latestRegionEditionVersion, 'NB-SUPPLY-CONTACT-1.155.0');
   assert.equal(ALL_JOBS_VERSION, 'NB-SUPPLY-CONTACT-1.83.0');
   assert.equal(NECROMANCE_CAMPAIGN_DEMON_FORM_ALL_JOBS_VERSION, 'NB-CAMPAIGN-ENTRY-1.87.0');
   assert.equal(NECROMANCE_EQUIPMENT_DEMON_FORM_ALL_JOBS_VERSION, 'NB-EQUIPMENT-1.76.0');
@@ -192,7 +195,8 @@ test('PR C all-13-jobs edition (1.83.0) registers unique digests, provisional me
   assert.equal(catalog.provisionalTag, 'PR_C_ALL_13_JOBS_PROVISIONAL_V1');
   assert.equal(catalog.sharedOmenDelayCap, 1);
   assert.equal(catalog.skills.length, 15);
-  for (const jobId of necromanceJobIds) {
+  assert.equal(LEGACY_13_JOBS.length, 13);
+  for (const jobId of LEGACY_13_JOBS) {
     const ids = necromanceDemonFormJobAbilityIdsForJob(ALL_JOBS_VERSION, jobId);
     assert.ok(ids.length >= 1 && ids.length <= 2, `${jobId} must have 1-2 skills`);
   }
@@ -208,7 +212,7 @@ test('PR C all-13-jobs edition (1.83.0) registers unique digests, provisional me
 
 test('all 13 jobs expose exact ACTIVE ability set and strictly reject wrong-job and non-active casts', () => {
   const catalog = necromanceDemonFormJobSkillsForVersion(ALL_JOBS_VERSION);
-  for (const jobId of necromanceJobIds) {
+  for (const jobId of LEGACY_13_JOBS) {
     const r = reachActiveDemonForm(`ALL13_SET_${jobId}`, jobId, { undeadCount: 1 });
     const ownIds = necromanceDemonFormJobAbilityIdsForJob(ALL_JOBS_VERSION, jobId);
     const activeIds = currentActiveDemonFormAbilities(r.s);
