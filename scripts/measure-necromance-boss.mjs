@@ -2433,6 +2433,13 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const orderUses = battleEvents.filter(
         e => e.kind === 'ACTION_RESOLVED' && typeof e.payload?.abilityId === 'string' && e.payload.abilityId.endsWith('_ORDER'),
       ).length;
+      const jobSkillEvents = battleEvents.filter(
+        e => e.kind === 'ACTION_RESOLVED' && typeof e.payload?.abilityId === 'string' && e.payload.abilityId.startsWith('NRA_DEMON_JOB_'),
+      );
+      const jobSkillUses = jobSkillEvents.length;
+      const jobSkillDisruptionUses = jobSkillEvents.filter(e => e.payload.disruptionConsumed === true).length;
+      const jobSkillDamage = jobSkillEvents.reduce((sum, e) => sum + (typeof e.payload.damage === 'number' ? e.payload.damage : 0), 0);
+      const jobSkillSp = jobSkillEvents.reduce((sum, e) => sum + (typeof e.payload.spCost === 'number' ? e.payload.spCost : 0), 0);
       const totalPrevented = end.combat?.control?.metrics.prevented ?? 0;
       const enemyGuardPrevented = end.combat?.control?.metrics.enemyGuardPrevented ?? 0;
       const allyGuardPrevented = totalPrevented - enemyGuardPrevented;
@@ -2463,6 +2470,10 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         interrupts: metrics.interrupts,
         expiredDirectives,
         orderUses,
+        jobSkillUses,
+        jobSkillDisruptionUses,
+        jobSkillDamage,
+        jobSkillSp,
         telegraphs: metrics.telegraphs,
         telegraphHits: metrics.telegraphHits,
         weakPointTriggers,
