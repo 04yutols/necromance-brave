@@ -103,3 +103,7 @@ node scripts/measure-necromance-boss-batch.mjs plan --file batch.json
 1. 最初の地域を登録し、深度のスロットを確定する。技能を能力マスタ、装備セットを `depthEquipmentSets` に実装してから、該当する `skills[].planned` と `equipmentPlanned` を外す。深度2では Lv.32 の「反響の楔」が `NRA_ECHO_WEDGE`、Lv.35 の「引き上げの号令」が `NRA_HAUL_ORDER` に対応する。
 2. エンジンを再ビルドし、`node scripts/create-necromance-depth.mjs check --depth 2` と `node scripts/create-necromance-depth.mjs version --depth 2` で検証する。計画中の項目が残っている間は版を発行できない。
 3. `version --depth 2 --write` で成長を3系統とバランス版に登録する。エリアはまだ公開されない。再ビルド後に地域CLIの `version` でエリアを開き、測定に進む。未公開の版を取り消す場合は地域CLIの `undo-version` で末尾から順に戻し、再ビルドする。
+
+## 自動操作の方策（policies）
+
+`skill`（技能型）・`spam`（通常攻撃のみ）・`reactive`（受け身型）・`mixed`・`guard`・`order`（号令型）が使える。`order` は2027-01-02追加の測定専用方策で、`skill` と同じ動きのまま、主人公の4手に1回（1・5・9…手目）だけ装着中の号令（`*_ORDER`）を死霊へ使う。既存方策は号令を一度も選ばないため、過去測定の `orderUses=0` は計測漏れではなく方策側の未使用だった。既存方策の挙動は変えていないので過去測定と比較できる。シード別結果（`seeds.jsonl`）には行動内訳（`heroActionCounts` 等）、種族別死霊ダメージ、被ダメージ、回復前のHP/SP（`heroHpBeforeRecovery` 等）、到達時の装着スキル（`arrival.loadout`）も記録する。

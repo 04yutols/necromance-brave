@@ -946,7 +946,7 @@
     "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalanceFullAudit.ts": "5828d48940452bd89a48f7fa646c8a50bce2741adacaed8cf2e26230ef54e7b1",
     "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalanceMatrix.ts": "1fc3041a3634ab2cf995f8892dcd4af7101c501c35159b4b5419c93adfb8f5c5",
     "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalanceOptimizer.ts": "72c464e31e6bf2c2c40ad47eb8a6ad3e5a115c2bee08515c27209ae6fd4549ec",
-    "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalancePolicies.ts": "ddba287c9abb7d4d5b2e6f3eb14b61d2661eb8baa58e870eb8319ad1cc3507b7",
+    "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalancePolicies.ts": "f94908363c12d8561e03a2af09b160c69ff8373cd3c383949154ffd8979b714c",
     "packages/cardinal-mcp/src/simulator/NecromanceOpeningBalanceRoutes.ts": "45ff8cbb0f85a87739557f3ac20667f26b53734cc253198860947593e8e8e2f3",
     "packages/cardinal-mcp/src/simulator/NecromanceStoryAuditor.ts": "71df2e984b8d30b91fcf3a89283c5934a1c0f1f95034de00e06a78f36ef3bde7",
     "packages/cardinal-mcp/src/simulator/WorldSimulationAuditor.ts": "cd7f4677343b5217f4abb7cd217d1d9153a25325311b13dc69c975a3d50102dd",
@@ -1345,7 +1345,7 @@
     }
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
-  "productionSourceDigest": "f338ad119e53c0493d9bc462bde5a866c7025fe9d514bb6409d14a139d8baee9",
+  "productionSourceDigest": "76bf1c7d78a1802306691f22cb5500eeafb92e40b538d852e2f61517fabb7b8a",
   "buildInputDigest": "c3eaab0011cd983795512248a8778d8c5b661d7858cf258d17627e3ae5f0d34a",
-  "digest": "88f12334c93119a509898fb094937669937e5cae04f1bb0a5734dff7c86429b9"
+  "digest": "d8a520088c5767847386abf964afebc6d058be53f5db10aa2765a1b345e32e6c"
 }

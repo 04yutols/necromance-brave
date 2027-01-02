@@ -25,7 +25,13 @@ import {
 import type { NecromanceSave, Operation, OpeningBalanceCandidate } from '@necromance/core-runtime';
 
 export const openingBalancePolicies = ['spam', 'skill', 'reactive'] as const;
-export const extendedCombatPolicies = [...openingBalancePolicies, 'mixed', 'guard'] as const;
+// 'order' is a measurement-only policy added 2027-01-02 to isolate why
+// orderUses was 0 in every measured battle: no existing policy ever selects
+// a *_ORDER support skill, so the zero was a policy artifact, not a counting
+// or legality failure. It behaves exactly like 'skill' except that it casts
+// the equipped order skill on a fixed cadence (see below). Existing policies
+// are unchanged so past measurements stay comparable.
+export const extendedCombatPolicies = [...openingBalancePolicies, 'mixed', 'guard', 'order'] as const;
 export type OpeningBalancePolicy = typeof openingBalancePolicies[number];
 export type CombatPolicy = typeof extendedCombatPolicies[number];
 export type DemonFormPolicyMode = 'auto' | 'pass' | 'common-only' | 'wedge-spam';
@@ -636,6 +642,31 @@ export function openingBalancePolicy(
         }
       }
     }
+    // Order policy (号令型): identical to 'skill' except that on every fourth
+    // hero opportunity (1st, 5th, 9th, ...) it casts the equipped *_ORDER
+    // support skill instead of attacking, provided an undead is alive, the
+    // cast is legal, no support effect from that order is already active,
+    // and casting would not consume a pending break weak-point window
+    // (which is spent by any ally action, including support). SP for one
+    // following break is kept in reserve. The nominal target is the
+    // highest-attack living undead; rally orders affect every living undead.
+    if (policy === 'order' && hero.opportunitySeq % 4 === 1 && aliveUndead.length > 0 &&
+        control.breakWeakPoint?.targetId !== enemy.id) {
+      const orderId = equipped.find(id => {
+        if (!id || !id.endsWith('_ORDER')) return false;
+        const ability = F.ability(id);
+        return ability.effect === 'SUPPORT' && ability.target === 'DEPLOYED_UNDEAD';
+      });
+      if (orderId && !control.effects.some(e => e.kind === 'SUPPORT' && e.sourceAbilityId === orderId)) {
+        const target = [...aliveUndead].sort((a, z) =>
+          z.stats.atk - a.stats.atk || a.nextAt - z.nextAt || a.tieKey - z.tieKey)[0];
+        const orderCost = F.ability(orderId).spCost;
+        const breakCost = F.ability('NRA_HERO_BREAK').spCost;
+        if (heroRes.sp >= orderCost + breakCost && legal(orderId, target.id)) {
+          return act(orderId, target.id);
+        }
+      }
+    }
     if (policy === 'reactive' && enemyGuarding) return act(attack);
     if (!legal('NRA_HERO_BREAK')) return act(attack);
 
@@ -666,7 +697,7 @@ export function openingBalancePolicy(
 
     // Keep the reactive control (also used on the route) on its original
     // noncritical estimate so that only the skill-policy intervention changes.
-    const minimumHit = basicAttackEstimate(s, policy === 'skill', candidate);
+    const minimumHit = basicAttackEstimate(s, policy === 'skill' || policy === 'order', candidate);
     return act(s.inventory.resourcesByOwner[enemy.id].hp <= minimumHit ? attack : 'NRA_HERO_BREAK');
   };
 }
