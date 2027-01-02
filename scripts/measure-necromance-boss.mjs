@@ -157,7 +157,7 @@ export const MEASURE_CLI_SCHEMA_VERSION = '1.0.0';
 export const ARRIVAL_CONSTRUCTION_VERSION = '1.4.0';
 export const DEFAULT_WORKERS = 2;
 export const DEFAULT_CHECKPOINT_DIR = 'dist/necromance-verification/measure-cli/checkpoints';
-export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive', 'mixed', 'guard'];
+export const SUPPORTED_POLICIES = ['skill', 'spam', 'reactive', 'mixed', 'guard', 'order'];
 export const SUPPORTED_GEARS = ['budget-max', 'zero', 'fixed-normal-max', 'passive-ref'];
 export const SUPPORTED_ZERO_GEAR_MODES = ['paired', 'route'];
 export const SUPPORTED_PASSIVE_RARITIES = ['RARE', 'EPIC', 'FLOOR_UNIQUE'];
@@ -2454,6 +2454,38 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
       const frenzyActivatedAtHeroTurn = end.combat?.control?.metrics.frenzyActivatedAtHeroTurn ?? null;
       const frenzyActivated = frenzyMaxStage > 0 || frenzyActivatedAtHeroTurn != null;
       const frenzyTickDamage = end.combat?.control?.metrics.frenzyTickDamage ?? 0;
+      // Measurement-only breakdowns (2027-01-02, order/spam/wolf audit frame):
+      // action mix per side, damage taken, and pre-recovery resources. The
+      // settled save is already base-recovered, so heroSpEnd above reads the
+      // restored value; BASE_RECOVERED carries the true end-of-battle values.
+      const actionEvents = battleEvents.filter(e => e.kind === 'ACTION_RESOLVED');
+      const undeadSpeciesById = new Map(undeadParticipants.map(u => [u.id, bossStart.actors.undeadById[u.id].origin.speciesId]));
+      const enemyId = bossStart.combat.participants.find(p => p.role === 'ENEMY')?.id;
+      const countByAbility = (accept) => {
+        const counts = {};
+        for (const e of actionEvents) {
+          if (!accept(e.payload.actorId)) continue;
+          counts[e.payload.abilityId] = (counts[e.payload.abilityId] ?? 0) + 1;
+        }
+        return counts;
+      };
+      const damageWhere = (accept) => actionEvents.reduce(
+        (sum, e) => sum + (accept(e.payload) && typeof e.payload.damage === 'number' ? e.payload.damage : 0), 0);
+      const undeadDamageBySpecies = {};
+      for (const e of actionEvents) {
+        const speciesId = undeadSpeciesById.get(e.payload.actorId);
+        if (speciesId && typeof e.payload.damage === 'number') {
+          undeadDamageBySpecies[speciesId] = (undeadDamageBySpecies[speciesId] ?? 0) + e.payload.damage;
+        }
+      }
+      const orderSp = actionEvents
+        .filter(e => typeof e.payload?.abilityId === 'string' && e.payload.abilityId.endsWith('_ORDER'))
+        .reduce((sum, e) => sum + (typeof e.payload.spCost === 'number' ? e.payload.spCost : 0), 0);
+      const recovered = battleEvents.find(e => e.kind === 'BASE_RECOVERED')?.payload?.restored ?? [];
+      const heroBeforeRecovery = recovered.find(r => r.ownerId === heroId)?.before ?? null;
+      const undeadHpBeforeRecovery = recovered
+        .filter(r => undeadSpeciesById.has(r.ownerId))
+        .reduce((sum, r) => sum + (r.before?.hp ?? 0), 0);
       byPolicy[policy] = {
         outcome,
         ...(error ? { error } : {}),
@@ -2486,6 +2518,18 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         enemyGuardExpired,
         enemyGuardPrevented,
         allyGuardPrevented,
+        heroActionCounts: countByAbility(actorId => actorId === heroId),
+        undeadActionCounts: countByAbility(actorId => undeadSpeciesById.has(actorId)),
+        enemyActionCounts: countByAbility(actorId => actorId === enemyId),
+        undeadDamageBySpecies,
+        enemyDamageDealt: damageWhere(p => p.actorId === enemyId),
+        undeadDamageTaken: damageWhere(p => undeadSpeciesById.has(p.targetId)),
+        orderSp,
+        dispersed: end.combat?.control?.metrics.dispersed ?? 0,
+        enemyHpEnd: enemyId ? (end.inventory.resourcesByOwner[enemyId]?.hp ?? null) : null,
+        heroHpBeforeRecovery: heroBeforeRecovery?.hp ?? null,
+        heroSpBeforeRecovery: heroBeforeRecovery?.sp ?? null,
+        undeadHpBeforeRecovery,
       };
     }
     if (timingAcc) timingAcc.combatMs += performance.now() - combatStart;
@@ -2501,6 +2545,7 @@ function evaluateGearFromCheckpoint(checkpoint, source, condition, gear, timingA
         heroStats: heroParticipant.stats,
         heroHpAtStart: bossStart.inventory.resourcesByOwner[heroId].hp,
         heroSpAtStart: bossStart.inventory.resourcesByOwner[heroId].sp,
+        loadout: bossStart.progression.training?.loadout?.skills ?? null,
         undead: undeadParticipants.map(u => ({
           speciesId: bossStart.actors.undeadById[u.id].origin.speciesId,
           level: bossStart.actors.undeadById[u.id].growth.level,
