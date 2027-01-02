@@ -54,7 +54,7 @@ test('job gates require the correct registered depth boss',()=>{
 test('depth two scope, order and gates',()=>{
   const rows=previous.scenes.filter(r=>r.depth===2);
   assert.equal(rows.length,56);
-  assert.equal(rows.flatMap(r=>r.pages).length,140);
+  assert.equal(rows.flatMap(r=>r.pages).length,137);
   assert.equal(new Set(rows.map(r=>r.area)).size,28);
   assert.ok(rows.every((r,i)=>r.chapter===1 && (!i||rows[i-1].order<r.order)));
   assert.deepEqual(rows.reduce((counts,r)=>{

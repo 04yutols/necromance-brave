@@ -1090,7 +1090,7 @@
     "packages/ui-client/src/necromance/ResultsView.ts": "10712c25bd5e1d078bc30a04d4d1c1b4948dd4c59d0d847fd92ddcf65c2b79ee",
     "packages/ui-client/src/necromance/SkillIconCatalog.ts": "0a193ebe42521a63bd1919b16a928421f21196c247de563d795b6bc70d3aa83f",
     "packages/ui-client/src/necromance/Stage2UiKit.ts": "0076c3283afbefed9d4f4809fe3d67d77460e359f305f9c96fe6984fa936ac89",
-    "packages/ui-client/src/necromance/StoryCatalog.json": "08bbec2d385fcebd4398cc989a6fce669ebbe7e58304749ad0a3486f26c7fdbb",
+    "packages/ui-client/src/necromance/StoryCatalog.json": "9d19f73b84a8252131a6b640978a94123becd840d26c8be6af6dc2accd95b664",
     "packages/ui-client/src/necromance/StoryView.ts": "e190e57800b19feab5f1e5d979dff262163c7e40cb49a0164835a36a14507686",
     "packages/ui-client/src/necromance/TacticalBattle.ts": "6828181bcbffd285f66a393410e4b15a50de947fe0941552700bbc1b8ac43f97",
     "packages/ui-client/src/necromance/TacticalStudy.ts": "b0047405c1c03fde51b43e56d610be88e0ee78ac65f6f731d0f99217f8c9ec0a",
@@ -1346,6 +1346,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "f338ad119e53c0493d9bc462bde5a866c7025fe9d514bb6409d14a139d8baee9",
-  "buildInputDigest": "7ad21479779334f570446cae20f15bd010ae6bba05b5a8fd6fd0154cf6e6e36b",
-  "digest": "25b367d45b906c43ac362c9e065af8e101baeeba9b94ccabb8a7d4f5abaaf1d0"
+  "buildInputDigest": "c3eaab0011cd983795512248a8778d8c5b661d7858cf258d17627e3ae5f0d34a",
+  "digest": "88f12334c93119a509898fb094937669937e5cae04f1bb0a5734dff7c86429b9"
 }
