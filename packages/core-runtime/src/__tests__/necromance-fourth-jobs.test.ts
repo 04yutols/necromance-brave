@@ -294,13 +294,13 @@ test('fourth-job ★1-★9 thresholds, current bonuses, ★6/7/8/9 primary scali
   assert.equal(jobStars(jobs, 'RIFT_SAINT'), 9);
   assert.equal(grantJobVictory(jobs, { group: 'G_T4_OVER', band: 10, kind: 'BOSS' }, 10), undefined);
 
-  // Current job bonuses: primary +20%, secondary +11%, ★6/7 each +1%, ★8/9 each +0.5%.
+  // Current job bonuses (non-fusion 4th): primary +26%, secondary +15%, ★6/7 each +1%, ★8/9 each +0.5%.
   const st = initialJobProgression();
   st.gate = 4;
   st.current = 'RIFT_SAINT';
-  for (const [pts, expectedPatk] of [[0, 2000], [80, 2000], [114, 2100], [154, 2200], [200, 2250], [254, 2300]] as const) {
+  for (const [pts, expectedPatk] of [[0, 2600], [80, 2600], [114, 2700], [154, 2800], [200, 2850], [254, 2900]] as const) {
     st.points.RIFT_SAINT = pts;
-    assert.deepEqual(jobCurrentBps(st), { patk: expectedPatk, pdef: 1100 });
+    assert.deepEqual(jobCurrentBps(st), { patk: expectedPatk, pdef: 1500 });
   }
 
   // Fusion 4th job (OATH_CHAMPION): +13%/+13% atk, +6%/+6% def, primary patk scales at ★6/7/8/9.
@@ -312,28 +312,28 @@ test('fourth-job ★1-★9 thresholds, current bonuses, ★6/7/8/9 primary scali
   st.points.OATH_CHAMPION = 254;
   assert.deepEqual(jobCurrentBps(st), { patk: 1600, matk: 1300, pdef: 600, mdef: 600 });
 
-  // Fixed inheritance ★2 / ★5 / ★9 (+20bps each) summed once on pre-equipment base stats only.
+  // Fixed inheritance ★2 / ★5 / ★9 (+100bps each, OATH_CHAMPION +20bps) summed once on pre-equipment base stats only.
   const inhState = initialJobProgression();
   inhState.gate = 4;
   inhState.current = 'WARRIOR';
   for (const id of FOURTH_JOBS) inhState.points[id] = 254;
   assert.deepEqual(jobInheritedBps(inhState), {
-    pdef: 40,
-    maxHp: 60,
-    patk: 40,
-    mdef: 60,
-    maxSp: 60,
-    matk: 60,
-    dex: 40,
+    pdef: 200,
+    maxHp: 220,
+    patk: 120,
+    mdef: 300,
+    maxSp: 300,
+    matk: 220,
+    dex: 200,
   });
   const base = { ...emptyStats18(), maxHp: 10000, maxSp: 1000, patk: 1000, matk: 1000, pdef: 1000, mdef: 1000, dex: 1000 };
   const equipped = { ...base, patk: 5000, maxHp: 30000 };
   const applied = applyJobStats(equipped, base, inhState);
   // WARRIOR current: patk +6% of base (60), pdef +3% of base (30)
-  // Inherited on base (NOT multiplied by equipment): patk +40bps of 1000 (=4), maxHp +60bps of 10000 (=60)
-  assert.equal(applied.patk, 5000 + 60 + 4);
-  assert.equal(applied.maxHp, 30000 + 60);
-  assert.equal(applied.matk, 1000 + 6);
+  // Inherited on base (NOT multiplied by equipment): patk +120bps of 1000 (=12), maxHp +220bps of 10000 (=220)
+  assert.equal(applied.patk, 5000 + 60 + 12);
+  assert.equal(applied.maxHp, 30000 + 220);
+  assert.equal(applied.matk, 1000 + 22);
 });
 
 test('gate 4 unlocks strictly on Depth 9 depth-boss VICTORY + return to base, requires parent ★5, and Depth 10 works without 4th jobs', () => {
@@ -474,10 +474,10 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
   const tuning = necromanceFormTuningForVersion(FOURTH_VERSION);
   assert.equal(tuning.activationSp, 20);
 
-  // 1. RIFT_SAINT: 断界極斬 (NRA_DEMON_JOB_RIFT_SAINT_CLEAVE) — +70% strictly on broken/weak-point target, no extra break
+  // 1. RIFT_SAINT: 断界極斬 (NRA_DEMON_JOB_RIFT_SAINT_CLEAVE) — +110% strictly on broken/weak-point target, no extra break
   {
     const spec = necromanceDemonFormJobSkillSpec(FOURTH_VERSION, 'NRA_DEMON_JOB_RIFT_SAINT_CLEAVE')!;
-    assert.equal(spec.brokenTargetBonusBps, 7000);
+    assert.equal(spec.brokenTargetBonusBps, 11000);
     assert.equal(spec.breakBonusBps ?? 0, 0);
     assert.equal(isNecromanceAbilityMagic(spec.abilityId, FOURTH_VERSION), false);
     assert.equal(necromanceSkillBasisLabel(resolveNecromanceAbility(spec.abilityId, FOURTH_VERSION), true, FOURTH_VERSION), '物理攻撃をもとに');
@@ -496,22 +496,22 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.ok(normalDmg > 0);
     r.stepAuto(true);
 
-    // Broken / weak-point cast: brokenBonusTriggeredBps === 7000 and higher damage
+    // Broken / weak-point cast: brokenBonusTriggeredBps === 11000 and higher damage
     const r2 = reachActiveDemonForm('F4_RIFT_SAINT_BRK', 'RIFT_SAINT', { undeadCount: 0, wantEnemyOmen: true });
     const enemy2 = r2.enemyId();
     r2.s.combat!.control!.enemyIntent!.broken = true;
     r2.act(spec.abilityId, enemy2);
     const eBroken = r2.lastResolved();
-    assert.equal(eBroken.payload.brokenBonusTriggeredBps, 7000);
+    assert.equal(eBroken.payload.brokenBonusTriggeredBps, 11000);
     assert.ok(Number(eBroken.payload.damage) > normalDmg);
     recordUsage(spec.abilityId, r2.s.events.outbox);
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
   }
 
-  // 2. NETHER_GRAND_GENERAL: 幽冥大陣 (NRA_DEMON_JOB_NETHER_GRAND_FORMATION) — magic attack + +33% to up to 3 undead, consumption, no refresh, solo works
+  // 2. NETHER_GRAND_GENERAL: 幽冥大陣 (NRA_DEMON_JOB_NETHER_GRAND_FORMATION) — magic attack + +48% to up to 3 undead, consumption, no refresh, solo works
   {
     const spec = necromanceDemonFormJobSkillSpec(FOURTH_VERSION, 'NRA_DEMON_JOB_NETHER_GRAND_FORMATION')!;
-    assert.equal(spec.allUndeadAttackBonusBps, 3300);
+    assert.equal(spec.allUndeadAttackBonusBps, 4800);
     assert.equal(spec.maxTargets, 3);
     assert.equal(spec.noRefreshOnRecast, true);
     assert.equal(isNecromanceAbilityMagic(spec.abilityId, FOURTH_VERSION), true);
@@ -529,14 +529,14 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     // No immediate extra turn granted to undead
     const undeadAfter = r3.undeadIds().map(id => r3.s.combat!.participants.find(p => p.id === id)!.nextAt);
     assert.deepEqual(undeadAfter, undeadBefore);
-    // Buff effects exist with attackBonusBps === 3300 and finite expiry
+    // Buff effects exist with attackBonusBps === 4800 and finite expiry
     const buffs = r3.s.combat!.control!.effects.filter(e => e.sourceAbilityId === spec.abilityId);
     assert.equal(buffs.length, 3);
-    assert.ok(buffs.every(b => b.attackBonusBps === 3300 && b.expiresAtOpportunity > 0));
+    assert.ok(buffs.every(b => b.attackBonusBps === 4800 && b.expiresAtOpportunity > 0));
     // Advance until undead attacks consume buff (or expire)
     r3.stepAuto(true);
-    const consumedLogs = r3.allResolved().filter(e => e.payload.decreeTriggeredBps === 3300);
-    assert.ok(consumedLogs.length >= 1, 'Expected at least 1 undead attack to consume +33% boost');
+    const consumedLogs = r3.allResolved().filter(e => e.payload.decreeTriggeredBps === 4800);
+    assert.ok(consumedLogs.length >= 1, 'Expected at least 1 undead attack to consume +48% boost');
     recordUsage(spec.abilityId, r3.s.events.outbox);
 
     // Solo (0 undead) still works as standalone magic attack
@@ -547,10 +547,10 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r0.s)), r0.s);
   }
 
-  // 3. CHRONO_SEVERER: 時断の鎖 (NRA_DEMON_JOB_CHRONO_SEVER) — wait 13, <= 12c delay, 12% gauge shave, shared 1-disruption cap
+  // 3. CHRONO_SEVERER: 時断の鎖 (NRA_DEMON_JOB_CHRONO_SEVER) — wait 11, <= 12c delay, 12% gauge shave, shared 1-disruption cap
   {
     const spec = necromanceDemonFormJobSkillSpec(FOURTH_VERSION, 'NRA_DEMON_JOB_CHRONO_SEVER')!;
-    assert.equal(spec.nextWait, 13);
+    assert.equal(spec.nextWait, 11);
     assert.equal(spec.delayCounts, 12);
     assert.equal(spec.delayWindupRatioBps, 3500);
     assert.equal(spec.breakBonusBps, 1200);
@@ -576,11 +576,11 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
   }
 
-  // 4. SANCTUARY_GUARDIAN: 冥聖障壁 (NRA_DEMON_JOB_NETHER_BASTION) — 16% party heal, no revive, 40% omen ward non-stacking, no recast
+  // 4. SANCTUARY_GUARDIAN: 冥聖障壁 (NRA_DEMON_JOB_NETHER_BASTION) — 22% party heal, no revive, 50% omen ward non-stacking, no recast
   {
     const spec = necromanceDemonFormJobSkillSpec(FOURTH_VERSION, 'NRA_DEMON_JOB_NETHER_BASTION')!;
-    assert.equal(spec.healBps, 1600);
-    assert.equal(spec.omenWardReductionBps, 4000);
+    assert.equal(spec.healBps, 2200);
+    assert.equal(spec.omenWardReductionBps, 5000);
     assert.equal(spec.oneHitWard, true);
     assert.equal(spec.partyWideWard, true);
 
@@ -598,7 +598,7 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.equal(r.s.inventory.resourcesByOwner[hero].sp, spBefore - spec.spCost);
     assert.ok(Number(evt.payload.healed ?? 0) > 0);
     assert.equal(evt.payload.aegisOmenBound, true);
-    assert.equal(evt.payload.omenReductionBps, 4000);
+    assert.equal(evt.payload.omenReductionBps, 5000);
     // Dead ally must NOT be revived
     assert.equal(r.s.inventory.resourcesByOwner[u2].hp, 0);
     // Recast on the same omen is forbidden
@@ -652,10 +652,10 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r0.s)), r0.s);
   }
 
-  // 6. SOUL_ARMY_COMMANDER: 魂軍大令 (NRA_DEMON_JOB_SOUL_ARMY_DECREE) — +48% to up to 3 undead, consumption, no refresh, expiry
+  // 6. SOUL_ARMY_COMMANDER: 魂軍大令 (NRA_DEMON_JOB_SOUL_ARMY_DECREE) — +65% to up to 3 undead, consumption, no refresh, expiry
   {
     const spec = necromanceDemonFormJobSkillSpec(FOURTH_VERSION, 'NRA_DEMON_JOB_SOUL_ARMY_DECREE')!;
-    assert.equal(spec.attackBonusBps, 4800);
+    assert.equal(spec.attackBonusBps, 6500);
     assert.equal(spec.maxTargets, 3);
     assert.equal(spec.noRefreshOnRecast, true);
 
@@ -674,13 +674,13 @@ test('all 7 fourth-job exclusive skills legally execute with exact SP, buff gran
     const buffs = r.s.combat!.control!.effects.filter(e => e.sourceAbilityId === spec.abilityId);
     assert.equal(buffs.length, 3);
     const initialExpires = buffs.map(b => b.expiresAtOpportunity);
-    assert.ok(buffs.every(b => b.attackBonusBps === 4800));
+    assert.ok(buffs.every(b => b.attackBonusBps === 6500));
     assert.ok(initialExpires.every(exp => exp > 0));
 
     // Advance until undead attacks consume buff
     r.stepAuto(true);
-    const consumed = r.allResolved().filter(e => e.payload.decreeTriggeredBps === 4800);
-    assert.ok(consumed.length >= 1, 'Expected at least 1 undead attack to consume +48% decree boost');
+    const consumed = r.allResolved().filter(e => e.payload.decreeTriggeredBps === 6500);
+    assert.ok(consumed.length >= 1, 'Expected at least 1 undead attack to consume +65% decree boost');
     recordUsage(spec.abilityId, r.s.events.outbox);
     assert.deepEqual(decodeNecromanceSave(encodeNecromanceSave(r.s)), r.s);
 

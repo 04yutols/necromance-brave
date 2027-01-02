@@ -494,7 +494,7 @@
     "packages/cardinal-engine/src/execution/regions/double-blockade/quests/q234-db05-sidepath-1.json": "9740ec0587eb617b86283b42f5f48cbafcab73d784d69d2405cc5b728fe9c34e",
     "packages/cardinal-engine/src/execution/regions/double-blockade/quests/q235-db06-elite-hunt-1.json": "c82510aa42e64100b6df199cfe969eda2d9b8016eb3369f18c3a987df2e0c4c1",
     "packages/cardinal-engine/src/execution/regions/double-blockade/region.json": "4d2a5ea733b4aa8c12a1499974ad2ef7a32b5bfbd80a011bdf652dba3abade78",
-    "packages/cardinal-engine/src/execution/regions/editions.json": "ab225e0551598dd028e3bc92c1eebb7bd64b18b1f32b3e9ac140790051203e78",
+    "packages/cardinal-engine/src/execution/regions/editions.json": "7af6ff543cbce4e3d6aa40430e9c3585e65c741331ac27472dc702c66d5f9270",
     "packages/cardinal-engine/src/execution/regions/editions.ts": "81e63ac404f217d5ffb7c1da554c3a97cf0947db41d9e1c176b0a5aad3c990ad",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/01.json": "28331b06fa594fb697daa9d75403a4b12d6849d2b97e73632cd9ad98ac098cd9",
     "packages/cardinal-engine/src/execution/regions/ember-hamlet/areas/02.json": "e15324659c3779fa475994d48d1155aaa7217a80385ea59cc7d433189ad24544",
@@ -1013,7 +1013,7 @@
     "packages/core-runtime/src/necromance/NecromanceCombat.ts": "826fa7188a549749131b84c5805baf0e281931452c0c2d3f2827cdc1eea8d2e0",
     "packages/core-runtime/src/necromance/NecromanceForm.ts": "1ae2b24b09b943a58f1ef709b595792013b053714d5767729cfd5eb8003308e0",
     "packages/core-runtime/src/necromance/NecromanceJobPilot.ts": "263ec4e349c1405a56656757079002bc9489dd94959326b3f03a54b42e8238e8",
-    "packages/core-runtime/src/necromance/NecromanceJobProgression.ts": "ba8d1fc97871842e94085bbdbf32f6e5e3ebec3e5dfdcc2f2de1671e3d53962b",
+    "packages/core-runtime/src/necromance/NecromanceJobProgression.ts": "3a4c117f4f7a5f1f85e59e81d8ffb12e2169769e9537246628ac84857bd3123a",
     "packages/core-runtime/src/necromance/NecromanceOpeningBalanceCandidate.ts": "4ede2a1002a91320ab4d7ce63c77be9aabbbf8e8df4cbbcf5b43285946102c6f",
     "packages/core-runtime/src/necromance/NecromanceRegionalRuntime.ts": "17ca550f1423d3532fe983f587ca27f6f37cafe15d44475fb2c4240ab61bf516",
     "packages/core-runtime/src/necromance/NecromanceResults.ts": "f74807d9003340ec666ad8021a111991dea7c0d1f2dcf38893ac2158f6fc38ff",
@@ -1345,7 +1345,7 @@
     }
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
-  "productionSourceDigest": "82f069b7e392ddde89f174e3d1483517fdc3062e49503b64ba5f803788948b89",
+  "productionSourceDigest": "03cd17483cab3c73c1e0d5d8a089fca083d1674d8ef3feaeb8c0f74b9aa515d5",
   "buildInputDigest": "7ad21479779334f570446cae20f15bd010ae6bba05b5a8fd6fd0154cf6e6e36b",
-  "digest": "4f1aecb2883ee23b5d119d6c97f1389960c69e9a4be5e4eba717b43c6e79fa6f"
+  "digest": "f13cef5f985b04d3c5b378a0196f0147b296dd1373663ac64b4ab004c777eb2c"
 }
