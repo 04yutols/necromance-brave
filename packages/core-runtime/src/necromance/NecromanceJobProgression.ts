@@ -34,7 +34,7 @@ export const necromanceJobs: Readonly<Record<NecromanceJobId, Job>> = {
   OATH_HERO: { label: '冥誓の勇者', tier: 3, prerequisites: [['BREAKER_KNIGHT', 4], ['SOUL_MARSHAL', 4]], inherited: [[2, 'maxHp', 300], [5, 'pdef', 200]], current: { patk: 1000, matk: 1000, pdef: 500, mdef: 500 } },
   RIFT_SAINT: { label: '断界剣聖', tier: 4, prerequisites: [['RIFT_KNIGHT', 5]], inherited: [[2, 'pdef', 100], [5, 'maxHp', 100], [9, 'patk', 100]], current: { patk: 2600, pdef: 1500 } },
   NETHER_GRAND_GENERAL: { label: '幽冥の大将', tier: 4, prerequisites: [['GHOST_GENERAL', 5]], inherited: [[2, 'mdef', 100], [5, 'maxSp', 100], [9, 'matk', 100]], current: { matk: 2600, mdef: 1500 } },
-  CHRONO_SEVERER: { label: '時断の楔師', tier: 4, prerequisites: [['TIME_WARDEN', 5]], inherited: [[2, 'maxSp', 100], [5, 'mdef', 100], [9, 'dex', 100]], current: { dex: 2600, maxSp: 1500 } },
+  CHRONO_SEVERER: { label: '時断の楔師', tier: 4, prerequisites: [['TIME_WARDEN', 5]], inherited: [[2, 'maxSp', 100], [5, 'mdef', 100], [9, 'dex', 100]], current: { dex: 2600, matk: 1500 } },
   SANCTUARY_GUARDIAN: { label: '聖域の守護者', tier: 4, prerequisites: [['SANCTUARY', 5]], inherited: [[2, 'maxHp', 100], [5, 'pdef', 100], [9, 'mdef', 100]], current: { maxHp: 2600, mdef: 1500 } },
   OATH_CHAMPION: { label: '冥誓の英雄', tier: 4, prerequisites: [['OATH_HERO', 5]], inherited: [[2, 'patk', 20], [5, 'matk', 20], [9, 'maxHp', 20]], current: { patk: 1300, matk: 1300, pdef: 600, mdef: 600 } },
   SOUL_ARMY_COMMANDER: { label: '魂軍の統率者', tier: 4, prerequisites: [['SOUL_MASTER', 5]], inherited: [[2, 'maxSp', 100], [5, 'dex', 100], [9, 'matk', 100]], current: { matk: 2600, maxSp: 1500 } },
