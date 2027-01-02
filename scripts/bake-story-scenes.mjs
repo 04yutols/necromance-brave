@@ -59,8 +59,8 @@ function validateGate(row,gate,where) {
     DISCOVER: string(ref) && area?.tiles.some(t=>t.id===ref),
     VICTORY: string(ref) && (area?.encounters ?? (onRoad?NecromanceOpeningRules.snapshot().encounters:[])).some(e=>e.id===ref),
     QUEST: string(ref) && quests.some(q=>q.id===ref && q.areaId===row.area),
-    JOB_TIER: [2,3].includes(ref) && jobs?.doors.some(d=>d.areaId===row.area &&
-      d.depth===(ref===2?jobs.tier2AfterDepth:jobs.tier3AfterDepth))
+    JOB_TIER: [2,3,4].includes(ref) && jobs?.doors.some(d=>d.areaId===row.area &&
+      d.depth===(ref===2?jobs.tier2AfterDepth:ref===3?jobs.tier3AfterDepth:jobs.tier4AfterDepth))
   };
   requireThat(typeof kind==='string' && Object.hasOwn(refs,kind) && refs[kind],'UNKNOWN_OR_UNREACHABLE_GATE',where+' '+stable(gate));
   if (kind==='VICTORY' && area?.boss?.encounterId===ref) return 'CLEAR/'+row.area;

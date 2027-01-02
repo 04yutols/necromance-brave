@@ -1347,6 +1347,12 @@ const JOB_ROLE_SUMMARY: Record<NecromanceJobId, { short: string; detail: string 
   SANCTUARY: { short: '最大HP・魔防', detail: '最大HP・魔防で護りと回復を厚くする' },
   SOUL_MASTER: { short: '魔攻・最大SP', detail: '魔攻・最大SPで死霊連携と技回転を担う' },
   OATH_HERO: { short: '物攻・魔攻混成', detail: '物攻・魔攻の混成と両防御で幅広く対応する' },
+  RIFT_SAINT: { short: '物攻・弱点極斬', detail: '物攻・物防を伸ばし、弱点中の極斬で決戦打を担う' },
+  NETHER_GRAND_GENERAL: { short: '魔攻・死霊連携', detail: '魔攻・魔防を伸ばし、魔攻と死霊全体強化を同時に回す' },
+  CHRONO_SEVERER: { short: '器用・最速遅延', detail: '器用・最大SPを伸ばし、最速の短遅延で予兆へ介入する' },
+  SANCTUARY_GUARDIAN: { short: '最大HP・障壁', detail: '最大HP・魔防を伸ばし、全体回復と単発障壁で立て直す' },
+  OATH_CHAMPION: { short: '物魔融合・連斬', detail: '物魔混成と両防御で攻撃・予兆削り・次死霊連携を切り替える' },
+  SOUL_ARMY_COMMANDER: { short: '魔攻・魂軍統率', detail: '魔攻・最大SPを伸ばし、死霊最大3体への大令と単独冥槍を使い分ける' },
 };
 
 export interface EquipmentHeroComparisonRow {
@@ -1452,7 +1458,7 @@ export interface PreparationJobSummary {
   readonly unlocked: boolean;
   readonly jobId?: NecromanceJobId;
   readonly label: string;
-  readonly tier?: 1 | 2 | 3;
+  readonly tier?: 1 | 2 | 3 | 4;
   readonly stars?: number;
   readonly roleShort: string;
   readonly roleDetail: string;

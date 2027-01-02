@@ -6,10 +6,13 @@ const strokes: Record<string, [number, string, number]> = {
   NRA_DEMON_JOB_RIFT_CLEAVE: [20, '#fc8170', 9],
   NRA_DEMON_JOB_COMMAND_LANCE: [0, '#a2ffe5', 7],
   NRA_DEMON_JOB_OATH_TWIN_STRIKE: [40, '#ffda80', 8],
+  NRA_DEMON_JOB_RIFT_SAINT_CLEAVE: [20, '#ff9a7a', 10],
+  NRA_DEMON_JOB_SOUL_ARMY_LANCE: [0, '#b5ffec', 8],
+  NRA_DEMON_JOB_OATH_CHAIN_STRIKE: [40, '#ffe399', 9],
 };
 export function accent(id: string) {
   const [angle, color, force] = strokes[id] ?? [-30, '#ffe4a3', 7];
-  return { angle, color, force, twin: id === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE' };
+  return { angle, color, force, twin: id === 'NRA_DEMON_JOB_OATH_TWIN_STRIKE' || id === 'NRA_DEMON_JOB_OATH_CHAIN_STRIKE' };
 }
 
 export function swordPhase(raw: number, impact: number) {

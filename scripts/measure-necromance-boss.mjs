@@ -1392,7 +1392,7 @@ export function normalizeStandardArrival(before, condition) {
     const tier = necromanceJobs[id].tier;
     s.progression.jobs = depthGrowthForVersion(s.rules.rulesetVersion).some(g => g.depth === 5)
       ? standardBossJobState(id, stars)
-      : { ...initialJobProgression(), gate: tier === 3 ? 3 : 2, current: id, points: { [id]: jobThresholds[tier][stars - 1] } };
+      : { ...initialJobProgression(), gate: Math.max(2, tier), current: id, points: { [id]: jobThresholds[tier][stars - 1] } };
     s.progression.formLearning = demon ? { sourceResultId: 'STANDARD_JOB_FORM', scope: 'AUDIT_NOT_STORY_PROGRESS' } : null;
   }
   s.progression.training = { learned: [], lessonResults: [], loadout: { skills: [...standard.loadout] } };

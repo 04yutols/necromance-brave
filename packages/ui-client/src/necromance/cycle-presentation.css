@@ -6716,6 +6716,14 @@
 #nb-opening [data-job-art="OATH_HERO"] span:last-child { background-image: url('./art/jobPilot/oath-hero-form.webp'); }
 #nb-opening [data-job-art="SOUL_MASTER"] span:first-child, #nb-opening [data-camp-job="SOUL_MASTER"] { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
 #nb-opening [data-job-art="SOUL_MASTER"] span:last-child { background-image: url('./art/jobPilot/soul-master-form.webp'); }
+#nb-opening [data-job-art="RIFT_SAINT"] span:first-child, #nb-opening [data-camp-job="RIFT_SAINT"] { background-image: url('./art/jobPilot/rift-knight-normal.webp'); }
+#nb-opening [data-job-art="NETHER_GRAND_GENERAL"] span:first-child, #nb-opening [data-camp-job="NETHER_GRAND_GENERAL"] { background-image: url('./art/jobPilot/ghost-general-normal.webp'); }
+#nb-opening [data-job-art="CHRONO_SEVERER"] span:first-child, #nb-opening [data-camp-job="CHRONO_SEVERER"] { background-image: url('./art/jobPilot/time-warden-normal.webp'); }
+#nb-opening [data-job-art="SANCTUARY_GUARDIAN"] span:first-child, #nb-opening [data-camp-job="SANCTUARY_GUARDIAN"] { background-image: url('./art/jobPilot/sanctuary-normal.webp'); }
+#nb-opening [data-job-art="OATH_CHAMPION"] span:first-child, #nb-opening [data-camp-job="OATH_CHAMPION"] { background-image: url('./art/jobPilot/oath-hero-normal.webp'); }
+#nb-opening [data-job-art="SOUL_ARMY_COMMANDER"] span:first-child, #nb-opening [data-camp-job="SOUL_ARMY_COMMANDER"] { background-image: url('./art/jobPilot/soul-master-normal.webp'); }
+#nb-opening .nc-job-skill-icons { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+#nb-opening .nc-job-skill-icons .nc-adopted-skill-icon { width: 32px; height: 32px; object-fit: contain; }
 #nb-opening .nc-job-list { display: grid; gap: 6px; }
 #nb-opening .nc-job-list button { display: grid; gap: 3px; padding: 7px; min-height: 48px; }
 #nb-opening .nc-job-list small { font-size: .75rem; color: #c6d8ce; }

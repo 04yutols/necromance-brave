@@ -73,7 +73,7 @@ function isMapSlotRegionUnlocked(save: NecromanceSave, depth: number, regionId: 
 
 export function availableMaps(save: NecromanceSave) {
   return depthMaps.filter(({ gate, depth, slots }) => !gate ||
-    ((depth !== 5 || save.progression.jobs?.gate === 3) &&
+    ((depth !== 5 || (save.progression.jobs?.gate ?? 0) >= 3) &&
       isDepthBossVictorySatisfied(save, gate) && (depth < 3 || slots.some(slot =>
       getRegisteredRegion(slot.id)?.implementedAreaIds.some(id => isDefinitionAreaEnabledForVersion(id, save.rules.rulesetVersion))))));
 }
