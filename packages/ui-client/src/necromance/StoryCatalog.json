@@ -310,7 +310,7 @@
       "魔王": null
     }
   },
-  "latest": "c1b1b8234beeb5e41ea1a04d08e0b1a3a452aa48ef392aab0104d4865dc31bb9",
+  "latest": "0f4e938beb5a5fd2b448ebb89188b2603ecc36b666c8bc6a3edcfe9db65b5f1d",
   "rules": "NB-SUPPLY-CONTACT-1.155.0",
   "scenes": [
     {
@@ -327,48 +327,43 @@
       "pages": [
         {
           "background": "story-v8/prologue-farewell.webp",
-          "speaker": "ロリイン",
-          "text": "ロリイン「帰ったらさ、また二人で旅に出よう。」"
+          "speaker": "narrator",
+          "text": "二人でパンを分けた。ロリイン「こっち、焼き目がうまそうだろ。」主人公「それ、大きい方だろ。」"
         },
         {
           "background": "story-v8/prologue-promise.webp",
-          "speaker": "主人公",
-          "text": "主人公「約束だぞ。絶対、帰ってこいよ。」"
+          "speaker": "narrator",
+          "text": "ロリイン「帰ったら、また二人で旅に出よう。」主人公「約束だぞ。絶対、帰ってこいよ。」"
+        },
+        {
+          "background": "story-v8/prologue-farewell.webp",
+          "speaker": "narrator",
+          "text": "ロリインは一人で歩き出した。置いていったパンは、少し大きかった。"
         },
         {
           "background": "story-v8/prologue-duel.webp",
           "speaker": "narrator",
-          "text": "場面が変わる。ロリインは一人、魔王の前に立つ。"
-        },
-        {
-          "background": "story-v8/prologue-strike.webp",
-          "speaker": "ロリイン",
-          "text": "ロリイン「お前を倒す。これ以上、誰も死なせない。」"
+          "text": "場面が変わる。ロリインは一人、魔王の前に立つ。ロリイン「お前を倒す。これ以上、誰も死なせない。」"
         },
         {
           "background": "story-v8/prologue-strike.webp",
           "speaker": "魔王",
-          "text": "魔王「よくぞここまで来た、勇者よ。」闇が広がる。"
+          "text": "魔王「よくぞここまで来た、勇者よ。」"
         },
         {
           "background": "story-v8/prologue-fallen.webp",
           "speaker": "narrator",
-          "text": "ロリインの剣が床に落ちる。勇者は二度と立ち上がらなかった。"
+          "text": "ロリインの剣が床に落ちた。勇者は二度と立ち上がらなかった。"
         },
         {
           "background": "story-v8/prologue-binding.webp",
           "speaker": "魔王",
-          "text": "魔王「勇者よ。お前の魂には、まだ用がある。」魔王はネクロマンスの術を発動した。"
-        },
-        {
-          "background": "story-v8/camp-background.jpg",
-          "speaker": "narrator",
-          "text": "遠く離れた場所。主人公は、まだ親友の身に何が起きたのか知らない。"
+          "text": "魔王「お前の魂には、まだ用がある。」"
         },
         {
           "background": "story-v8/prologue-pain.webp",
           "speaker": "narrator",
-          "text": "魔王の死霊術によって、ロリインの魂が主人公の魂に無理やり結び付けられた。心臓が大きく脈打つ。主人公「ぐっ……！　何だ、これ……！」"
+          "text": "遠く離れた主人公の胸が大きく脈打つ。魔王の術が、二人の魂を無理やり結び付けた。"
         },
         {
           "background": "story-v8/prologue-heart.webp",
@@ -383,17 +378,22 @@
         {
           "background": "story-v8/prologue-pain.webp",
           "speaker": "ロリイン",
-          "text": "ロリイン「……魔王に負けた。俺は……死んだんだ。」"
+          "text": "ロリイン「魔王に負けた。俺は……死んだ。」"
+        },
+        {
+          "background": "story-v8/camp-background.jpg",
+          "speaker": "主人公",
+          "text": "主人公「……帰ってくるって、言ったじゃないか。」"
         },
         {
           "background": "story-v8/prologue-resolve.webp",
           "speaker": "主人公",
-          "text": "主人公「嘘だろ……。帰ってくるって、言ったじゃないか。」（沈黙の後、武器を手に取る）「魔王……。お前だけは、絶対に許さない。」"
+          "text": "主人公「魔王。お前だけは、絶対に許さない。」"
         }
       ],
       "region": "NR_FALLEN_CAPITAL",
       "replay": true,
-      "revision": 2,
+      "revision": 3,
       "seconds": 8,
       "skip": true,
       "template": "cut",
@@ -486,7 +486,7 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「魂の残滓だ。これが残っていれば、俺の術で死霊にできる。」"
+          "text": "主人公「残滓が十分なら死霊の新しい核を作れる。死んだ本人は戻らない。」"
         },
         {
           "speaker": "ロリイン",
@@ -494,12 +494,12 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……分からない。こんなふうに話せる奴なんて、今までいなかったからな。」"
+          "text": "主人公「お前は昔のまま話すだろ。俺が知ってる術だけじゃ説明できない。」"
         }
       ],
       "region": "NR_FALLEN_CAPITAL",
       "replay": true,
-      "revision": 2,
+      "revision": 3,
       "seconds": 8,
       "skip": true,
       "template": "dialogue",
@@ -546,12 +546,12 @@
       "pages": [
         {
           "speaker": "主人公",
-          "text": "主人公「逃げられたか。次を探そう。」"
+          "text": "主人公「散っちまったか。次を探そう。」"
         }
       ],
       "region": "NR_FALLEN_CAPITAL",
       "replay": true,
-      "revision": 2,
+      "revision": 3,
       "seconds": 8,
       "skip": true,
       "template": "dialogue",
@@ -712,16 +712,16 @@
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「次は、もう少し周りを見ていこう。」"
+          "text": "ロリイン「なあ。次に休む時、火は消しとけよ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ああ。今度はもっと奥まで行ける。」"
+          "text": "主人公「……分かってるって。今度は、もう少し奥まで行こう。」"
         }
       ],
       "region": "NR_FALLEN_CAPITAL",
       "replay": true,
-      "revision": 2,
+      "revision": 3,
       "seconds": 8,
       "skip": true,
       "template": "dialogue",
@@ -1818,7 +1818,7 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「何本作るかは決まってても、誰のためかはもうわからなかったのか。」"
+          "text": "主人公「何本作るかは分かる。でも、誰が受け取ったかはこの札じゃ分からない。」"
         },
         {
           "speaker": "ロリイン",
@@ -1843,7 +1843,7 @@
       ],
       "region": "NR_UNCOOLING_FOUNDRY",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "cut",
@@ -2406,8 +2406,12 @@
       "order": 2020,
       "pages": [
         {
+          "speaker": "narrator",
+          "text": "井戸端で、小さな獣が陶片を石垣の穴へ運び込んでいた。主人公は少し遠回りした。"
+        },
+        {
           "speaker": "ロリイン",
-          "text": "ロリイン「今の、聞いたか？　『供物を返せ』って。」"
+          "text": "ロリイン「今の、聞いたか？　「供物を返せ」って。」"
         },
         {
           "speaker": "主人公",
@@ -2415,12 +2419,12 @@
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「返してもらえるのを、待ってる人がいるのかな。」"
+          "text": "ロリイン「返してもらえるのを待ってるやつがいるのかな。」"
         }
       ],
       "region": "NR_BOTTOMLESS_WELL_TOWN",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3,
       "skip": true,
       "template": "dialogue",
@@ -3994,7 +3998,7 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "主人公は帳面に並んだ印を、もう一度数えた。"
+          "text": "主人公は帳面の印を、もう一度数えた。"
         },
         {
           "speaker": "主人公",
@@ -4006,20 +4010,12 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「数えてるものは別々なのに、どうしていつも一つなんだ。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「……ただの偶然じゃない気がしてきた。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「ああ。確かめるには、まだ先へ行くしかないな。」"
+          "text": "主人公「まだ同じ理由かどうかは分からない。覚え書きに残しておこう。」"
         }
       ],
       "region": "NR_BOTTOM_COURT",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 4,
       "skip": true,
       "template": "dialogue",
@@ -4077,32 +4073,24 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "底の判決者との戦いが終わった。"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「あの四つの帳面……結局、どうして数が合わないのか分からなかったな。」"
+          "text": "底の判決者との戦いが終わった。主人公は覚え書きを畳んだ。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……魔王なら、何か知ってると思うか？」"
+          "text": "主人公「次に似た印を見つけたら、続きを調べよう。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「分からない。でも、聞きたい。俺たちがこうなった理由も。」"
+          "text": "ロリイン「おう。魔王までの道にもつながってるかもな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……ああ。俺もだ。」"
-        },
-        {
-          "speaker": "narrator",
-          "text": "主人公は墓灯を掲げ、先へ続く道を見つめた。"
+          "text": "主人公「そうじゃなくても、確かめたい。俺たちがこうなった理由も、な。」"
         }
       ],
       "region": "NR_BOTTOM_COURT",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 4,
       "skip": true,
       "template": "cut",
@@ -4369,32 +4357,32 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "未完成の倉での戦いが終わった。"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「作りかけの道具がこんなにある。誰かが仕上げてくれたらいいのにな。」"
+          "text": "未完成の倉。主人公は木の柄の角を、小刀で少し削った。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「俺が代わりに仕上げても、職人が作ろうとしてた物にはならないだろ。」"
+          "text": "主人公「どうだ。俺の手には、しっくり来る。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「そうかもな。でも、それはそれで使える物になるかもしれないだろ。」"
+          "text": "ロリイン「そこの角、もう少し丸くした方がいいかもな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……俺がお前みたいに戦おうとしても、同じにはできないもんな。」"
+          "text": "主人公「一回、お前が握ってみろよ。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「ああ。お前のやり方でやればいいんだ。」"
+          "text": "ロリイン「無理に決まってんだろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「俺の構えのままじゃなくていい。お前の戦い方にしようぜ。」"
         }
       ],
       "region": "NR_ARTISAN_GRAVEYARD",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -6876,27 +6864,11 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "舟を離れない亡霊を退けた。岸辺の舟が、流れに揺られている。"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「……なあ、ロリイン。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「どうした？」"
+          "text": "舟を離れない亡霊を退けた。岸辺の舟が、流れに揺れている。"
         },
         {
           "speaker": "主人公",
           "text": "主人公「もしこの川を逆に辿れば、お前を元に戻せたりしないかな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「俺が死ぬ前に戻れるかって？」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「ああ。……そうできるなら、って思ってさ。」"
         },
         {
           "speaker": "ロリイン",
@@ -6908,16 +6880,20 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……ああ。ここじゃ、何が起こるかも分からないしな。」"
+          "text": "主人公「……あの川に答えがあるって、勝手に決めたくない。まず、魔王のところへ行こう。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「うん。二人で確かめようぜ。じゃあ先に飯だ。」"
         },
         {
           "speaker": "narrator",
-          "text": "主人公は舟から離れ、岸沿いの道へ戻った。"
+          "text": "主人公は舟から手を離し、岸沿いの道へ戻った。"
         }
       ],
       "region": "NR_REVERSE_STYX",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -9372,39 +9348,19 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "直轄深域の関門守との戦いが終わった。重い門の前に、静けさが戻る。"
+          "text": "直轄深域の関門守との戦いが終わった。"
         },
         {
           "speaker": "narrator",
-          "text": "門の脇の石碑に、外周の記録の扱いが刻まれている。"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「……読めるぞ。『移送した記録は外周の帳簿から除く。再照合は直轄深域で行う』。」"
+          "text": "石碑に「移送した記録は外周の帳簿から除く。再照合は直轄深域で行う」と刻まれている。"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「直轄深域……。その横、あの印と同じだ。」"
+          "text": "ロリイン「帳面の外へ出した記録には、続きがあるんだ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「あの四つの帳面も、こっちへ繋がってたのかもしれないな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「もしあの帳面も同じなら、ただ書き漏らしたわけじゃなかったんだ。記録の続きが、この先にあるのかもしれない。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「ああ。ただ、何を運んでたのかはまだ分からないな。」"
-        },
-        {
-          "speaker": "narrator",
-          "text": "主人公は門を見上げた。しばらくその場から動かなかった。"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「……どうした？」"
+          "text": "主人公「次は内側の帳面だ。四つの不一致が全部この決まりのせいかは、まだ分からない。」"
         },
         {
           "speaker": "主人公",
@@ -9412,15 +9368,11 @@
         },
         {
           "speaker": "主人公",
-          "text": "主人公「でも、ここまで見てきたものを、何も分からないまま置いて帰るわけにはいかない。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「ああ。俺も、同じことを考えてた。」"
+          "text": "主人公「でも、ここまで見たものを、何も分からないまま置いて帰れない。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「お前がここにいる理由も。それから、あの死者たちの行方も。俺たちで確かめよう。」"
+          "text": "主人公「お前がここにいる理由も、あの死者たちの行方も。俺たちで確かめよう。」"
         },
         {
           "speaker": "ロリイン",
@@ -9436,16 +9388,12 @@
         },
         {
           "speaker": "narrator",
-          "text": "墓灯の火が揺れた。"
-        },
-        {
-          "speaker": "narrator",
           "text": "第一章　死者の行方　完"
         }
       ],
       "region": "NR_WAILING_BASIN",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 2.5,
       "skip": true,
       "template": "cut",
@@ -10086,36 +10034,32 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "照合を離れない亡霊を退けた。作業台の帳簿に、見覚えのある印が押されている。"
+          "text": "照合の間の帳簿に、見覚えのある印が押されている。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ここだ。……『底の裁判所　移送記録一件　受領済』。」"
+          "text": "主人公「「底の裁判所　移送記録一件　受領済」。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「あそこから移した記録が、本当にこっちにあったんだな。」"
+          "text": "ロリイン「本当に内側まで届いた記録があるんだな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「なら、あの帳面の抜けも、ただの見落としじゃなかったのかもしれないな。」"
+          "text": "主人公「あの石碑のとおりだ。でも、四つの不一致と全部つながるかは分からない。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「名前の欄が空いてる。誰の記録かは分からないぞ。」"
+          "text": "ロリイン「名前はない。でも受領番号が読めるぞ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「名前はないけど、受領番号なら読める。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「その番号、覚えておこう。続きを探してみようぜ。」"
+          "text": "主人公「この番号を覚えておこう。」"
         }
       ],
       "region": "NR_LEDGER_CORRIDOR",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -10486,40 +10430,32 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "受付を離れない亡霊を退けた。受付の端には、受領印のない配給票と閉じた槽が残っている。"
+          "text": "配給の受付。受領印のない票と、閉じた槽が残る。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「あの帳簿で見た受領番号だ。配給する分も残ってるのか。」"
+          "text": "主人公「あの受領番号だ。渡す分は用意されてたんだ。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「でも、ここに『照合待ち』って書いてあるな。」"
+          "text": "ロリイン「でも、「照合待ち」って書いてある。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「記録が合わないってだけで、渡してもらえないのか？」"
+          "text": "主人公「記録は届いたのに、配給は渡してもらえなかったのか。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「……残り火の集落を思い出すよ。あそこでは、火を分けるのに名前なんか要らなかっただろうな。」"
+          "text": "ロリイン「残り火の集落じゃ、火を分けるのに名前なんか要らなかったよな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ああ。ここじゃ、票があっても印が押されなきゃ何も渡さないのか。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「ここでは受け取れないやつの声も、聞いてもらえないのかな。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「……確かめよう。」"
+          "text": "主人公「……ここでは、照合の先へ行かなきゃ何も渡さないのか。」"
         }
       ],
       "region": "NR_RATION_STOREHOUSE",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -11123,52 +11059,44 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "直轄深域の登録官との戦いが終わった。開いた名簿が机に残されている。"
+          "text": "登録官との戦いが終わった。開いた名簿に同じ受領番号がある。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……あった。あの受領番号だ。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「『未照合、除外。以後照合の対象外』……。」"
+          "text": "主人公「「未照合、除外。以後照合の対象外」。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「その次の欄は？」"
+          "text": "ロリイン「受領されたのに、照合待ちで、最後には除外されたんだな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「行き先が、空白のままだ。」"
+          "text": "主人公「行き先は……空白だ。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「除外された先は、もう調べないことになってるんだな。」"
+          "text": "ロリイン「ここではもう、調べないのか。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「名簿から外れたって、いなくなったわけじゃない。……どこに行ったんだろう。」"
+          "text": "主人公「俺たちは探すけどな。」"
         },
         {
           "speaker": "narrator",
-          "text": "墓原の先には、札の付いていない岩の裂け目がある。白い骨の隙間から、小さな芽が伸びていた。"
+          "text": "墓原の果て。札のない裂け目から、骨の間に小さな芽が伸びている。"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「……あんな所から何か生えてるぞ。」"
+          "text": "ロリイン「あれ、名簿にも札にもなかったぞ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ここには札も名簿もないな。向こうを見てみよう。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「ああ。帳面に載ってないものを、今度は俺たちの目で確かめよう。」"
+          "text": "主人公「向こうを見よう。俺たちの目で。」"
         }
       ],
       "region": "NR_ROSTER_GRAVEYARD",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 2.5,
       "skip": true,
       "template": "cut",
@@ -11701,13 +11629,17 @@
           "text": "ロリイン「見ろ。小さい影が、大きい影の後ろをついていってる。」"
         },
         {
+          "speaker": "narrator",
+          "text": "小さな影は足を滑らせ、反対側からもう一度、岩によじ登った。"
+        },
+        {
           "speaker": "主人公",
-          "text": "主人公「逃げてるんじゃなくて、同じ方へ向かってるみたいだな。」"
+          "text": "主人公「……あいつらにも、こんな時間があるんだな。」"
         }
       ],
       "region": "NR_PACK_PLAIN",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3,
       "skip": true,
       "template": "dialogue",
@@ -12850,64 +12782,36 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "名簿の外の母との戦いが終わった。巣には卵と繭、脱ぎ捨てられた殻が残っている。"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「ここだけで、こんなに繭がある。どれだけのものが育ったんだろうな。」"
+          "text": "母が倒れても巣には繭が残る。小さな影が、一体だけ殻の外へ出た。"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「ここで増えてるものの数なんて、誰にも分からないのかもしれない。」"
+          "text": "ロリイン「帳面になんか載ってなくても、動くんだな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「あの受領番号に、誰の名前が記されるはずだったのかも分からないままだ。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「でも、名簿にないからって消えたわけじゃない。それは分かった。」"
+          "text": "主人公「母を倒したから全部が止まったわけじゃないんだ。」"
         },
         {
           "speaker": "narrator",
-          "text": "主人公は巣の外へ続く道に、妙な跡を見つけた。"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「……待て。繭の並びが、ここだけ途切れてる。」"
+          "text": "巣の一角で繭が途切れる。引きずった跡と古い鎖。"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「引きずった跡があるな。途中に古い鎖も落ちてる。」"
+          "text": "ロリイン「この鎖、見覚えがあるぞ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「巣のやつらが自分で作った跡には見えないな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「誰かがここへ来て、何かを運び出したのか？」"
-        },
-        {
-          "speaker": "narrator",
-          "text": "鎖の留め具には、見覚えのある印がかすかに残っている。"
+          "text": "主人公「関門の印に似てる。自然に出ていっただけではなさそうだ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……あの関門で見た印に似てる。名簿の外にまで、誰かが来ていたのかもしれないな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「跡は奥へ続いてるぞ。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「その先を確かめよう。」"
+          "text": "主人公「誰かが運び出したのかもしれない。この跡を追おう。」"
         }
       ],
       "region": "NR_COCOON_NEST",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 2.5,
       "skip": true,
       "template": "cut",
@@ -14333,20 +14237,20 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "骨と工具の間に、繭の抜け殻がいくつも埋もれている。"
+          "text": "骨と工具の奥に、外側から引き裂かれたような繭と荷縄がある。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「巣から持ち出された繭も、ここまで来てたのか。」"
+          "text": "主人公「巣で見た殻と似てるな。荷として運んだ痕だ。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「中身はどうなったんだろうな。……殻だけじゃ、それ以上は分からない。」"
+          "text": "ロリイン「中身はどうなったんだろうな。……殻だけじゃ、そこまでは分からない。」"
         }
       ],
       "region": "NR_DISCARD_VALLEY",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3,
       "skip": true,
       "template": "dialogue",
@@ -14621,55 +14525,43 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "直轄深域の徴用官との戦いが終わった。巻き取られていた鎖が緩み、遠くの鐘が鳴りやむ。"
+          "text": "徴用官との戦いが終わり、巻き取られていた鎖が緩んだ。"
         },
         {
           "speaker": "narrator",
-          "text": "床に落ちた鎖の留め具に、巣で見つけたものと同じ印があった。"
+          "text": "床に落ちた鎖の留め具に、巣で見つけたものと同じ印がある。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……やっぱり同じだ。巣からここへ、あの繭を運んでいたのか。」"
+          "text": "主人公「……運び出した時のと同じ印だ。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「少なくとも、あいつらが使った鎖はここにある。」"
+          "text": "ロリイン「ここでは使えるものを集めて、使えなくなると捨てていたんだな。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「あの受領番号の死者まで、同じようにここへ来たのかは分からないけどな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「その答えはまだ奥にあるのかもな。」"
+          "text": "主人公「あの受領番号まで同じ道を辿ったかは、まだ分からないけどな。」"
         },
         {
           "speaker": "narrator",
-          "text": "終業場の壁際。積み重なった古い武具の中に、一枚の盾が伏せられている。"
+          "text": "壁際の古い武具に、一枚の盾が伏せられている。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「これは、さっき谷でも見た形だ。……よく見ると、紋章がある。」"
+          "text": "主人公「……よく見ると、紋章がある。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「……待て。俺、その紋を見たことがある。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「お前の知ってる紋章なのか？」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「はっきりとは思い出せない。でも、魔界へ来る前に見たはずだ。」"
+          "text": "ロリイン「待て。俺、その紋を見たことがある。魔界に来る前に見たはずだ。」"
         },
         {
           "speaker": "narrator",
-          "text": "盾のそばには、さらに奥へ向かう荷車の跡が続いている。"
+          "text": "盾の横から荷車の跡が続いている。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「次はこの先だ。お前の覚えてるものが、残ってるかもしれない。」"
+          "text": "主人公「お前が覚えているものが、先に残ってるかもしれない。」"
         },
         {
           "speaker": "ロリイン",
@@ -14678,7 +14570,7 @@
       ],
       "region": "NR_DISCARD_VALLEY",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 2.5,
       "skip": true,
       "template": "cut",
@@ -15747,36 +15639,36 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "頁に宿る亡霊を退けた。綴じ台の上に、削り直された頁が一枚残っている。"
+          "text": "頁に宿る亡霊を退けた。削り直された頁が一枚残る。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「こっちの字は……『街道を進む』。その上に『敗走』って書かれてる。」"
+          "text": "主人公「こっちは「街道を進む」。その上に「敗走」って書かれてる。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「……。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「俺は、やっぱりあの道を上っていったんだよ。」"
+          "text": "ロリイン「俺はあの道を上っていったんだよ。雨の日に橋を渡ってさ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ああ。これが元の字なら、お前の記憶と合うな。誰が書き換えたかまでは分からないけど。」"
+          "text": "主人公「……じゃあ、この文字はお前の記憶とは違うんだな。二つを別々に書いておこう。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「俺のことなら、ずぶ濡れで靴の中まで冷たかったことも書いてくれればいいのにな。」"
+          "text": "ロリイン「おい、靴を絞った話まで書くなよ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「ふっ。……覚えてるよ。お前が自分で話してくれたから。」"
+          "text": "主人公「大事な証言だろ。」"
+        },
+        {
+          "speaker": "ロリイン",
+          "text": "ロリイン「くっそ……。」"
         }
       ],
       "region": "NR_REWRITE_LIBRARY",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -17803,60 +17695,40 @@
       "pages": [
         {
           "speaker": "narrator",
-          "text": "術具を封じる術庫の番人との戦いが終わった。封印棚の奥に、短い王命の控えがある。"
+          "text": "術庫の番人を退けた。封印棚の奥に王命の控えがある。"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「……『勇者の魂と、魔族の死霊術師の魂を結縛せよ』。」"
+          "text": "主人公「「勇者の魂と、魔族の死霊術師の魂を結縛せよ」……施術済、か。」"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「それ、俺たちのことなんじゃないか？」"
+          "text": "ロリイン「俺たちを結び付けたのは、偶然じゃなかったんだ。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「続きがある。『結縛を維持せよ。共鳴時の変化を観測せよ』。」"
+          "text": "主人公「「結縛を維持せよ。共鳴時の変化を観測せよ」。」"
         },
         {
           "speaker": "narrator",
-          "text": "文末には施術済と記され、観測結果を記す欄は空白のままだ。"
+          "text": "観測結果の欄は空白のまま。"
         },
         {
           "speaker": "ロリイン",
-          "text": "ロリイン「……結び付けて終わりじゃなかったのか。」"
+          "text": "ロリイン「生きてた時、魔神化なんて使えなかった。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「結び付けた後に何が起こるか、調べようとしてたみたいだな。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「てことは、魔神化するってことまで、知ってたのか？」"
+          "text": "主人公「結ばれた後の変化を調べようとしてた。でも、結果も理由も書いてない。」"
         },
         {
           "speaker": "主人公",
-          "text": "主人公「分からない。どう変わったかは、ここに書いてない。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「でも、俺が生きてた時にはなかった力だ。結び付けられた後のことを調べたかったんだろうな。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「俺たちがこうなることを、あいつはどこまで考えてたんだ……。」"
-        },
-        {
-          "speaker": "ロリイン",
-          "text": "ロリイン「……理由まで、ここじゃ分からないか。」"
-        },
-        {
-          "speaker": "主人公",
-          "text": "主人公「ああ。俺たちが魔王に聞くことが、また増えたな。」"
+          "text": "主人公「……あいつに聞く。俺たちの魂のことだ。」"
         }
       ],
       "region": "NR_BINDING_VAULT",
       "replay": true,
-      "revision": 1,
+      "revision": 2,
       "seconds": 3.5,
       "skip": true,
       "template": "dialogue",
@@ -18484,7 +18356,7 @@
     "ARTISAN_GRAVEYARD_AREA_01": "0bee1fcb878210d05f5d83690978cbb666cdea1e125fa13f989f21861ed6b44a",
     "ARTISAN_GRAVEYARD_AREA_02": "4ef8a84af880e2180e2052d28bc1d8f67f64916a202222bb6d3827b6a19d8afa",
     "ARTISAN_GRAVEYARD_AREA_03": "ccef6469c9d9175e0795904cf4eff54c70f81e58d8e12bb8443b51b913c5a5b3",
-    "ARTISAN_GRAVEYARD_AREA_04": "c771a883d57c34cef8a099f46c9f4e45b9d96ba1be916641277398e24663200a",
+    "ARTISAN_GRAVEYARD_AREA_04": "5c2b41f307f2493c9fa7cbfc84a40dc8822272db48b02f3ad726d35c8727708b",
     "ARTISAN_GRAVEYARD_AREA_05": "bdba52a40d18f4272882fe46c4c6635f1627b294a783e44f7d489c6c44db2bd5",
     "ARTISAN_GRAVEYARD_AREA_06": "def3193fc9caff3e60283a127270d94dc6cb3199393e75078343c8d1525d08ce",
     "ARTISAN_GRAVEYARD_AREA_07": "4a726e63f62455c11aeaadcce84d520f4f037e2bf49c641e5e8c2adff45883f1",
@@ -18502,7 +18374,7 @@
     "BINDING_VAULT_AREA_04": "f0bc4fb11178680ef8dfc3fdd40d8d1768f7319b6b8f7d6170261a31d5e91b51",
     "BINDING_VAULT_AREA_05": "92b705d52a115aeb42997c1b375840271924151f3466904cde67734f1a44e3c6",
     "BINDING_VAULT_AREA_06": "f8468c7d71e54f2eb7920c8ea7cee7e40f771bac8252ad7a002ef9b4a75d128f",
-    "BINDING_VAULT_AREA_07": "286b4ece57856b2386bc4db5ab4672f8c6f8b74f17a8e92a710df3e8c6a55e57",
+    "BINDING_VAULT_AREA_07": "747203dbdd32204e51ab6bcd8b67bcbe19aebcc2f5a9a4677706582ac1ab88d8",
     "BONE_SEEDBED_AREA_01": "5d6bb4dabb3615805bc0637743a10176342179c3cd96677d91b726ad153f4c6f",
     "BONE_SEEDBED_AREA_02": "cfa256838825a85d35076217c628f39f44157b565515437585be4f4f9f219c1f",
     "BONE_SEEDBED_AREA_03": "fa63325c4bbdee82707ea2e6cf7e12c3ef6121a62e279c83bc3add074abc8336",
@@ -18510,7 +18382,7 @@
     "BONE_SEEDBED_AREA_05": "401b1f47a9af80dea1a6b7c285c2940e2ce205d3d3c577bda0d2b926e3cbaacf",
     "BONE_SEEDBED_AREA_06": "006879ed4d538729a564afac1d964502afd79882febea9ea809bc6782f6a224f",
     "BONE_SEEDBED_AREA_07": "36c1ae271459a31b694895de2cd81c89972d9e193e43309898ebb5e537d7aa23",
-    "BOTTOMLESS_WELL_TOWN_AREA_01": "f69f8002e1ca0dda8adf975ca11249cab537022c9a12fa09e1689d051a11a3d5",
+    "BOTTOMLESS_WELL_TOWN_AREA_01": "5359cbe9bc1818e008736a26f3a9b130eea4e456c5e95fe75bb2e5ce3b6b4f8a",
     "BOTTOMLESS_WELL_TOWN_AREA_02": "2cf7aa77e47a71f1047eecfbe66717f9148c6ec3bd73d3008fac3be516098d52",
     "BOTTOMLESS_WELL_TOWN_AREA_03": "1232394f38afd4bf518fc7420a9d2f8219514b95ebbc3aefe572b405edb2dff1",
     "BOTTOMLESS_WELL_TOWN_AREA_04": "85cc0a6baf8497fee76ff4f42dfdc71eee4b4f65a1de97eb2b28fa9405b4fadd",
@@ -18523,16 +18395,16 @@
     "BOTTOM_COURT_AREA_04": "0bae481cb3b2a6818eff05d7164d14ab63e96900e5904457c3edd6b1deafbe83",
     "BOTTOM_COURT_AREA_05": "f305426108f6af474de26a67a7ec73d23d1f47092dafb14bc55a7551d7229ef0",
     "BOTTOM_COURT_AREA_06": "42fb53f071ab42c5b1f0c442cf4c1ad260a2806bdfd9c6211c145611f907ceae",
-    "BOTTOM_COURT_AREA_07": "0664893ecd332f96dbd9b9c3244a64b1ac6fdf79e6d3bd4addf4cd3690eb46a1",
+    "BOTTOM_COURT_AREA_07": "7968926d5f501e01d7c64c7b0b9a06835db42c67eb401aa0646c36f02cc84277",
     "COCOON_NEST_AREA_01": "00014da0351faacd787b29cb3815094742b51a9e282e3fd29a16a4e349c611f4",
     "COCOON_NEST_AREA_02": "2ca4b7e8169ee7f15c6b1416d066413b0b9c8613361e3d9fe39e8f571ce55bd8",
     "COCOON_NEST_AREA_03": "0fc312efb8173fbc36cfe25a0967249fe55f52f8acd9cbec120aa7d3b620e70c",
     "COCOON_NEST_AREA_04": "48a00681f2ab452dede2aaae26be44698cdbdb9de6ba9125916fa0ad0e5c1e4b",
     "COCOON_NEST_AREA_05": "f6893ac6c74e7c82b1f640f11526aafea8102a1fb5c6fc408c6c49d4742320ff",
     "COCOON_NEST_AREA_06": "f0310589b5608d23ed0539cbe30d76b1a28e7854156f6d6da20345fa8157d5cb",
-    "COCOON_NEST_AREA_07": "fbb0cd15c5441aead0f60820d73cab11c4127831eb3a95a6f6951f1541c5d542",
+    "COCOON_NEST_AREA_07": "45be1914a11455115b0195d36b39489bd4f3f4435c770fed807fbc5a3b6dd4de",
     "COLLAPSED_BARRACKS": "1e236232b95281f6053ffad1e672d1785a9759207125a8ba7e37897f6c60e8fb",
-    "COLLAPSED_ROAD": "9f8cfb0f9671813ae2723678b7af230cc1d40c9dcced54cb64e999d8b59fd020",
+    "COLLAPSED_ROAD": "cc9521ced6f6b7644561383667be85f92f7969e6f1135444659eff9e5ca1286a",
     "DEAD_WORKSHOP_AREA_01": "a98421494b0da5d33a230842e5b60a69008eeeeb33eaae9c254098b2cfa1b382",
     "DEAD_WORKSHOP_AREA_02": "c0986cbcbcc0e2b854e8de3fd2c81ebc96a9b795b475023cc01d223ec30dc321",
     "DEAD_WORKSHOP_AREA_03": "a89c5e4582bd9603e830032ff7d2016cef3cf5ca62d39be1f85608fa0a011548",
@@ -18570,11 +18442,11 @@
     "DIRECT_DOMAIN_GATE_AREA_07": "e43700c7f73cc700d442224f1c614dff2ebeabbaba6d71d0eae87b0dd726f344",
     "DISCARD_VALLEY_AREA_01": "01b5e9844f2cbcef4adb137b4767b257c7de1ba5fd86d97a9c2040837d8659d4",
     "DISCARD_VALLEY_AREA_02": "c2de10a02cbb0d0e810c80582b4a9c472fd440aa971d783b78499ad0d74cee00",
-    "DISCARD_VALLEY_AREA_03": "bfeb032ad57fd41833e67dd985b9a56f64dd03f005de4a2afaf0435ea0d86510",
+    "DISCARD_VALLEY_AREA_03": "7d30a083332642b38d886d77ad76063021bad903cdbe03d9bdde6ff325fe2681",
     "DISCARD_VALLEY_AREA_04": "6ae93f8c0f525b5357f3cfeba76e3602778356f0ac9941fdf6e8035549bcfdfb",
     "DISCARD_VALLEY_AREA_05": "8e921f280041344f21f304538676b0123a8a30c0afad1a2f6c4b00d01971fd3e",
     "DISCARD_VALLEY_AREA_06": "a6c62f652c67aa82bf33729221966f9fc714ff76662a59e99dc321cab1354244",
-    "DISCARD_VALLEY_AREA_07": "6d1998e5aaf3bf0c4da83f687a54c22ebe237a85ed1c0a27b28018f4d5cf6baa",
+    "DISCARD_VALLEY_AREA_07": "63a78dde85f7a6d151fa9c7aeabaee630d1580a873ebf572bb295e50cba6b381",
     "DOUBLE_BLOCKADE_AREA_01": "225f8f5e4ad7b470f8006d76a4365429a2761ae9c0aedd6487ade55c2e4e6136",
     "DOUBLE_BLOCKADE_AREA_02": "485c872afa9120aa26cf1de61f981dc44ba7f9708d62f4b9b4329a95aecdff15",
     "DOUBLE_BLOCKADE_AREA_03": "2931338b3275ddbba2a796eb63350d853bb783e9526ea93f6ec4633feae04b32",
@@ -18622,7 +18494,7 @@
     "LEDGER_CORRIDOR_AREA_01": "98f98252535d3e5b8c2a1dbd67ebd1cec4f6f2695b0192e3daa5981f5e9647e2",
     "LEDGER_CORRIDOR_AREA_02": "b2f694bb33fb560c2b2a869dc025bb436cb572ac57a82622106e64267d6ba6d6",
     "LEDGER_CORRIDOR_AREA_03": "73d39c279e743baebdb8910223dbbe4aee49ddac35ec0fd9f1dfb65be634f39c",
-    "LEDGER_CORRIDOR_AREA_04": "c2c6ef4c83814a1ed2b15f58915471387b6bb52dbb3e3d4d8230908f12d302be",
+    "LEDGER_CORRIDOR_AREA_04": "0cebb3fba4408ea600c00918deff7db9b4463dc0f912faa36b38b5ab55b6d64f",
     "LEDGER_CORRIDOR_AREA_05": "0ad66666782715a9a06ee155521ba75ac7fc670f9b3877d42b920193a71acc8f",
     "LEDGER_CORRIDOR_AREA_06": "cc2377fa29e9acdd39a0421c21331bf00627f9453332f301b23e0ecdd805956d",
     "LEDGER_CORRIDOR_AREA_07": "67fe1512a6361fcb500fe5adee289311aa62ea17bf03b6ee236a70bea5572fde",
@@ -18664,7 +18536,7 @@
     "OLD_SLUICE": "94c1d4f615634a952712764c0fdb661b144416dd59620b0f996c3d2cd113498c",
     "OLD_TOWN_GUARDHOUSE": "e5d86efa6d41699518370f7e1fcaf35dbfe68faf5662bc65575a3ee402f377cc",
     "PACK_PLAIN_AREA_01": "e84ec2904d7bdb5d9d7404e6b38bb4dbb7573d1b3ed4194110582c8d9453907a",
-    "PACK_PLAIN_AREA_02": "34a0a2e766d29c15752fc17c15e6acc2755aea1463d2187cab42c1a2fb40c052",
+    "PACK_PLAIN_AREA_02": "438864d3a985a6c5d2783ebbf0f41afec29a332abee3b9063e74f65a21d71f61",
     "PACK_PLAIN_AREA_03": "00a23dc4d53c886075f1e0c7e8b640d84154b5a7e990530c1ae628ba721ff327",
     "PACK_PLAIN_AREA_04": "8e41e7721ecd164847803c353683c59651a510b06809898d4e563cb0a6fb8181",
     "PACK_PLAIN_AREA_05": "bf16ecc50da3b84262157c7e87991ee4473ecd319ef14e5042ddb78b945307d0",
@@ -18673,7 +18545,7 @@
     "RATION_STOREHOUSE_AREA_01": "480329d53ab770b81984fa6143b20882445001b222c263e284cc3282e73e0c97",
     "RATION_STOREHOUSE_AREA_02": "5876205fcb4301df8d7feabf48dcd98af0cc11b2de53a0069dfbb975e99384d9",
     "RATION_STOREHOUSE_AREA_03": "59599707e7533ca1f66532e68eb2909836396aa410e8bac0efe16b98528737d2",
-    "RATION_STOREHOUSE_AREA_04": "83137a7368c5c1819fd4dc61b0da03c765d93c094f40a30bdbd97a61a0e612db",
+    "RATION_STOREHOUSE_AREA_04": "784fe59d0cce30a52dd64c9138db394e3989266c3bc17770d395e0fb04b2b540",
     "RATION_STOREHOUSE_AREA_05": "b14adc54dbc991cea0f2e85fc2288da0eed2bd6e812c53594f65d887d2f882a1",
     "RATION_STOREHOUSE_AREA_06": "ac61b0859f56abbfe7426a36ae1dda3b8544ca27d05c15c9903c1db48ec1869d",
     "RATION_STOREHOUSE_AREA_07": "fc9098f6d57c0046d67331cd3a48eb7b7883fd8c72f896fad382ad9448e5419e",
@@ -18687,14 +18559,14 @@
     "REVERSE_STYX_AREA_01": "27db81bc1558c576b0ff61392f8be482591ca5aa26b45983e5d7c45b3e49f1f0",
     "REVERSE_STYX_AREA_02": "aa6a13d2dad5b638dd93c15f972d15cb800081d481f316bb571bda746331d401",
     "REVERSE_STYX_AREA_03": "fa8768cf9f45506733980e447f6728ebad6053dfcab5824a75d38fa95171b473",
-    "REVERSE_STYX_AREA_04": "e3a065b342787090c93c24ede3ce3e8f7b9c450eb2cd182dbf9de769d00c56f5",
+    "REVERSE_STYX_AREA_04": "6f5b376f44f1444d7168a8af1308e7a9ec5f809b2a704df467f6291a328b44f2",
     "REVERSE_STYX_AREA_05": "3ca383baf86b45a64b6e0d8e1024a7a66800cdfb2bb1555f718f171f5f2c3077",
     "REVERSE_STYX_AREA_06": "3dbf146edc9e408ef543f9149031d9bda750971ac8c498fd92480482326d3776",
     "REVERSE_STYX_AREA_07": "c1068157c2f753b1945fee803d5831352fefbdecff96ba5cf1be3634554fa6da",
     "REWRITE_LIBRARY_AREA_01": "06ab73fc122963350d096c9f3c3918d00a05615c8375baea46a6b7ea1285bdba",
     "REWRITE_LIBRARY_AREA_02": "630ded4a7dac34b1695c9491606b2edb8e017ec5f02f1b9d96d2ec245b38776d",
     "REWRITE_LIBRARY_AREA_03": "e610b7351f0e115726b45ec92262c0f1f4aec2c96c8525baa410ee4ec6b3884a",
-    "REWRITE_LIBRARY_AREA_04": "a95285da95424d9c01b305e82dbc106b1e197e2e606857c7269d4c82ec7a707a",
+    "REWRITE_LIBRARY_AREA_04": "d81a1691500d9276a6f9bbedf94c0b45d9d6a6670a985cc0e5b12597d50c63e9",
     "REWRITE_LIBRARY_AREA_05": "2ba8bb7f700fb8398118869580d37c40a84eeb2da2a2d0edf76517d329bc806b",
     "REWRITE_LIBRARY_AREA_06": "5a6d1dd8de11d31b72c7e18361010280398ed77c7a65213b80fd2126c6d074ec",
     "REWRITE_LIBRARY_AREA_07": "4290038b92ac46215936aad30c69ebd90598f5986ea380debc4096db17a71250",
@@ -18704,7 +18576,7 @@
     "ROSTER_GRAVEYARD_AREA_04": "9b89a56b81b5caff182b37e0f3d3c5fae1371892e54fc24404a4c2d85f3e0085",
     "ROSTER_GRAVEYARD_AREA_05": "a52fefbee37994ef790772371e350db678dedd487da340c4bf88703a65c24b76",
     "ROSTER_GRAVEYARD_AREA_06": "38b27c5daebfdcef2fb5f4068fa43cdddfb874067125929041b2a31808579e23",
-    "ROSTER_GRAVEYARD_AREA_07": "01bcc7aa1fc39bad8dec22e3e67de8f33f30a788ccde8576e2196c3b4d636d53",
+    "ROSTER_GRAVEYARD_AREA_07": "cee3e882770423436877ebaa1af741e76e5a44d10cb549d07d10ff31febf391d",
     "ROT_FOREST_AREA_01": "358bc6efeb3b3b32bc5bbeadbf77420f6e1281bbedb94785c99fd655fe9fd742",
     "ROT_FOREST_AREA_02": "983f7dbb1424e2a68baa64dd506fbfbed322481a8d6c206abf2f43ec549e1e23",
     "ROT_FOREST_AREA_03": "deea76b3f88e6faed4a9cb39169e43dbd928939ca6b9047de6c7ba1e6267d61c",
@@ -18746,14 +18618,14 @@
     "UNCOOLING_FOUNDRY_AREA_04": "a1c26d7b51b2565e5c11c5d7c41a33e519e023bcf4f0979ee2076d70d595bdf1",
     "UNCOOLING_FOUNDRY_AREA_05": "0652496f93b1d30d625ab110c79a190b8bc716772ea1dcd5beac06e5854a120d",
     "UNCOOLING_FOUNDRY_AREA_06": "c315f529590ca56ff8a92cbed6ebd14af0d360ecefa0355fd260893c6078d8f2",
-    "UNCOOLING_FOUNDRY_AREA_07": "4dd194ce8b061fc68d6339715bb42e12313b089721fd0e18e18e3b048769c71c",
+    "UNCOOLING_FOUNDRY_AREA_07": "61e2370592e2ba04728dd118ef71fbaaba7e15ceecfe0d3ccbd75fd808d7c040",
     "WAILING_BASIN_AREA_01": "11dd24f11bdb20e59d3909b32144d4c861cf17956c5d64e3c73c057ea6982c51",
     "WAILING_BASIN_AREA_02": "cf3f131f7387365ba482772eb91b0cff68492261b18d13c7c0f8bf9666771454",
     "WAILING_BASIN_AREA_03": "fa6a1b7f7cbc3bb3d7aadf23c30d27a78815388beb62bcb766e53a3ee1aa4d68",
     "WAILING_BASIN_AREA_04": "1bda6889cf3f1957c0207cb651782ca22276b67b09167bfaa31ec81106af2543",
     "WAILING_BASIN_AREA_05": "2553677d037d41c138cecaea3288f58b705ba06b196d8942f4d9f054efae396a",
     "WAILING_BASIN_AREA_06": "a8b82a2ed0079f696dd5a7438245e3fb5293725daf1003edf4c4bed361716412",
-    "WAILING_BASIN_AREA_07": "3a2c7ca7fe9f0a239632d99444f19430382ae0acfb4f5a9deda99d3287000043",
+    "WAILING_BASIN_AREA_07": "4aabd06528679c57ffde6d4890ad0184715508974799366b06ca08696b9959f5",
     "WORN_MINE_AREA_01": "6a4583b318ab553e83d009876f1e1a1c60ad2bbf453a4ce818f7fde1da5e0044",
     "WORN_MINE_AREA_02": "8e0efbbbe0a7bbed10c27f0fcd19430eea7bc37daf4497c2514f40b4c1dae6db",
     "WORN_MINE_AREA_03": "e0463a3d856d5e7eb711ea86ff21408516b89789a0d350e9693490d995240ca5",
