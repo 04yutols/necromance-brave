@@ -927,7 +927,7 @@
     "packages/cardinal-engine/src/world/NecromanceWorldRules.ts": "4ee06ea84c23e038be394deb48bd89cfd953506662c4315e637abe75464c9aad",
     "packages/cardinal-engine/tsconfig.json": "da2ff8a895c92033a1cb06dcdeedc3a077acf1ba12951eb9b95b059a7218bda2",
     "packages/cardinal-mcp/package.json": "6a081ee10a4cd052b2d9b43f392e285e893234ccbd8ae2c61c82a8d9821fb78b",
-    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "81f57fedfebe193d48548350dc502fda103e68a2b78d3659cbde063a211aabcc",
+    "packages/cardinal-mcp/src/__tests__/necromance-execution.test.ts": "6368a617a8c8e85bc03d2cf75d5bd2f2193ad0fc75ff5b0c3f1fdd8b5f4a19e1",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-optimizer.test.ts": "d59f7b92d54184d63c921d7fa1a015343a0d4c7c870545a1668dadf381936e7e",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance-step3.test.ts": "749a721ff5d6a44045c8bcba8a964f71856849e926c77a83b95f839c88575b9f",
     "packages/cardinal-mcp/src/__tests__/necromance-opening-balance.test.ts": "2da9cdb1e50fa74eaf4a1e4f92acfbc7c3c40337155841fc2ebd774591a1c999",
@@ -959,7 +959,7 @@
     "packages/core-runtime/src/__tests__/necromance-bell-midboss.test.ts": "15b2c35cd525d21bb9cb818ea1dda99f050db740747af2807dfb947664e73de4",
     "packages/core-runtime/src/__tests__/necromance-boss-break.test.ts": "bd87b5bfbf8dab4c2274d064c2245fb38c1640974f18f8a8dec2fbad68f98755",
     "packages/core-runtime/src/__tests__/necromance-campaign.test.ts": "c50ab2d4585121884251c3df49ab7fbcd19620a88593ac750b95930f10b20d13",
-    "packages/core-runtime/src/__tests__/necromance-checkpoint.test.ts": "fcf93231350b5cd00b421186282dae2ef5e877ff413d802349a242ae501bdbaf",
+    "packages/core-runtime/src/__tests__/necromance-checkpoint.test.ts": "a44386417c38116b89130bee80254b77271c17f0b0ffc75d8c3f84239107b03f",
     "packages/core-runtime/src/__tests__/necromance-demon-form-all-jobs.test.ts": "843f2fe196b70f9a8f29f33dd0dfee2f6f5c3ff02d2e9329eb202386d266be57",
     "packages/core-runtime/src/__tests__/necromance-demon-form-job-skills.test.ts": "697e5f4170886bfa4d3c928e4a84c7c6c87dcc4c851827c5de447f5ef725a595",
     "packages/core-runtime/src/__tests__/necromance-equipment-runtime.test.ts": "84b7c5225f8e1840c6666243c1b0d2ec9992916c9380109321edbbbdcff85b20",
@@ -1346,6 +1346,6 @@
   },
   "documentDigest": "02decc081af130a2e1e85ee496b4311528e0ceb52bcc5653d49bb7b0fbbb70ac",
   "productionSourceDigest": "82f069b7e392ddde89f174e3d1483517fdc3062e49503b64ba5f803788948b89",
-  "buildInputDigest": "c75cc8faf3c21c1ad85d4253f9960dea354886deefba13a0e1f6b56276ac4376",
-  "digest": "dfec91b410148d5e2cfc325bb54b88bc7964a93ce535d8fc0e44777b1086755c"
+  "buildInputDigest": "7ad21479779334f570446cae20f15bd010ae6bba05b5a8fd6fd0154cf6e6e36b",
+  "digest": "4f1aecb2883ee23b5d119d6c97f1389960c69e9a4be5e4eba717b43c6e79fa6f"
 }
